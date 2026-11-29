@@ -220,9 +220,25 @@ async function main() {
         if (v.izleyici === 'ok') break;
       } catch (e) { /* sayfa yenileniyor */ }
     }
+    await sleep(1500);
     shot('f-izleyici-qr-ile');
     asama('4b QR ile katılma', v || { baglanti: 'kurulamadı' });
     if (!v || v.izleyici !== 'ok') S.sorunlar.push('QR bağlantısıyla masaya katılınamadı (durum: ' + (v && v.izleyici) + ')');
+    // 4c) Katılınca "Sen kimsin?" soruldu mu, kimlik seçilince "Elimi say" açılıyor mu, izlenen oyun geçmişe geldi mi
+    if (c && v && v.izleyici === 'ok') {
+      const ev = async x => { try { const r = await c.send('Runtime.evaluate', { expression: x, returnByValue: true }); return r.result.value; } catch (e) { return null; } };
+      const soru = await ev("(document.querySelector('#sheetRoot .ov:not([hidden]) h2')||{}).textContent||''");
+      await ev("(document.querySelector('#sheetRoot .ov:not([hidden]) [data-a=me][data-i=\"0\"]')||{click(){}}).click()");
+      await sleep(800);
+      await ev("(document.querySelector('[data-act=myhand]')||{click(){}}).click()");
+      await sleep(900);
+      shot('g-izleyici-elimi-say');
+      const baslik = await ev("(document.querySelector('#sheetRoot .ov:not([hidden]) h2')||{}).textContent||''");
+      const gecmis = await ev("JSON.stringify((JSON.parse(localStorage.getItem('yb.hist')||'[]')).filter(x=>x&&x.izlendi).map(x=>({kod:x.code,ben:x.ben,el:(x.entries||[]).length})))");
+      asama('4c izleyici kimlik ve Elimi say', { soru, sonraAcilan: baslik, izlenenler: gecmis });
+      if (!/kimsin|takımdasın/i.test(soru || '')) S.sorunlar.push('Masaya katılınca "Sen kimsin?" sorulmadı');
+      if (!/Elimi say/.test(baslik || '')) S.sorunlar.push('"Elimi say" penceresi açılmadı');
+    }
     if (c) c.close();
   }
 

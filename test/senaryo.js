@@ -87,8 +87,8 @@
       await run((h + 1) + '. el girişi', async () => {
         await tap('[data-act=el]');
         for (const v of eller[h]) {
+          if (v < 0) await tap(S + '.kp [data-k=minus]');
           for (const ch of String(Math.abs(v))) await tap(S + `.kp [data-k="${ch}"]`);
-          if (v < 0) await tap(S + '.kp [data-k=pm]');
           await tap(S + '.kp [data-k=go]');
         }
         if (h === 0) await shot('06-el-gir');

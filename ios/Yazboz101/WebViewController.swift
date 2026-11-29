@@ -199,6 +199,8 @@ final class WebViewController: UIViewController, WKScriptMessageHandler, WKNavig
         }
         req.recognitionLevel = .accurate
         req.usesLanguageCorrection = false
+        // Varsayılan en küçük yazı boyu görüntü boyunun 1/32'si; uzaktan çekilmiş ıstakadaki rakamlar bundan küçük kalabiliyor
+        req.minimumTextHeight = 0.01
         do { try VNImageRequestHandler(cgImage: cg, options: [:]).perform([req]) } catch { done([]) }
     }
 }

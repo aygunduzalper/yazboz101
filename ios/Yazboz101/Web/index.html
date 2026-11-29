@@ -209,6 +209,8 @@ table.yz{width:100%;border-collapse:collapse;table-layout:fixed}
 .kp .op{color:var(--pri)}
 .kp .w2{grid-column:span 2}
 .kp .w3{grid-column:span 3}
+.kp .op{font:600 26px/1 Inter,sans-serif;color:var(--pri)}
+.kpx{font:600 .5em/1 Outfit,sans-serif;color:var(--mute);margin-right:4px;vertical-align:middle}
 .save{margin-top:12px;height:56px}
 .save .cnt{opacity:.75;font-weight:500}
 .sh-b .save{position:sticky;bottom:0;box-shadow:0 0 0 6px var(--bg)}
@@ -488,6 +490,57 @@ a.btn{text-decoration:none}
 .updb .ut{flex:1;display:flex;flex-direction:column;gap:3px;align-items:flex-start}
 .updb .ut small{color:var(--mute);font-size:13px;line-height:1.35}
 .updb .ut .btn{margin-top:6px}
+
+/* ceza / rekor satırı */
+.bd.r{color:var(--green);background:color-mix(in srgb,var(--green) 13%,transparent)}
+.yz td.hn .pl2{display:block;font-size:10.5px;line-height:1.15;font-weight:700;color:var(--red)}
+.yz td.hn .pl2 i{font-style:normal;color:var(--green)}
+.chip.rk .v{color:var(--green)}
+.chip.rk{border-color:color-mix(in srgb,var(--green) 40%,transparent)}
+.big.cz{color:var(--red)}
+#bar{grid-template-columns:1fr 1.3fr 1fr}
+
+#bar.v.one{grid-template-columns:1fr}
+.htag.iz{color:var(--blue);background:color-mix(in srgb,var(--blue) 13%,transparent)}
+.hcard .hd .tags{display:flex;gap:6px;flex:none}
+
+/* seri ve sıra */
+.ttw>.nm .rkn{position:absolute;left:100%;top:50%;transform:translateY(-50%);margin-left:4px;font:600 11px Inter,sans-serif;color:rgba(243,233,207,.7)}
+.ttw>.nm .sdots{position:absolute;left:100%;top:50%;transform:translateY(-50%);margin-left:5px;display:flex;gap:3px}
+.sdots i{width:7px;height:7px;border-radius:50%;border:1.5px solid rgba(243,233,207,.75)}
+.sdots i.on{background:#f2c14e;border-color:#f2c14e}
+.wseri{margin:10px 0 14px;font-size:14px;line-height:1.5;color:var(--mute)}
+.wseri strong{color:var(--gold);font-size:16px}
+#win .wseri{color:rgba(255,255,255,.86)}
+#win .wseri strong{color:#f2c14e}
+.rseri{margin:0 0 12px;font-size:14px;color:var(--mute)}
+.rseri b{color:var(--ink)}
+
+/* geçmiş başlığı */
+.htabs{display:flex;gap:4px;margin:12px 6px 0;padding:4px;border-radius:11px;background:rgba(0,0,0,.22)}
+.htabs button{flex:1;min-height:38px;border-radius:8px;font:600 14px Inter,sans-serif;color:#f3e9cf}
+.htabs button.on{background:var(--tile);color:#2a241b;box-shadow:0 3px 0 var(--tileEdge)}
+.hper{padding-top:10px}
+#main>.hgrp:first-child{margin-top:4px}
+/* animasyonlar: pencere kayması, ekran geçişi, fark parlaması */
+#sheetRoot .ov{animation:ovIn .22s ease-out}
+.sh{animation:shUp .26s cubic-bezier(.2,.8,.3,1)}
+.ov.center .sh{animation:shPop .2s cubic-bezier(.2,.8,.3,1)}
+@keyframes ovIn{from{background:transparent}}
+@keyframes shUp{from{transform:translateY(100%)}}
+@keyframes shPop{from{transform:scale(.94);opacity:0}}
+#sheetGone .ov{position:fixed;inset:0;display:flex;align-items:flex-end;justify-content:center;z-index:29;pointer-events:none;background:var(--scrim);animation:ovOut .19s ease-in forwards}
+#sheetGone .ov.center{align-items:center;padding:16px}
+#sheetGone .sh{animation:shDown .19s ease-in forwards}
+#sheetGone .ov.center .sh{animation:shFade .19s ease-in forwards}
+@keyframes ovOut{to{background:transparent}}
+@keyframes shDown{to{transform:translateY(100%)}}
+@keyframes shFade{to{transform:scale(.96);opacity:0}}
+#main.vgec{animation:vgec .22s cubic-bezier(.2,.8,.3,1)}
+@keyframes vgec{from{opacity:0;transform:translateX(16px)}}
+.fk.flash{animation:fkf .7s ease-out}
+@keyframes fkf{0%{background:rgba(242,193,78,.85);color:#2a241b}100%{background:rgba(0,0,0,.28)}}
+@media (prefers-reduced-motion:reduce){#sheetRoot .ov,.sh,.ov.center .sh,#main.vgec,.fk.flash{animation:none}}
 </style>
 </head>
 <body>
@@ -1767,7 +1820,7 @@ return {QRCode:R("index"),EC:R("QRErrorCorrectLevel")};})();
 {
 'use strict';
 const APP_URL = 'https://claude.ai/artifact/JsZTdfHmPZpr41U3HkhEnA';
-const APP_VER = '1.1.0';
+const APP_VER = '1.2.0';
 const SITE_HOME = 'https://yazboz101.com';
 const siteLink = p => (siteBase() || SITE_HOME) + p;
 /* Telefon uygulaması (Android/iOS kabuğu) mı? Sayfa yerel dosyadan açılır. */
@@ -1870,8 +1923,8 @@ function elShortcuts(v, esli) {
   const k = esli ? 2 : 1, l = esli ? 'ikisi açmadı' : 'açmadı', n = esli ? 'İkisi açmadı' : 'Açmadı';
   return [
     ...(esli ? [{v: v.acmadi[0], l: 'biri açmadı', n: 'Biri açmadı'}] : []),
-    {v: v.acmadi[0] * k, l, n}, {v: v.acmadi[1] * k, l, n}, {v: v.acmadi[2] * k, l, n},
-    {v: v.biter, l: 'Biter', n: 'Biter'}, {v: v.kafa, l: 'Kafa', n: 'Kafa'}, {v: v.okeykafa, l: 'Okeyle kafa', n: 'Okeyle kafa'}
+    {v: v.acmadi[0] * k, l, n}, {v: v.acmadi[1] * k, l, n},
+    {v: v.biter, l: 'Biter', n: 'Biter'}, {v: v.kafa, l: 'Kafa/Elden', n: 'Kafa/Elden'}
   ];
 }
 const rekorDesc = r => `${r.sayi} ve üstüyle ya da ${r.cift} ve üstü çiftle açmak`;
@@ -1883,7 +1936,7 @@ delete prefs.rules;
 let game = LS.get('yb.game', null);
 let role = null;        // 'admin' | 'viewer' | null
 let view = 'home';      // 'home' | 'setup' | 'game'
-let remote = null, joinCode = null, viewerStatus = 'idle', unsubV = null;
+let remote = null, joinCode = null, viewerStatus = 'idle', unsubV = null, leftCode = null;
 let undoStack = [];
 let setup = null;
 const cap = {ready: false, db: null, user: null, room: null, sample: null, uid: null, images: false, imgTypes: null};
@@ -1894,6 +1947,7 @@ window.ybDurum = () => ({ayar: !!cap.fb, sunucu: !!cap.db, kimlik: !!cap.uid, go
   kod: game && !game.sample ? game.code : null, rol: role, izleyici: viewerStatus, katilim: joinCode, gorunum: view});
 let myClaim = null;
 let lastTot = null;
+let lastFk = null;
 
 /* ---------- oyun yardımcıları ---------- */
 const totalHands = g => g.base + 1 + (g.extra || 0);
@@ -1972,7 +2026,14 @@ function setVals(fn) {
 function migrate(g) { if (!g) return g; if (!g.vals) g.vals = clone(prefs.vals); g.vals = fixVals(g.vals); delete g.rules; return g; }
 
 /* ---------- çizim ---------- */
-function render() { applyTheme(); renderTop(); renderMain(); renderBar(); navSync(); syncNavColor(); }
+function render() { applyTheme(); renderTop(); renderMain(); renderBar(); navSync(); syncNavColor(); viewAnim(); }
+/* ekran değişince kısa bir kayma (ana menü → oyun → geçmiş) */
+let lastViewKey = null;
+function viewAnim() {
+  const k = view + ':' + role + ':' + (view === 'hist' ? histTab : '');
+  if (lastViewKey && lastViewKey !== k && !REDUCED_MOTION()) { const m = $('#main'); m.classList.remove('vgec'); void m.offsetWidth; m.classList.add('vgec'); }
+  lastViewKey = k;
+}
 /* Android: sistem gezinme çubuğu sayfanın altıyla aynı renkte (oyun ekranında ahşap şerit, diğerlerinde kâğıt) */
 let lastNav = '';
 function syncNavColor() {
@@ -2027,19 +2088,22 @@ function tilesRow(g) {
   const order = g.sides.map((x, i) => i).sort((a, b) => t[a] - t[b]), rank = [];
   order.forEach((i, r) => { rank[i] = r; });
   const showF = vis && any && n > 1 && prefs.fark !== false;
-  const payFrom = prefs.odet && g.mode !== 'esli' && n >= 3 ? n - (n >= 4 ? 2 : 1) : n;
   const fk = i => {
     if (!showF) return '';
     const r = rank[i];
-    const nb = r === 0 ? order[1] : order[r - 1], d = Math.abs(t[i] - t[nb]), who = esc(sideName(g, nb)), pay = r >= payFrom;
-    if (!d) return `<span class="fk"><small>${who} ile</small><b>berabere</b>${pay ? '<i>öder</i>' : ''}</span>`;
-    return `<span class="fk ${r === 0 ? 'up' : pay ? 'pay' : ''}" title="${r === 0 ? `${who} oyuncusundan ${fmt(d)} puan önde` : `${who} oyuncusundan ${fmt(d)} puan geride`}"><small>${esc(trAbl(sideName(g, nb)))}</small><b>${fmt(d)} ${r === 0 ? 'önde' : 'geride'}</b>${pay ? '<i>öder</i>' : ''}</span>`;
+    const nb = r === 0 ? order[1] : order[r - 1], d = Math.abs(t[i] - t[nb]), who = esc(sideName(g, nb));
+    if (!d) return `<span class="fk"><small>${who} ile</small><b>berabere</b></span>`;
+    return `<span class="fk ${r === 0 ? 'up' : ''}" title="${r === 0 ? `${who} oyuncusundan ${fmt(d)} puan önde` : `${who} oyuncusundan ${fmt(d)} puan geride`}"><small>${esc(trAbl(sideName(g, nb)))}</small><b>${fmt(d)} ${r === 0 ? 'önde' : 'geride'}</b></span>`;
   };
   const hid = vis ? '' : `<p class="hnote">${ic('eyeoff')}${g.reHide && g.done >= g.base ? 'Toplamlar uzatma bitince açılacak' : `Toplamlar ${g.base}. elden sonra açılacak`}</p>`;
+  const fkKey = g.code + ':' + (g.created || 0), fkPrev = lastFk && lastFk.key === fkKey ? lastFk.txt : null, fkNow = g.sides.map((x, i) => fk(i));
+  lastFk = {key: fkKey, txt: fkNow};
+  const fkOut = i => fkPrev && fkNow[i] && fkPrev[i] !== fkNow[i] ? fkNow[i].replace('class="fk', 'class="fk flash') : fkNow[i];
   return `<div class="trow ${n <= 4 ? 'al' : ''}" data-n="${n}" style="--n:${n}">${g.sides.map((s, i) => {
     const lead = vis && any && t[i] === min;
     const bump = vis && prev && prev[i] !== t[i];
-    return `<div class="ttw"><span class="nm">${lead ? CROWN : ''}<span class="t">${esc(sideName(g, i))}</span>${rekorBtn(g, i, isAdmin() && view === 'game')}</span><div class="tt ${lead ? 'top1' : ''} ${vis ? '' : 'hid'} ${bump ? 'bump' : ''}" style="--c:${sideColor(g, i)}"><span class="v num">${vis ? fmt(t[i]) : '•••'}</span><span class="dt"></span></div>${fk(i)}</div>`;
+    const rk = g.mode !== 'esli' && vis && any && n > 2 ? `<span class="rkn">${rank[i] + 1 - [...order].slice(0, rank[i]).filter(j => t[j] === t[i]).length}.</span>` : '';
+    return `<div class="ttw"><span class="nm"><span class="t">${esc(sideName(g, i))}</span>${rk}${seriDots(g, i)}</span><div class="tt ${lead ? 'top1' : ''} ${vis ? '' : 'hid'} ${bump ? 'bump' : ''}" style="--c:${sideColor(g, i)}"><span class="v num">${vis ? fmt(t[i]) : '•••'}</span><span class="dt"></span></div>${fkOut(i)}</div>`;
   }).join('')}</div>${hid}`;
 }
 function renderTop() {
@@ -2048,14 +2112,14 @@ function renderTop() {
   if (role === 'viewer') {
     const g = G();
     if (g && viewerStatus === 'ok') {
-      t.innerHTML = headRow({left: homeBtn, title: isOver(g) ? 'Oyun bitti' : esc(handTitle(g, curHand(g))), sub: `<span class="dot on"></span><span>İzliyorsun · ${esc(planText(g))} · Masa ${esc(joinCode)}</span>`,
+      t.innerHTML = headRow({left: homeBtn, title: isOver(g) ? 'Oyun bitti' : esc(handTitle(g, curHand(g))), sub: `<span class="dot on"></span><span>İzliyorsun · ${seriSub(g)}${esc(planText(g))} · Masa ${esc(joinCode)}</span>`,
         right: `<button class="ib" data-act="book" aria-label="Kurallar" title="Kurallar">${ic('book')}</button>${menuBtn}`}) + tilesRow(g);
     } else t.innerHTML = headRow({left: homeBtn, title: 'Yazboz 101', right: menuBtn});
     return;
   }
   if (view === 'game' && game) {
-    const st = NATIVE && !cap.fb ? `<span>${esc(planText(game))}</span>`
-      : `<span class="dot ${cap.db && live.ok ? 'on' : ''}"></span><span>${esc(planText(game))} · Masa ${esc(game.code)}${cap.db ? (live.ok ? ' · canlı' : live.err ? ' · bağlanıyor…' : '') : ''}</span>`;
+    const st = NATIVE && !cap.fb ? `<span>${seriSub(game)}${esc(planText(game))}</span>`
+      : `<span class="dot ${cap.db && live.ok ? 'on' : ''}"></span><span>${seriSub(game)}${esc(planText(game))} · Masa ${esc(game.code)}${cap.db ? (live.ok ? ' · canlı' : live.err ? ' · bağlanıyor…' : '') : ''}</span>`;
     const vis = showTotals(game);
     t.innerHTML = headRow({left: homeBtn, title: isOver(game) ? 'Oyun bitti' : esc(handTitle(game, curHand(game))), sub: st,
       right: `<button class="ib" data-act="undo" aria-label="Geri al" title="Geri al" ${undoStack.length ? '' : 'disabled'}>${ic('undo')}</button>
@@ -2081,20 +2145,15 @@ function renderBar() {
   if (role === 'viewer') {
     const g = G();
     if (!g || viewerStatus !== 'ok') { b.innerHTML = ''; return; }
-    const mi = myIdx();
-    b.className = 'v';
-    b.innerHTML = `<button class="bb" data-act="me">${mi != null ? tb(g, mi) : ic('user')}<span>${mi != null ? esc(sideName(g, mi)) : 'Ben kimim?'}</span></button>
-      <button class="bb" data-act="calc">${ic('calc')}<span>Hesap</span></button>
-      <button class="bb pri" data-act="count">${ic('camera')}<span>Fotoğrafla say</span></button>
-      <button class="bb" data-act="book">${ic('book')}<span>Kurallar</span></button>`;
+    b.className = 'v one';
+    b.innerHTML = `<button class="bb pri" data-act="myhand">${ic('camera')}<span>Elimi say</span></button>`;
     return;
   }
   if (view !== 'game' || !game) { b.innerHTML = ''; return; }
   const n = peers.length;
-  b.innerHTML = `<button class="bb c" data-act="ceza">${ic('ceza')}<span>Ceza</span></button>
+  b.innerHTML = `<button class="bb c" data-act="ceza">${ic('ceza')}<span>Ceza / Rekor</span></button>
     <button class="bb pri" data-act="el">${ic('plus')}<span>El gir</span></button>
-    <button class="bb" data-act="share">${ic('qr')}<span>Paylaş</span>${n ? `<span class="cnt num">${n}</span>` : ''}</button>
-    <button class="bb o" data-act="odul">${ic('odul')}<span>Rekor</span></button>`;
+    <button class="bb" data-act="share">${ic('qr')}<span>Paylaş</span>${n ? `<span class="cnt num">${n}</span>` : ''}</button>`;
 }
 
 let lastView = '';
@@ -2122,8 +2181,8 @@ function homeView() {
   const updCard = updNew() ? `<section class="updb">${ic('phone')}<div class="ut"><b>Yeni sürüm var · ${esc(upd.son)}</b><small>${esc(upd.not || 'Yenilikler ve düzeltmeler için uygulamayı güncelle.')}</small>${upd.url ? `<a class="btn sm pri" href="${esc(upd.url)}" target="_blank" rel="noopener">Güncelle</a>` : ''}</div><button class="ib" data-act="updskip" aria-label="Kapat">${ic('x')}</button></section>` : '';
   return `<div class="home">${updCard}${resume}
     <button class="btn ${g ? '' : 'pri'} wide big-btn" data-act="newgame" style="margin-bottom:12px">${ic('plus')}Yeni oyun</button>
-    <div class="menu">${!NATIVE || cap.fb ? mi('join', 'qr', 'var(--blue)', 'Masaya katıl') : ''}${mi('hist', 'trophy', 'var(--gold)', 'Oyun geçmişi ve istatistik')}${mi('book', 'book', 'var(--pri)', 'Kural kitapçığı')}${mi('vals', 'odul', 'var(--gold)', 'Değerleri ayarla')}${mi('settings', 'sliders', 'var(--mute)', 'Ayarlar')}${!NATIVE && storeURL() ? mi('getapp', 'phone', 'var(--pri)', 'Uygulamayı indir') : ''}</div>
-    <p class="homefoot"><a href="${siteLink('/destek')}" target="_blank" rel="noopener">Yardım</a><a href="${siteLink('/gizlilik')}" target="_blank" rel="noopener">Gizlilik</a><a href="${siteLink('/veri-silme')}" target="_blank" rel="noopener">Veri silme</a></p></div>`;
+    <div class="menu">${!NATIVE || cap.fb ? mi('join', 'qr', 'var(--blue)', 'Masaya katıl') : ''}${mi('hist', 'trophy', 'var(--gold)', 'Oyun geçmişi ve istatistik')}${mi('book', 'odul', 'var(--gold)', 'El ve ceza puanları')}${mi('settings', 'sliders', 'var(--mute)', 'Ayarlar')}${!NATIVE && storeURL() ? mi('getapp', 'phone', 'var(--pri)', 'Uygulamayı indir') : ''}</div>
+    ${NATIVE ? '' : `<p class="homefoot"><a href="${siteLink('/destek')}" target="_blank" rel="noopener">Yardım</a><a href="${siteLink('/gizlilik')}" target="_blank" rel="noopener">Gizlilik</a><a href="${siteLink('/veri-silme')}" target="_blank" rel="noopener">Veri silme</a></p>`}</div>`;
 }
 
 /* Rekor işareti (+, ++): oyun ekranında oyuncu adının yanında, düzenlenebilir */
@@ -2149,12 +2208,11 @@ function gameView(g, admin, head) {
     }).join('')}</tr>`;
   }
   if (admin) rows += `<tr class="ext"><td colspan="${n + 1}"><div class="extr"><button class="extb" data-act="extra">${ic('plus')}Uzatma eli ekle</button>${!over && g.done >= 1 ? `<button class="extb endb" data-act="endgame">${ic('trophy')}Oyunu bitir</button>` : ''}</div></td></tr>`;
-  const sumRow = (k, label, cls, first) => `<tr class="sum ${cls} ${first ? 'first-sum' : ''}"><td class="hn">${label}</td>${g.sides.map((s, i) => {
-    const es = g.entries.filter(e => e.k === k && e.s === i);
-    return `<td ${admin && es.length ? `data-act="cell" data-s="${i}" data-k="${k}"` : ''}>${es.map(e => `<span class="bd ${k === 'ceza' ? 'c' : 'o'}">${fmtS(e.v)}</span>`).join('')}</td>`;
+  rows += `<tr class="sum cz first-sum"><td class="hn"><span class="pl2">Ceza<br><i>Rekor</i></span></td>${g.sides.map((s, i) => {
+    const es = g.entries.filter(e => (e.k === 'ceza' || e.k === 'odul') && e.s === i);
+    return `<td ${admin && es.length ? `data-act="cell" data-s="${i}" data-k="pen"` : ''}>${es.map(e => `<span class="bd ${e.k === 'ceza' ? 'c' : 'r'}">${e.k === 'ceza' ? fmtS(e.v) : fmt(-Math.abs(e.v))}</span>`).join('')}</td>`;
   }).join('')}</tr>`;
-  rows += sumRow('ceza', 'Ceza', 'cz', true);
-  const thead = head || n > 4 ? `<thead><tr><th class="hn">El</th>${g.sides.map((s, i) => `<th><span><span class="nm">${esc(sideName(g, i))}</span>${head ? rekorBtn(g, i, admin) : ''}</span></th>`).join('')}</tr></thead>` : '';
+  const thead = head || n > 4 ? `<thead><tr><th class="hn">El</th>${g.sides.map((s, i) => `<th><span><span class="nm">${esc(sideName(g, i))}</span></span></th>`).join('')}</tr></thead>` : '';
   return `${note}<div class="tw"><table class="yz">${thead}<tbody>${rows}</tbody></table></div>`;
 }
 
@@ -2175,6 +2233,8 @@ function setupView() {
     <div class="lbl">El sayısı</div>
     <div class="step"><button class="ib" data-act="base-" aria-label="Azalt">${ic('minus')}</button><div class="sv num">${s.hide ? `${s.base}<span>+ 1</span>` : s.base + 1}</div><button class="ib" data-act="base+" aria-label="Artır">${ic('plus')}</button></div>
     <p class="hint">${s.hide ? `Toplam ${s.base + 1} el. Son elden önce toplamlar açılır.` : `Toplam ${s.base + 1} el oynanır.`}</p>
+    ${s.mode === 'esli' ? `<div class="lbl">Kaç galibiyet alan kazanır?</div><div class="seg" style="--n:3">${[[1, 'Tek oyun'], [2, '2 galibiyet'], [3, '3 galibiyet']].map(([v, l]) => `<button class="${(s.seri || 1) === v ? 'on' : ''}" data-act="seri" data-v="${v}">${l}</button>`).join('')}</div>
+    <p class="hint">${(s.seri || 1) > 1 ? `Bir takım ${s.seri} oyun kazanınca seri biter. Her oyun ${s.base + 1} el; sonraki oyun aynı masa koduyla başlar.` : 'Tek oyun oynanır.'}</p>` : ''}
     <div class="tog"><div><b>Toplamları gizle</b><small>${s.hide ? `Toplamlar ${s.base}. elden sonra görünür.` : 'Toplamlar her an görünür.'}</small></div><button class="sw ${s.hide ? 'on' : ''}" data-act="hide" role="switch" aria-checked="${s.hide}" aria-label="Toplamları gizle"></button></div>
     <button class="btn pri wide go-start big-btn" data-act="start">${ic('play')}Oyunu başlat</button>
   </div>`;
@@ -2182,8 +2242,8 @@ function setupView() {
 
 function viewerState() {
   const code = esc(joinCode || '');
-  if (viewerStatus === 'nodb') return `<div class="state">${ic('info')}<h2>Canlı skor burada açılamadı</h2><p>${NATIVE ? `Masa ${code} skorunu görmek için uygulamanın Yazboz sitesine bağlı olması gerekiyor (Ayarlar › Canlı paylaşım). QR’ı telefon kamerasıyla okutursan skor tarayıcıda da açılır.` : window.claude ? `Masa ${code} skorunu görmek için bu sayfayı Claude hesabınla açman gerekiyor.` : `Sitenin canlı skor ayarları (config.js) eksik.`} Hesap makinesi ve fotoğrafla sayma yine de çalışır.</p>
-    <div class="row2"><button class="btn" data-act="calc">${ic('calc')}Hesap</button><button class="btn" data-act="count">${ic('camera')}Fotoğrafla say</button></div><div class="row2"><button class="btn ghost" data-act="home" style="grid-column:span 2">Ana menü</button></div></div>`;
+  if (viewerStatus === 'nodb') return `<div class="state">${ic('info')}<h2>Canlı skor burada açılamadı</h2><p>${NATIVE ? `Masa ${code} skoru şu an açılamadı. İnternet bağlantını kontrol edip uygulamayı yeniden aç. QR’ı telefon kamerasıyla okutursan skor tarayıcıda da açılır.` : window.claude ? `Masa ${code} skorunu görmek için bu sayfayı Claude hesabınla açman gerekiyor.` : `Sitenin canlı skor ayarları (config.js) eksik.`}</p>
+    <div class="row2"><button class="btn" data-act="count">${ic('camera')}Fotoğrafla say</button><button class="btn ghost" data-act="home">Ana menü</button></div></div>`;
   if (viewerStatus === 'missing') return `<div class="state"><h2>Masa bulunamadı</h2><p>${code} kodlu masa şu an görünmüyor. Kodu kontrol et; masayı açan telefonda üstte “canlı” yazıyor olmalı. Masa açılınca bu ekran kendiliğinden güncellenir.</p><div class="row2"><button class="btn pri" data-act="join">Başka kod gir</button><button class="btn ghost" data-act="home">Ana menü</button></div></div>`;
   if (viewerStatus === 'error') return `<div class="state"><h2>Masaya ulaşılamadı</h2><p>Bağlantı kurulamadı. Sayfayı yenileyip tekrar dene.</p><div class="row2"><button class="btn ghost" data-act="home" style="grid-column:span 2">Ana menü</button></div></div>`;
   return `<div class="state"><div class="spin"></div><h2>Masaya bağlanılıyor</h2><p>Masa ${code}${viewerStatus === 'slow' ? '<br>Bağlantı yavaş, skor birazdan görünecek.' : ''}</p><button class="btn ghost" data-act="home">Vazgeç</button></div>`;
@@ -2213,6 +2273,9 @@ $('#app').addEventListener('click', e => {
     case 'base-': setup.base = Math.max(1, setup.base - 1); renderMain(); break;
     case 'base+': setup.base = Math.min(40, setup.base + 1); renderMain(); break;
     case 'hide': setup.hide = !setup.hide; renderMain(); break;
+    case 'seri': setup.seri = +b.dataset.v || 1; renderMain(); break;
+    case 'nextseri': nextSeriGame(); break;
+    case 'hseri': openSeri(b.dataset.id); break;
     case 'start': startGame(); break;
     case 'join': openJoin(); break;
     case 'vals': openValues(); break;
@@ -2221,13 +2284,14 @@ $('#app').addEventListener('click', e => {
     case 'edit': openRecords(); break;
     case 'eye': toggleEye(); break;
     case 'menu': openMenu(); break;
-    case 'ceza': case 'odul': openPen(a); break;
+    case 'ceza': case 'odul': openPen(); break;
     case 'el': openEl(); break;
     case 'share': openShare(); break;
     case 'extra': addExtra(); break;
     case 'cell': openRecords({h: b.dataset.h ? +b.dataset.h : null, s: +b.dataset.s, k: b.dataset.k}); break;
     case 'results': openResults(); break;
     case 'me': openMe(); break;
+    case 'myhand': openMyHand(); break;
     case 'calc': openCalc(); break;
     case 'count': openCount({}); break;
     case 'book': openBook(); break;
@@ -2266,17 +2330,17 @@ async function startGame() {
   leaveRoom();
   game = {v: 2, code: newCode(), mode: setup.mode, sides: names.map(n => ({n})), base: setup.base, extra: 0, hide: setup.hide,
     entries: [], done: 0, created: Date.now(), at: Date.now(), vals: clone(prefs.vals), adminId: cap.uid || null, fmt: setup.hide ? 'plus' : 'plain'};
+  if (esli && setup.seri > 1) game.seri = {id: uid(), hedef: setup.seri, no: 1, kaz: [0, 0]};
   role = 'admin'; view = 'game'; undoStack = []; lastTot = null;
   prefs.recent = [...new Set([...raw.map(n => n.trim()).filter(Boolean), ...(prefs.recent || [])])].slice(0, 12);
-  prefs.lastSetup = {mode: setup.mode, base: setup.base, hide: setup.hide};
+  prefs.lastSetup = {mode: setup.mode, base: setup.base, hide: setup.hide, seri: setup.seri || 1};
   savePrefs(); saveGame(); render();
   joinRoomFor(game.code, true);
-  if (!prefs.coached) setTimeout(showCoach, 380);
-  else toast(`${handTitle(game, 1)} başladı. İyi oyunlar!`);
+  toast(`${handTitle(game, 1)} başladı. İyi oyunlar!`);
 }
 function freshSetup() {
   const l = prefs.lastSetup || {};
-  return {mode: l.mode || 'tekli', names: ['', '', '', ''], teams: ['', ''], base: l.base || 10, hide: l.hide ?? true};
+  return {mode: l.mode || 'tekli', names: ['', '', '', ''], teams: ['', ''], base: l.base || 10, hide: l.hide ?? true, seri: l.seri || 1};
 }
 function toggleEye() {
   if (!game) return;
@@ -2294,6 +2358,31 @@ function addExtra() {
   s.body.innerHTML = `<p style="margin:4px 0 0">Bir el daha eklenecek. İstersen uzatma bitene kadar toplamları gizleyebilirsin.</p>
     <div class="row2"><button class="btn" data-a="hide">${ic('eyeoff')}Gizle ve ekle</button><button class="btn pri" data-a="add">${ic('plus')}Ekle</button></div>`;
   s.body.addEventListener('click', e => { const a = e.target.closest('[data-a]')?.dataset.a; if (a === 'add' || a === 'hide') { closeSheet(s); add(a === 'hide'); } });
+}
+
+
+/* ---------- eşli seri: "kaç galibiyet alan kazanır" ----------
+   g.seri = {id, hedef, no, kaz:[a, b]}; kaz bu oyundan önceki galibiyetler. Sonraki oyun aynı masa koduyla başlar. */
+function seriSkor(g) { if (!g || !g.seri) return null; const k = [...(g.seri.kaz || [0, 0])]; if (isOver(g)) { const w = winners(g); if (w.idx.length === 1) k[w.idx[0]]++; } return k; }
+const seriBitti = g => { const k = seriSkor(g); return !!k && Math.max(...k) >= g.seri.hedef; };
+const seriDevam = g => !!(g && g.seri && isOver(g) && !seriBitti(g));
+const seriSub = g => g && g.seri ? `${g.seri.no}. oyun · ` : '';
+const seriLine = g => { const k = seriSkor(g); return k ? `${esc(sideName(g, 0))} ${k[0]} – ${k[1]} ${esc(sideName(g, 1))}` : ''; };
+function seriDots(g, i) {
+  if (!g || !g.seri) return '';
+  const k = seriSkor(g);
+  return `<span class="sdots" title="${k[i]} galibiyet · ${g.seri.hedef} galibiyet alan seriyi kazanır" aria-label="${k[i]} galibiyet, ${g.seri.hedef} galibiyet alan seriyi kazanır">${Array.from({length: g.seri.hedef}, (x, j) => `<i class="${j < k[i] ? 'on' : ''}"></i>`).join('')}</span>`;
+}
+function nextSeriGame() {
+  const old = game; if (!seriDevam(old)) return;
+  archive(old);
+  const k = seriSkor(old);
+  game = {v: 2, code: old.code, mode: old.mode, sides: clone(old.sides), base: old.base, extra: 0, hide: old.hide, entries: [], done: 0,
+    created: Date.now(), at: Date.now(), vals: clone(old.vals || prefs.vals), adminId: old.adminId || cap.uid || null, fmt: old.fmt,
+    seri: {id: old.seri.id, hedef: old.seri.hedef, no: old.seri.no + 1, kaz: k}};
+  role = 'admin'; view = 'game'; undoStack = []; lastTot = null; winSeen = null;
+  closeAll(); saveGame(); render();
+  toast(`${game.seri.no}. oyun başladı · ${sideName(game, 0)} ${k[0]} – ${k[1]} ${sideName(game, 1)}`);
 }
 
 /* Uzatma eli kaldırılabilir: eklenmiş ama henüz oynanmamış (o ele skor ya da ceza yazılmamış) olmalı */
@@ -2331,13 +2420,17 @@ function openSheet({title = '', center = false, onClose = null} = {}) {
 function closeSheet(s = sheets[sheets.length - 1]) {
   const i = sheets.indexOf(s);
   if (i < 0) return;
-  sheets.splice(i, 1); s.ov.remove();
+  const top = i === sheets.length - 1;
+  sheets.splice(i, 1);
+  if (top && !s.ov.hidden && !REDUCED_MOTION()) { const g = $('#sheetGone') || document.body.appendChild(Object.assign(document.createElement('div'), {id: 'sheetGone'})); g.append(s.ov); setTimeout(() => s.ov.remove(), 200); }
+  else s.ov.remove();
   const f = s.onClose; s.onClose = null; if (f) f();
   if (sheets.length) sheets[sheets.length - 1].ov.hidden = false;
   document.body.classList.toggle('has-sheet', sheets.length > 0);
   navSync();
 }
 function closeAll() { while (sheets.length) closeSheet(); }
+const REDUCED_MOTION = () => { try { return matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { return false; } };
 function refreshSheets() { sheets.forEach(s => { if (s.redraw) s.redraw(); }); }
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && sheets.length) closeSheet(); });
 
@@ -2363,25 +2456,50 @@ function toast(msg, undoFn) {
 }
 
 /* ---------- tuş takımı ---------- */
+/* Tuş takımı: ayrı − ve + ile küçük bir hesap makinesi (45 + 62 = 107, −101, 202 − 45).
+   Dışarıdaki kod sadece st.buf / st.neg / kpVal ile toplamı görür; ifadenin kendisi st.ex'te tutulur. */
 function kpHTML({go = 'Sonraki', sign = true} = {}) {
   const d = n => `<button data-k="${n}">${n}</button>`;
   return `<div class="kp">${d(1)}${d(2)}${d(3)}<button class="fn" data-k="bs" aria-label="Sil">${ic('back')}</button>
-    ${d(4)}${d(5)}${d(6)}${sign ? '<button class="fn" data-k="pm" aria-label="Artı eksi" style="font-size:22px">±</button>' : '<button class="fn" data-k="cl">C</button>'}
-    ${d(7)}${d(8)}${d(9)}<button class="fn" data-k="x2">×2</button>
-    <button class="w2" data-k="0">0</button><button class="go w2" data-k="go">${esc(go)}</button></div>`;
+    ${d(4)}${d(5)}${d(6)}${sign ? '<button class="op" data-k="minus" aria-label="Eksi">−</button>' : '<button class="fn" data-k="cl">C</button>'}
+    ${d(7)}${d(8)}${d(9)}<button class="op" data-k="plus" aria-label="Artı">+</button>
+    <button class="fn" data-k="x2">×2</button>${d(0)}<button class="go w2" data-k="go">${esc(go)}</button></div>`;
 }
+const exVal = ex => { let t = 0, any = false; String(ex || '').replace(/([+-]?)(\d+)/g, (m, sg, n) => { any = true; t += (sg === '-' ? -1 : 1) * parseInt(n, 10); return m; }); return any ? t : null; };
 function kpApply(st, k) {
-  if (st.fresh && /^\d$/.test(k)) { st.buf = ''; st.neg = false; }
+  if (st._b !== st.buf || st._n !== st.neg) st.ex = (st.neg ? '-' : '') + (st.buf || ''); // değer dışarıdan atandıysa ifadeyi ona göre başlat
+  if (st.fresh && /^\d$/.test(k)) st.ex = '';
   st.fresh = false;
-  if (/^\d$/.test(k)) { if (st.buf.length < 5) st.buf = (st.buf === '0' ? '' : st.buf) + k; return 'n'; }
-  if (k === 'bs') { if (st.buf) st.buf = st.buf.slice(0, -1); else st.neg = false; return 'n'; }
-  if (k === 'cl') { st.buf = ''; st.neg = false; return 'n'; }
-  if (k === 'pm') { st.neg = !st.neg; return 'n'; }
-  if (k === 'x2') { const v = parseInt(st.buf || '0', 10) * 2; st.buf = v ? String(Math.min(v, 99999)) : ''; return 'n'; }
-  return k;
+  let ex = st.ex || '', ret = 'n';
+  const last = (ex.match(/(\d*)$/) || ['', ''])[1];
+  if (/^\d$/.test(k)) { if (last.length < 5) ex = (last === '0' ? ex.slice(0, -1) : ex) + k; }
+  else if (k === 'bs') ex = ex.slice(0, -1);
+  else if (k === 'cl') ex = '';
+  else if (k === 'plus' || k === 'minus' || k === 'pm') {
+    const op = k === 'plus' ? '+' : '-';
+    if (k === 'pm') { const v = exVal(ex); ex = v == null ? (ex === '-' ? '' : '-') : String(-v); }
+    else if (/[+-]$/.test(ex)) ex = ex.length === 1 ? (op === '-' ? '-' : '') : ex.slice(0, -1) + op;
+    else if (ex === '') ex = op === '-' ? '-' : '';
+    else ex += op;
+  }
+  else if (k === 'x2') { const v = exVal(ex); if (v) ex = String(Math.max(-99999, Math.min(99999, v * 2))); }
+  else ret = k;
+  st.ex = ex;
+  const v = exVal(ex);
+  st.buf = v == null ? '' : String(Math.min(Math.abs(v), 99999));
+  st.neg = v == null ? ex === '-' : v < 0;
+  st._b = st.buf; st._n = st.neg;
+  return ret;
 }
 const kpVal = st => st.buf === '' ? null : (st.neg ? -1 : 1) * parseInt(st.buf, 10);
 const kpShow = (st, fb) => st.buf === '' && st.neg ? '−' : st.buf !== '' ? fmt(kpVal(st)) : fb == null ? '0' : fmt(fb);
+/* Büyük göstergede işlem de görünsün: "45 + 62 = 107" */
+function kpShowFull(st, fb) {
+  const ex = st.ex || '';
+  if (st._b !== st.buf || st._n !== st.neg || !/\d[+-]/.test(ex)) return kpShow(st, fb);
+  const pretty = ex.replace(/^-/, '−').replace(/(\d)\+/g, '$1 + ').replace(/(\d)-/g, '$1 − ');
+  return /[+-]$/.test(ex) ? `<small class="kpx">${pretty.trim()}</small>` : `<small class="kpx">${pretty} =</small> ${fmt(kpVal(st))}`;
+}
 
 /* ---------- El gir ---------- */
 function openEl() {
@@ -2402,10 +2520,10 @@ function openEl() {
     s.body.innerHTML = `<p class="lead">Kime?</p>
       <div class="pills ${n > 4 ? 'many' : ''}" style="--n:${n}">${g.sides.map((x, i) => { const live = i === st.act && (st.buf !== '' || st.neg); const v = i === st.act && st.buf !== '' ? kpVal(st) : st.vals[i];
         return `<button class="pill ${i === st.act ? 'on' : ''}" data-a="pick" data-i="${i}"><span class="nm">${tb(g, i)}<span>${esc(sideName(g, i))}</span></span><span class="pv num ${v < 0 || (live && st.neg) ? 'neg' : ''}">${live ? kpShow(st) : v == null ? '—' : fmt(v)}</span>${st.labs[i] ? `<span class="pl">${esc(/açmadı$/i.test(st.labs[i]) ? st.labs[i].toLocaleLowerCase('tr') : st.labs[i])}</span>` : ''}</button>`; }).join('')}</div>
-      ${st.act >= 0 ? `<div class="disp"><span class="lab">${esc(sideName(g, st.act))}</span><span class="big num ${cur() < 0 || st.neg ? 'neg' : ''}">${kpShow(st, st.vals[st.act])}</span></div>
-        ${cl.length ? `<div class="claims">${cl.map(v => `<button class="claim" data-a="claim" data-v="${v}">${ic('phone')}Telefondan: <span class="num">${fmt(v)}</span></button>`).join('')}</div>` : ''}
-        ${[sc.map((r, i) => [r, i]).filter(([r]) => r.v > 0), sc.map((r, i) => [r, i]).filter(([r]) => r.v <= 0)].map(grp => `<div class="chips ${grp.length === 4 ? 'four' : ''}">${grp.map(([r, i]) => `<button class="chip ${r.v < 0 ? 'neg' : ''}" data-a="sc" data-i="${i}"><span class="v num">${fmt(r.v)}</span><span class="l">${esc(r.l)}</span></button>`).join('')}</div>`).join('')}
-        <div class="tools"><button class="btn sm" data-a="calc">${ic('calc')}Hesap</button><button class="btn sm" data-a="count">${ic('camera')}Fotoğrafla say</button></div>
+      ${st.act >= 0 ? `<div class="disp"><span class="lab">${esc(sideName(g, st.act))}</span><span class="big num ${cur() < 0 || st.neg ? 'neg' : ''}">${kpShowFull(st, st.vals[st.act])}</span></div>
+        ${claimHTML(cl, g.mode === 'esli')}
+        ${[sc.map((r, i) => [r, i]).filter(([r]) => r.v > 0), sc.map((r, i) => [r, i]).filter(([r]) => r.v <= 0)].map(grp => `<div class="chips ${grp.length === 4 ? 'four' : grp.length === 2 ? 'two' : ''}">${grp.map(([r, i]) => `<button class="chip ${r.v < 0 ? 'neg' : ''}" data-a="sc" data-i="${i}"><span class="v num">${fmt(r.v)}</span><span class="l">${esc(r.l)}</span></button>`).join('')}</div>`).join('')}
+        <div class="tools"><button class="btn sm" data-a="count">${ic('camera')}Fotoğrafla say</button></div>
         ${kpHTML({go: 'Sonraki'})}`
       : `<div class="alldone">${ic('check')}Herkes girildi. Kontrol edip kaydet.</div>`}
       <button class="btn pri wide save" data-a="save" ${filled ? '' : 'disabled'}>Eli kaydet <span class="cnt num">${filled}/${n}</span></button>`;
@@ -2417,7 +2535,7 @@ function openEl() {
     const a = b.dataset.a, k = b.dataset.k;
     if (a === 'pick') { commit(); st.act = +b.dataset.i; const v = st.vals[st.act]; if (v != null) { setVal(v); st.fresh = true; } draw(); return; }
     if (a === 'sc') { if (st.act < 0) return; const r = elShortcuts(fixVals(g.vals), g.mode === 'esli')[+b.dataset.i]; st.vals[st.act] = r.v; st.labs[st.act] = r.n; st.buf = ''; st.neg = false; advance(); draw(); return; }
-    if (a === 'claim') { const nv = (cur() || 0) + Number(b.dataset.v); setVal(nv); st.fresh = false; draw(); return; }
+    if (a === 'claim') { setVal(Number(b.dataset.v)); st.fresh = true; draw(); return; }
     if (a === 'calc') { openCalc({start: cur(), onUse: v => { setVal(v); st.fresh = false; draw(); }}); return; }
     if (a === 'count') { openCount({onUse: v => { setVal(v); st.fresh = false; draw(); }}); return; }
     if (k) {
@@ -2443,30 +2561,27 @@ function openEl() {
 }
 
 /* ---------- Ceza / Rekor ---------- */
-function openPen(kind) {
+/* Ceza / Rekor: tek pencere. Artı değer ceza, eksi değer rekor olarak yazılır; ikisi de tablonun en altındaki satırda. */
+function openPen() {
   if (!game) return;
   const g = game, n = g.sides.length;
-  const st = {side: null, buf: '', neg: false, why: false};
-  const T = kind === 'ceza' ? 'Ceza yaz' : 'Rekor yaz';
+  const st = {side: null, buf: '', neg: false};
+  const T = 'Ceza / Rekor';
   const s = openSheet({title: T});
-  const signed = v => kind === 'ceza' ? Math.abs(v) : -Math.abs(v);
   function draw() {
     if (st.side == null) {
-      s.body.innerHTML = `<p class="lead">Kime?</p><div class="whog">${g.sides.map((x, i) => `<button class="whob" data-a="side" data-i="${i}">${tb(g, i, 'lg')}<span>${esc(sideName(g, i))}</span></button>`).join('')}</div>${kind === 'odul' ? `<p class="fine">Rekorlar tabloda oyuncunun ya da takımın adının yanında <b style="color:var(--gold)">+</b> olarak görünür. Her rekor bir artı.</p>` : '<p class="fine">Cezalar tablonun en altındaki Ceza satırında görünür.</p>'}`;
+      s.body.innerHTML = `<p class="lead">Kime?</p><div class="whog">${g.sides.map((x, i) => `<button class="whob" data-a="side" data-i="${i}">${tb(g, i, 'lg')}<span>${esc(sideName(g, i))}</span></button>`).join('')}</div><p class="fine">Ceza ve rekorlar tablonun en altındaki Ceza / Rekor satırında görünür.</p>`;
       return;
     }
-    const v = fixVals(g.vals), kv = kpVal(st);
-    const chips = kind === 'ceza'
-      ? `<div class="chips two"><button class="chip cz" data-a="pre" data-v="${v.ceza}" data-l="Ceza"><span class="v num">${fmtS(v.ceza)}</span><span class="l">Ceza</span></button><button class="chip" data-a="why"><span class="v" style="font-size:16px">${st.why ? 'Sebebi gizle' : 'Sebebiyle yaz'}</span><span class="l">isteğe bağlı</span></button></div>
-         ${st.why ? `<div class="chips two">${CEZA_REASONS.map(r => `<button class="chip rs" data-a="pre" data-v="${v.ceza}" data-l="${esc(r)}">${esc(r)}</button>`).join('')}</div>` : ''}`
-      : `<div class="chips two"><button class="chip od" data-a="pre" data-v="${v.rekor.v}" data-l="Rekor"><span class="v num">${fmt(v.rekor.v)}</span><span class="l">Rekor · ${v.rekor.sayi}+ / ${v.rekor.cift} çift</span></button><button class="chip od" data-a="pre" data-v="${v.ciftrekor.v}" data-l="Çift rekor"><span class="v num">${fmt(v.ciftrekor.v)}</span><span class="l">Çift rekor · ${v.ciftrekor.sayi}+ / ${v.ciftrekor.cift} çift</span></button></div>`;
-    s.body.innerHTML = `<button class="back" data-a="reside">${tb(g, st.side)}<b>${esc(sideName(g, st.side))}</b><small>değiştir</small></button>${chips}
-      <div class="disp"><span class="lab">Başka değer</span><span class="big num ${kv == null ? '' : kind}" ${kv == null ? 'style="color:var(--mute)"' : ''}>${kv == null ? '0' : fmtS(signed(kv))}</span></div>
-      ${kpHTML({go: 'Ekle', sign: false})}
-      <p class="fine">${kind === 'odul' ? 'Rekor, tabloda adın yanında + olarak görünür.' : 'Cezalar tablonun en altındaki Ceza satırında görünür.'}</p>`;
+    const v = fixVals(g.vals), kv = kpVal(st), cz = Math.abs(v.ceza), rk = -Math.abs(v.rekor.v);
+    s.body.innerHTML = `<button class="back" data-a="reside">${tb(g, st.side)}<b>${esc(sideName(g, st.side))}</b><small>değiştir</small></button>
+      <div class="chips two"><button class="chip cz" data-a="pre" data-v="${cz}"><span class="v num">${fmtS(cz)}</span><span class="l">Ceza</span></button><button class="chip rk" data-a="pre" data-v="${rk}"><span class="v num">${fmt(rk)}</span><span class="l">Rekor</span></button></div>
+      <div class="disp"><span class="lab">${kv == null ? 'Başka değer' : kv < 0 ? 'Rekor' : 'Ceza'}</span><span class="big num ${kv == null ? '' : kv < 0 ? 'neg' : 'cz'}" ${kv == null && !st.neg ? 'style="color:var(--mute)"' : ''}>${kv != null && kv > 0 && !/\d[+-]/.test(st.ex || '') ? fmtS(kv) : kpShowFull(st)}</span></div>
+      ${kpHTML({go: 'Ekle'})}
+      <p class="fine">Artı değer ceza, eksi değer (− tuşu) rekor olarak yazılır.</p>`;
   }
-  function add(v, label) {
-    const side = st.side;
+  function add(v) {
+    const side = st.side, kind = v < 0 ? 'odul' : 'ceza', label = v < 0 ? 'Rekor' : 'Ceza';
     closeSheet(s);
     mutate(gg => gg.entries.push({id: uid(), k: kind, s: side, h: penHand(gg), v, l: label}));
     toast(`${sideName(game, side)}: ${fmtS(v)} ${label.toLocaleLowerCase('tr')}`, undo);
@@ -2475,11 +2590,10 @@ function openPen(kind) {
     const b = e.target.closest('[data-a],[data-k]');
     if (!b) return;
     const a = b.dataset.a, k = b.dataset.k;
-    if (a === 'side') { st.side = +b.dataset.i; s.title(`${sideName(g, st.side)} · ${kind === 'ceza' ? 'ceza' : 'rekor'}`); draw(); return; }
+    if (a === 'side') { st.side = +b.dataset.i; s.title(`${sideName(g, st.side)} · ceza / rekor`); draw(); return; }
     if (a === 'reside') { st.side = null; s.title(T); draw(); return; }
-    if (a === 'why') { st.why = !st.why; draw(); return; }
-    if (a === 'pre') { add(signed(Number(b.dataset.v)), b.dataset.l); return; }
-    if (k) { const r = kpApply(st, k); if (r === 'go') { const v = kpVal(st); if (v) add(signed(v), kind === 'ceza' ? 'Ceza' : 'Rekor'); else toast('Önce bir değer yaz'); return; } draw(); }
+    if (a === 'pre') { add(Number(b.dataset.v)); return; }
+    if (k) { const r = kpApply(st, k); if (r === 'go') { const v = kpVal(st); if (v) add(v); else toast('Önce bir değer yaz'); return; } draw(); }
   });
   if (n === 1) st.side = 0;
   draw();
@@ -2491,7 +2605,7 @@ function openRecords(filter = null) {
   if (!game) return;
   const s = openSheet({title: 'Düzelt'});
   const st = {edit: null, buf: '', neg: false, side: 0, fresh: false, filter};
-  const match = e => !st.filter || ((st.filter.h == null || e.h === st.filter.h) && (st.filter.s == null || e.s === st.filter.s) && (!st.filter.k || e.k === st.filter.k));
+  const match = e => !st.filter || ((st.filter.h == null || e.h === st.filter.h) && (st.filter.s == null || e.s === st.filter.s) && (!st.filter.k || e.k === st.filter.k || (st.filter.k === 'pen' && (e.k === 'ceza' || e.k === 'odul'))));
   function openEdit(id) {
     const e = game.entries.find(x => x.id === id); if (!e) return;
     st.edit = id; st.buf = String(Math.abs(e.v)); st.neg = e.v < 0; st.side = e.s; st.fresh = true;
@@ -2505,7 +2619,7 @@ function openRecords(filter = null) {
       const v = kpVal(st);
       s.body.innerHTML = `<p class="lead">${esc(handTitle(g, e.h))} · ${kindLabel(e.k)}${e.l ? ' · ' + esc(e.l) : ''}</p>
         <div class="pills" style="--n:${g.sides.length}">${g.sides.map((x, i) => `<button class="pill ${i === st.side ? 'on' : ''}" data-a="eside" data-i="${i}"><span class="nm">${tb(g, i)}<span>${esc(sideName(g, i))}</span></span></button>`).join('')}</div>
-        <div class="disp"><span class="lab">Yeni değer</span><span class="big num ${(v != null && v < 0) || st.neg ? 'neg' : ''}">${kpShow(st)}</span></div>
+        <div class="disp"><span class="lab">Yeni değer</span><span class="big num ${(v != null && v < 0) || st.neg ? 'neg' : ''}">${kpShowFull(st)}</span></div>
         ${kpHTML({go: 'Kaydet'})}
         <div class="row2"><button class="btn ghost" data-a="list">Listeye dön</button><button class="btn" data-a="del" style="color:var(--red)">${ic('trash')}Sil</button></div>`;
       return;
@@ -2562,9 +2676,9 @@ function openResults() {
     const g2 = G(); if (!g2) return;
     const t = totals(g2), vis = showTotals(g2) || isOver(g2);
     const order = g2.sides.map((x, i) => i).sort((a, b) => t[a] - t[b]);
-    s.body.innerHTML = `${vis ? `<div class="rank">${order.map((i, r) => `<div class="rk ${r === 0 ? 'first' : ''}"><span class="n num">${r + 1}</span>${tb(g2, i, 'lg')}<b>${esc(sideName(g2, i))}${r === 0 ? `<small>${isOver(g2) ? 'Kazanan' : 'Önde'}</small>` : ''}</b><span class="v num">${fmt(t[i])}</span></div>`).join('')}</div>` : '<p class="empty">Toplamlar şimdilik gizli.</p>'}
+    s.body.innerHTML = `${g2.seri ? `<p class="rseri">Seri: <b>${seriLine(g2)}</b>${seriBitti(g2) ? ' · seri bitti' : ` · ${g2.seri.hedef} galibiyet alan kazanır`}</p>` : ''}${vis ? `<div class="rank">${order.map((i, r) => `<div class="rk ${r === 0 ? 'first' : ''}"><span class="n num">${r + 1}</span>${tb(g2, i, 'lg')}<b>${esc(sideName(g2, i))}${r === 0 ? `<small>${isOver(g2) ? 'Kazanan' : 'Önde'}</small>` : ''}</b><span class="v num">${fmt(t[i])}</span></div>`).join('')}</div>` : '<p class="empty">Toplamlar şimdilik gizli.</p>'}
       ${isAdmin() ? `<div class="row2">${g2.ended ? `<button class="btn" data-a="unend">${ic('play')}Oyuna devam et</button>` : canDropExtra(g2) ? `<button class="btn" data-a="dropx">${ic('minus')}Uzatmayı kaldır</button>` : `<button class="btn" data-a="extra">${ic('plus')}Uzatma eli</button>`}<button class="btn" data-a="copy">${ic('copy')}Kopyala</button></div>
-      <button class="btn pri wide" style="margin-top:8px" data-a="new">Yeni oyun</button>` : ''}`;
+      ${seriDevam(g2) ? `<button class="btn pri wide" style="margin-top:8px" data-a="nextseri">${ic('play')}Sonraki oyuna geç</button>` : `<button class="btn pri wide" style="margin-top:8px" data-a="new">Yeni oyun</button>`}` : ''}`;
   }
   s.redraw = draw;
   s.body.addEventListener('click', e => {
@@ -2574,6 +2688,7 @@ function openResults() {
     if (a === 'unend') { closeSheet(s); mutate(x => { delete x.ended; }); toast('Oyun devam ediyor', undo); }
     if (a === 'copy') copyText(scoreText(), s.body);
     if (a === 'new') { closeAll(); setup = freshSetup(); view = 'setup'; render(); }
+    if (a === 'nextseri') { closeSheet(s); nextSeriGame(); }
   });
   draw();
 }
@@ -2608,7 +2723,7 @@ function openShare() {
     const ps = peers.map(p => { const me = p.presence && Number.isInteger(p.presence.me) ? p.presence.me : null; return `<div class="peer">${me != null && game.sides[me] ? tb(game, me) : ic('user')}<span>${me != null && game.sides[me] ? esc(sideName(game, me)) + ' olarak izliyor' : 'İzleyici'}${p.guest ? ' · misafir' : ''}</span></div>`; }).join('');
     s.body.innerHTML = `<div class="qrbox">${liveOn ? qrSVG(url) : `<div class="qr-off">${cap.ready ? 'Canlı paylaşım bu görünümde kapalı' : 'Bağlantı hazırlanıyor…'}</div>`}</div>
       <div class="code num">${esc(game.code)}</div><p class="cen mut" style="margin:0">Masa kodu</p>
-      <p>${liveOn ? (cap.fb ? 'Masadakiler QR’ı telefon kamerasıyla okutsun. Uygulaması olanlarda uygulama, olmayanlarda tarayıcı açılır; skoru canlı görür, hesap makinesi ve fotoğrafla saymayı kullanırlar. Puanı yalnızca sen yazarsın.' : 'Masadakiler QR’ı telefon kamerasıyla okutsun. Skoru canlı görür, hesap makinesi ve fotoğrafla saymayı kullanırlar. Puanı yalnızca sen yazarsın.') : 'Canlı paylaşım için bu sayfanın Claude’da, oturum açılmış bir tarayıcıda açık olması gerekiyor. Skor bu cihazda tutulmaya devam eder.'}</p>
+      <p>${liveOn ? (cap.fb ? 'Masadakiler QR’ı telefon kamerasıyla okutsun. Uygulaması olanlarda uygulama, olmayanlarda tarayıcı açılır; skoru canlı görürler, Elimi say ile ellerini sayıp sana gönderebilirler. Puanı yalnızca sen yazarsın.' : 'Masadakiler QR’ı telefon kamerasıyla okutsun. Skoru canlı görürler, Elimi say ile ellerini sayıp sana gönderebilirler. Puanı yalnızca sen yazarsın.') : 'Canlı paylaşım için bu sayfanın Claude’da, oturum açılmış bir tarayıcıda açık olması gerekiyor. Skor bu cihazda tutulmaya devam eder.'}</p>
       <div class="row2"><button class="btn sm" data-a="link" ${url ? '' : 'disabled'}>${ic('link')}Linki kopyala</button><button class="btn sm" data-a="text">${ic('copy')}Skoru kopyala</button></div>
       <div class="peers"><b>Katılanlar${peers.length ? ` (${peers.length})` : ''}</b>${ps || `<span class="mut">${cap.room ? 'Henüz kimse katılmadı.' : 'Katılanlar listesi bu görünümde kapalı.'}</span>`}</div>
       ${cap.fb ? '' : '<p class="fine">İzleyenlerin bu sayfayı açabilmesi için sayfayı Claude’daki Paylaş menüsünden paylaşman gerekir.</p>'}`;
@@ -2834,12 +2949,23 @@ async function joinRoomFor(code, asAdmin) {
 }
 function leaveRoom() { if (roomRef) { try { roomRef.leave(); } catch (e) {} roomRef = null; peers = []; } }
 function onPeers() { if (role !== 'viewer') { renderBar(); sheets.forEach(s => { if (s.peerRedraw) s.peerRedraw(); }); } }
+/* Telefondan gelen eller. Eşlide aynı takımdan iki el gelirse toplanır; biri bitirdiyse (eksi) takıma sadece bitiş puanı yazılır. */
+function claimHTML(cl, esli) {
+  if (!cl.length) return '';
+  const btn = (v, txt) => `<button class="claim" data-a="claim" data-v="${v}">${ic('phone')}Telefondan: <span class="num">${txt}</span></button>`;
+  if (!esli || cl.length === 1) return `<div class="claims">${cl.map(v => btn(v, fmt(v))).join('')}</div>`;
+  const fin = cl.filter(v => v < 0);
+  if (fin.length) { const v = Math.min(...fin); return `<div class="claims">${btn(v, `${fmt(v)} · bitirdi`)}</div>`; }
+  const t = cl.reduce((a, b) => a + b, 0);
+  return `<div class="claims">${btn(t, `${cl.map(fmt).join(' + ')} = ${fmt(t)}`)}</div>`;
+}
 function claimsFor(side) {
   if (!game) return [];
   const h = curHand(game);
   return peers.map(p => p.presence && p.presence.claim).filter(c => c && c.code === game.code && c.h === h && c.s === side && Number.isFinite(c.v)).map(c => Math.round(c.v)).slice(0, 4);
 }
-function myIdx() { const m = LS.get('yb.me', {}) || {}; const v = joinCode ? m[joinCode] : null; return Number.isInteger(v) ? v : null; }
+function myIdx() { const m = LS.get('yb.me', {}) || {}; const v = joinCode ? m[joinCode] : null; return Number.isInteger(v) && v >= 0 ? v : null; }
+const meAsked = () => { const m = LS.get('yb.me', {}) || {}; return !!joinCode && m[joinCode] != null; };
 function setMyIdx(i) { const m = LS.get('yb.me', {}) || {}; m[joinCode] = i; LS.set('yb.me', m); if (roomRef) roomRef.presence({me: i}).catch(() => {}); }
 function sendClaim(v) {
   const g = G(); const me = myIdx();
@@ -2856,7 +2982,7 @@ function startViewer(code) {
   code = String(code).toUpperCase();
   if (game && !game.sample && game.code === code) { role = 'admin'; view = 'game'; clearHash(); render(); return; }
   closeAll();
-  role = 'viewer'; joinCode = code; remote = null; lastTot = null;
+  role = 'viewer'; joinCode = code; remote = null; lastTot = null; leftCode = null;
   viewerStatus = cap.ready ? (cap.db ? 'connecting' : 'nodb') : 'connecting';
   render();
   if (cap.ready) watch();
@@ -2883,6 +3009,8 @@ function watch() {
       if (!snap.exists) { if (!snap.metadata || !snap.metadata.fromCache) { viewerStatus = 'missing'; pollMissing(); } }
       else { const d = snap.data(); if (d && d.game) { const was = remote && remote.game && isOver(remote.game);
         remote = {game: migrate(clone(d.game)), adminId: d.adminId || null}; viewerStatus = 'ok';
+        archiveSeen(remote.game);
+        if (!meAsked()) setTimeout(() => { if (role === 'viewer' && viewerStatus === 'ok' && !meAsked() && !document.querySelector('#sheetRoot .ov:not([hidden])')) openMe(); }, 500);
         if (remote.game && isOver(remote.game) && remote.game.entries.length && was === false) setTimeout(() => { if (role === 'viewer' && remote && isOver(remote.game)) celebrate(remote.game, null); }, 50);
         if (myClaim && myClaim.h !== curHand(remote.game) && roomRef) { myClaim = null; roomRef.presence({claim: null}).catch(() => {}); } } }
       render(); refreshSheets();
@@ -2893,6 +3021,7 @@ function watch() {
 function leaveViewer() {
   if (unsubV) { try { unsubV(); } catch (e) {} unsubV = null; }
   leaveRoom();
+  leftCode = joinCode; // geri tuşu kaydı eski #masa- adresine dönünce masaya yeniden bağlanmasın
   role = game ? 'admin' : null; view = 'home'; remote = null; joinCode = null; viewerStatus = 'idle'; lastTot = null;
   clearHash(); closeAll(); render();
   if (game && !game.sample) joinRoomFor(game.code, true);
@@ -2917,12 +3046,49 @@ function openJoin() {
   inp.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); go(); } });
   setTimeout(() => inp.focus(), 60);
 }
-function openMe() {
+/* Masaya katılınca bir kere sorulur; seçim o masa için hatırlanır. Elimi say bu oyuncu / takım adına gönderir. */
+function openMe(then) {
   const g = G(); if (!g) return;
-  const s = openSheet({title: 'Ben kimim?'});
-  s.body.innerHTML = `<p class="mut" style="margin-top:0">Seç ki fotoğrafla sayınca sonucu yazbozcuya senin adınla gönderebilesin.</p>
-    <div class="whog">${g.sides.map((x, i) => `<button class="whob" data-a="me" data-i="${i}">${tb(g, i, 'lg')}<span>${esc(sideName(g, i))}</span></button>`).join('')}</div>`;
-  s.body.addEventListener('click', e => { const b = e.target.closest('[data-a="me"]'); if (!b) return; setMyIdx(+b.dataset.i); closeSheet(s); renderBar(); refreshSheets(); toast(`${sideName(g, +b.dataset.i)} olarak katıldın`); });
+  const esli = g.mode === 'esli';
+  const s = openSheet({title: esli ? 'Hangi takımdasın?' : 'Sen kimsin?'});
+  s.body.innerHTML = `<p class="mut" style="margin-top:0">${esli ? 'Takımını seç; elini sayınca puanın yazbozcuya bu takım adına gider. Takım arkadaşın da gönderirse ikisi toplanır.' : 'Kendini seç; elini sayınca puanın yazbozcuya senin adınla gider.'}</p>
+    <div class="whog">${g.sides.map((x, i) => `<button class="whob" data-a="me" data-i="${i}">${tb(g, i, 'lg')}<span>${esc(sideName(g, i))}</span></button>`).join('')}</div>
+    <button class="btn ghost wide" data-a="me" data-i="-1" style="margin-top:12px">Sadece izliyorum</button>`;
+  s.body.addEventListener('click', e => {
+    const b = e.target.closest('[data-a="me"]'); if (!b) return;
+    const i = +b.dataset.i; setMyIdx(i); closeSheet(s); renderBar(); refreshSheets();
+    if (i >= 0) { toast(`${sideName(g, i)} olarak katıldın`); if (then) setTimeout(then, 250); }
+  });
+}
+/* İzleyicinin "Elimi say" penceresi: fotoğrafla say, bitirdiysen kısayol, ya da tuş takımıyla yaz ve gönder */
+function openMyHand() {
+  const g = G(); if (!g) return;
+  if (myIdx() == null) { openMe(() => openMyHand()); return; }
+  const me = myIdx(), st = {buf: '', neg: false};
+  const s = openSheet({title: 'Elimi say'});
+  const fin = elShortcuts(fixVals(g.vals), g.mode === 'esli').filter(r => r.v < 0);
+  function draw() {
+    const gg = G() || g, v = kpVal(st);
+    s.body.innerHTML = `<button class="btn wide" data-a="photo" style="margin-bottom:12px">${ic('camera')}Fotoğrafla say</button>
+      <p class="lead" style="margin:0 0 6px">Bitirdiysen</p>
+      <div class="chips" style="grid-template-columns:repeat(${fin.length},minmax(0,1fr))">${fin.map(r => `<button class="chip neg" data-a="fin" data-v="${r.v}"><span class="v num">${fmt(r.v)}</span><span class="l">${esc(r.l)}</span></button>`).join('')}</div>
+      <div class="disp"><span class="lab">${esc(sideName(gg, me))} · ${esc(handTitle(gg, curHand(gg)))}</span><span class="big num ${v != null && v < 0 ? 'neg' : ''}">${kpShowFull(st)}</span></div>
+      ${kpHTML({go: 'Gönder'})}
+      <p class="fine">Gönderince yazbozcu el girerken puanını görür ve tek dokunuşla ekler.${gg.mode === 'esli' ? ' Takım arkadaşın da gönderirse ikisi toplanır; biriniz bitirdiyse takıma sadece bitiş puanı yazılır.' : ''}</p>`;
+  }
+  const send = v => {
+    if (v == null) { toast('Önce elindeki sayıyı yaz'); return; }
+    if (sendClaim(v)) { closeSheet(s); toast('Gönderildi. Yazbozcu el girerken görecek.'); } else toast('Gönderilemedi. Sayıyı yazbozcuya söyle.');
+  };
+  s.body.addEventListener('click', e => {
+    const b = e.target.closest('[data-a],[data-k]'); if (!b) return;
+    const a = b.dataset.a, k = b.dataset.k;
+    if (a === 'photo') { openCount({onUse: v => { st.buf = v ? String(Math.abs(v)) : ''; st.neg = v < 0; draw(); }}); return; }
+    if (a === 'fin') { send(Number(b.dataset.v)); return; }
+    if (k) { const r = kpApply(st, k); if (r === 'go') { send(kpVal(st)); return; } draw(); }
+  });
+  s.redraw = draw;
+  draw();
 }
 
 /* ---------- Hesap makinesi ---------- */
@@ -3090,9 +3256,38 @@ function inkMap(cv) {
   }
   let tot = 0; for (let v = 0; v < 256; v++) tot += hist[v];
   let acc = 0, p97 = 255; for (let v = 0; v < 256; v++) { acc += hist[v]; if (acc >= tot * .97) { p97 = v; break; } }
-  const tv = Math.max(90, p97 * .62);
+  /* Yerel ışık düzeyi: fotoğrafı bloklara böl, her blokta az doygun (taş yüzü gibi) en parlak tonları bul.
+     Gölgede kalan taşlar kendi çevrelerine göre "açık" sayılır; tek bir eşik bütün fotoğrafa yetmiyordu. */
+  const B = Math.max(16, Math.round(Math.max(W, H) / 36)), bw = Math.ceil(W / B), bh = Math.ceil(H / B);
+  const bh32 = new Uint32Array(bw * bh * 32), ba32 = new Uint32Array(bw * bh * 32), bn = new Uint32Array(bw * bh), ba = new Uint32Array(bw * bh);
+  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { const i = y * W + x, k = ((y / B) | 0) * bw + ((x / B) | 0); ba32[k * 32 + ((V[i] * (255 - Sat[i]) / 255) >> 3)]++; ba[k]++; if (Sat[i] < 80) { bh32[k * 32 + (V[i] >> 3)]++; bn[k]++; } }
+  let lw = new Float32Array(bw * bh).fill(-1);
+  for (let k = 0; k < bw * bh; k++) {
+    if (bn[k] < B * B * .04) continue;
+    let acc2 = 0, wt = -1, dk = 0; for (let v = 31; v >= 0; v--) { acc2 += bh32[k * 32 + v]; if (acc2 >= bn[k] * .05) { wt = v * 8 + 4; break; } }
+    acc2 = 0; for (let v = 0; v < 32; v++) { acc2 += ba32[k * 32 + v]; if (acc2 >= ba[k] * .25) { dk = v * 8 + 4; break; } }
+    /* yalnızca içinde açık bir yüzle koyu ya da renkli bir şeyin (rakam, ıstaka, masa) yan yana durduğu bloklar ışık düzeyini verir;
+       düz masa ya da taşın düz yüzü komşularından alır */
+    if (wt - dk >= Math.max(28, wt * .3)) lw[k] = wt;
+  }
+  for (let it = 0; it < 6; it++) { const nx = lw.slice(); let miss = 0;
+    for (let by = 0; by < bh; by++) for (let bx = 0; bx < bw; bx++) { const k = by * bw + bx; if (lw[k] >= 0) continue; let m2 = -1;
+      for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) { const yy = by + dy, xx = bx + dx; if (yy >= 0 && yy < bh && xx >= 0 && xx < bw && lw[yy * bw + xx] > m2) m2 = lw[yy * bw + xx]; }
+      if (m2 >= 0) nx[k] = m2; else miss++; }
+    lw = nx; if (!miss) break; }
+  for (let k = 0; k < bw * bh; k++) if (lw[k] < 0) lw[k] = p97;
+  const floor = Math.max(45, p97 * .3), tvG = Math.max(90, p97 * .62);
   const face = new Uint8Array(N);
-  for (let i = 0; i < N; i++) face[i] = V[i] >= tv && Sat[i] < 95 ? 1 : 0;
+  for (let y = 0; y < H; y++) {
+    const fy = Math.min(bh - 1, Math.max(0, (y - B / 2) / B)), y0 = fy | 0, y1 = Math.min(bh - 1, y0 + 1), ty = fy - y0;
+    for (let x = 0; x < W; x++) {
+      const fx = Math.min(bw - 1, Math.max(0, (x - B / 2) / B)), x0 = fx | 0, x1 = Math.min(bw - 1, x0 + 1), tx = fx - x0;
+      const l = (lw[y0 * bw + x0] * (1 - tx) + lw[y0 * bw + x1] * tx) * (1 - ty) + (lw[y1 * bw + x0] * (1 - tx) + lw[y1 * bw + x1] * tx) * ty;
+      /* iyi ışıkta eski (bütün fotoğraf için tek) eşik; yalnızca belirgin karanlık bölgelerde yerel eşik */
+      const i = y * W + x, tv = l * .62 < tvG * .85 ? Math.max(floor, l * .62) : tvG;
+      face[i] = V[i] >= tv && Sat[i] < 95 ? 1 : 0;
+    }
+  }
   const bg = new Uint8Array(N), q = new Int32Array(N); let qh = 0, qt = 0;
   const push = i => { if (!face[i] && !bg[i]) { bg[i] = 1; q[qt++] = i; } };
   for (let x = 0; x < W; x++) { push(x); push((H - 1) * W + x); }
@@ -3100,7 +3295,7 @@ function inkMap(cv) {
   while (qh < qt) { const i = q[qh++], x = i % W; if (x > 0) push(i - 1); if (x < W - 1) push(i + 1); if (i >= W) push(i - W); if (i < N - W) push(i + W); }
   const ink = new Uint8Array(N);
   for (let i = 0; i < N; i++) ink[i] = !face[i] && !bg[i] ? 1 : 0;
-  return {W, H, face, bg, ink, q};
+  return {W, H, face, bg, ink, q, d};
 }
 function inkComps(m) {
   const {W, H, ink, q} = m, N = W * H, lab = new Int32Array(N), comps = [];
@@ -3120,25 +3315,39 @@ function inkComps(m) {
   }
   m.lab = lab; return comps;
 }
-function numberGroups(m) {
+/* Rakam adayları: taşın altındaki yuvarlak nokta (dolu, en-boy ≈ 1) rakam sayılmaz */
+function digitCands(m) {
   const comps = inkComps(m), H = m.H;
-  /* rakam adayları: taşın altındaki yuvarlak nokta (dolu, en-boy ≈ 1) rakam sayılmaz */
   const cand = comps.filter(c => { const ar = c.h / c.w, fill = c.n / (c.w * c.h);
-    return c.h >= 8 && c.h < H * .3 && c.n >= 12 && ar >= .85 && ar <= 9 && fill >= .1 && fill <= .97 && !(ar < 1.25 && fill > .7); });
-  if (!cand.length) return {Dh: 0, groups: []};
-  /* rakam boyu: en çok tekrar eden (ve büyük olanı kayıran) yükseklik */
-  let Dh = 0, best = -1;
-  for (const c of cand) { const k = cand.filter(o => o.h >= c.h * .82 && o.h <= c.h * 1.22).length; const sc = k * c.h; if (sc > best) { best = sc; Dh = c.h; } }
+    return c.h >= 8 && c.h < H * .3 && c.n >= 12 && ar >= .85 && ar <= 9 && c.w >= 3 && fill >= .1 && fill <= .97 && !(ar < 1.25 && fill > .7); });
+  return {comps, cand};
+}
+/* Rakam boylarının kümeleri (büyükten küçüğe). Istaka objektife en yakın taşlardır: rakamları en büyük olan küme.
+   Masadaki açılmış perler daha uzakta, sayıca çok ama rakamları küçük; eskiden en kalabalık küme seçildiği için onlar sayılıyordu. */
+function heightModes(cand) {
+  const sc = cand.map(c => ({h: c.h, k: cand.filter(o => o.h >= c.h * .82 && o.h <= c.h * 1.22).length})).sort((a, b) => b.k - a.k || b.h - a.h);
+  const modes = [];
+  for (const x of sc) if (x.k >= 2 && !modes.some(m => x.h / m.h < 1.3 && m.h / x.h < 1.3)) modes.push(x);
+  return modes.sort((a, b) => b.h - a.h);
+}
+function numberGroups(m, dc, Dh) {
+  const {comps} = dc, cand = dc.cand.slice();
+  if (!cand.length || !Dh) return {Dh: 0, groups: []};
   /* birbirine değen iki rakam (ör. 13) tek leke çıkar: geniş lekeyi en ince sütunundan ikiye böl */
   const {W, lab} = m;
+  /* rakam adayı sayılan ama tek rakam için fazla geniş (en ≥ boyun %90'ı) lekeler de: "12" gibi bitişik iki rakam olabilir */
   for (const c of comps) {
-    if (c.h < Dh * .62 || c.h > Dh * 1.45 || c.w < c.h * 1.05 || c.w > c.h * 2.6 || cand.includes(c)) continue;
+    const wide = cand.includes(c);
+    if (c.h < Dh * .62 || c.h > Dh * 1.45 || c.w < c.h * (wide ? .9 : 1.05) || c.w > c.h * 2.6) continue;
     let bx = -1, bv = Infinity;
-    for (let x = Math.round(c.x + c.w * .3); x <= c.x + c.w * .7; x++) { let k = 0; for (let y = c.y; y < c.y + c.h; y++) if (lab[y * W + x] === c.id) k++; if (k < bv) { bv = k; bx = x; } }
-    if (bx < 0 || bv > c.h * .35) continue;
+    for (let x = Math.round(c.x + c.w * (wide ? .25 : .3)); x <= c.x + c.w * (wide ? .6 : .7); x++) { let k = 0; for (let y = c.y; y < c.y + c.h; y++) if (lab[y * W + x] === c.id) k++; if (k < bv) { bv = k; bx = x; } }
+    if (bx < 0 || bv > c.h * (wide ? .22 : .35)) continue;
+    /* sol parça "1" gibi ince ve uzun olmalı (taşlarda iki rakamlı sayılar 10-13) */
+    if (wide && (bx - c.x) > c.h * .62) continue;
+    if (wide) cand.splice(cand.indexOf(c), 1);
     cand.push({id: c.id, x: c.x, y: c.y, w: bx - c.x, h: c.h, n: c.n / 2, split: true}, {id: c.id, x: bx + 1, y: c.y, w: c.x + c.w - bx - 1, h: c.h, n: c.n / 2, split: true});
   }
-  const dig = cand.filter(c => c.h >= Dh * .62 && c.h <= Dh * 1.45).sort((a, b) => a.x - b.x);
+  const dig = cand.filter(c => c.h >= Dh * .7 && c.h <= Dh * 1.45).sort((a, b) => a.x - b.x);
   /* rakamları sayılara grupla */
   const used = new Set(), groups = [];
   for (const c of dig) {
@@ -3147,7 +3356,7 @@ function numberGroups(m) {
     for (const o of dig) {
       if (used.has(o) || g.comps.length >= 2) continue;
       const gap = o.x - (g.x + g.w), ov = Math.min(g.y + g.h, o.y + o.h) - Math.max(g.y, o.y);
-      if (gap > -2 && gap < Dh * .42 && ov > Math.min(g.h, o.h) * .55 && Math.abs(o.h - g.h) < Dh * .35) {
+      if (gap > -Math.max(2, Dh * .25) && gap < Dh * .42 && ov > Math.min(g.h, o.h) * .55 && Math.abs(o.h - g.h) < Dh * .35) {
         used.add(o); g.comps.push(o); const X1 = Math.max(g.x + g.w, o.x + o.w), Y1 = Math.max(g.y + g.h, o.y + o.h);
         g.x = Math.min(g.x, o.x); g.y = Math.min(g.y, o.y); g.w = X1 - g.x; g.h = Y1 - g.y;
       }
@@ -3156,16 +3365,31 @@ function numberGroups(m) {
   }
   return {Dh, groups};
 }
+/* Bir tuvalde ıstakayı bul: rakam boyu kümelerini büyükten küçüğe dene; en az iki taşlık bir sıra veren ilk küme ıstakadır */
+function findRack(m) {
+  const dc = digitCands(m), modes = heightModes(dc.cand);
+  let first = null;
+  for (let i = 0; i < modes.length; i++) {
+    const md = modes[i];
+    /* biraz küçük ama çok daha kalabalık bir küme varsa bu küme aynı ıstakanın iri yazılmış birkaç rakamıdır: onu kullan */
+    if (modes.slice(i + 1).some(o => o.h >= md.h / 1.5 && o.k > md.k * 2)) continue;
+    const r = numberGroups(m, dc, md.h); pickRack(r.groups, r.Dh, m);
+    if (!first && r.groups.some(g => g.on)) first = r;
+    if ((r.groups.rowN || 0) >= 2) return r;
+  }
+  return first || {Dh: 0, groups: []};
+}
 /* Istakanın eğimi: komşu sayılar arasındaki doğrultuların ortancası */
 function rackAngle(groups, Dh) {
   const angs = [];
   for (const g of groups) {
     let nb = null, nd = Infinity;
     for (const o of groups) { if (o === g || o.cx <= g.cx) continue; const dx = o.cx - g.cx, dy = o.cy - g.cy, dd = Math.hypot(dx, dy);
-      if (dd < Dh * 4 && Math.abs(dy) < dx * .7 && dd < nd) { nd = dd; nb = o; } }
-    if (nb) angs.push(Math.atan2(nb.cy - g.cy, nb.cx - g.cx));
+      if (dd < Dh * 16 && Math.abs(dy) < dx * .6 && Math.abs(o.h / g.h - 1) < .3 && dd < nd) { nd = dd; nb = o; } }
+    if (nb && nd > Dh * 1.2) angs.push(Math.atan2(nb.cy - g.cy, nb.cx - g.cx));
   }
-  if (angs.length < 3) return 0;
+  /* ıstakada birbirinden uzak duran az sayıda taş da eğimi verir */
+  if (!angs.length) return 0;
   angs.sort((a, b) => a - b); return angs[angs.length >> 1] * 180 / Math.PI;
 }
 function rotateCanvas(c, deg) {
@@ -3178,34 +3402,81 @@ function rotateCanvas(c, deg) {
   o.map = (px, py) => { const dx = px - c.width / 2, dy = py - c.height / 2; return [dx * ca - dy * sa + W / 2, dx * sa + dy * ca + H / 2]; };
   return o;
 }
-/* Sıralar → ıstaka katları */
-function pickRack(groups, Dh) {
+/* Taşın altındaki renk: rakamdan aşağı, taşın açık yüzü bitene kadar inilir; hemen altındaki zemin örneklenir.
+   Istakadaki taşların altında ıstakanın rafı, masada yatan (atılmış, açılmış) taşların altında masa vardır. */
+function underColor(m, g, Dh) {
+  if (!m || !m.d) return null;
+  const {W, H, face, ink, bg, d} = m, out = [];
+  for (let k = -2; k <= 2; k++) {
+    const x = Math.round(g.cx + k * Dh * .18); if (x < 0 || x >= W) continue;
+    let y = Math.round(g.y + g.h), lim = Math.min(H - 1, Math.round(g.y + g.h + Dh * 3.2)), run = 0;
+    while (y < lim) { const i = y * W + x; if (bg[i]) { if (++run >= 3) break; } else run = 0; y++; }
+    if (y >= lim) continue;
+    for (let yy = y; yy < Math.min(H, y + Math.round(Dh * .6)); yy++) { const i = yy * W + x; if (bg[i]) out.push([d[i * 4], d[i * 4 + 1], d[i * 4 + 2]]); }
+  }
+  if (out.length < 6) return null;
+  const med = c => out.map(p => p[c]).sort((a, b) => a - b)[out.length >> 1];
+  return [med(0), med(1), med(2)];
+}
+const colorDist = (a, b) => { const sa = a[0] + a[1] + a[2] + 1, sb = b[0] + b[1] + b[2] + 1;
+  /* renk tonu farkı ağır, parlaklık farkı (gölge) hafif sayılır */
+  const ch = Math.hypot(a[0] / sa - b[0] / sb, a[1] / sa - b[1] / sb) * 3 * 255, lum = Math.abs(sa - sb) / 3;
+  return ch + lum * .35; };
+/* Sıralar → ıstaka katları.
+   Istaka objektife en yakın taş dizisidir: rakamları en büyük olan sıra (A). Öbür kat (B) ona yakın boyda, üstünde ya da altında.
+   Masadaki perler daha uzak (küçük), atılan taşlar ıstakanın yanında masada durur: altlarındaki renk ıstakanınkinden farklıdır. */
+function pickRack(groups, Dh, m) {
   if (!groups.length) return;
   const rows = [];
   for (const g of groups.slice().sort((a, b) => a.cy - b.cy)) {
-    let r = rows.find(r => Math.abs(g.cy - r.cy) < Dh * .7 && g.h / r.h > .7 && g.h / r.h < 1.43);
+    let r = rows.find(r => Math.abs(g.cy - r.cy) < Dh * .7 && g.h / r.h > .78 && g.h / r.h < 1.28);
     if (r) { r.g.push(g); r.cy = r.g.reduce((s, x) => s + x.cy, 0) / r.g.length; r.h = r.g.reduce((s, x) => s + x.h, 0) / r.g.length; } else rows.push({g: [g], cy: g.cy, h: g.h});
   }
   const runs = [];
   for (const r of rows) {
     const xs = r.g.slice().sort((a, b) => a.cx - b.cx); let cur = [xs[0]];
-    for (let i = 1; i < xs.length; i++) { if (xs[i].x - (xs[i - 1].x + xs[i - 1].w) > Dh * 6) { runs.push(cur); cur = []; } cur.push(xs[i]); }
+    for (let i = 1; i < xs.length; i++) { if (xs[i].x - (xs[i - 1].x + xs[i - 1].w) > Dh * 16) { runs.push(cur); cur = []; } cur.push(xs[i]); }
     runs.push(cur);
   }
-  const info = runs.map(g => { const h = g.reduce((s, x) => s + x.h, 0) / g.length;
-    return {g, h, cy: g.reduce((s, x) => s + x.cy, 0) / g.length, x0: Math.min(...g.map(x => x.x)), x1: Math.max(...g.map(x => x.x + x.w)), score: g.length * h * h * (g.length > 1 ? 1 : .4)}; })
+  const info = runs.map(g => { const hs = g.map(x => x.h).sort((a, b) => a - b), h = hs[hs.length >> 1];
+    return {g, h, cy: g.reduce((s, x) => s + x.cy, 0) / g.length, x0: Math.min(...g.map(x => x.x)), x1: Math.max(...g.map(x => x.x + x.w)),
+      score: h * h * h * (g.length > 1 ? Math.sqrt(g.length) : .6)}; })
     .sort((a, b) => b.score - a.score);
   const A = info[0], on = new Set(A.g);
   let B = null;
   for (const r of info.slice(1)) {
     const ra = r.h / A.h, dy = Math.abs(r.cy - A.cy);
-    if (ra < .72 || ra > 1.38 || dy < A.h * 1.6 || dy > A.h * 7.5) continue;
-    if (r.x1 < A.x0 - A.h * 3 || r.x0 > A.x1 + A.h * 3) continue;
+    if (ra < .75 || ra > 1.33 || dy < A.h * 1.4 || dy > A.h * 7.5) continue;
+    if (r.x1 < A.x0 - A.h * 16 || r.x0 > A.x1 + A.h * 16) continue;
     if (r.g.length < 2 && A.g.length > 3) continue;
     if (!B || r.score > B.score) B = r;
   }
   if (B) B.g.forEach(x => on.add(x));
-  for (const r of info) if (r !== A && r !== B) for (const K of [A, B]) if (K && Math.abs(r.cy - K.cy) < K.h * .7 && r.h / K.h > .72 && r.h / K.h < 1.38 && r.x0 - K.x1 < K.h * 14 && K.x0 - r.x1 < K.h * 14) r.g.forEach(x => on.add(x));
+  for (const r of info) if (r !== A && r !== B) for (const K of [A, B]) if (K && Math.abs(r.cy - K.cy) < K.h * .7 && r.h / K.h > .8 && r.h / K.h < 1.25 && r.x0 - K.x1 < K.h * 16 && K.x0 - r.x1 < K.h * 16) r.g.forEach(x => on.add(x));
+  /* altındaki renge göre ayıkla: çoğunluğun (ıstaka rafı) renginden belirgin farklı olanlar masada yatıyordur */
+  /* rakama hiç benzemeyen lekeler (ıstaka gölgesi, taş kenarı) taş sayılmaz */
+  if (m && m.lab) for (const g of groups) if (on.has(g)) {
+    if (g.dg == null) g.dg = Math.max(...g.comps.map(c => (classifyComp(m, c) || {sc: 0}).sc));
+    /* ince yazılmış 11, 12…: soldaki ince dik çizgi şablonlarla zor eşleşir, iki parçalı böyle sayılar rakam sayılır */
+    if (g.comps.length === 2 && g.comps[0].h / g.comps[0].w >= 2.5) g.dg = Math.max(g.dg, .6);
+    if (g.dg < .3) on.delete(g);
+  }
+  const sel = groups.filter(g => on.has(g));
+  if (m && sel.length >= 3) {
+    sel.forEach(g => { g.uc = underColor(m, g, Dh); });
+    const known = sel.filter(g => g.uc);
+    if (known.length >= 3) {
+      const ref = [0, 1, 2].map(c => known.map(g => g.uc[c]).sort((a, b) => a - b)[known.length >> 1]);
+      const ds = known.map(g => colorDist(g.uc, ref)), mad = ds.slice().sort((a, b) => a - b)[ds.length >> 1];
+      const T = Math.max(38, mad * 3);
+      /* masada yatan taş ıstakanın yanında durur: iki yanında da ıstaka taşı olan bir taş çıkarılmaz */
+      const between = g => sel.some(o => o !== g && o.cx < g.cx && Math.abs(o.cy - g.cy) < Dh * .8) && sel.some(o => o !== g && o.cx > g.cx && Math.abs(o.cy - g.cy) < Dh * .8);
+      /* ...ve ıstakanın ucuyla arasında boşluk vardır: komşu ıstaka taşına bitişik duran taş çıkarılmaz */
+      const apart = g => !sel.some(o => o !== g && Math.abs(o.cy - g.cy) < Dh * .8 && Math.abs(o.cx - g.cx) < Dh * 3.5);
+      known.forEach((g, i) => { if (ds[i] > T && known.length - 1 >= 2 && !between(g) && apart(g)) on.delete(g); });
+    }
+  }
+  groups.rowN = sel.length >= 2 ? Math.max(A.g.length, B ? 2 : 1, on.size >= 2 ? 2 : 1) : 1;
   groups.forEach(g => { g.on = on.has(g); });
 }
 /* Sayıları siyah-beyaz tek sayfaya diz: her grubun yalnızca kendi rakam lekeleri, aynı boyda, aralarında geniş boşluk */
@@ -3289,14 +3560,16 @@ function fixByShape(m, rack) {
 const tileBox = (g, Dh) => { const w = Math.max(g.w * 1.45, Dh * 1.5), h = Dh * 2.3; return {x: g.cx - w / 2, y: g.y - Dh * .35, w, h}; };
 /* Ortak tarama: fotoğraf → (düzeltilmiş tuval, sayı grupları, ıstaka) */
 function scanPrep(c) {
-  let cv = c, m = inkMap(cv), r = numberGroups(m);
-  pickRack(r.groups, r.Dh);
+  let cv = c, m = inkMap(cv), r = findRack(m);
   if (r.groups.length >= 3) {
     const a = rackAngle(r.groups, r.Dh);
     if (Math.abs(a) > 2.5 && Math.abs(a) < 40) {
-      const rc = rotateCanvas(c, -a), m2 = inkMap(rc), r2 = numberGroups(m2); pickRack(r2.groups, r2.Dh);
-      /* düzeltilmiş hali ıstakada daha çok sayı bulursa onu kullan */
-      if (r2.groups.filter(g => g.on).length >= r.groups.filter(g => g.on).length) { cv = rc; m = m2; r = r2; }
+      const rc = rotateCanvas(c, -a), m2 = inkMap(rc), r2 = findRack(m2);
+      /* düzeltilmiş hali daha yakındaki (büyük rakamlı) taşları ya da ıstakada daha çok sayı bulursa onu kullan */
+      const n1 = r.groups.filter(g => g.on).length, n2 = r2.groups.filter(g => g.on).length;
+      /* eğik rakamın kutusu dik halinden uzundur: boyları karşılaştırırken bunu düzelt */
+      const rad = Math.abs(a) * Math.PI / 180, ratio = r2.Dh / (r.Dh / (Math.cos(rad) + .6 * Math.sin(rad)));
+      if (ratio > 1.25 ? n2 >= 1 : ratio < .8 ? false : n2 >= n1) { cv = rc; m = m2; r = r2; }
     }
   }
   return {cv, m, Dh: r.Dh, groups: r.groups};
@@ -3307,7 +3580,7 @@ function scanPrep(c) {
    1-13 arası sayılar → aynı boydaki rakamlar satırlara ayrılır → en çok ve en büyük taşı olan satır ıstakanın bir katıdır;
    hemen altında ya da üstünde, aynı boyda ve yatayda örtüşen ikinci satır ıstakanın öbür katıdır.
    Masadaki uzak (küçük), yan yatmış ya da başka hizadaki taşlar dışarıda kalır. */
-const OCR_FIX = {O: '0', o: '0', Q: '0', D: '0', I: '1', l: '1', '|': '1', '!': '1', i: '1', L: '1', Z: '2', z: '2', S: '5', s: '5', B: '8'};
+const OCR_FIX = {O: '0', o: '0', Q: '0', D: '0', I: '1', l: '1', '|': '1', '!': '1', i: '1', L: '1', Z: '2', z: '2', S: '5', s: '5', B: '8', b: '6', G: '6', g: '9', q: '9', A: '4', T: '7'};
 function splitNums(d, k) {
   if (!d || d.length > 10) return null;
   const memo = new Map();
@@ -3427,7 +3700,10 @@ function readSlots(rack, slots, toks) {
     t.emin = t.n != null && !!str && g.every(x => !x.fixed && (x.c == null || x.c >= .6));
   });
 }
-const boxesOfGroups = P => rowSort(P.groups.map(g => Object.assign(tileBox(g, P.Dh), {n: g.on && g.n != null ? g.n : null, on: !!g.on, emin: g.on ? g.emin !== false && g.n != null : true})));
+/* sahte okeye benzeyen taş: tek parçalı, enine yayvan ve hiçbir rakama tam benzemeyen desen */
+const sahteLike = g => g.comps.length === 1 && g.comps[0].h / g.comps[0].w < 1.12 && g.dg != null && g.dg < .53;
+const boxesOfGroups = P => rowSort(P.groups.map(g => { const sl = !!g.on && sahteLike(g);
+  return Object.assign(tileBox(g, P.Dh), {n: g.on && g.n != null ? g.n : null, on: !!g.on, sl, emin: g.on ? g.emin !== false && g.n != null && !sl : true}); }));
 /* Önizlemeyi ıstakaya yakınlaştır: kutular büyük ve okunur olsun */
 function cropView(cv, boxes) {
   const on = boxes.filter(b => b.on);
@@ -3462,11 +3738,14 @@ async function scanNative(res) {
     if (rack.length) {
       try { const sh = groupSheet(P.m, rack); const r = await nativeOCR(sh.canvas.toDataURL('image/png')); readSlots(rack, sh.slots, r.items || []); } catch (e) {}
       const sx = c.width / (res.w || c.width), sy = c.height / (res.h || c.height), map = P.cv.map || ((x, y) => [x, y]);
-      for (const g of rack) if (g.n == null) {
+      const pts = (res.items || []).map(k => ({k, p: map((k.x + k.w / 2) * sx, (k.y + k.h / 2) * sy)}));
+      for (const g of rack) {
         const b = tileBox(g, P.Dh);
-        const own = (res.items || []).map(k => ({k, p: map((k.x + k.w / 2) * sx, (k.y + k.h / 2) * sy)})).filter(o => o.p[0] >= b.x && o.p[0] <= b.x + b.w && o.p[1] >= b.y && o.p[1] <= b.y + b.h).sort((u, v) => u.p[0] - v.p[0]);
+        const own = pts.filter(o => o.p[0] >= b.x && o.p[0] <= b.x + b.w && o.p[1] >= b.y && o.p[1] <= b.y + b.h).sort((u, v) => u.p[0] - v.p[0]);
         const n = tileNum(own.map(o => String(o.k.t || '').replace(/\D/g, '')).join(''));
-        if (n != null) { g.n = n; g.emin = false; }
+        if (n == null) continue;
+        /* sayfadan okunamadıysa fotoğraftaki okuma; ikisi farklıysa taş sarı çerçeveyle gösterilir */
+        if (g.n == null) { g.n = n; g.emin = false; } else if (n !== g.n) g.emin = false;
       }
       fixByShape(P.m, rack);
       return cropView(P.cv, boxesOfGroups(P));
@@ -3604,6 +3883,8 @@ function openCount({onUse = null} = {}) {
       if (k) {
         let left = k;
         for (const x of st.boxes) if (left > 0 && x.on && !x.sahte && x.n == null) { x.sahte = true; left--; }
+        /* sahte okey bir sayı gibi okunduysa: desene en çok benzeyen kutu sahte sayılır, sarı çerçeveyle gösterilir */
+        for (const x of st.boxes) if (left > 0 && x.on && !x.sahte && x.sl) { x.sahte = true; x.emin = false; left--; }
         st.vS = left; needOkey(); summary();
         if (left) st.msg += ' Sahte okey bir sayı gibi okunduysa o kutuya dokunup “Sahte okey” seç.';
       }
@@ -3631,19 +3912,20 @@ function openCount({onUse = null} = {}) {
 /* ---------- Kural kitapçığı ---------- */
 function openBook() {
   const canEdit = role !== 'viewer';
-  const s = openSheet({title: 'Kural kitapçığı'});
+  const s = openSheet({title: 'El ve ceza puanları'});
   const row = (name, desc, val, cls = '') => `<div class="rr"><div class="rt"><b>${name}</b>${desc ? `<small>${desc}</small>` : ''}</div><span class="rv num ${cls}">${val}</span></div>`;
   function draw() {
     const v = fixVals(clone(valsNow()));
     s.body.innerHTML = `<div class="bk">
+      ${canEdit ? `<button class="btn pri wide" style="margin-bottom:6px" data-a="vals">${ic('odul')}Değerleri ayarla</button><p class="fine" style="margin:0 0 10px">Puanlar masadan masaya değişir; buradan kendi masana göre değiştirebilirsin.</p>` : `<p class="fine" style="margin:0 0 10px">Bu masanın puanları. Değerleri yazbozcu ayarlar.</p>`}
       <h3>${ic('check')}Bitiş (biten oyuncu yazar)</h3>
       ${row('Biter', 'Normal bitiş', fmt(v.biter), 'g')}
-      ${row('Kafa', 'Son taşı işlemeden kafa atarak bitiş', fmt(v.kafa), 'g')}
+      ${row('Kafa / elden', 'Kafa atarak ya da hiç açmadan, elden bitiş', fmt(v.kafa), 'g')}
       ${row('Okeyle ya da çiftten biter', 'Son taş okey ya da çift açıp bitiş', fmt(v.kafa), 'g')}
       ${row('Okeyle kafa', 'Okeyi kafa atarak bitiş; çiftten okeyle bitiş de böyle', fmt(v.okeykafa), 'g')}
       <h3>${ic('x')}Eli açamayanlar</h3>
       ${row('Normal bitişte', '', fmt(v.acmadi[0]))}
-      ${row('Kafa, okeyle ya da çiftten bitişte', '', fmt(v.acmadi[1]))}
+      ${row('Kafa, elden, okeyle ya da çiftten bitişte', '', fmt(v.acmadi[1]))}
       ${row('Okeyle kafa ya da çiftten okeyle bitişte', '', fmt(v.acmadi[2]))}
       <h3>${ic('calc')}Eli açmış olanlar</h3>
       <ul class="notes"><li>Elinde kalan taşların toplamını yazar.</li><li>Okeyle, çiftten ya da okeyle kafa bitişte bu toplamın 2 katı, çiftten okeyle bitişte 4 katı yazılır.</li><li>Çift açıp bitiremeyen kalan toplamın 2 katını yazar.</li></ul>
@@ -3657,7 +3939,7 @@ function openBook() {
       ${row('Rekor', esc(rekorDesc(v.rekor)), fmt(v.rekor.v), 'o')}
       ${row('Çift rekor', esc(rekorDesc(v.ciftrekor)), fmt(v.ciftrekor.v), 'o')}
       <h3>${ic('info')}Hatırlatmalar</h3>
-      <ul class="notes"><li>Deste biter de kimse bitmezse açanlar kalanını, açamayanlar ${v.acmadi[0]} yazar.</li><li>Eşli oyunda iki eşin yazdığı toplanıp takıma yazılır. İki eş de açamazsa takıma iki katı yazılır (${v.acmadi.map(x => x * 2).join(', ')}); El gir’deki hazır değerler eşli oyunda buna göre gelir.</li><li>Kurallar masadan masaya değişir; oyuna başlamadan konuşun.</li></ul>
+      <ul class="notes"><li>Deste biter de kimse bitmezse açanlar kalanını, açamayanlar ${v.acmadi[0]} yazar.</li><li>Eşli oyunda iki eşin yazdığı toplanıp takıma yazılır; eşlerden biri bitirdiyse takıma sadece bitiş puanı yazılır. İki eş de açamazsa takıma iki katı yazılır (${v.acmadi.map(x => x * 2).join(', ')}); El gir’deki hazır değerler eşli oyunda buna göre gelir.</li><li>Kurallar masadan masaya değişir; oyuna başlamadan konuşun.</li></ul>
       ${canEdit ? `<button class="btn wide" style="margin-top:16px" data-a="vals">${ic('odul')}Değerleri ayarla</button>` : ''}</div>`;
   }
   s.body.addEventListener('click', e => { if (e.target.closest('[data-a="vals"]')) openValues(); });
@@ -3715,15 +3997,15 @@ function openMenu() {
   const s = openSheet({title: 'Menü'});
   const viewer = role === 'viewer';
   const items = viewer
-    ? [['home', 'home', 'Ana menü'], ['book', 'book', 'Kural kitapçığı'], ['calc', 'calc', 'Hesap makinesi'], ['camera', 'count', 'Fotoğrafla say'], ['sliders', 'settings', 'Ayarlar'], ['exit', 'leave', 'Masadan ayrıl']]
-    : [['home', 'home', 'Ana menü'], ['book', 'book', 'Kural kitapçığı'], ['odul', 'vals', 'Değerleri ayarla'], ['calc', 'calc', 'Hesap makinesi'], ['camera', 'count', 'Fotoğrafla say'], ['pencil', 'edit', 'Kayıtları düzelt'], ['trophy', 'results', 'Sıralama'], ['sliders', 'settings', 'Ayarlar'], ['plus', 'new', 'Yeni oyun']];
+    ? [['home', 'home', 'Ana menü'], ['book', 'book', 'El ve ceza puanları'], ['user', 'me', myIdx() == null ? 'Kim olduğunu seç' : 'Kim olduğunu değiştir'], ['sliders', 'settings', 'Ayarlar'], ['exit', 'leave', 'Masadan ayrıl']]
+    : [['home', 'home', 'Ana menü'], ['book', 'book', 'El ve ceza puanları'], ['sliders', 'settings', 'Ayarlar'], ['plus', 'new', 'Yeni oyun']];
   if (!viewer && game && canDropExtra(game)) items.splice(items.length - 2, 0, ['minus', 'dropx', 'Uzatma elini kaldır']);
   if (!viewer && game && !isOver(game) && game.done >= 1) items.splice(items.length - 1, 0, ['trophy', 'end', 'Oyunu bitir']);
   s.body.innerHTML = `<div class="menu">${items.map(([i, a, l]) => `<button class="mi ${a === 'leave' ? 'dg' : ''}" data-a="${a}"><span class="mic" style="--k:${a === 'leave' ? 'var(--red)' : a === 'vals' ? 'var(--gold)' : 'var(--pri)'}">${ic(i)}</span><span class="t">${l}</span>${ic('chev')}</button>`).join('')}</div>`;
   s.body.addEventListener('click', e => {
     const a = e.target.closest('[data-a]')?.dataset.a; if (!a) return;
     closeSheet(s);
-    ({home: () => { if (viewer) leaveViewer(); else { view = 'home'; render(); } }, book: () => openBook(), vals: () => openValues(), calc: () => openCalc(), count: () => openCount({}), edit: () => openRecords(), results: () => openResults(), settings: () => openSettings(), leave: () => leaveViewer(),
+    ({home: () => { if (viewer) leaveViewer(); else { view = 'home'; render(); } }, book: () => openBook(), vals: () => openValues(), me: () => openMe(), count: () => openCount({}), edit: () => openRecords(), results: () => openResults(), settings: () => openSettings(), leave: () => leaveViewer(),
       new: () => { setup = freshSetup(); view = 'setup'; render(); }, end: () => endGame(), dropx: () => dropExtra()})[a]();
   });
 }
@@ -3734,13 +4016,8 @@ function openSettings() {
       <div class="seg" style="--n:3">${[['auto', 'Otomatik'], ['light', 'Açık'], ['dark', 'Koyu']].map(([v, l]) => `<button class="${prefs.theme === v ? 'on' : ''}" data-a="theme" data-v="${v}">${l}</button>`).join('')}</div>
       <div class="lbl">Skor tablosu</div>
       <div class="tog"><div><b>Farkı göster</b><small>Herkesin bir üstündekine farkı, liderin ne kadar önde olduğu</small></div><button class="sw ${prefs.fark !== false ? 'on' : ''}" data-a="fark" role="switch" aria-checked="${prefs.fark !== false}" aria-label="Farkı göster"></button></div>
-      <div class="tog"><div><b>Ödet</b><small>Son iki oyuncunun farkının yanına “öder” yazılır</small></div><button class="sw ${prefs.odet ? 'on' : ''}" data-a="odet" role="switch" aria-checked="${!!prefs.odet}" aria-label="Ödet"></button></div>
-      <div class="lbl">Masa</div>
-      <div class="menu"><button class="mi" data-a="book"><span class="mic" style="--k:var(--pri)">${ic('book')}</span><span class="t">Kural kitapçığı</span>${ic('chev')}</button>
-        ${role !== 'viewer' ? `<button class="mi" data-a="vals"><span class="mic" style="--k:var(--gold)">${ic('odul')}</span><span class="t">Değerleri ayarla</span>${ic('chev')}</button>` : ''}
-        ${NATIVE && !cap.fb ? `<button class="mi" data-a="live"><span class="mic" style="--k:var(--blue)">${ic('qr')}</span><span class="t">QR ile paylaşım<small style="display:block;font-weight:400;color:var(--mute);font-size:13px">İnternete bağlanınca açılır · tekrar dene</small></span>${ic('chev')}</button>` : ''}
-        <button class="mi" data-a="onb"><span class="mic" style="--k:var(--blue)">${ic('info')}</span><span class="t">Tanıtımı tekrar göster</span>${ic('chev')}</button>
-        ${role !== 'viewer' ? `<button class="mi" data-a="coach"><span class="mic" style="--k:var(--blue)">${ic('play')}</span><span class="t">Oyun ekranı ipuçları</span>${ic('chev')}</button>` : ''}</div>
+      <div class="lbl">Uygulama</div>
+      <div class="menu"><button class="mi" data-a="onb"><span class="mic" style="--k:var(--blue)">${ic('info')}</span><span class="t">Tanıtımı tekrar göster</span>${ic('chev')}</button></div>
       <div class="lbl">Hakkında</div>
       <div class="menu"><a class="mi" href="${siteLink('/destek')}" target="_blank" rel="noopener"><span class="mic" style="--k:var(--pri)">${ic('info')}</span><span class="t">Yardım ve destek</span>${ic('chev')}</a>
         <a class="mi" href="${siteLink('/gizlilik')}" target="_blank" rel="noopener"><span class="mic" style="--k:var(--mute)">${ic('info')}</span><span class="t">Gizlilik politikası</span>${ic('chev')}</a>
@@ -3752,12 +4029,7 @@ function openSettings() {
     const a = b.dataset.a;
     if (a === 'theme') { prefs.theme = b.dataset.v; savePrefs(); curTheme = ''; applyTheme(); draw(); toast(b.dataset.v === 'auto' ? 'Tema cihaza göre' : b.dataset.v === 'dark' ? 'Koyu tema' : 'Açık tema'); }
     if (a === 'fark') { prefs.fark = prefs.fark === false; savePrefs(); draw(); render(); }
-    if (a === 'odet') { prefs.odet = !prefs.odet; if (prefs.odet) prefs.fark = true; savePrefs(); draw(); render(); }
-    if (a === 'vals') openValues();
-    if (a === 'book') openBook();
-    if (a === 'live') openLive();
     if (a === 'onb') { closeAll(); showOnb(); }
-    if (a === 'coach') { closeAll(); if (game) { view = 'game'; render(); setTimeout(showCoach, 120); } else { prefs.coached = false; savePrefs(); toast('İpuçları yeni oyunu başlatınca gösterilecek'); } }
   });
   draw();
 }
@@ -3768,13 +4040,9 @@ const sv = s => s.replace(/<([a-z]+)([^>]*?)(\/?)>/g, (m, tag, attrs, sl) => { l
 const ONB = [
   {t: 'Kağıt kalem yok', p: 'Yazboz 101 puanları senin yerine toplar. Sen oynarsın, o hesaplar.',
     art: `<svg viewBox="0 0 320 200">${tileArt(92, 108, 13, '#d23a2b', -14, 58)}${tileArt(160, 98, 7, '#2a63da', 0, 64)}${tileArt(228, 108, 1, '#1b1d21', 14, 58)}</svg>`},
-  {t: 'El girmek çok kolay', p: 'El gir’e bas, oyuncuyu seç, hazır değere dokun: 202, 404, Biter, Kafa… Seçince sıradaki oyuncuya geçer. El bitince ıstakanın fotoğrafını çek: uygulama ıstakayı bulur, üstündeki taşları toplar.',
+  {t: 'El girmek çok kolay', p: 'El gir’e bas, oyuncuyu seç, hazır değere dokun: 202, 404, Biter, Kafa… Seçince sıradaki oyuncuya geçer. El bitince ıstakanın fotoğrafını çek, uygulama taşları toplar. Puanları El ve ceza puanları’ndan masana göre ayarlarsın.',
     art: `<svg viewBox="0 0 320 200"><rect x="22" y="18" width="128" height="166" rx="18" fill="#14171a"/><rect x="30" y="34" width="112" height="118" rx="8" fill="#0f6c50"/>${tileArt(56, 96, 7, '#d23a2b', 0, 26)}${tileArt(86, 96, 12, '#2a63da', 0, 26)}${tileArt(116, 96, 3, '#d98f00', 0, 26)}<path d="M38 52v-10h10M134 52v-10h-10M38 136v10h10M134 136v10h-10" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/><circle cx="86" cy="168" r="9" fill="#ffffff"/><path d="M160 100h34" stroke="#f2c14e" stroke-width="3" stroke-dasharray="5 6" fill="none"/><path d="M192 92l10 8-10 8" fill="none" stroke="#f2c14e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><rect x="210" y="56" width="92" height="88" rx="16" fill="#fbf6ea"/><text x="256" y="110" text-anchor="middle" font-family="Outfit,sans-serif" font-weight="700" font-size="40" fill="#0f6c50">22</text><text x="256" y="132" text-anchor="middle" font-family="Inter,sans-serif" font-weight="500" font-size="13" fill="#5d5546">3 taş</text><g font-family="Outfit,sans-serif" font-weight="600" text-anchor="middle"><rect x="210" y="154" width="44" height="30" rx="9" fill="rgba(255,255,255,.14)"/><text x="232" y="175" font-size="15" fill="#ffffff">202</text><rect x="258" y="154" width="44" height="30" rx="9" fill="rgba(255,255,255,.14)"/><text x="280" y="175" font-size="15" fill="#ffffff">−101</text></g></svg>`},
-  {t: 'Sürpriz son ele kadar', p: 'Örneğin 10 + 1 seçip toplamları gizlersen skorlar 10. elden sonra açılır. Son eli herkes durumunu bilerek oynar.',
-    art: `<svg viewBox="0 0 320 200"><g font-family="Outfit,sans-serif" font-weight="700">${[0, 1, 2, 3].map(i => `<rect x="${26 + i * 70}" y="${46}" width="58" height="78" rx="10" fill="#fbf6ea"/><rect x="${26 + i * 70}" y="114" width="58" height="10" rx="5" fill="#dcd3bf"/><text x="${55 + i * 70}" y="96" text-anchor="middle" font-size="22" fill="${SIDE_COLORS[i]}" opacity=".4" letter-spacing="2">•••</text>`).join('')}<text x="160" y="172" text-anchor="middle" font-size="30" fill="#ffffff">10 + 1</text></g></svg>`},
-  {t: 'Kurallar senin masana göre', p: 'Ceza, açamayan, bitiş ve rekor değerleri masadan masaya değişir. Rekorun kaçta sayılacağı dahil hepsini ana menüdeki “Değerleri ayarla”dan kendi masana göre değiştirebilirsin.',
-    art: `<svg viewBox="0 0 320 200"><rect x="58" y="28" width="204" height="146" rx="18" fill="#fbf6ea"/><g font-family="Inter,sans-serif" font-size="15" font-weight="600" fill="#3d382e">${[['Ceza', '+101', '#cf3428', 62], ['Rekor', '151+', '#a26700', 100], ['Çift rekor', '181+', '#a26700', 138]].map(([l, v, c, y]) => `<text x="80" y="${y + 5}">${l}</text><rect x="178" y="${y - 15}" width="64" height="30" rx="9" fill="#ffffff" stroke="#dcd3bf" stroke-width="1.5"/><text x="210" y="${y + 6}" text-anchor="middle" font-family="Outfit,sans-serif" font-size="17" fill="${c}">${v}</text>`).join('')}</g><g transform="translate(250 150) rotate(-35)"><rect x="-6" y="-34" width="12" height="44" rx="3" fill="#f2c14e"/><path d="M-6 10 0 22 6 10Z" fill="#3d382e"/></g></svg>`},
-  {t: 'Masa birlikte izler', p: 'Paylaş’a bas, masadakiler QR’ı okutsun. Uygulaması olan uygulamada, olmayan tarayıcıda skoru canlı izler; hesap makinesini ve fotoğrafla saymayı kullanır. Yazan sadece sensin.',
+  {t: 'Masa birlikte izler', p: 'Paylaş’a bas, masadakiler QR’ı okutsun. Uygulaması olan uygulamada, olmayan tarayıcıda skoru canlı izler; elini sayıp sana gönderebilir. Yazan sadece sensin.',
     art: `<svg viewBox="0 0 320 200"><rect x="118" y="22" width="84" height="150" rx="16" fill="#14171a"/><rect x="126" y="36" width="68" height="68" rx="6" fill="#fff"/>${[[132, 42], [170, 42], [132, 80]].map(([x, y]) => `<rect x="${x}" y="${y}" width="18" height="18" fill="none" stroke="#000" stroke-width="5"/>`).join('')}<rect x="172" y="82" width="6" height="6" fill="#000"/><rect x="182" y="90" width="6" height="6" fill="#000"/><rect x="160" y="64" width="6" height="6" fill="#000"/>${[[44, 84], [276, 84]].map(([x, y]) => `<rect x="${x - 26}" y="${y}" width="52" height="92" rx="12" fill="#fbf6ea"/><rect x="${x - 16}" y="${y + 14}" width="32" height="8" rx="4" fill="#dcd3bf"/><rect x="${x - 16}" y="${y + 30}" width="22" height="8" rx="4" fill="#dcd3bf"/>`).join('')}<path d="M76 122 C 92 112, 100 106, 112 100" fill="none" stroke="#f2c14e" stroke-width="3" stroke-dasharray="5 6"/><path d="M244 122 C 228 112, 220 106, 208 100" fill="none" stroke="#f2c14e" stroke-width="3" stroke-dasharray="5 6"/></svg>`}
 ];
 function showOnb() {
@@ -3821,7 +4089,7 @@ function showOnb() {
 let winSeen = '';
 function winners(g) { const t = totals(g), m = Math.min(...t); return {idx: t.map((v, i) => v === m ? i : -1).filter(i => i >= 0), score: m}; }
 function celebrate(g, then) {
-  const key = g.code + ':' + totalHands(g) + ':' + g.done;
+  const key = g.code + ':' + (g.created || 0) + ':' + totalHands(g) + ':' + g.done;
   if (winSeen === key) { if (then) then(); return; }
   winSeen = key;
   closeAll();
@@ -3831,10 +4099,11 @@ function celebrate(g, then) {
       <div class="wt">${ic('trophy')}</div><small>${w.idx.length > 1 ? 'Berabere' : 'Kazanan'}</small>
       <div class="wtiles">${w.idx.map(i => tb(g, i, 'lg')).join('')}</div>
       <b>${esc(names.join(' ve '))}</b><span class="num">${fmt(w.score)}</span>
-      <button class="btn pri wide" data-w="ok">${then ? 'Sonuçlar' : 'Tamam'}</button></div>`;
+      ${g.seri ? `<p class="wseri">${seriBitti(g) ? `<strong>${esc(sideName(g, seriSkor(g)[0] >= g.seri.hedef ? 0 : 1))} seriyi kazandı!</strong>` : `${g.seri.no}. oyun bitti`}<br>Seri: ${seriLine(g)}</p>` : ''}
+      ${seriDevam(g) && isAdmin() && g === game ? `<button class="btn pri wide" data-w="next">${ic('play')}Sonraki oyuna geç</button><button class="btn ghost wide" data-w="ok" style="margin-top:8px">Sonuçlar</button>` : `<button class="btn pri wide" data-w="ok">${then ? 'Sonuçlar' : 'Tamam'}</button>`}</div>`;
   el.hidden = false; navSync();
   const done = () => { if (el.hidden) return; stop(); el.hidden = true; el.innerHTML = ''; navSync(); if (then) then(); };
-  el.onclick = e => { if (e.target.closest('[data-w]') || e.target === el.querySelector('canvas')) done(); };
+  el.onclick = e => { const wb = e.target.closest('[data-w]'); if (wb && wb.dataset.w === 'next') { then = null; done(); nextSeriGame(); return; } if (wb || e.target === el.querySelector('canvas')) done(); };
   el._close = done;
   const stop = confetti(el.querySelector('canvas'));
 }
@@ -3955,6 +4224,16 @@ function archive(g) {
   h.sort((a, b) => (b.created || 0) - (a.created || 0));
   LS.set('yb.hist', h.slice(0, HIST_MAX));
 }
+function archiveSeen(g) {
+  if (!g || g.sample || !g.entries || !g.entries.length) return;
+  const h = (LS.get('yb.hist', []) || []).filter(Boolean);
+  const rec = clone(g); delete rec.vals; delete rec.adminId; rec.izlendi = true;
+  const me = myIdx(); if (me != null) rec.ben = me;
+  const id = histId(g), k = h.findIndex(x => histId(x) === id);
+  if (k >= 0) { if (!h[k].izlendi) return; h[k] = rec; } else h.unshift(rec);
+  h.sort((a, b) => (b.created || 0) - (a.created || 0));
+  LS.set('yb.hist', h.slice(0, HIST_MAX));
+}
 function histGames() {
   const h = (LS.get('yb.hist', []) || []).filter(Boolean);
   if (game && !game.sample && game.entries.length) {
@@ -4006,39 +4285,63 @@ function histStats(gs) {
   const seri = [...streak.values()].reduce((m, x) => x.best >= 2 && x.best > (m ? m.best : 0) ? x : m, null);
   return {rows, bitti: top(r => r.bitti), ceza: top(r => r.ceza), az: rows.length > 1 ? [...rows].filter(r => r.oyun >= 2).sort((a, b) => a.ceza / a.oyun - b.ceza / b.oyun)[0] : null, fark, seri};
 }
+const HPER = [['week', 'Bu hafta'], ['month', 'Bu ay'], ['all', 'Tümü']];
+function inPer(g) {
+  if (histPer === 'all') return true;
+  const n = new Date(), d0 = new Date(n.getFullYear(), n.getMonth(), n.getDate());
+  if (histPer === 'week') d0.setDate(d0.getDate() - ((d0.getDay() + 6) % 7)); else d0.setDate(1);
+  return (g.created || 0) >= d0.getTime();
+}
 function histTop() {
-  const all = histGames(), fin = all.filter(isOver);
-  const sub = `<span>${fin.length ? fin.length + ' oyun bitti' : 'Henüz biten oyun yok'}${all.length > fin.length ? ' · ' + (all.length - fin.length) + ' yarım' : ''}</span>`;
+  const all = histGames().filter(inPer), fin = all.filter(isOver), hands = fin.reduce((a, g) => a + g.done, 0);
+  const sub = `<span>${fin.length ? `${fin.length} oyun · ${hands} el` : histPer === 'all' ? 'Henüz biten oyun yok' : 'Bu dönemde biten oyun yok'}${all.length > fin.length ? ' · ' + (all.length - fin.length) + ' yarım' : ''}</span>`;
   const head = headRow({left: `<button class="ib" data-act="home" aria-label="Ana menü" title="Ana menü">${ic('arrowL')}</button>`, title: 'Oyun geçmişi', sub});
-  if (histTab === 'stats') return head + `<div class="hper">${[['all', 'Tümü'], ['month', 'Bu ay'], ['last10', 'Son 10 oyun']].map(([v, l]) => `<button class="${histPer === v ? 'on' : ''}" data-act="hper" data-v="${v}">${l}</button>`).join('')}</div>`;
-  if (!fin.length) return head;
-  const st = histStats(fin), lead = st.rows[0] && st.rows[0].kaz ? st.rows[0] : null;
-  const tile = (b, l) => `<div class="htile"><b>${b}</b><small>${l}</small></div>`;
-  return head + `<div class="htiles">${tile(fin.length, 'oyun')}${lead ? tile(esc(lead.n), lead.kaz + ' kez kazandı') : tile('—', 'en çok kazanan')}${tile(fin.reduce((a, g) => a + g.done, 0), 'el oynandı')}</div>`;
+  const tabs = `<div class="htabs">${[['list', 'Oyunlar'], ['stats', 'İstatistik']].map(([v, l]) => `<button class="${histTab === v ? 'on' : ''}" data-act="htab" data-v="${v}">${l}</button>`).join('')}</div>`;
+  const per = `<div class="hper">${HPER.map(([v, l]) => `<button class="${histPer === v ? 'on' : ''}" data-act="hper" data-v="${v}">${l}</button>`).join('')}</div>`;
+  return head + tabs + per;
 }
 function histCard(g) {
   const over = isOver(g), cur = game && !game.sample && histId(game) === histId(g), t = totals(g), vis = showTotals(g);
   const order = g.sides.map((x, i) => i).sort((a, b) => vis ? t[a] - t[b] : a - b), w = winners(g);
-  const tag = over ? (g.ended ? '<span class="htag off">Erken bitti</span>' : '') : cur ? '<span class="htag on">Devam ediyor</span>' : '<span class="htag off">Yarım kaldı</span>';
+  const tag = (g.izlendi ? '<span class="htag iz">İzledin</span>' : '') + (over ? (g.ended ? '<span class="htag off">Erken bitti</span>' : '') : cur ? '<span class="htag on">Devam ediyor</span>' : g.izlendi ? '' : '<span class="htag off">Yarım kaldı</span>');
   const line = over ? `${CROWN}<span>${esc(w.idx.map(i => sideName(g, i)).join(' ve '))} ${w.idx.length > 1 ? 'berabere' : 'kazandı'}</span>`
     : vis && g.done ? `<small>Şu an önde:</small><span>${esc(sideName(g, order[0]))}</span>` : `<small>${g.done ? 'Toplamlar gizli' : 'Henüz el oynanmadı'}</small>`;
   const plan = `${g.mode === 'esli' ? 'Eşli' : 'Tekli'} · ${over && !g.ended ? totalHands(g) + ' el' : g.done + '/' + totalHands(g) + ' el'}`;
-  return `<button class="hcard" data-act="hopen" data-id="${esc(histId(g))}"><span class="hd"><span>${histDate(g.created)} · ${plan}</span>${tag}</span>
+  return `<button class="hcard" data-act="hopen" data-id="${esc(histId(g))}"><span class="hd"><span>${histDate(g.created)} · ${plan}</span><span class="tags">${tag}</span></span>
     <span class="hw">${line}</span>
     <span class="hs">${order.map((i, r) => `<span><i style="color:${sideColor(g, i) === '#1b1d21' ? 'var(--ink)' : sideColor(g, i)}">${esc(sideName(g, i))}</i><b>${vis ? fmt(t[i]) : '•••'}</b></span>`).join('')}</span></button>`;
 }
+function seriCard(gs) {
+  gs = [...gs].sort((a, b) => a.seri.no - b.seri.no);
+  const last = gs[gs.length - 1], k = seriSkor(last), done = seriBitti(last), cur = gs.some(x => game && histId(x) === histId(game) && !isOver(x));
+  const wi = done ? (k[0] >= last.seri.hedef ? 0 : 1) : null;
+  const tags = (last.izlendi ? '<span class="htag iz">İzledin</span>' : '') + (done ? '' : cur ? '<span class="htag on">Devam ediyor</span>' : '<span class="htag off">Yarım kaldı</span>');
+  return `<button class="hcard" data-act="hseri" data-id="${esc(last.seri.id)}"><span class="hd"><span>${histDate(gs[0].created)} · Eşli seri · ${gs.length} oyun</span><span class="tags">${tags}</span></span>
+    <span class="hw">${done ? `${CROWN}<span>${esc(sideName(last, wi))} seriyi kazandı</span>` : `<small>${last.seri.hedef} galibiyet alan kazanır</small>`}</span>
+    <span class="hs">${last.sides.map((x, i) => `<span><i style="color:${sideColor(last, i) === '#1b1d21' ? 'var(--ink)' : sideColor(last, i)}">${esc(sideName(last, i))}</i><b>${k[i]}</b></span>`).join('')}</span></button>`;
+}
+function openSeri(id) {
+  const gs = histGames().filter(x => x.seri && x.seri.id === id).sort((a, b) => a.seri.no - b.seri.no);
+  if (!gs.length) return;
+  const s = openSheet({title: `Seri · ${gs.length} oyun`});
+  s.body.innerHTML = `<p class="rseri">Seri: <b>${seriLine(gs[gs.length - 1])}</b></p>` + gs.map(g => histCard(g).replace('<span class="hd"><span>', `<span class="hd"><span>${g.seri.no}. oyun · `)).join('');
+}
 function histView() {
-  const seg = `<div class="seg" style="--n:2">${[['list', 'Oyunlar'], ['stats', 'İstatistik']].map(([v, l]) => `<button class="${histTab === v ? 'on' : ''}" data-act="htab" data-v="${v}">${l}</button>`).join('')}</div>`;
-  const all = histGames();
-  if (!all.length) return seg + `<p class="empty" style="margin-top:28px">Henüz kayıtlı oyun yok. Oynadığın oyunlar burada birikir; istatistikler de buradan çıkar.</p>`;
+  const seg = '';
+  const all = histGames().filter(inPer);
+  if (!all.length) return seg + `<p class="empty" style="margin-top:28px">${histPer === 'all' ? 'Henüz kayıtlı oyun yok. Oynadığın ve izlediğin oyunlar burada birikir; istatistikler de buradan çıkar.' : 'Bu dönemde oyun yok.'}</p>`;
   if (histTab === 'list') {
     let out = '', last = '';
-    for (const g of all) { const grp = histGroup(g.created); if (grp !== last) { out += `<div class="hgrp">${grp}</div>`; last = grp; } out += histCard(g); }
+    const seen = new Set();
+    for (const g of all) {
+      if (g.seri && g.seri.id && seen.has(g.seri.id)) continue;
+      const grp = histGroup(g.created); if (grp !== last) { out += `<div class="hgrp">${grp}</div>`; last = grp; }
+      if (g.seri && g.seri.id) { seen.add(g.seri.id); out += seriCard(all.filter(x => x.seri && x.seri.id === g.seri.id)); }
+      else out += histCard(g);
+    }
     return seg + out;
   }
-  let fin = all.filter(isOver);
-  if (histPer === 'month') { const n = new Date(), m0 = new Date(n.getFullYear(), n.getMonth(), 1).getTime(); fin = fin.filter(g => (g.created || 0) >= m0); }
-  if (histPer === 'last10') fin = fin.slice(0, 10);
+  const fin = all.filter(isOver);
   const st = histStats(fin);
   if (!st.rows.length) return seg + `<p class="empty" style="margin-top:28px">${fin.length ? 'Oyuncu adı girilmiş biten oyun yok. İstatistik için oyuncuların adını yazarak oyna.' : 'Bu dönemde biten oyun yok.'}</p>`;
   const mx = f => Math.max(...st.rows.map(f));
@@ -4086,7 +4389,7 @@ function start(data) {
   else if (role === 'viewer' && joinCode) startViewer(joinCode);
   else { if (role === 'viewer') role = game ? 'admin' : null; if (view === 'game' && !game) view = 'home'; render(); }
   if (!prefs.onboarded && role !== 'viewer') showOnb();
-  window.addEventListener('hashchange', () => { const c = hashCode(); if (c && c !== joinCode) startViewer(c); });
+  window.addEventListener('hashchange', () => { const c = hashCode(); if (!c || c === joinCode) return; if (c === leftCode && role !== 'viewer') { clearHash(); return; } startViewer(c); });
   try { new MutationObserver(() => applyTheme()).observe(document.documentElement, {attributes: true, attributeFilter: ['data-theme']}); } catch (e) {}
   try { darkMQ && darkMQ.addEventListener('change', () => applyTheme()); } catch (e) {}
   initCaps();
