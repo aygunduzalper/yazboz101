@@ -1,0 +1,599 @@
+11-30 21:47:19.161 W/PeoplePU( 7563): 	at bvgq.a(:com.google.android.gms@231818047@23.18.18 (190800-535401451):5)
+11-30 21:47:19.161 W/PeoplePU( 7563): 	at com.google.android.gms.people.service.SettingsChangedBroadcastIntentOperation.onHandleIntent(:com.google.android.gms@231818047@23.18.18 (190800-535401451):11)
+11-30 21:47:19.161 W/PeoplePU( 7563): 	at com.google.android.chimera.IntentOperation.onHandleIntent(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+11-30 21:47:19.161 W/PeoplePU( 7563): 	at zhv.onHandleIntent(:com.google.android.gms@231818047@23.18.18 (190800-535401451):4)
+11-30 21:47:19.161 W/PeoplePU( 7563): 	at hjm.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):3)
+11-30 21:47:19.161 W/PeoplePU( 7563): 	at hjl.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):11)
+11-30 21:47:19.161 W/PeoplePU( 7563): 	at dfhf.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+11-30 21:47:19.161 W/PeoplePU( 7563): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1137)
+11-30 21:47:19.161 W/PeoplePU( 7563): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:637)
+11-30 21:47:19.161 W/PeoplePU( 7563): 	at java.lang.Thread.run(Thread.java:1012)
+11-30 21:47:19.161 W/PeoplePU( 7563): Caused by: android.os.RemoteException: Remote stack trace:
+11-30 21:47:19.161 W/PeoplePU( 7563): 	at com.android.server.pm.ComputerEngine.getComponentEnabledSettingInternal(ComputerEngine.java:5234)
+11-30 21:47:19.161 W/PeoplePU( 7563): 	at com.android.server.pm.ComputerEngine.getComponentEnabledSetting(ComputerEngine.java:5216)
+11-30 21:47:19.161 W/PeoplePU( 7563): 	at com.android.server.pm.IPackageManagerBase.getComponentEnabledSetting(IPackageManagerBase.java:387)
+11-30 21:47:19.161 W/PeoplePU( 7563): 	at android.content.pm.IPackageManager$Stub.onTransact(IPackageManager.java:2953)
+11-30 21:47:19.161 W/PeoplePU( 7563): 	at com.android.server.pm.PackageManagerService$IPackageManagerImpl.onTransact(PackageManagerService.java:5980)
+11-30 21:47:19.161 W/PeoplePU( 7563): 
+11-30 21:47:19.164 W/PeoplePU( 7563): getComponentEnabledSetting failed.
+11-30 21:47:19.164 W/PeoplePU( 7563): java.lang.IllegalArgumentException: Unknown component: ComponentInfo{com.google.android.syncadapters.contacts/com.google.android.syncadapters.contacts.ContactsSyncAdapterService}
+11-30 21:47:19.164 W/PeoplePU( 7563): 	at android.os.Parcel.createExceptionOrNull(Parcel.java:3015)
+11-30 21:47:19.164 W/PeoplePU( 7563): 	at android.os.Parcel.createException(Parcel.java:2995)
+11-30 21:47:19.164 W/PeoplePU( 7563): 	at android.os.Parcel.readException(Parcel.java:2978)
+11-30 21:47:19.164 W/PeoplePU( 7563): 	at android.os.Parcel.readException(Parcel.java:2920)
+11-30 21:47:19.164 W/PeoplePU( 7563): 	at android.content.pm.IPackageManager$Stub$Proxy.getComponentEnabledSetting(IPackageManager.java:5916)
+11-30 21:47:19.164 W/PeoplePU( 7563): 	at android.app.ApplicationPackageManager.getComponentEnabledSetting(ApplicationPackageManager.java:3068)
+11-30 21:47:19.164 W/PeoplePU( 7563): 	at bvox.b(:com.google.android.gms@231818047@23.18.18 (190800-535401451):1)
+11-30 21:47:19.164 W/PeoplePU( 7563): 	at bvgq.a(:com.google.android.gms@231818047@23.18.18 (190800-535401451):29)
+11-30 21:47:19.164 W/PeoplePU( 7563): 	at com.google.android.gms.people.service.SettingsChangedBroadcastIntentOperation.onHandleIntent(:com.google.android.gms@231818047@23.18.18 (190800-535401451):11)
+11-30 21:47:19.164 W/PeoplePU( 7563): 	at com.google.android.chimera.IntentOperation.onHandleIntent(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+11-30 21:47:19.164 W/PeoplePU( 7563): 	at zhv.onHandleIntent(:com.google.android.gms@231818047@23.18.18 (190800-535401451):4)
+11-30 21:47:19.164 W/PeoplePU( 7563): 	at hjm.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):3)
+11-30 21:47:19.164 W/PeoplePU( 7563): 	at hjl.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):11)
+11-30 21:47:19.164 W/PeoplePU( 7563): 	at dfhf.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+11-30 21:47:19.164 W/PeoplePU( 7563): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1137)
+11-30 21:47:19.164 W/PeoplePU( 7563): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:637)
+11-30 21:47:19.164 W/PeoplePU( 7563): 	at java.lang.Thread.run(Thread.java:1012)
+11-30 21:47:19.169 W/BootBroadcastReceiver( 6315): refresh periodic job from action=settings.intelligence.battery.action.PERIODIC_JOB_RECHECK
+11-30 21:47:19.171 W/PeriodicJobManager( 6315): schedule next alarm job at Nov 30,2026 22:00:00
+11-30 21:47:19.185 W/ChimeraUtils( 7563): Module com.google.android.gms.backup_g1 missing resource null(0)
+11-30 21:47:19.185 W/ChimeraUtils( 7563): Module com.google.android.gms.backup_g1 missing resource null(0)
+11-30 21:47:19.200 W/BugleRcsEngine( 2882): [2] bfvz.c: [SR]: Single Registration is disabled. Skipping Single Registration capability check for subId: 1, OS.isAtLeastS:[true], enableSingleRegistrationProvisioning:[false]
+11-30 21:47:19.216 W/PeoplePU( 7563): getComponentEnabledSetting failed.
+11-30 21:47:19.216 W/PeoplePU( 7563): java.lang.IllegalArgumentException: Unknown component: ComponentInfo{com.google.android.syncadapters.contacts/com.google.android.syncadapters.contacts.ProxyGalProvider}
+11-30 21:47:19.216 W/PeoplePU( 7563): 	at android.os.Parcel.createExceptionOrNull(Parcel.java:3015)
+11-30 21:47:19.216 W/PeoplePU( 7563): 	at android.os.Parcel.createException(Parcel.java:2995)
+11-30 21:47:19.216 W/PeoplePU( 7563): 	at android.os.Parcel.readException(Parcel.java:2978)
+11-30 21:47:19.216 W/PeoplePU( 7563): 	at android.os.Parcel.readException(Parcel.java:2920)
+11-30 21:47:19.216 W/PeoplePU( 7563): 	at android.content.pm.IPackageManager$Stub$Proxy.getComponentEnabledSetting(IPackageManager.java:5916)
+11-30 21:47:19.216 W/PeoplePU( 7563): 	at android.app.ApplicationPackageManager.getComponentEnabledSetting(ApplicationPackageManager.java:3068)
+11-30 21:47:19.216 W/PeoplePU( 7563): 	at bvox.b(:com.google.android.gms@231818047@23.18.18 (190800-535401451):1)
+11-30 21:47:19.216 W/PeoplePU( 7563): 	at buru.a(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+11-30 21:47:19.216 W/PeoplePU( 7563): 	at com.google.android.gms.people.service.SettingsChangedBroadcastIntentOperation.onHandleIntent(:com.google.android.gms@231818047@23.18.18 (190800-535401451):14)
+11-30 21:47:19.216 W/PeoplePU( 7563): 	at com.google.android.chimera.IntentOperation.onHandleIntent(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+11-30 21:47:19.216 W/PeoplePU( 7563): 	at zhv.onHandleIntent(:com.google.android.gms@231818047@23.18.18 (190800-535401451):4)
+11-30 21:47:19.216 W/PeoplePU( 7563): 	at hjm.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):3)
+11-30 21:47:19.216 W/PeoplePU( 7563): 	at hjl.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):11)
+11-30 21:47:19.216 W/PeoplePU( 7563): 	at dfhf.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+11-30 21:47:19.216 W/PeoplePU( 7563): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1137)
+11-30 21:47:19.216 W/PeoplePU( 7563): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:637)
+11-30 21:47:19.216 W/PeoplePU( 7563): 	at java.lang.Thread.run(Thread.java:1012)
+11-30 21:47:19.219 W/ChimeraUtils( 7427): Module com.google.android.gms.nearby_en missing resource null(0)
+11-30 21:47:19.222 W/BugleRcsEngine( 2882): [60] bfvz.c: [SR]: Single Registration is disabled. Skipping Single Registration capability check for subId: 1, OS.isAtLeastS:[true], enableSingleRegistrationProvisioning:[false]
+11-30 21:47:19.236 W/ChimeraUtils( 7427): Module com.google.android.gms.nearby_en missing resource null(0)
+11-30 21:47:19.245 W/BugleRcsEngine( 2882): [2] bfvz.c: [SR]: Single Registration is disabled. Skipping Single Registration capability check for subId: 1, OS.isAtLeastS:[true], enableSingleRegistrationProvisioning:[false]
+11-30 21:47:19.261 W/ChimeraUtils( 7563): Module com.google.android.gms.people missing resource null(0)
+11-30 21:47:19.265 W/ModuleInitIntentOp( 7563): Dropping unexpected action com.google.android.gms.phenotype.COMMITTED
+11-30 21:47:19.265 W/ModuleInitIntentOp( 7563): Dropping unexpected action com.google.android.gms.phenotype.COMMITTED
+11-30 21:47:19.266 W/ModuleInitIntentOp( 7563): Dropping unexpected action com.google.android.gms.phenotype.COMMITTED
+11-30 21:47:19.267 W/ModuleInitIntentOp( 7563): Dropping unexpected action com.google.android.gms.phenotype.COMMITTED
+11-30 21:47:19.272 W/PrereqChecker( 7563): No rear-facing camera detected.
+11-30 21:47:19.279 W/ModuleInitIntentOp( 7563): Dropping unexpected action com.google.android.gms.phenotype.COMMITTED
+11-30 21:47:19.279 W/ModuleInitIntentOp( 7563): Dropping unexpected action com.google.android.gms.phenotype.COMMITTED
+11-30 21:47:19.279 W/ModuleInitIntentOp( 7563): Dropping unexpected action com.google.android.gms.phenotype.COMMITTED
+11-30 21:47:19.280 W/ModuleInitIntentOp( 7563): Dropping unexpected action com.google.android.gms.phenotype.COMMITTED
+11-30 21:47:19.286 W/ModuleInitIntentOp( 7563): Dropping unexpected action com.google.android.gms.phenotype.COMMITTED
+11-30 21:47:19.286 W/ModuleInitIntentOp( 7563): Dropping unexpected action com.google.android.gms.phenotype.COMMITTED
+11-30 21:47:19.286 W/ModuleInitIntentOp( 7563): Dropping unexpected action com.google.android.gms.phenotype.COMMITTED
+11-30 21:47:19.287 W/ModuleInitIntentOp( 7563): Dropping unexpected action com.google.android.gms.phenotype.COMMITTED
+11-30 21:47:19.292 W/ModuleInitIntentOp( 7563): Dropping unexpected action com.google.android.gms.phenotype.COMMITTED
+11-30 21:47:19.294 W/ModuleInitIntentOp( 7563): Dropping unexpected action com.google.android.gms.phenotype.COMMITTED
+11-30 21:47:19.302 W/NetworkScheduler( 7427): The extras of the task (com.google.android.gms.ocr.service.ModelCleanUpTaskService:type_[2]) are not valid to be persisted so that the task is not persisted [CONTEXT service_id=218 ]
+11-30 21:47:19.302 W/NetworkScheduler( 7427): java.lang.IllegalArgumentException: Only the following extra parameter types are supported: Integer, Long, Double, String, Boolean, and nested Bundles with the same restrictions.
+11-30 21:47:19.302 W/NetworkScheduler( 7427): 	at awaz.e(:com.google.android.gms@231818047@23.18.18 (190800-535401451):10)
+11-30 21:47:19.302 W/NetworkScheduler( 7427): 	at byui.f(:com.google.android.gms@231818047@23.18.18 (190800-535401451):44)
+11-30 21:47:19.302 W/NetworkScheduler( 7427): 	at bytb.n(:com.google.android.gms@231818047@23.18.18 (190800-535401451):3)
+11-30 21:47:19.302 W/NetworkScheduler( 7427): 	at bytb.u(:com.google.android.gms@231818047@23.18.18 (190800-535401451):20)
+11-30 21:47:19.302 W/NetworkScheduler( 7427): 	at bytb.h(:com.google.android.gms@231818047@23.18.18 (190800-535401451):3)
+11-30 21:47:19.302 W/NetworkScheduler( 7427): 	at byot.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):9)
+11-30 21:47:19.302 W/NetworkScheduler( 7427): 	at aced.c(:com.google.android.gms@231818047@23.18.18 (190800-535401451):6)
+11-30 21:47:19.302 W/NetworkScheduler( 7427): 	at aced.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):7)
+11-30 21:47:19.302 W/NetworkScheduler( 7427): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1137)
+11-30 21:47:19.302 W/NetworkScheduler( 7427): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:637)
+11-30 21:47:19.302 W/NetworkScheduler( 7427): 	at acjn.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+11-30 21:47:19.302 W/NetworkScheduler( 7427): 	at java.lang.Thread.run(Thread.java:1012)
+11-30 21:47:19.303 W/ModuleInitIntentOp( 7563): Dropping unexpected action com.google.android.gms.phenotype.COMMITTED
+11-30 21:47:19.303 W/ModuleInitIntentOp( 7563): Dropping unexpected action com.google.android.gms.phenotype.COMMITTED
+11-30 21:47:19.303 W/ModuleInitIntentOp( 7563): Dropping unexpected action com.google.android.gms.phenotype.COMMITTED
+11-30 21:47:19.311 W/ModuleInitIntentOp( 7563): Dropping unexpected action com.google.android.gms.phenotype.COMMITTED
+11-30 21:47:19.321 W/rules.WifiRx( 6315): FenceState currentState is not true
+11-30 21:47:19.325 W/ModuleInitIntentOp( 7563): Dropping unexpected action com.google.android.gms.phenotype.COMMITTED
+11-30 21:47:19.325 W/ModuleInitIntentOp( 7563): Dropping unexpected action com.google.android.gms.phenotype.COMMITTED
+11-30 21:47:19.325 W/ModuleInitIntentOp( 7563): Dropping unexpected action com.google.android.gms.phenotype.COMMITTED
+11-30 21:47:19.327 W/ModuleInitIntentOp( 7563): Dropping unexpected action com.google.android.gms.phenotype.COMMITTED
+11-30 21:47:19.328 W/ModuleInitIntentOp( 7563): Dropping unexpected action com.google.android.gms.phenotype.COMMITTED
+11-30 21:47:19.329 W/ModuleInitIntentOp( 7563): Dropping unexpected action com.google.android.gms.phenotype.COMMITTED
+11-30 21:47:19.329 W/ModuleInitIntentOp( 7563): Dropping unexpected action com.google.android.gms.phenotype.COMMITTED
+11-30 21:47:19.330 W/ModuleInitIntentOp( 7563): Dropping unexpected action com.google.android.gms.phenotype.COMMITTED
+11-30 21:47:19.336 W/BroadcastQueue(  482): Failure [background] sending broadcast result of Intent { flg=0x10 (has extras) }
+11-30 21:47:19.336 W/BroadcastQueue(  482): android.os.DeadObjectException
+11-30 21:47:19.336 W/BroadcastQueue(  482): 	at android.os.BinderProxy.transactNative(Native Method)
+11-30 21:47:19.336 W/BroadcastQueue(  482): 	at android.os.BinderProxy.transact(BinderProxy.java:584)
+11-30 21:47:19.336 W/BroadcastQueue(  482): 	at android.content.IIntentReceiver$Stub$Proxy.performReceive(IIntentReceiver.java:142)
+11-30 21:47:19.336 W/BroadcastQueue(  482): 	at com.android.server.am.BroadcastQueue.performReceiveLocked(BroadcastQueue.java:684)
+11-30 21:47:19.336 W/BroadcastQueue(  482): 	at com.android.server.am.BroadcastQueue.processNextBroadcastLocked(BroadcastQueue.java:1359)
+11-30 21:47:19.336 W/BroadcastQueue(  482): 	at com.android.server.am.ActivityManagerService.finishReceiver(ActivityManagerService.java:14656)
+11-30 21:47:19.336 W/BroadcastQueue(  482): 	at android.app.IActivityManager$Stub.onTransact(IActivityManager.java:2329)
+11-30 21:47:19.336 W/BroadcastQueue(  482): 	at com.android.server.am.ActivityManagerService.onTransact(ActivityManagerService.java:2628)
+11-30 21:47:19.336 W/BroadcastQueue(  482): 	at android.os.Binder.execTransactInternal(Binder.java:1285)
+11-30 21:47:19.336 W/BroadcastQueue(  482): 	at android.os.Binder.execTransact(Binder.java:1244)
+11-30 21:47:19.341 W/BugleAction( 2882): Null config in BugleSharedPrefs
+11-30 21:47:19.341 W/BugleAction( 2882): Failed to get msisdn from Bugle
+11-30 21:47:19.351 W/BugleRcsEngine( 2882): [53] RcsProfileService.g: Result is null when getting value for id:4
+11-30 21:47:19.351 W/Bugle   ( 2882): SubscriptionMetadataUtils get: invalid subId = -2
+11-30 21:47:19.352 W/BroadcastQueue(  482): Background execution not allowed: receiving Intent { act=android.intent.action.DROPBOX_ENTRY_ADDED flg=0x10 (has extras) } to com.google.android.gms/.stats.service.DropBoxEntryAddedReceiver
+11-30 21:47:19.352 W/Bugle   ( 2882): SubscriptionMetadataUtils get: invalid subId = -2
+11-30 21:47:19.352 W/Bugle   ( 2882): SubscriptionMetadataUtils get: invalid subId = -2
+11-30 21:47:19.353 W/Bugle   ( 2882): SubscriptionMetadataUtils get: invalid subId = -2
+11-30 21:47:19.353 W/Bugle   ( 2882): SubscriptionUtilsAsOfLMR1: getSelfRawNumber: subInfo is null for subscription{id:-1}
+11-30 21:47:19.353 W/BroadcastQueue(  482): Background execution not allowed: receiving Intent { act=android.intent.action.DROPBOX_ENTRY_ADDED flg=0x10 (has extras) } to com.google.android.gms/.chimera.GmsIntentOperationService$PersistentTrustedReceiver
+11-30 21:47:19.354 W/BugleAction( 2882): No default number, returning empty msisdn
+11-30 21:47:19.356 W/BugleRcsEngine( 2882): [60] bfvz.c: [SR]: Single Registration is disabled. Skipping Single Registration capability check for subId: 1, OS.isAtLeastS:[true], enableSingleRegistrationProvisioning:[false]
+11-30 21:47:19.358 W/ModuleInitIntentOp( 7563): Dropping unexpected action com.google.android.gms.phenotype.COMMITTED
+11-30 21:47:19.359 W/ModuleInitIntentOp( 7563): Dropping unexpected action com.google.android.gms.phenotype.COMMITTED
+11-30 21:47:19.359 W/ModuleInitIntentOp( 7563): Dropping unexpected action com.google.android.gms.phenotype.COMMITTED
+11-30 21:47:19.360 W/ModuleInitIntentOp( 7563): Dropping unexpected action com.google.android.gms.phenotype.COMMITTED
+11-30 21:47:19.364 W/BugleRcsEngine( 2882): [97] bfvz.c: [SR]: Single Registration is disabled. Skipping Single Registration capability check for subId: 1, OS.isAtLeastS:[true], enableSingleRegistrationProvisioning:[false]
+11-30 21:47:19.379 W/CarrierServices( 2699): [56] RcsEngineImpl.e: RcsEngineImpl[DUAL_REG]:[c3a5a016-23f4]: imsModule is null, shutdown not required
+11-30 21:47:19.438 W/ChimeraUtils( 7563): Module com.google.android.gms.backup_g1 missing resource null(0)
+11-30 21:47:19.439 W/ChimeraUtils( 7563): Module com.google.android.gms.backup_g1 missing resource null(0)
+11-30 21:47:19.440 W/ChimeraUtils( 7563): Module com.google.android.gms.backup_g1 missing resource null(0)
+11-30 21:47:19.443 W/ModuleInitIntentOp( 7563): Dropping unexpected action com.google.android.gms.phenotype.COMMITTED
+11-30 21:47:19.447 W/ModuleInitIntentOp( 7563): Dropping unexpected action com.google.android.gms.phenotype.COMMITTED
+11-30 21:47:19.448 W/ModuleInitIntentOp( 7563): Dropping unexpected action com.google.android.gms.phenotype.COMMITTED
+11-30 21:47:19.456 W/ModuleInitIntentOp( 7563): Dropping unexpected action com.google.android.gms.phenotype.COMMITTED
+11-30 21:47:19.463 W/ModuleInitIntentOp( 7563): Dropping unexpected action com.google.android.gms.phenotype.COMMITTED
+11-30 21:47:19.463 W/ModuleInitIntentOp( 7563): Dropping unexpected action com.google.android.gms.phenotype.COMMITTED
+11-30 21:47:19.465 W/ModuleInitIntentOp( 7563): Dropping unexpected action com.google.android.gms.phenotype.COMMITTED
+11-30 21:47:19.468 W/ModuleInitIntentOp( 7563): Dropping unexpected action com.google.android.gms.phenotype.COMMITTED
+11-30 21:47:19.475 W/BroadcastQueue(  482): Background execution not allowed: receiving Intent { act=android.intent.action.DROPBOX_ENTRY_ADDED flg=0x10 (has extras) } to com.google.android.gms/.stats.service.DropBoxEntryAddedReceiver
+11-30 21:47:19.475 W/BroadcastQueue(  482): Background execution not allowed: receiving Intent { act=android.intent.action.DROPBOX_ENTRY_ADDED flg=0x10 (has extras) } to com.google.android.gms/.chimera.GmsIntentOperationService$PersistentTrustedReceiver
+11-30 21:47:19.477 W/ChimeraUtils( 7427): Module com.google.android.gms.nearby_en missing resource null(0)
+11-30 21:47:19.480 W/ModuleInitIntentOp( 7563): Dropping unexpected action com.google.android.gms.phenotype.COMMITTED
+11-30 21:47:19.480 W/ModuleInitIntentOp( 7563): Dropping unexpected action com.google.android.gms.phenotype.COMMITTED
+11-30 21:47:19.480 W/ChimeraUtils( 7427): Module com.google.android.gms.nearby_en missing resource null(0)
+11-30 21:47:19.485 W/ModuleInitIntentOp( 7563): Dropping unexpected action com.google.android.gms.phenotype.COMMITTED
+11-30 21:47:19.502 W/PeoplePU( 7563): getComponentEnabledSetting failed.
+11-30 21:47:19.502 W/PeoplePU( 7563): java.lang.IllegalArgumentException: Unknown component: ComponentInfo{com.google.android.syncadapters.contacts/com.google.android.syncadapters.contacts.ContactsSyncAdapterService}
+11-30 21:47:19.502 W/PeoplePU( 7563): 	at android.os.Parcel.createExceptionOrNull(Parcel.java:3015)
+11-30 21:47:19.502 W/PeoplePU( 7563): 	at android.os.Parcel.createException(Parcel.java:2995)
+11-30 21:47:19.502 W/PeoplePU( 7563): 	at android.os.Parcel.readException(Parcel.java:2978)
+11-30 21:47:19.502 W/PeoplePU( 7563): 	at android.os.Parcel.readException(Parcel.java:2920)
+11-30 21:47:19.502 W/PeoplePU( 7563): 	at android.content.pm.IPackageManager$Stub$Proxy.getComponentEnabledSetting(IPackageManager.java:5916)
+11-30 21:47:19.502 W/PeoplePU( 7563): 	at android.app.ApplicationPackageManager.getComponentEnabledSetting(ApplicationPackageManager.java:3068)
+11-30 21:47:19.502 W/PeoplePU( 7563): 	at bvox.b(:com.google.android.gms@231818047@23.18.18 (190800-535401451):1)
+11-30 21:47:19.502 W/PeoplePU( 7563): 	at bvgq.a(:com.google.android.gms@231818047@23.18.18 (190800-535401451):5)
+11-30 21:47:19.502 W/PeoplePU( 7563): 	at com.google.android.gms.people.service.SettingsChangedBroadcastIntentOperation.onHandleIntent(:com.google.android.gms@231818047@23.18.18 (190800-535401451):11)
+11-30 21:47:19.502 W/PeoplePU( 7563): 	at com.google.android.chimera.IntentOperation.onHandleIntent(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+11-30 21:47:19.502 W/PeoplePU( 7563): 	at zhv.onHandleIntent(:com.google.android.gms@231818047@23.18.18 (190800-535401451):4)
+11-30 21:47:19.502 W/PeoplePU( 7563): 	at hjm.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):3)
+11-30 21:47:19.502 W/PeoplePU( 7563): 	at hjl.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):11)
+11-30 21:47:19.502 W/PeoplePU( 7563): 	at dfhf.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+11-30 21:47:19.502 W/PeoplePU( 7563): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1137)
+11-30 21:47:19.502 W/PeoplePU( 7563): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:637)
+11-30 21:47:19.502 W/PeoplePU( 7563): 	at java.lang.Thread.run(Thread.java:1012)
+11-30 21:47:19.503 W/PeoplePU( 7563): getComponentEnabledSetting failed.
+11-30 21:47:19.503 W/PeoplePU( 7563): java.lang.IllegalArgumentException: Unknown component: ComponentInfo{com.google.android.syncadapters.contacts/com.google.android.syncadapters.contacts.ContactsSyncAdapterService}
+11-30 21:47:19.503 W/PeoplePU( 7563): 	at android.os.Parcel.createExceptionOrNull(Parcel.java:3015)
+11-30 21:47:19.503 W/PeoplePU( 7563): 	at android.os.Parcel.createException(Parcel.java:2995)
+11-30 21:47:19.503 W/PeoplePU( 7563): 	at android.os.Parcel.readException(Parcel.java:2978)
+11-30 21:47:19.503 W/PeoplePU( 7563): 	at android.os.Parcel.readException(Parcel.java:2920)
+11-30 21:47:19.503 W/PeoplePU( 7563): 	at android.content.pm.IPackageManager$Stub$Proxy.getComponentEnabledSetting(IPackageManager.java:5916)
+11-30 21:47:19.503 W/PeoplePU( 7563): 	at android.app.ApplicationPackageManager.getComponentEnabledSetting(ApplicationPackageManager.java:3068)
+11-30 21:47:19.503 W/PeoplePU( 7563): 	at bvox.b(:com.google.android.gms@231818047@23.18.18 (190800-535401451):1)
+11-30 21:47:19.503 W/PeoplePU( 7563): 	at bvgq.a(:com.google.android.gms@231818047@23.18.18 (190800-535401451):29)
+11-30 21:47:19.503 W/PeoplePU( 7563): 	at com.google.android.gms.people.service.SettingsChangedBroadcastIntentOperation.onHandleIntent(:com.google.android.gms@231818047@23.18.18 (190800-535401451):11)
+11-30 21:47:19.503 W/PeoplePU( 7563): 	at com.google.android.chimera.IntentOperation.onHandleIntent(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+11-30 21:47:19.503 W/PeoplePU( 7563): 	at zhv.onHandleIntent(:com.google.android.gms@231818047@23.18.18 (190800-535401451):4)
+11-30 21:47:19.503 W/PeoplePU( 7563): 	at hjm.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):3)
+11-30 21:47:19.503 W/PeoplePU( 7563): 	at hjl.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):11)
+11-30 21:47:19.503 W/PeoplePU( 7563): 	at dfhf.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+11-30 21:47:19.503 W/PeoplePU( 7563): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1137)
+11-30 21:47:19.503 W/PeoplePU( 7563): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:637)
+11-30 21:47:19.503 W/PeoplePU( 7563): 	at java.lang.Thread.run(Thread.java:1012)
+11-30 21:47:19.503 W/PeoplePU( 7563): getComponentEnabledSetting failed.
+11-30 21:47:19.503 W/PeoplePU( 7563): java.lang.IllegalArgumentException: Unknown component: ComponentInfo{com.google.android.syncadapters.contacts/com.google.android.syncadapters.contacts.ProxyGalProvider}
+11-30 21:47:19.503 W/PeoplePU( 7563): 	at android.os.Parcel.createExceptionOrNull(Parcel.java:3015)
+11-30 21:47:19.503 W/PeoplePU( 7563): 	at android.os.Parcel.createException(Parcel.java:2995)
+11-30 21:47:19.503 W/PeoplePU( 7563): 	at android.os.Parcel.readException(Parcel.java:2978)
+11-30 21:47:19.503 W/PeoplePU( 7563): 	at android.os.Parcel.readException(Parcel.java:2920)
+11-30 21:47:19.503 W/PeoplePU( 7563): 	at android.content.pm.IPackageManager$Stub$Proxy.getComponentEnabledSetting(IPackageManager.java:5916)
+11-30 21:47:19.503 W/PeoplePU( 7563): 	at android.app.ApplicationPackageManager.getComponentEnabledSetting(ApplicationPackageManager.java:3068)
+11-30 21:47:19.503 W/PeoplePU( 7563): 	at bvox.b(:com.google.android.gms@231818047@23.18.18 (190800-535401451):1)
+11-30 21:47:19.503 W/PeoplePU( 7563): 	at buru.a(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+11-30 21:47:19.503 W/PeoplePU( 7563): 	at com.google.android.gms.people.service.SettingsChangedBroadcastIntentOperation.onHandleIntent(:com.google.android.gms@231818047@23.18.18 (190800-535401451):14)
+11-30 21:47:19.503 W/PeoplePU( 7563): 	at com.google.android.chimera.IntentOperation.onHandleIntent(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+11-30 21:47:19.503 W/PeoplePU( 7563): 	at zhv.onHandleIntent(:com.google.android.gms@231818047@23.18.18 (190800-535401451):4)
+11-30 21:47:19.503 W/PeoplePU( 7563): 	at hjm.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):3)
+11-30 21:47:19.503 W/PeoplePU( 7563): 	at hjl.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):11)
+11-30 21:47:19.503 W/PeoplePU( 7563): 	at dfhf.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+11-30 21:47:19.503 W/PeoplePU( 7563): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1137)
+11-30 21:47:19.503 W/PeoplePU( 7563): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:637)
+11-30 21:47:19.503 W/PeoplePU( 7563): 	at java.lang.Thread.run(Thread.java:1012)
+11-30 21:47:19.511 W/ModuleInitIntentOp( 7563): Dropping unexpected action com.google.android.gms.phenotype.COMMITTED
+11-30 21:47:19.514 W/PrereqChecker( 7563): No rear-facing camera detected.
+11-30 21:47:19.530 W/ModuleInitIntentOp( 7563): Dropping unexpected action com.google.android.gms.phenotype.COMMITTED
+11-30 21:47:19.530 W/ModuleInitIntentOp( 7563): Dropping unexpected action com.google.android.gms.phenotype.COMMITTED
+11-30 21:47:19.530 W/ModuleInitIntentOp( 7563): Dropping unexpected action com.google.android.gms.phenotype.COMMITTED
+11-30 21:47:19.531 W/ModuleInitIntentOp( 7563): Dropping unexpected action com.google.android.gms.phenotype.COMMITTED
+11-30 21:47:19.533 W/ModuleInitIntentOp( 7563): Dropping unexpected action com.google.android.gms.phenotype.COMMITTED
+11-30 21:47:19.533 W/ModuleInitIntentOp( 7563): Dropping unexpected action com.google.android.gms.phenotype.COMMITTED
+11-30 21:47:19.533 W/ModuleInitIntentOp( 7563): Dropping unexpected action com.google.android.gms.phenotype.COMMITTED
+11-30 21:47:19.534 W/ModuleInitIntentOp( 7563): Dropping unexpected action com.google.android.gms.phenotype.COMMITTED
+11-30 21:47:19.536 W/ModuleInitIntentOp( 7563): Dropping unexpected action com.google.android.gms.phenotype.COMMITTED
+11-30 21:47:19.536 W/ModuleInitIntentOp( 7563): Dropping unexpected action com.google.android.gms.phenotype.COMMITTED
+11-30 21:47:19.536 W/ModuleInitIntentOp( 7563): Dropping unexpected action com.google.android.gms.phenotype.COMMITTED
+11-30 21:47:19.537 W/ModuleInitIntentOp( 7563): Dropping unexpected action com.google.android.gms.phenotype.COMMITTED
+11-30 21:47:19.538 W/ModuleInitIntentOp( 7563): Dropping unexpected action com.google.android.gms.phenotype.COMMITTED
+11-30 21:47:19.538 W/ModuleInitIntentOp( 7563): Dropping unexpected action com.google.android.gms.phenotype.COMMITTED
+11-30 21:47:19.538 W/ModuleInitIntentOp( 7563): Dropping unexpected action com.google.android.gms.phenotype.COMMITTED
+11-30 21:47:19.540 W/ModuleInitIntentOp( 7563): Dropping unexpected action com.google.android.gms.phenotype.COMMITTED
+11-30 21:47:19.570 W/ModuleInitIntentOp( 7563): Dropping unexpected action com.google.android.gms.phenotype.COMMITTED
+11-30 21:47:19.570 W/ModuleInitIntentOp( 7563): Dropping unexpected action com.google.android.gms.phenotype.COMMITTED
+11-30 21:47:19.570 W/ModuleInitIntentOp( 7563): Dropping unexpected action com.google.android.gms.phenotype.COMMITTED
+11-30 21:47:19.572 W/ModuleInitIntentOp( 7563): Dropping unexpected action com.google.android.gms.phenotype.COMMITTED
+11-30 21:47:19.584 W/ziparchive( 7563): Unable to open '/data/user_de/0/com.google.android.gms/app_chimera/m/00000001/CronetDynamite.dm': No such file or directory
+11-30 21:47:19.636 W/MdmInitializer( 7563): SPOT API unavailable. [CONTEXT service_id=247 ]
+11-30 21:47:19.636 W/MdmInitializer( 7563): aare: None of the queried APIs are available. Spot.API: ConnectionResult{statusCode=API_UNAVAILABLE, resolution=null, message=null}
+11-30 21:47:19.636 W/MdmInitializer( 7563): 	at aasq.a(:com.google.android.gms@231818047@23.18.18 (190800-535401451):3)
+11-30 21:47:19.636 W/MdmInitializer( 7563): 	at aava.o(:com.google.android.gms@231818047@23.18.18 (190800-535401451):3)
+11-30 21:47:19.636 W/MdmInitializer( 7563): 	at aava.g(:com.google.android.gms@231818047@23.18.18 (190800-535401451):4)
+11-30 21:47:19.636 W/MdmInitializer( 7563): 	at aava.onConnectionFailed(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+11-30 21:47:19.636 W/MdmInitializer( 7563): 	at abnk.gU(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+11-30 21:47:19.636 W/MdmInitializer( 7563): 	at abmo.b(:com.google.android.gms@231818047@23.18.18 (190800-535401451):1)
+11-30 21:47:19.636 W/MdmInitializer( 7563): 	at abmf.a(:com.google.android.gms@231818047@23.18.18 (190800-535401451):7)
+11-30 21:47:19.636 W/MdmInitializer( 7563): 	at abmi.handleMessage(:com.google.android.gms@231818047@23.18.18 (190800-535401451):29)
+11-30 21:47:19.636 W/MdmInitializer( 7563): 	at android.os.Handler.dispatchMessage(Handler.java:106)
+11-30 21:47:19.636 W/MdmInitializer( 7563): 	at avye.ll(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+11-30 21:47:19.636 W/MdmInitializer( 7563): 	at avye.dispatchMessage(:com.google.android.gms@231818047@23.18.18 (190800-535401451):14)
+11-30 21:47:19.636 W/MdmInitializer( 7563): 	at android.os.Looper.loopOnce(Looper.java:201)
+11-30 21:47:19.636 W/MdmInitializer( 7563): 	at android.os.Looper.loop(Looper.java:288)
+11-30 21:47:19.636 W/MdmInitializer( 7563): 	at android.os.HandlerThread.run(HandlerThread.java:67)
+11-30 21:47:19.658 W/NetworkScheduler( 7427): Immediate task was not started com.google.android.gms/.tapandpay.gcmtask.TapAndPayGcmTaskService{u=0 tag="hce.dynamic_aid_registration.oneoff" trigger=window{start=0s,end=1s,earliest=0s,latest=0s} requirements=[NET_ANY,PREFERRED_CHARGING] attributes=[] scheduled=0s last_run=N/A exec_window_multiplier=1.0000 jid=N/A status=PENDING retries=0 client_lib=GMS_TASK_SCHEDULER-231818000}. Rescheduling immediate tasks can cause excessive battery drain.
+11-30 21:47:19.665 W/NetworkScheduler( 7427): The extras of the task (com.google.android.gms.ocr.service.ModelCleanUpTaskService:type_[2]) are not valid to be persisted so that the task is not persisted [CONTEXT service_id=218 ]
+11-30 21:47:19.665 W/NetworkScheduler( 7427): java.lang.IllegalArgumentException: Only the following extra parameter types are supported: Integer, Long, Double, String, Boolean, and nested Bundles with the same restrictions.
+11-30 21:47:19.665 W/NetworkScheduler( 7427): 	at awaz.e(:com.google.android.gms@231818047@23.18.18 (190800-535401451):10)
+11-30 21:47:19.665 W/NetworkScheduler( 7427): 	at byui.f(:com.google.android.gms@231818047@23.18.18 (190800-535401451):44)
+11-30 21:47:19.665 W/NetworkScheduler( 7427): 	at bytb.n(:com.google.android.gms@231818047@23.18.18 (190800-535401451):3)
+11-30 21:47:19.665 W/NetworkScheduler( 7427): 	at bytb.u(:com.google.android.gms@231818047@23.18.18 (190800-535401451):20)
+11-30 21:47:19.665 W/NetworkScheduler( 7427): 	at bytb.h(:com.google.android.gms@231818047@23.18.18 (190800-535401451):3)
+11-30 21:47:19.665 W/NetworkScheduler( 7427): 	at byot.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):9)
+11-30 21:47:19.665 W/NetworkScheduler( 7427): 	at aced.c(:com.google.android.gms@231818047@23.18.18 (190800-535401451):6)
+11-30 21:47:19.665 W/NetworkScheduler( 7427): 	at aced.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):8)
+11-30 21:47:19.665 W/NetworkScheduler( 7427): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1137)
+11-30 21:47:19.665 W/NetworkScheduler( 7427): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:637)
+11-30 21:47:19.665 W/NetworkScheduler( 7427): 	at acjn.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+11-30 21:47:19.665 W/NetworkScheduler( 7427): 	at java.lang.Thread.run(Thread.java:1012)
+11-30 21:47:19.669 W/Pay     ( 7563): Active account was null, notification task will be cancelled. [CONTEXT service_id=198 ]
+11-30 21:47:19.669 E/Pay     ( 7563): [Migration operation] Active tapandpay account not found! [CONTEXT service_id=198 ]
+11-30 21:47:19.684 W/DiskBasedLogger( 2153): Disk-based log buffer doesn't exist, so there's nothing to clean up.
+11-30 21:47:19.693 W/ModuleInitIntentOp( 7563): Dropping unexpected action com.google.android.gms.phenotype.COMMITTED
+11-30 21:47:19.693 W/ModuleInitIntentOp( 7563): Dropping unexpected action com.google.android.gms.phenotype.COMMITTED
+11-30 21:47:19.693 W/ModuleInitIntentOp( 7563): Dropping unexpected action com.google.android.gms.phenotype.COMMITTED
+11-30 21:47:19.694 W/ModuleInitIntentOp( 7563): Dropping unexpected action com.google.android.gms.phenotype.COMMITTED
+11-30 21:47:19.694 W/PeoplePU( 7563): getComponentEnabledSetting failed.
+11-30 21:47:19.694 W/PeoplePU( 7563): java.lang.IllegalArgumentException: Unknown component: ComponentInfo{com.google.android.syncadapters.contacts/com.google.android.syncadapters.contacts.ContactsSyncAdapterService}
+11-30 21:47:19.694 W/PeoplePU( 7563): 	at android.os.Parcel.createExceptionOrNull(Parcel.java:3015)
+11-30 21:47:19.694 W/PeoplePU( 7563): 	at android.os.Parcel.createException(Parcel.java:2995)
+11-30 21:47:19.694 W/PeoplePU( 7563): 	at android.os.Parcel.readException(Parcel.java:2978)
+11-30 21:47:19.694 W/PeoplePU( 7563): 	at android.os.Parcel.readException(Parcel.java:2920)
+11-30 21:47:19.694 W/PeoplePU( 7563): 	at android.content.pm.IPackageManager$Stub$Proxy.getComponentEnabledSetting(IPackageManager.java:5916)
+11-30 21:47:19.694 W/PeoplePU( 7563): 	at android.app.ApplicationPackageManager.getComponentEnabledSetting(ApplicationPackageManager.java:3068)
+11-30 21:47:19.694 W/PeoplePU( 7563): 	at bvox.b(:com.google.android.gms@231818047@23.18.18 (190800-535401451):1)
+11-30 21:47:19.694 W/PeoplePU( 7563): 	at bvgq.a(:com.google.android.gms@231818047@23.18.18 (190800-535401451):5)
+11-30 21:47:19.694 W/PeoplePU( 7563): 	at com.google.android.gms.people.service.SettingsChangedBroadcastIntentOperation.onHandleIntent(:com.google.android.gms@231818047@23.18.18 (190800-535401451):11)
+11-30 21:47:19.694 W/PeoplePU( 7563): 	at com.google.android.chimera.IntentOperation.onHandleIntent(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+11-30 21:47:19.694 W/PeoplePU( 7563): 	at zhv.onHandleIntent(:com.google.android.gms@231818047@23.18.18 (190800-535401451):4)
+11-30 21:47:19.694 W/PeoplePU( 7563): 	at hjm.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):3)
+11-30 21:47:19.694 W/PeoplePU( 7563): 	at hjl.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):11)
+11-30 21:47:19.694 W/PeoplePU( 7563): 	at dfhf.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+11-30 21:47:19.694 W/PeoplePU( 7563): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1137)
+11-30 21:47:19.694 W/PeoplePU( 7563): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:637)
+11-30 21:47:19.694 W/PeoplePU( 7563): 	at java.lang.Thread.run(Thread.java:1012)
+11-30 21:47:19.695 W/PeoplePU( 7563): getComponentEnabledSetting failed.
+11-30 21:47:19.695 W/PeoplePU( 7563): java.lang.IllegalArgumentException: Unknown component: ComponentInfo{com.google.android.syncadapters.contacts/com.google.android.syncadapters.contacts.ContactsSyncAdapterService}
+11-30 21:47:19.695 W/PeoplePU( 7563): 	at android.os.Parcel.createExceptionOrNull(Parcel.java:3015)
+11-30 21:47:19.695 W/PeoplePU( 7563): 	at android.os.Parcel.createException(Parcel.java:2995)
+11-30 21:47:19.695 W/PeoplePU( 7563): 	at android.os.Parcel.readException(Parcel.java:2978)
+11-30 21:47:19.695 W/PeoplePU( 7563): 	at android.os.Parcel.readException(Parcel.java:2920)
+11-30 21:47:19.695 W/PeoplePU( 7563): 	at android.content.pm.IPackageManager$Stub$Proxy.getComponentEnabledSetting(IPackageManager.java:5916)
+11-30 21:47:19.695 W/PeoplePU( 7563): 	at android.app.ApplicationPackageManager.getComponentEnabledSetting(ApplicationPackageManager.java:3068)
+11-30 21:47:19.695 W/PeoplePU( 7563): 	at bvox.b(:com.google.android.gms@231818047@23.18.18 (190800-535401451):1)
+11-30 21:47:19.695 W/PeoplePU( 7563): 	at bvgq.a(:com.google.android.gms@231818047@23.18.18 (190800-535401451):29)
+11-30 21:47:19.695 W/PeoplePU( 7563): 	at com.google.android.gms.people.service.SettingsChangedBroadcastIntentOperation.onHandleIntent(:com.google.android.gms@231818047@23.18.18 (190800-535401451):11)
+11-30 21:47:19.695 W/PeoplePU( 7563): 	at com.google.android.chimera.IntentOperation.onHandleIntent(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+11-30 21:47:19.695 W/PeoplePU( 7563): 	at zhv.onHandleIntent(:com.google.android.gms@231818047@23.18.18 (190800-535401451):4)
+11-30 21:47:19.695 W/PeoplePU( 7563): 	at hjm.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):3)
+11-30 21:47:19.695 W/PeoplePU( 7563): 	at hjl.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):11)
+11-30 21:47:19.695 W/PeoplePU( 7563): 	at dfhf.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+11-30 21:47:19.695 W/PeoplePU( 7563): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1137)
+11-30 21:47:19.695 W/PeoplePU( 7563): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:637)
+11-30 21:47:19.695 W/PeoplePU( 7563): 	at java.lang.Thread.run(Thread.java:1012)
+11-30 21:47:19.696 W/PeoplePU( 7563): getComponentEnabledSetting failed.
+11-30 21:47:19.696 W/PeoplePU( 7563): java.lang.IllegalArgumentException: Unknown component: ComponentInfo{com.google.android.syncadapters.contacts/com.google.android.syncadapters.contacts.ProxyGalProvider}
+11-30 21:47:19.696 W/PeoplePU( 7563): 	at android.os.Parcel.createExceptionOrNull(Parcel.java:3015)
+11-30 21:47:19.696 W/PeoplePU( 7563): 	at android.os.Parcel.createException(Parcel.java:2995)
+11-30 21:47:19.696 W/PeoplePU( 7563): 	at android.os.Parcel.readException(Parcel.java:2978)
+11-30 21:47:19.696 W/PeoplePU( 7563): 	at android.os.Parcel.readException(Parcel.java:2920)
+11-30 21:47:19.696 W/PeoplePU( 7563): 	at android.content.pm.IPackageManager$Stub$Proxy.getComponentEnabledSetting(IPackageManager.java:5916)
+11-30 21:47:19.696 W/PeoplePU( 7563): 	at android.app.ApplicationPackageManager.getComponentEnabledSetting(ApplicationPackageManager.java:3068)
+11-30 21:47:19.696 W/PeoplePU( 7563): 	at bvox.b(:com.google.android.gms@231818047@23.18.18 (190800-535401451):1)
+11-30 21:47:19.696 W/PeoplePU( 7563): 	at buru.a(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+11-30 21:47:19.696 W/PeoplePU( 7563): 	at com.google.android.gms.people.service.SettingsChangedBroadcastIntentOperation.onHandleIntent(:com.google.android.gms@231818047@23.18.18 (190800-535401451):14)
+11-30 21:47:19.696 W/PeoplePU( 7563): 	at com.google.android.chimera.IntentOperation.onHandleIntent(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+11-30 21:47:19.696 W/PeoplePU( 7563): 	at zhv.onHandleIntent(:com.google.android.gms@231818047@23.18.18 (190800-535401451):4)
+11-30 21:47:19.696 W/PeoplePU( 7563): 	at hjm.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):3)
+11-30 21:47:19.696 W/PeoplePU( 7563): 	at hjl.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):11)
+11-30 21:47:19.696 W/PeoplePU( 7563): 	at dfhf.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+11-30 21:47:19.696 W/PeoplePU( 7563): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1137)
+11-30 21:47:19.696 W/PeoplePU( 7563): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:637)
+11-30 21:47:19.696 W/PeoplePU( 7563): 	at java.lang.Thread.run(Thread.java:1012)
+11-30 21:47:19.703 W/ChimeraUtils( 7563): Module com.google.android.gms.backup_g1 missing resource null(0)
+11-30 21:47:19.703 W/ChimeraUtils( 7563): Module com.google.android.gms.backup_g1 missing resource null(0)
+11-30 21:47:19.704 W/ChimeraUtils( 7563): Module com.google.android.gms.backup_g1 missing resource null(0)
+11-30 21:47:19.711 W/ModuleInitIntentOp( 7563): Dropping unexpected action com.google.android.gms.phenotype.COMMITTED
+11-30 21:47:19.711 W/ModuleInitIntentOp( 7563): Dropping unexpected action com.google.android.gms.phenotype.COMMITTED
+11-30 21:47:19.711 W/ModuleInitIntentOp( 7563): Dropping unexpected action com.google.android.gms.phenotype.COMMITTED
+11-30 21:47:19.712 W/ModuleInitIntentOp( 7563): Dropping unexpected action com.google.android.gms.phenotype.COMMITTED
+11-30 21:47:19.725 W/ModuleInitIntentOp( 7563): Dropping unexpected action com.google.android.gms.phenotype.COMMITTED
+11-30 21:47:19.725 W/ModuleInitIntentOp( 7563): Dropping unexpected action com.google.android.gms.phenotype.COMMITTED
+11-30 21:47:19.725 W/ModuleInitIntentOp( 7563): Dropping unexpected action com.google.android.gms.phenotype.COMMITTED
+11-30 21:47:19.726 W/ModuleInitIntentOp( 7563): Dropping unexpected action com.google.android.gms.phenotype.COMMITTED
+11-30 21:47:19.730 W/ModuleInitIntentOp( 7563): Dropping unexpected action com.google.android.gms.phenotype.COMMITTED
+11-30 21:47:19.730 W/ModuleInitIntentOp( 7563): Dropping unexpected action com.google.android.gms.phenotype.COMMITTED
+11-30 21:47:19.730 W/ModuleInitIntentOp( 7563): Dropping unexpected action com.google.android.gms.phenotype.COMMITTED
+11-30 21:47:19.731 W/ModuleInitIntentOp( 7563): Dropping unexpected action com.google.android.gms.phenotype.COMMITTED
+11-30 21:47:19.733 W/PrereqChecker( 7563): No rear-facing camera detected.
+11-30 21:47:19.734 W/ChimeraUtils( 7427): Module com.google.android.gms.nearby_en missing resource null(0)
+11-30 21:47:19.740 W/ChimeraUtils( 7427): Module com.google.android.gms.nearby_en missing resource null(0)
+11-30 21:47:19.753 W/ZappDownloader( 7563): No successful module downloads for requested features [vision.ocr].
+11-30 21:47:19.755 W/ChimeraConfigService( 7563): Retry attempt was throttled. [CONTEXT service_id=264 ]
+11-30 21:47:19.756 W/Vision  ( 7563): Request for optional module download of ocr failed. Request again.
+11-30 21:47:19.756 W/Vision  ( 7563): Would have logged:
+11-30 21:47:19.756 W/Vision  ( 7563): # dsae@37884fe7
+11-30 21:47:19.758 W/NetworkScheduler( 7427): Running in whitelist mode. Ignoring task: com.google.android.gms/.tapandpay.gcmtask.TapAndPayGcmTaskService{u=0 tag="keyguard.check" trigger=window{period=3600s,flex=1200s,earliest=2399s,latest=3599s} requirements=[NET_CONNECTED,PREFERRED_CHARGING] attributes=[PERSISTED,RECURRING] scheduled=0s last_run=N/A exec_window_multiplier=1.0000 jid=N/A status=UNKNOWN retries=0 client_lib=GMS_TASK_SCHEDULER-231818000} [CONTEXT service_id=218 ]
+11-30 21:47:19.770 W/BroadcastQueue(  482): Target SDK mismatch: receiver ActivityInfo{f7368eb com.google.android.apps.photos.actionqueue.impl.SystemReceiver} targets 33 but delivery restricted to [0, 23] broadcasting Intent { act=android.net.conn.CONNECTIVITY_CHANGE flg=0x4200010 (has extras) } from android (pid=482, uid=1000) to com.google.android.apps.photos/.actionqueue.impl.SystemReceiver
+11-30 21:47:19.770 W/BroadcastQueue(  482): Target SDK mismatch: receiver ActivityInfo{edd7648 com.google.android.apps.photos.jobqueue.JobServiceBroadcastReceiver} targets 33 but delivery restricted to [0, 23] broadcasting Intent { act=android.net.conn.CONNECTIVITY_CHANGE flg=0x4200010 (has extras) } from android (pid=482, uid=1000) to com.google.android.apps.photos/.jobqueue.JobServiceBroadcastReceiver
+11-30 21:47:19.770 W/BroadcastQueue(  482): Target SDK mismatch: receiver ActivityInfo{2057ce1 com.google.android.gms.gcm.ServiceAutoStarter} targets 33 but delivery restricted to [0, 23] broadcasting Intent { act=android.net.conn.CONNECTIVITY_CHANGE flg=0x4200010 (has extras) } from android (pid=482, uid=1000) to com.google.android.gms/.gcm.ServiceAutoStarter
+11-30 21:47:19.771 W/BroadcastQueue(  482): Target SDK mismatch: receiver ActivityInfo{f68ea06 com.google.android.apps.photos.actionqueue.impl.SystemReceiver} targets 33 but delivery restricted to [0, 23] broadcasting Intent { act=android.net.conn.CONNECTIVITY_CHANGE flg=0x4200010 (has extras) } from android (pid=482, uid=1000) to com.google.android.apps.photos/.actionqueue.impl.SystemReceiver
+11-30 21:47:19.771 W/BroadcastQueue(  482): Target SDK mismatch: receiver ActivityInfo{d9da8c7 com.google.android.apps.photos.jobqueue.JobServiceBroadcastReceiver} targets 33 but delivery restricted to [0, 23] broadcasting Intent { act=android.net.conn.CONNECTIVITY_CHANGE flg=0x4200010 (has extras) } from android (pid=482, uid=1000) to com.google.android.apps.photos/.jobqueue.JobServiceBroadcastReceiver
+11-30 21:47:19.771 W/BroadcastQueue(  482): Target SDK mismatch: receiver ActivityInfo{677aef4 com.google.android.gms.gcm.ServiceAutoStarter} targets 33 but delivery restricted to [0, 23] broadcasting Intent { act=android.net.conn.CONNECTIVITY_CHANGE flg=0x4200010 (has extras) } from android (pid=482, uid=1000) to com.google.android.gms/.gcm.ServiceAutoStarter
+11-30 21:47:19.785 W/BroadcastQueue(  482): Failure [background] sending broadcast result of Intent { flg=0x10 (has extras) }
+11-30 21:47:19.785 W/BroadcastQueue(  482): android.os.DeadObjectException
+11-30 21:47:19.785 W/BroadcastQueue(  482): 	at android.os.BinderProxy.transactNative(Native Method)
+11-30 21:47:19.785 W/BroadcastQueue(  482): 	at android.os.BinderProxy.transact(BinderProxy.java:584)
+11-30 21:47:19.785 W/BroadcastQueue(  482): 	at android.content.IIntentReceiver$Stub$Proxy.performReceive(IIntentReceiver.java:142)
+11-30 21:47:19.785 W/BroadcastQueue(  482): 	at com.android.server.am.BroadcastQueue.performReceiveLocked(BroadcastQueue.java:684)
+11-30 21:47:19.785 W/BroadcastQueue(  482): 	at com.android.server.am.BroadcastQueue.processNextBroadcastLocked(BroadcastQueue.java:1359)
+11-30 21:47:19.785 W/BroadcastQueue(  482): 	at com.android.server.am.ActivityManagerService.finishReceiver(ActivityManagerService.java:14656)
+11-30 21:47:19.785 W/BroadcastQueue(  482): 	at android.app.IActivityManager$Stub.onTransact(IActivityManager.java:2329)
+11-30 21:47:19.785 W/BroadcastQueue(  482): 	at com.android.server.am.ActivityManagerService.onTransact(ActivityManagerService.java:2628)
+11-30 21:47:19.785 W/BroadcastQueue(  482): 	at android.os.Binder.execTransactInternal(Binder.java:1285)
+11-30 21:47:19.785 W/BroadcastQueue(  482): 	at android.os.Binder.execTransact(Binder.java:1244)
+11-30 21:47:19.785 W/BroadcastQueue(  482): Target SDK mismatch: receiver ActivityInfo{cf6dbd5 com.google.android.apps.photos.actionqueue.impl.SystemReceiver} targets 33 but delivery restricted to [0, 23] broadcasting Intent { act=android.net.conn.CONNECTIVITY_CHANGE flg=0x4200010 (has extras) } from android (pid=482, uid=1000) to com.google.android.apps.photos/.actionqueue.impl.SystemReceiver
+11-30 21:47:19.786 W/BroadcastQueue(  482): Target SDK mismatch: receiver ActivityInfo{7d4afea com.google.android.apps.photos.jobqueue.JobServiceBroadcastReceiver} targets 33 but delivery restricted to [0, 23] broadcasting Intent { act=android.net.conn.CONNECTIVITY_CHANGE flg=0x4200010 (has extras) } from android (pid=482, uid=1000) to com.google.android.apps.photos/.jobqueue.JobServiceBroadcastReceiver
+11-30 21:47:19.786 W/BroadcastQueue(  482): Target SDK mismatch: receiver ActivityInfo{c2462db com.google.android.gms.gcm.ServiceAutoStarter} targets 33 but delivery restricted to [0, 23] broadcasting Intent { act=android.net.conn.CONNECTIVITY_CHANGE flg=0x4200010 (has extras) } from android (pid=482, uid=1000) to com.google.android.gms/.gcm.ServiceAutoStarter
+11-30 21:47:19.791 W/NetworkScheduler( 7427): Immediate task was not started com.google.android.gms/.tapandpay.gcmtask.TapAndPayGcmTaskService{u=0 tag="immediate" trigger=window{start=0s,end=1s,earliest=0s,latest=0s} requirements=[NET_CONNECTED,PREFERRED_CHARGING] attributes=[] scheduled=0s last_run=N/A exec_window_multiplier=1.0000 jid=N/A status=PENDING retries=0 client_lib=GMS_TASK_SCHEDULER-231818000}. Rescheduling immediate tasks can cause excessive battery drain.
+11-30 21:47:19.812 E/MDD     ( 7563): FileGroupManager: Trying to add expired group enpromo-state-config.
+11-30 21:47:19.812 W/MDD     ( 7563): MDDManager class cqfz
+11-30 21:47:19.816 W/ModuleInitIntentOp( 7563): Dropping unexpected action com.google.android.gms.phenotype.COMMITTED
+11-30 21:47:19.816 W/ModuleInitIntentOp( 7563): Dropping unexpected action com.google.android.gms.phenotype.COMMITTED
+11-30 21:47:19.816 W/ModuleInitIntentOp( 7563): Dropping unexpected action com.google.android.gms.phenotype.COMMITTED
+11-30 21:47:19.823 W/ModuleInitIntentOp( 7563): Dropping unexpected action com.google.android.gms.phenotype.COMMITTED
+11-30 21:47:19.825 W/MdmInitializer( 7563): SPOT API unavailable. [CONTEXT service_id=247 ]
+11-30 21:47:19.825 W/MdmInitializer( 7563): aare: None of the queried APIs are available. Spot.API: ConnectionResult{statusCode=API_UNAVAILABLE, resolution=null, message=null}
+11-30 21:47:19.825 W/MdmInitializer( 7563): 	at aasq.a(:com.google.android.gms@231818047@23.18.18 (190800-535401451):3)
+11-30 21:47:19.825 W/MdmInitializer( 7563): 	at aava.o(:com.google.android.gms@231818047@23.18.18 (190800-535401451):3)
+11-30 21:47:19.825 W/MdmInitializer( 7563): 	at aava.g(:com.google.android.gms@231818047@23.18.18 (190800-535401451):4)
+11-30 21:47:19.825 W/MdmInitializer( 7563): 	at aava.onConnectionFailed(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+11-30 21:47:19.825 W/MdmInitializer( 7563): 	at abnk.gU(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+11-30 21:47:19.825 W/MdmInitializer( 7563): 	at abmo.b(:com.google.android.gms@231818047@23.18.18 (190800-535401451):1)
+11-30 21:47:19.825 W/MdmInitializer( 7563): 	at abmf.a(:com.google.android.gms@231818047@23.18.18 (190800-535401451):7)
+11-30 21:47:19.825 W/MdmInitializer( 7563): 	at abmi.handleMessage(:com.google.android.gms@231818047@23.18.18 (190800-535401451):29)
+11-30 21:47:19.825 W/MdmInitializer( 7563): 	at android.os.Handler.dispatchMessage(Handler.java:106)
+11-30 21:47:19.825 W/MdmInitializer( 7563): 	at avye.ll(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+11-30 21:47:19.825 W/MdmInitializer( 7563): 	at avye.dispatchMessage(:com.google.android.gms@231818047@23.18.18 (190800-535401451):14)
+11-30 21:47:19.825 W/MdmInitializer( 7563): 	at android.os.Looper.loopOnce(Looper.java:201)
+11-30 21:47:19.825 W/MdmInitializer( 7563): 	at android.os.Looper.loop(Looper.java:288)
+11-30 21:47:19.825 W/MdmInitializer( 7563): 	at android.os.HandlerThread.run(HandlerThread.java:67)
+11-30 21:47:19.835 W/BroadcastQueue(  482): Background execution not allowed: receiving Intent { act=com.google.android.chimera.MODULE_CONFIGURATION_CHANGED flg=0x10 (has extras) } to com.google.android.gms/.chimera.GmsIntentOperationService$PersistentInternalReceiver
+11-30 21:47:19.836 W/ModuleInitIntentOp( 7563): Dropping unexpected action com.google.android.gms.phenotype.COMMITTED
+11-30 21:47:19.836 W/ModuleInitIntentOp( 7563): Dropping unexpected action com.google.android.gms.phenotype.COMMITTED
+11-30 21:47:19.836 W/ModuleInitIntentOp( 7563): Dropping unexpected action com.google.android.gms.phenotype.COMMITTED
+11-30 21:47:19.840 W/ModuleInitIntentOp( 7563): Dropping unexpected action com.google.android.gms.phenotype.COMMITTED
+11-30 21:47:19.849 W/ZappDownloader( 7563): No successful module downloads for requested features [vision.ocr].
+11-30 21:47:19.850 W/rules.WifiRx( 6315): FenceState currentState is not true
+11-30 21:47:19.854 W/ModuleInitIntentOp( 7563): Dropping unexpected action com.google.android.gms.phenotype.COMMITTED
+11-30 21:47:19.855 W/ModuleInitIntentOp( 7563): Dropping unexpected action com.google.android.gms.phenotype.COMMITTED
+11-30 21:47:19.856 W/ModuleInitIntentOp( 7563): Dropping unexpected action com.google.android.gms.phenotype.COMMITTED
+11-30 21:47:19.856 W/ModuleInitIntentOp( 7563): Dropping unexpected action com.google.android.gms.phenotype.COMMITTED
+11-30 21:47:19.870 W/ChimeraConfigService( 7563): Retry attempt was throttled. [CONTEXT service_id=264 ]
+11-30 21:47:19.872 W/Vision  ( 7563): Request for optional module download of ocr failed. Request again.
+11-30 21:47:19.872 W/Vision  ( 7563): Would have logged:
+11-30 21:47:19.872 W/Vision  ( 7563): # dsae@37884fe7
+11-30 21:47:19.872 W/ModuleInitIntentOp( 7563): Dropping unexpected action com.google.android.gms.phenotype.COMMITTED
+11-30 21:47:19.875 W/ModuleInitIntentOp( 7563): Dropping unexpected action com.google.android.gms.phenotype.COMMITTED
+11-30 21:47:19.875 W/ModuleInitIntentOp( 7563): Dropping unexpected action com.google.android.gms.phenotype.COMMITTED
+11-30 21:47:19.877 W/ModuleInitIntentOp( 7563): Dropping unexpected action com.google.android.gms.phenotype.COMMITTED
+11-30 21:47:19.880 W/PeoplePU( 7563): getComponentEnabledSetting failed.
+11-30 21:47:19.880 W/PeoplePU( 7563): java.lang.IllegalArgumentException: Unknown component: ComponentInfo{com.google.android.syncadapters.contacts/com.google.android.syncadapters.contacts.ContactsSyncAdapterService}
+11-30 21:47:19.880 W/PeoplePU( 7563): 	at android.os.Parcel.createExceptionOrNull(Parcel.java:3015)
+11-30 21:47:19.880 W/PeoplePU( 7563): 	at android.os.Parcel.createException(Parcel.java:2995)
+11-30 21:47:19.880 W/PeoplePU( 7563): 	at android.os.Parcel.readException(Parcel.java:2978)
+11-30 21:47:19.880 W/PeoplePU( 7563): 	at android.os.Parcel.readException(Parcel.java:2920)
+11-30 21:47:19.880 W/PeoplePU( 7563): 	at android.content.pm.IPackageManager$Stub$Proxy.getComponentEnabledSetting(IPackageManager.java:5916)
+11-30 21:47:19.880 W/PeoplePU( 7563): 	at android.app.ApplicationPackageManager.getComponentEnabledSetting(ApplicationPackageManager.java:3068)
+11-30 21:47:19.880 W/PeoplePU( 7563): 	at bvox.b(:com.google.android.gms@231818047@23.18.18 (190800-535401451):1)
+11-30 21:47:19.880 W/PeoplePU( 7563): 	at bvgq.a(:com.google.android.gms@231818047@23.18.18 (190800-535401451):5)
+11-30 21:47:19.880 W/PeoplePU( 7563): 	at com.google.android.gms.people.service.SettingsChangedBroadcastIntentOperation.onHandleIntent(:com.google.android.gms@231818047@23.18.18 (190800-535401451):11)
+11-30 21:47:19.880 W/PeoplePU( 7563): 	at com.google.android.chimera.IntentOperation.onHandleIntent(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+11-30 21:47:19.880 W/PeoplePU( 7563): 	at zhv.onHandleIntent(:com.google.android.gms@231818047@23.18.18 (190800-535401451):4)
+11-30 21:47:19.880 W/PeoplePU( 7563): 	at hjm.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):3)
+11-30 21:47:19.880 W/PeoplePU( 7563): 	at hjl.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):11)
+11-30 21:47:19.880 W/PeoplePU( 7563): 	at dfhf.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+11-30 21:47:19.880 W/PeoplePU( 7563): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1137)
+11-30 21:47:19.880 W/PeoplePU( 7563): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:637)
+11-30 21:47:19.880 W/PeoplePU( 7563): 	at java.lang.Thread.run(Thread.java:1012)
+11-30 21:47:19.881 W/PeoplePU( 7563): getComponentEnabledSetting failed.
+11-30 21:47:19.881 W/PeoplePU( 7563): java.lang.IllegalArgumentException: Unknown component: ComponentInfo{com.google.android.syncadapters.contacts/com.google.android.syncadapters.contacts.ContactsSyncAdapterService}
+11-30 21:47:19.881 W/PeoplePU( 7563): 	at android.os.Parcel.createExceptionOrNull(Parcel.java:3015)
+11-30 21:47:19.881 W/PeoplePU( 7563): 	at android.os.Parcel.createException(Parcel.java:2995)
+11-30 21:47:19.881 W/PeoplePU( 7563): 	at android.os.Parcel.readException(Parcel.java:2978)
+11-30 21:47:19.881 W/PeoplePU( 7563): 	at android.os.Parcel.readException(Parcel.java:2920)
+11-30 21:47:19.881 W/PeoplePU( 7563): 	at android.content.pm.IPackageManager$Stub$Proxy.getComponentEnabledSetting(IPackageManager.java:5916)
+11-30 21:47:19.881 W/PeoplePU( 7563): 	at android.app.ApplicationPackageManager.getComponentEnabledSetting(ApplicationPackageManager.java:3068)
+11-30 21:47:19.881 W/PeoplePU( 7563): 	at bvox.b(:com.google.android.gms@231818047@23.18.18 (190800-535401451):1)
+11-30 21:47:19.881 W/PeoplePU( 7563): 	at bvgq.a(:com.google.android.gms@231818047@23.18.18 (190800-535401451):29)
+11-30 21:47:19.881 W/PeoplePU( 7563): 	at com.google.android.gms.people.service.SettingsChangedBroadcastIntentOperation.onHandleIntent(:com.google.android.gms@231818047@23.18.18 (190800-535401451):11)
+11-30 21:47:19.881 W/PeoplePU( 7563): 	at com.google.android.chimera.IntentOperation.onHandleIntent(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+11-30 21:47:19.881 W/PeoplePU( 7563): 	at zhv.onHandleIntent(:com.google.android.gms@231818047@23.18.18 (190800-535401451):4)
+11-30 21:47:19.881 W/PeoplePU( 7563): 	at hjm.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):3)
+11-30 21:47:19.881 W/PeoplePU( 7563): 	at hjl.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):11)
+11-30 21:47:19.881 W/PeoplePU( 7563): 	at dfhf.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+11-30 21:47:19.881 W/PeoplePU( 7563): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1137)
+11-30 21:47:19.881 W/PeoplePU( 7563): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:637)
+11-30 21:47:19.881 W/PeoplePU( 7563): 	at java.lang.Thread.run(Thread.java:1012)
+11-30 21:47:19.882 W/PeoplePU( 7563): getComponentEnabledSetting failed.
+11-30 21:47:19.882 W/PeoplePU( 7563): java.lang.IllegalArgumentException: Unknown component: ComponentInfo{com.google.android.syncadapters.contacts/com.google.android.syncadapters.contacts.ProxyGalProvider}
+11-30 21:47:19.882 W/PeoplePU( 7563): 	at android.os.Parcel.createExceptionOrNull(Parcel.java:3015)
+11-30 21:47:19.882 W/PeoplePU( 7563): 	at android.os.Parcel.createException(Parcel.java:2995)
+11-30 21:47:19.882 W/PeoplePU( 7563): 	at android.os.Parcel.readException(Parcel.java:2978)
+11-30 21:47:19.882 W/PeoplePU( 7563): 	at android.os.Parcel.readException(Parcel.java:2920)
+11-30 21:47:19.882 W/PeoplePU( 7563): 	at android.content.pm.IPackageManager$Stub$Proxy.getComponentEnabledSetting(IPackageManager.java:5916)
+11-30 21:47:19.882 W/PeoplePU( 7563): 	at android.app.ApplicationPackageManager.getComponentEnabledSetting(ApplicationPackageManager.java:3068)
+11-30 21:47:19.882 W/PeoplePU( 7563): 	at bvox.b(:com.google.android.gms@231818047@23.18.18 (190800-535401451):1)
+11-30 21:47:19.882 W/PeoplePU( 7563): 	at buru.a(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+11-30 21:47:19.882 W/PeoplePU( 7563): 	at com.google.android.gms.people.service.SettingsChangedBroadcastIntentOperation.onHandleIntent(:com.google.android.gms@231818047@23.18.18 (190800-535401451):14)
+11-30 21:47:19.882 W/PeoplePU( 7563): 	at com.google.android.chimera.IntentOperation.onHandleIntent(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+11-30 21:47:19.882 W/PeoplePU( 7563): 	at zhv.onHandleIntent(:com.google.android.gms@231818047@23.18.18 (190800-535401451):4)
+11-30 21:47:19.882 W/PeoplePU( 7563): 	at hjm.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):3)
+11-30 21:47:19.882 W/PeoplePU( 7563): 	at hjl.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):11)
+11-30 21:47:19.882 W/PeoplePU( 7563): 	at dfhf.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+11-30 21:47:19.882 W/PeoplePU( 7563): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1137)
+11-30 21:47:19.882 W/PeoplePU( 7563): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:637)
+11-30 21:47:19.882 W/PeoplePU( 7563): 	at java.lang.Thread.run(Thread.java:1012)
+11-30 21:47:19.885 E/PhenotypeRegOp( 7563): Attempting to overwrite config package for com.google.android.gms.games [CONTEXT service_id=231 ]
+11-30 21:47:19.886 E/PhenotypeRegOp( 7563): Attempting to overwrite config package for com.google.android.gms.maps#com.google.android.gms [CONTEXT service_id=231 ]
+11-30 21:47:19.888 E/PhenotypeRegOp( 7563): Attempting to overwrite config package for com.google.android.gms.cast [CONTEXT service_id=231 ]
+11-30 21:47:19.889 E/PhenotypeRegOp( 7563): Attempting to overwrite config package for com.google.android.gms.mobile_data_plan [CONTEXT service_id=231 ]
+11-30 21:47:19.897 E/PhenotypeRegOp( 7563): Attempting to overwrite config package for com.google.android.gms.udc [CONTEXT service_id=231 ]
+11-30 21:47:19.972 W/ChimeraUtils( 7563): Module com.google.android.gms.backup_g1 missing resource null(0)
+11-30 21:47:19.974 W/ChimeraUtils( 7563): Module com.google.android.gms.backup_g1 missing resource null(0)
+11-30 21:47:19.974 W/ChimeraUtils( 7563): Module com.google.android.gms.backup_g1 missing resource null(0)
+11-30 21:47:19.980 W/ModuleInitIntentOp( 7563): Dropping unexpected action com.google.android.gms.phenotype.COMMITTED
+11-30 21:47:19.980 W/ModuleInitIntentOp( 7563): Dropping unexpected action com.google.android.gms.phenotype.COMMITTED
+11-30 21:47:19.980 W/ModuleInitIntentOp( 7563): Dropping unexpected action com.google.android.gms.phenotype.COMMITTED
+11-30 21:47:19.981 W/ModuleInitIntentOp( 7563): Dropping unexpected action com.google.android.gms.phenotype.COMMITTED
+11-30 21:47:19.985 W/NetworkScheduler( 7427): The extras of the task (com.google.android.gms.ocr.service.ModelCleanUpTaskService:type_[2]) are not valid to be persisted so that the task is not persisted [CONTEXT service_id=218 ]
+11-30 21:47:19.985 W/NetworkScheduler( 7427): java.lang.IllegalArgumentException: Only the following extra parameter types are supported: Integer, Long, Double, String, Boolean, and nested Bundles with the same restrictions.
+11-30 21:47:19.985 W/NetworkScheduler( 7427): 	at awaz.e(:com.google.android.gms@231818047@23.18.18 (190800-535401451):10)
+11-30 21:47:19.985 W/NetworkScheduler( 7427): 	at byui.f(:com.google.android.gms@231818047@23.18.18 (190800-535401451):44)
+11-30 21:47:19.985 W/NetworkScheduler( 7427): 	at bytb.n(:com.google.android.gms@231818047@23.18.18 (190800-535401451):3)
+11-30 21:47:19.985 W/NetworkScheduler( 7427): 	at bytb.u(:com.google.android.gms@231818047@23.18.18 (190800-535401451):20)
+11-30 21:47:19.985 W/NetworkScheduler( 7427): 	at bytb.h(:com.google.android.gms@231818047@23.18.18 (190800-535401451):3)
+11-30 21:47:19.985 W/NetworkScheduler( 7427): 	at byot.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):9)
+11-30 21:47:19.985 W/NetworkScheduler( 7427): 	at aced.c(:com.google.android.gms@231818047@23.18.18 (190800-535401451):6)
+11-30 21:47:19.985 W/NetworkScheduler( 7427): 	at aced.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):8)
+11-30 21:47:19.985 W/NetworkScheduler( 7427): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1137)
+11-30 21:47:19.985 W/NetworkScheduler( 7427): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:637)
+11-30 21:47:19.985 W/NetworkScheduler( 7427): 	at acjn.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+11-30 21:47:19.985 W/NetworkScheduler( 7427): 	at java.lang.Thread.run(Thread.java:1012)
+11-30 21:47:19.988 W/ModuleInitIntentOp( 7563): Dropping unexpected action com.google.android.gms.phenotype.COMMITTED
+11-30 21:47:19.988 W/ModuleInitIntentOp( 7563): Dropping unexpected action com.google.android.gms.phenotype.COMMITTED
+11-30 21:47:19.989 W/ModuleInitIntentOp( 7563): Dropping unexpected action com.google.android.gms.phenotype.COMMITTED
+11-30 21:47:19.990 W/ModuleInitIntentOp( 7563): Dropping unexpected action com.google.android.gms.phenotype.COMMITTED
+11-30 21:47:19.998 W/TapAndPay( 7427): NfcAdapter is null while obtaining CardEmulation instance. [CONTEXT service_id=79 ]
+11-30 21:47:19.998 W/TapAndPay( 7427): java.lang.NullPointerException: NfcAdapter is null
+11-30 21:47:19.998 W/TapAndPay( 7427): 	at android.nfc.cardemulation.CardEmulation.getInstance(CardEmulation.java:154)
+11-30 21:47:19.998 W/TapAndPay( 7427): 	at cdoy.<init>(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+11-30 21:47:19.998 W/TapAndPay( 7427): 	at com.google.android.gms.tapandpay.hce.task.TapAndPayAidRegistrationTaskOperation.a(:com.google.android.gms@231818047@23.18.18 (190800-535401451):5)
+11-30 21:47:19.998 W/TapAndPay( 7427): 	at com.google.android.gms.tapandpay.gcmtask.TapAndPayGcmTaskChimeraService.a(:com.google.android.gms@231818047@23.18.18 (190800-535401451):4)
+11-30 21:47:19.998 W/TapAndPay( 7427): 	at avzs.call(:com.google.android.gms@231818047@23.18.18 (190800-535401451):4)
+11-30 21:47:19.998 W/TapAndPay( 7427): 	at java.util.concurrent.FutureTask.run(FutureTask.java:264)
+11-30 21:47:19.998 W/TapAndPay( 7427): 	at aced.c(:com.google.android.gms@231818047@23.18.18 (190800-535401451):6)
+11-30 21:47:19.998 W/TapAndPay( 7427): 	at aced.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):7)
+11-30 21:47:19.998 W/TapAndPay( 7427): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1137)
+11-30 21:47:19.998 W/TapAndPay( 7427): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:637)
+11-30 21:47:19.998 W/TapAndPay( 7427): 	at acjn.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+11-30 21:47:19.998 W/TapAndPay( 7427): 	at java.lang.Thread.run(Thread.java:1012)
+11-30 21:47:20.006 W/PrereqChecker( 7563): No rear-facing camera detected.
+11-30 21:47:20.007 W/ChimeraUtils( 7427): Module com.google.android.gms.nearby_en missing resource null(0)
+11-30 21:47:20.024 W/rules.WifiRx( 6315): FenceState currentState is not true
+11-30 21:47:20.029 W/ModuleInitIntentOp( 7563): Dropping unexpected action com.google.android.gms.phenotype.COMMITTED
+11-30 21:47:20.031 W/ModuleInitIntentOp( 7563): Dropping unexpected action com.google.android.gms.phenotype.COMMITTED
+11-30 21:47:20.032 W/ModuleInitIntentOp( 7563): Dropping unexpected action com.google.android.gms.phenotype.COMMITTED
+11-30 21:47:20.034 W/ModuleInitIntentOp( 7563): Dropping unexpected action com.google.android.gms.phenotype.COMMITTED
+11-30 21:47:20.039 W/ctxmgr  ( 7427): [WorkManager] Long workInfo: pkg=com.google.android.gms, lbl=DispatcherDeliver, start=2026-11-30 21:47:13.452+0000, stop=2026-11-30 21:47:20.025+0000, durtn=6573ms [CONTEXT service_id=47 ]
+11-30 21:47:20.058 W/ChimeraUtils( 7427): Module com.google.android.gms.nearby_en missing resource null(0)
+11-30 21:47:20.069 W/ZappDownloader( 7563): No successful module downloads for requested features [tflite_dynamite].
+11-30 21:47:20.071 W/ChimeraConfigService( 7563): Retry attempt was throttled. [CONTEXT service_id=264 ]
+11-30 21:47:20.086 W/ModuleInitIntentOp( 7563): Dropping unexpected action com.google.android.gms.phenotype.COMMITTED
+11-30 21:47:20.086 W/ModuleInitIntentOp( 7563): Dropping unexpected action com.google.android.gms.phenotype.COMMITTED
+11-30 21:47:20.086 W/ModuleInitIntentOp( 7563): Dropping unexpected action com.google.android.gms.phenotype.COMMITTED
+11-30 21:47:20.087 W/ModuleInitIntentOp( 7563): Dropping unexpected action com.google.android.gms.phenotype.COMMITTED
+11-30 21:47:20.094 W/ZappDownloader( 7563): No successful module downloads for requested features [vision.ocr].
+11-30 21:47:20.098 W/ChimeraConfigService( 7563): Retry attempt was throttled. [CONTEXT service_id=264 ]
+11-30 21:47:20.099 W/Vision  ( 7563): Request for optional module download of ocr failed. Request again.
+11-30 21:47:20.099 W/Vision  ( 7563): Would have logged:
+11-30 21:47:20.099 W/Vision  ( 7563): # dsae@37884fe7
+11-30 21:47:20.103 E/WakeLock( 7427): GCM_HB_ALARM release without a matched acquire!
+11-30 21:47:20.103 W/WakeLock( 7427): GCM_HB_ALARM counter does not exist
+11-30 21:47:20.118 W/Pay     ( 7563): Active account was null, notification task will be cancelled. [CONTEXT service_id=198 ]
+11-30 21:47:20.118 E/Pay     ( 7563): [Migration operation] Active tapandpay account not found! [CONTEXT service_id=198 ]
+11-30 21:47:20.129 W/NetworkScheduler( 7427): The extras of the task (com.google.android.gms.ocr.service.ModelCleanUpTaskService:type_[2]) are not valid to be persisted so that the task is not persisted [CONTEXT service_id=218 ]
+11-30 21:47:20.129 W/NetworkScheduler( 7427): java.lang.IllegalArgumentException: Only the following extra parameter types are supported: Integer, Long, Double, String, Boolean, and nested Bundles with the same restrictions.
+11-30 21:47:20.129 W/NetworkScheduler( 7427): 	at awaz.e(:com.google.android.gms@231818047@23.18.18 (190800-535401451):10)
+11-30 21:47:20.129 W/NetworkScheduler( 7427): 	at byui.f(:com.google.android.gms@231818047@23.18.18 (190800-535401451):44)
+11-30 21:47:20.129 W/NetworkScheduler( 7427): 	at bytb.n(:com.google.android.gms@231818047@23.18.18 (190800-535401451):3)
+11-30 21:47:20.129 W/NetworkScheduler( 7427): 	at bytb.u(:com.google.android.gms@231818047@23.18.18 (190800-535401451):20)
+11-30 21:47:20.129 W/NetworkScheduler( 7427): 	at bytb.h(:com.google.android.gms@231818047@23.18.18 (190800-535401451):3)
+11-30 21:47:20.129 W/NetworkScheduler( 7427): 	at byot.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):9)
+11-30 21:47:20.129 W/NetworkScheduler( 7427): 	at aced.c(:com.google.android.gms@231818047@23.18.18 (190800-535401451):6)
+11-30 21:47:20.129 W/NetworkScheduler( 7427): 	at aced.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):8)
+11-30 21:47:20.129 W/NetworkScheduler( 7427): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1137)
+11-30 21:47:20.129 W/NetworkScheduler( 7427): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:637)
+11-30 21:47:20.129 W/NetworkScheduler( 7427): 	at acjn.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+11-30 21:47:20.129 W/NetworkScheduler( 7427): 	at java.lang.Thread.run(Thread.java:1012)
+11-30 21:47:20.163 W/ChimeraUtils( 7427): Module com.google.android.gms.tapandpay missing resource null(0)
+11-30 21:47:20.180 E/Pay     ( 7563): [SeTosMigration] payCapabilities gating flag: enabled [CONTEXT service_id=198 ]
+11-30 21:47:20.180 E/Pay     ( 7563): [SeTosMigration] payCapabilities RoW use_wallet: true, use_wallet_jp: false [CONTEXT service_id=198 ]
+11-30 21:47:20.188 W/Pay     ( 7563): Active account was null, notification task will be cancelled. [CONTEXT service_id=198 ]
+11-30 21:47:20.188 E/Pay     ( 7563): [Migration operation] Active tapandpay account not found! [CONTEXT service_id=198 ]
+11-30 21:47:20.285 W/JobScheduler(  482): Job didn't exist in JobStore: f6d0b7 #u0a121/7 com.google.android.contacts/com.google.android.apps.contacts.shortcut.ShortcutJobService
+11-30 21:47:20.947 E/android.hardware.power.stats@1.0-service-mock(  337): Failed to getEnergyData
+11-30 21:47:24.386 W/Settings( 1450): Setting airplane_mode_on has moved from android.provider.Settings.System to android.provider.Settings.Global, returning read-only value.
+11-30 21:47:24.393 W/Settings( 1450): Setting airplane_mode_on has moved from android.provider.Settings.System to android.provider.Settings.Global, returning read-only value.
+11-30 21:47:29.268 W/ActivityManager(  482): stopServiceToken startId 1246 is last, but have 20 remaining args
+11-30 21:47:30.121 W/ZappDownloader( 7563): No successful module downloads for requested features [vision.ocr].
+11-30 21:47:30.123 W/ChimeraConfigService( 7563): Retry attempt was throttled. [CONTEXT service_id=264 ]
+11-30 21:47:30.123 W/Vision  ( 7563): Request for optional module download of ocr failed. Request again.
+11-30 21:47:30.124 W/Vision  ( 7563): Would have logged:
+11-30 21:47:30.124 W/Vision  ( 7563): # dsae@37884fe7
+11-30 21:47:30.911 W/JobScheduler(  482): Job didn't exist in JobStore: c9e3862 #u0a121/7 com.google.android.contacts/com.google.android.apps.contacts.shortcut.ShortcutJobService
+11-30 21:47:34.005 E/WakeLock( 7427): GCM_HB_ALARM release without a matched acquire!
+11-30 21:47:34.005 W/WakeLock( 7427): GCM_HB_ALARM counter does not exist
+11-30 21:47:39.556 W/ContextImpl(  482): Calling a method in the system process without a qualified user: android.app.ContextImpl.sendBroadcastMultiplePermissions:1272 android.content.Context.sendBroadcastMultiplePermissions:2281 com.android.server.TelephonyRegistry.broadcastDataConnectionStateChanged:3281 com.android.server.TelephonyRegistry.notifyDataConnectionForSubscriber:2036 com.android.internal.telephony.ITelephonyRegistry$Stub.onTransact:571 
+11-30 21:47:39.595 W/ContextImpl(  482): Calling a method in the system process without a qualified user: android.app.ContextImpl.sendBroadcastMultiplePermissions:1272 android.content.Context.sendBroadcastMultiplePermissions:2281 com.android.server.TelephonyRegistry.broadcastDataConnectionStateChanged:3281 com.android.server.TelephonyRegistry.notifyDataConnectionForSubscriber:2036 com.android.internal.telephony.ITelephonyRegistry$Stub.onTransact:571 
+11-30 21:47:39.597 E/Netd    (  284): no such netId 102
+11-30 21:47:39.614 W/ConnectivityService(  482): Exception adding interface: android.os.ServiceSpecificException: Machine is not on the network (code 64)
+11-30 21:47:39.616 E/Netd    (  284): no such netId 102
+11-30 21:47:39.617 E/ConnectivityService(  482): Exception in networkAddRouteParcel for non-gateway: android.os.ServiceSpecificException: Machine is not on the network (code 64)
+11-30 21:47:39.617 E/Netd    (  284): no such netId 102
+11-30 21:47:39.617 E/ConnectivityService(  482): Exception in networkAddRouteParcel for gateway: android.os.ServiceSpecificException: Machine is not on the network (code 64)
+11-30 21:47:39.688 E/WifiVendorHal(  482): lambda$getUsableChannels$24(l.0) failed {.code = ERROR_NOT_SUPPORTED, .description = }
+11-30 21:47:39.702 W/DnsManager(  482): updatePrivateDns(102, PrivateDnsConfig{true:/[]})
+11-30 21:47:39.713 W/resolv  (  284): Validating DnsTlsServer 10.0.2.3 with mark 0xf0066
+11-30 21:47:39.714 W/android.hardware.wifi@1.0-service(  344): setScanModeInternal(0) not supported
+11-30 21:47:39.715 E/WifiVendorHal(  482): setScanMode(l.14) failed {.code = ERROR_NOT_SUPPORTED, .description = }
+11-30 21:47:39.734 W/resolv  (  284): SSL_connect ssl error =5, mark 0xf0066: Connection refused
+11-30 21:47:39.735 W/resolv  (  284): TLS Handshake failed
+11-30 21:47:39.735 W/resolv  (  284): query failed
+11-30 21:47:39.735 W/resolv  (  284): validateDnsTlsServer returned 0 for 10.0.2.3
+11-30 21:47:39.735 W/resolv  (  284): Validation failed
+11-30 21:47:39.741 E/WifiScanningService(  482): wifi driver loaded received while already loaded
+11-30 21:47:39.745 E/NetlinkEvent(  284): NetlinkEvent::FindParam(): Parameter 'INTERFACE' not found
+11-30 21:47:39.745 E/NetlinkEvent(  284): NetlinkEvent::FindParam(): Parameter 'STATE' not found
+11-30 21:47:39.745 E/NetlinkEvent(  284): NetlinkEvent::FindParam(): Parameter 'TIME_NS' not found
+11-30 21:47:39.745 E/NetlinkEvent(  284): NetlinkEvent::FindParam(): Parameter 'UID' not found
+11-30 21:47:39.745 E/WifiVendorHal(  482): setMultiStaUseCase(l.24) failed {.code = ERROR_NOT_SUPPORTED, .description = }
+11-30 21:47:39.745 E/WifiVendorHal(  482): setMultiStaPrimaryConnection(l.31) failed {.code = ERROR_NOT_SUPPORTED, .description = }

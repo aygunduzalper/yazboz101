@@ -1,0 +1,177 @@
+{
+  "platform": "android",
+  "cihaz": "sdk_gphone64_x86_64 · Android 15 · 1080x2400",
+  "webview": "com.google.android.webview, 124.0.6367.219",
+  "asamalar": {
+    "1 ilk açılış": {
+      "acilisMs": 5888,
+      "yuklenme": "complete",
+      "tanitim": true,
+      "anaSayfa": true,
+      "devamEt": false,
+      "oyunEkrani": false,
+      "yaziUzunlugu": 233,
+      "sayfaSuresiMs": 5697,
+      "tema": ""
+    },
+    "1b masa sunucuda": {
+      "kod": "7QS7",
+      "var": true
+    },
+    "2 kapat-aç": {
+      "acilisMs": 2824,
+      "yuklenme": "complete",
+      "tanitim": false,
+      "anaSayfa": true,
+      "devamEt": true,
+      "oyunEkrani": false,
+      "yaziUzunlugu": 222,
+      "sayfaSuresiMs": 5975,
+      "tema": ""
+    },
+    "3 sil-yükle-aç": {
+      "acilisMs": 2919,
+      "yuklenme": "complete",
+      "tanitim": true,
+      "anaSayfa": true,
+      "devamEt": false,
+      "oyunEkrani": false,
+      "yaziUzunlugu": 233,
+      "sayfaSuresiMs": 9848,
+      "tema": "",
+      "uyariPenceresi": false
+    },
+    "4 gece modu": {
+      "yuklenme": "complete",
+      "tanitim": true,
+      "anaSayfa": true,
+      "devamEt": false,
+      "oyunEkrani": false,
+      "yaziUzunlugu": 233,
+      "sayfaSuresiMs": 4559,
+      "tema": ""
+    },
+    "4b QR ile katılma": {
+      "ayar": true,
+      "sunucu": true,
+      "kimlik": true,
+      "gonderildi": false,
+      "hata": null,
+      "kod": null,
+      "rol": "viewer",
+      "izleyici": "ok",
+      "katilim": "7QS7",
+      "gorunum": "home"
+    },
+    "4c izleyici kimlik ve Elimi say": {
+      "soru": "Sen kimsin?",
+      "sonraAcilan": "Elimi say",
+      "izlenenler": "[{\"kod\":\"7QS7\",\"el\":12}]"
+    },
+    "5 internetsiz açılış": {
+      "acilisMs": 1199,
+      "yuklenme": "complete",
+      "tanitim": true,
+      "anaSayfa": true,
+      "devamEt": false,
+      "oyunEkrani": false,
+      "yaziUzunlugu": 233,
+      "sayfaSuresiMs": 4641,
+      "tema": ""
+    }
+  },
+  "senaryo": {
+    "platform": "android",
+    "ok": true,
+    "adimlar": [
+      {
+        "ad": "ilk ekran geldi",
+        "ms": 1
+      },
+      {
+        "ad": "tanıtım",
+        "ms": 3656
+      },
+      {
+        "ad": "ana sayfa",
+        "ms": 3656
+      },
+      {
+        "ad": "yeni oyun kurulumu",
+        "ms": 4445
+      },
+      {
+        "ad": "oyunu başlat",
+        "ms": 5401
+      },
+      {
+        "ad": "1. el girişi",
+        "ms": 10557
+      },
+      {
+        "ad": "2. el girişi",
+        "ms": 13759
+      },
+      {
+        "ad": "3. el girişi",
+        "ms": 17286
+      },
+      {
+        "ad": "ceza penceresi",
+        "ms": 20756
+      },
+      {
+        "ad": "paylaş penceresi",
+        "ms": 22053
+      },
+      {
+        "ad": "ayarlar",
+        "ms": 23146
+      },
+      {
+        "ad": "oyunu erken bitir",
+        "ms": 25824
+      },
+      {
+        "ad": "oyun geçmişi",
+        "ms": 28642
+      },
+      {
+        "ad": "kodla masaya katılma",
+        "ms": 33082
+      }
+    ],
+    "hatalar": [],
+    "bilgi": {
+      "tarayici": "Mozilla/5.0 (Linux; Android 15; sdk_gphone64_x86_64 Build/AE3A.240806.043; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/124.0.6367.219 Mobile Safari/537.36",
+      "ekran": "412x839 @2.625x",
+      "ilkEkranMs": 5722,
+      "canli": {
+        "ayar": true,
+        "sunucu": true,
+        "kimlik": true,
+        "gonderildi": true,
+        "hata": null,
+        "kod": "7QS7",
+        "rol": "admin",
+        "izleyici": "idle",
+        "katilim": null,
+        "gorunum": "game"
+      },
+      "canliPaylasim": "açık",
+      "canliPaylasimMs": 3,
+      "kodlaKatilma": {
+        "rol": "viewer",
+        "katilim": "ZQ9X",
+        "izleyici": "missing"
+      },
+      "toplamMs": 33082
+    }
+  },
+  "konsol": [
+    "[internetsiz] network: Failed to load resource: net::ERR_INTERNET_DISCONNECTED https://yazboz101.com/surum.json?t=1796075194562"
+  ],
+  "sorunlar": [],
+  "db": "https://yazboz101-359a3-default-rtdb.europe-west1.firebasedatabase.app",
+  "masaKodu": "7QS7"
+}

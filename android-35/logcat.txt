@@ -1,0 +1,599 @@
+11-30 21:46:32.556 E/dqod    ( 3548): 	at java.lang.Thread.run(Thread.java:1012)
+11-30 21:46:32.556 E/dqod    ( 3548): 	at csaw.run(PG:64)
+11-30 21:46:32.556 E/PhFileGroupPop( 3548): Failed to add file group 
+11-30 21:46:32.558 W/MDD     ( 3548): GddFileGroupPopulator: Account was not provided, skipping private sync for corpus: GDD_BUGLE_EMOJIFY, configuration: GddBugleEmojify
+11-30 21:46:32.558 E/MDD     ( 3548): FileGroupManager: Trying to add expired group webref-model-local-index.
+11-30 21:46:32.558 W/MDD     ( 3548): MDDManager class cxev
+11-30 21:46:32.558 E/PhFileGroupPop( 3548): Failed to add file group
+11-30 21:46:32.558 E/PhFileGroupPop( 3548): cxev
+11-30 21:46:32.558 E/PhFileGroupPop( 3548): 	at cxns.a(PG:941)
+11-30 21:46:32.558 E/PhFileGroupPop( 3548): 	at dkqe.a(PG:13)
+11-30 21:46:32.558 E/PhFileGroupPop( 3548): 	at dqoh.d(PG:3)
+11-30 21:46:32.558 E/PhFileGroupPop( 3548): 	at dqoj.run(PG:42)
+11-30 21:46:32.558 E/PhFileGroupPop( 3548): 	at dqso.run(PG:76)
+11-30 21:46:32.558 E/PhFileGroupPop( 3548): 	at crzm.run(PG:3)
+11-30 21:46:32.558 E/PhFileGroupPop( 3548): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+11-30 21:46:32.558 E/PhFileGroupPop( 3548): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+11-30 21:46:32.558 E/PhFileGroupPop( 3548): 	at cryq.run(PG:6)
+11-30 21:46:32.558 E/PhFileGroupPop( 3548): 	at java.lang.Thread.run(Thread.java:1012)
+11-30 21:46:32.558 E/PhFileGroupPop( 3548): 	at csaw.run(PG:64)
+11-30 21:46:32.558 W/GellerSyncSchedulerImpl( 3548): Corpus: GDD_BUGLE_EMOJIFY is disabled
+11-30 21:46:32.634 W/BpBinder( 5186): Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+11-30 21:46:32.634 W/ProcessState( 5186): Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+11-30 21:46:32.902 W/AlarmManager(  564): Unrecognized alarm listener com.android.server.wifi.hotspot2.ANQPRequestManager$1@98c30a7
+11-30 21:46:32.936 W/android.hardware.wifi-service(  406): No active wlan interfaces in use! Using default
+11-30 21:46:32.959 W/AlarmManager( 1071): Unrecognized alarm listener com.android.internal.telephony.data.AutoDataSwitchController$$ExternalSyntheticLambda0@6f47e20
+11-30 21:46:32.968 W/ContextImpl(  564): Calling a method in the system process without a qualified user: android.app.ContextImpl.sendBroadcastMultiplePermissions:1332 android.content.Context.sendBroadcastMultiplePermissions:2468 android.content.Context.sendBroadcastMultiplePermissions:2456 com.android.server.TelephonyRegistry.broadcastDataConnectionStateChanged:3916 com.android.server.TelephonyRegistry.notifyDataConnectionForSubscriber:2228 
+11-30 21:46:33.225 W/healthd (    0): battery l=100 v=5000 t=25.0 h=2 st=2 c=900000 fc=3000000 cc=10 chg=a
+11-30 21:46:33.009 W/IPCThreadState(  564): Sending oneway calls to frozen process.
+11-30 21:46:33.009 W/IPCThreadState(  564): Sending oneway calls to frozen process.
+11-30 21:46:33.009 W/IPCThreadState(  564): Sending oneway calls to frozen process.
+11-30 21:46:33.023 W/ActivityTaskManager(  564): Force removing ActivityRecord{8da7ad8 u0 com.aygunduz.yazboz101/com.yazboz101.app.MainActivity t12 f}}: app died, no saved state
+11-30 21:46:33.039 W/ContextImpl(  564): Calling a method in the system process without a qualified user: android.app.ContextImpl.sendBroadcastMultiplePermissions:1332 android.content.Context.sendBroadcastMultiplePermissions:2468 android.content.Context.sendBroadcastMultiplePermissions:2456 com.android.server.TelephonyRegistry.broadcastDataConnectionStateChanged:3916 com.android.server.TelephonyRegistry.notifyDataConnectionForSubscriber:2228 
+11-30 21:46:33.071 W/InputManager-JNI(  564): Input channel object '4890ff6 com.aygunduz.yazboz101/com.yazboz101.app.MainActivity (client)' was disposed without first being removed with the input manager!
+11-30 21:46:33.077 W/ActivityTaskManager(  564): Unable to send transaction to client proc com.aygunduz.yazboz101: no app thread
+11-30 21:46:33.085 W/ActivityManager(  564): setHasOverlayUi called on unknown pid: 5069
+11-30 21:46:33.101 E/ConnectivityPacketTracker.wlan0( 1016): readPacket error: 
+11-30 21:46:33.101 E/ConnectivityPacketTracker.wlan0( 1016): android.system.ErrnoException: read failed: ENETDOWN (Network is down)
+11-30 21:46:33.101 E/ConnectivityPacketTracker.wlan0( 1016): 	at libcore.io.Linux.readBytes(Native Method)
+11-30 21:46:33.101 E/ConnectivityPacketTracker.wlan0( 1016): 	at libcore.io.Linux.read(Linux.java:190)
+11-30 21:46:33.101 E/ConnectivityPacketTracker.wlan0( 1016): 	at libcore.io.ForwardingOs.read(ForwardingOs.java:613)
+11-30 21:46:33.101 E/ConnectivityPacketTracker.wlan0( 1016): 	at libcore.io.BlockGuardOs.read(BlockGuardOs.java:325)
+11-30 21:46:33.101 E/ConnectivityPacketTracker.wlan0( 1016): 	at libcore.io.ForwardingOs.read(ForwardingOs.java:613)
+11-30 21:46:33.101 E/ConnectivityPacketTracker.wlan0( 1016): 	at android.system.Os.read(Os.java:571)
+11-30 21:46:33.101 E/ConnectivityPacketTracker.wlan0( 1016): 	at com.android.networkstack.com.android.net.module.util.PacketReader.readPacket(PacketReader.java:57)
+11-30 21:46:33.101 E/ConnectivityPacketTracker.wlan0( 1016): 	at com.android.networkstack.com.android.net.module.util.PacketReader.readPacket(PacketReader.java:32)
+11-30 21:46:33.101 E/ConnectivityPacketTracker.wlan0( 1016): 	at com.android.networkstack.com.android.net.module.util.FdEventsReader.handleInput(FdEventsReader.java:248)
+11-30 21:46:33.101 E/ConnectivityPacketTracker.wlan0( 1016): 	at com.android.networkstack.com.android.net.module.util.FdEventsReader.lambda$createAndRegisterFd$0(FdEventsReader.java:228)
+11-30 21:46:33.101 E/ConnectivityPacketTracker.wlan0( 1016): 	at com.android.networkstack.com.android.net.module.util.FdEventsReader.$r8$lambda$jjSC4hVD2AlVH3T-DbWnF2T3fK8(FdEventsReader.java:0)
+11-30 21:46:33.101 E/ConnectivityPacketTracker.wlan0( 1016): 	at com.android.networkstack.com.android.net.module.util.FdEventsReader$$ExternalSyntheticLambda0.onFileDescriptorEvents(R8$$SyntheticClass:0)
+11-30 21:46:33.101 E/ConnectivityPacketTracker.wlan0( 1016): 	at android.os.MessageQueue.dispatchEvents(MessageQueue.java:304)
+11-30 21:46:33.101 E/ConnectivityPacketTracker.wlan0( 1016): 	at android.os.MessageQueue.nativePollOnce(Native Method)
+11-30 21:46:33.101 E/ConnectivityPacketTracker.wlan0( 1016): 	at android.os.MessageQueue.next(MessageQueue.java:346)
+11-30 21:46:33.101 E/ConnectivityPacketTracker.wlan0( 1016): 	at android.os.Looper.loopOnce(Looper.java:189)
+11-30 21:46:33.101 E/ConnectivityPacketTracker.wlan0( 1016): 	at android.os.Looper.loop(Looper.java:317)
+11-30 21:46:33.101 E/ConnectivityPacketTracker.wlan0( 1016): 	at android.os.HandlerThread.run(HandlerThread.java:85)
+11-30 21:46:33.132 E/ApfFilter( 1016): Read error
+11-30 21:46:33.132 E/ApfFilter( 1016): android.system.ErrnoException: read failed: ENETDOWN (Network is down)
+11-30 21:46:33.132 E/ApfFilter( 1016): 	at libcore.io.Linux.readBytes(Native Method)
+11-30 21:46:33.132 E/ApfFilter( 1016): 	at libcore.io.Linux.read(Linux.java:190)
+11-30 21:46:33.132 E/ApfFilter( 1016): 	at libcore.io.ForwardingOs.read(ForwardingOs.java:613)
+11-30 21:46:33.132 E/ApfFilter( 1016): 	at libcore.io.BlockGuardOs.read(BlockGuardOs.java:325)
+11-30 21:46:33.132 E/ApfFilter( 1016): 	at libcore.io.ForwardingOs.read(ForwardingOs.java:613)
+11-30 21:46:33.132 E/ApfFilter( 1016): 	at android.system.Os.read(Os.java:571)
+11-30 21:46:33.132 E/ApfFilter( 1016): 	at com.android.networkstack.android.net.apf.ApfFilter$ReceiveThread.run(ApfFilter.java:229)
+11-30 21:46:33.147 W/Looper  (  905): Slow delivery took 32ms wmshell.main h=android.os.Handler c=com.android.wm.shell.common.ExternalInterfaceBinder$$ExternalSyntheticLambda0@e911641 m=0
+11-30 21:46:33.147 W/Looper  (  905): Slow dispatch took 48ms wmshell.main h=android.os.Handler c=com.android.wm.shell.common.ExternalInterfaceBinder$$ExternalSyntheticLambda0@e911641 m=0
+11-30 21:46:33.151 W/ActivityTaskManager(  564): callingPackage for (uid=2000, pid=5209) has no WPC
+11-30 21:46:33.152 W/OptProp (  564): Cannot read opt property android.window.PROPERTY_COMPAT_ALLOW_USER_ASPECT_RATIO_OVERRIDE
+11-30 21:46:33.152 W/OptProp (  564): Cannot read opt property android.window.PROPERTY_COMPAT_ALLOW_USER_ASPECT_RATIO_FULLSCREEN_OVERRIDE
+11-30 21:46:33.152 W/OptProp (  564): Cannot read opt property android.window.PROPERTY_COMPAT_ALLOW_ORIENTATION_OVERRIDE
+11-30 21:46:33.154 W/OptProp (  564): Cannot read opt property android.window.PROPERTY_COMPAT_ALLOW_RESIZEABLE_ACTIVITY_OVERRIDES
+11-30 21:46:33.154 W/OptProp (  564): Cannot read opt property android.window.PROPERTY_COMPAT_ALLOW_MIN_ASPECT_RATIO_OVERRIDE
+11-30 21:46:33.160 W/Looper  (  905): Drained
+11-30 21:46:33.165 W/SupplicantStaIfaceHalAidlImpl(  564): ISupplicant binder died. who=android.os.BinderProxy@cb65c67, service=android.os.BinderProxy@cb65c67
+11-30 21:46:33.165 W/SupplicantStaIfaceHalAidlImpl(  564): Handle supplicant death
+11-30 21:46:33.167 W/AppSearchIcing(  564): icing-search-engine.cc:321: Error: 5, Message: Document (com.google.android.googlequicksearchbox$OneSearchZeroStateGoogleSuggestions/default, zp) not found.
+11-30 21:46:33.170 E/DhcpClient( 1016): readPacket error: 
+11-30 21:46:33.170 E/DhcpClient( 1016): android.system.ErrnoException: read failed: ENETDOWN (Network is down)
+11-30 21:46:33.170 E/DhcpClient( 1016): 	at libcore.io.Linux.readBytes(Native Method)
+11-30 21:46:33.170 E/DhcpClient( 1016): 	at libcore.io.Linux.read(Linux.java:190)
+11-30 21:46:33.170 E/DhcpClient( 1016): 	at libcore.io.ForwardingOs.read(ForwardingOs.java:613)
+11-30 21:46:33.170 E/DhcpClient( 1016): 	at libcore.io.BlockGuardOs.read(BlockGuardOs.java:325)
+11-30 21:46:33.170 E/DhcpClient( 1016): 	at libcore.io.ForwardingOs.read(ForwardingOs.java:613)
+11-30 21:46:33.170 E/DhcpClient( 1016): 	at android.system.Os.read(Os.java:571)
+11-30 21:46:33.170 E/DhcpClient( 1016): 	at com.android.networkstack.android.net.dhcp.DhcpClient$DhcpPacketHandler.readPacket(DhcpClient.java:721)
+11-30 21:46:33.170 E/DhcpClient( 1016): 	at com.android.networkstack.android.net.dhcp.DhcpClient$DhcpPacketHandler.readPacket(DhcpClient.java:667)
+11-30 21:46:33.170 E/DhcpClient( 1016): 	at com.android.networkstack.com.android.net.module.util.FdEventsReader.handleInput(FdEventsReader.java:248)
+11-30 21:46:33.170 E/DhcpClient( 1016): 	at com.android.networkstack.com.android.net.module.util.FdEventsReader.lambda$createAndRegisterFd$0(FdEventsReader.java:228)
+11-30 21:46:33.170 E/DhcpClient( 1016): 	at com.android.networkstack.com.android.net.module.util.FdEventsReader.$r8$lambda$jjSC4hVD2AlVH3T-DbWnF2T3fK8(FdEventsReader.java:0)
+11-30 21:46:33.170 E/DhcpClient( 1016): 	at com.android.networkstack.com.android.net.module.util.FdEventsReader$$ExternalSyntheticLambda0.onFileDescriptorEvents(R8$$SyntheticClass:0)
+11-30 21:46:33.170 E/DhcpClient( 1016): 	at android.os.MessageQueue.dispatchEvents(MessageQueue.java:304)
+11-30 21:46:33.170 E/DhcpClient( 1016): 	at android.os.MessageQueue.nativePollOnce(Native Method)
+11-30 21:46:33.170 E/DhcpClient( 1016): 	at android.os.MessageQueue.next(MessageQueue.java:346)
+11-30 21:46:33.170 E/DhcpClient( 1016): 	at android.os.Looper.loopOnce(Looper.java:189)
+11-30 21:46:33.170 E/DhcpClient( 1016): 	at android.os.Looper.loop(Looper.java:317)
+11-30 21:46:33.170 E/DhcpClient( 1016): 	at android.os.HandlerThread.run(HandlerThread.java:85)
+11-30 21:46:33.219 W/SplitSelectStateCtor( 1132): Missing session instanceIds
+11-30 21:46:33.220 E/SupplicantStaIfaceHalAidlImpl(  564): Can't call disableCurrentNetwork, SupplicantStaNetwork for iface=wlan0 is null.
+11-30 21:46:33.222 W/IPCThreadState(  564): Sending oneway calls to frozen process.
+11-30 21:46:33.226 E/SupplicantStaIfaceHalAidlImpl(  564): Can't call listNetworks, ISupplicantStaIface is null for iface=wlan0
+11-30 21:46:33.226 E/SupplicantStaIfaceHalAidlImpl(  564): removeAllNetworks failed, got null networks
+11-30 21:46:33.226 E/WifiClientModeImpl[30955:wlan0](  564): Failed to remove networks on exiting connect mode
+11-30 21:46:33.229 E/SupplicantStaIfaceHalAidlImpl(  564): Can't call setPowerSave, ISupplicantStaIface is null for iface=wlan0
+11-30 21:46:33.229 E/SupplicantStaIfaceHalAidlImpl(  564): Can't call setBtCoexistenceMode, ISupplicantStaIface is null for iface=wlan0
+11-30 21:46:33.230 W/ContextImpl(  564): Calling a method in the system process without a qualified user: android.app.ContextImpl.sendStickyBroadcast:1655 com.android.server.wifi.ClientModeImpl.sendNetworkChangeBroadcast:3121 com.android.server.wifi.ClientModeImpl.lambda$sendNetworkChangeBroadcastWithCurrentState$14:3098 com.android.server.wifi.ClientModeImpl.$r8$lambda$mtuS9ulugUkTxNA_sDDnAioo66w:0 com.android.server.wifi.ClientModeImpl$$ExternalSyntheticLambda13.send:0 
+11-30 21:46:33.240 W/WifiDiags(  564): Fail to reset log handler
+11-30 21:46:33.265 W/resolv  (  366): resolv_stats_set_addrs: Network 101 not found for PROTO_DOT
+11-30 21:46:33.272 W/resolv  (  366): resolv_stats_set_addrs: Network 101 not found for PROTO_DOH
+11-30 21:46:33.273 W/gclk    ( 1441): [{0}] Failed to resolve name. status={1}
+11-30 21:46:33.279 W/gclk    ( 1441): [{0}] Failed to resolve name. status={1}
+11-30 21:46:33.282 W/gclk    ( 1441): [{0}] Failed to resolve name. status={1}
+11-30 21:46:33.299 W/ActivityTaskManager(  564): Unable to send transaction to client proc com.aygunduz.yazboz101: no app thread
+11-30 21:46:33.305 W/gclk    ( 1441): [{0}] Failed to resolve name. status={1}
+11-30 21:46:33.305 W/gclk    ( 1441): [{0}] Failed to resolve name. status={1}
+11-30 21:46:33.306 W/gclk    ( 1441): [{0}] Failed to resolve name. status={1}
+11-30 21:46:33.320 W/gclk    ( 1220): [{0}] Failed to resolve name. status={1}
+11-30 21:46:33.324 W/m.android.phone( 1071): Missing inline cache for void android.net.NetworkAgent$NetworkAgentHandler.handleMessage(android.os.Message)
+11-30 21:46:33.344 E/WakeLock( 1220): GCM_HB_ALARM release without a matched acquire!
+11-30 21:46:33.344 W/WakeLock( 1220): GCM_HB_ALARM counter does not exist
+11-30 21:46:33.353 W/gclk    ( 1220): [{0}] Failed to resolve name. status={1}
+11-30 21:46:33.381 W/AlarmManager( 1071): Unrecognized alarm listener com.android.internal.telephony.data.AutoDataSwitchController$$ExternalSyntheticLambda0@6f47e20
+11-30 21:46:33.384 W/IPCThreadState(  564): Sending oneway calls to frozen process.
+11-30 21:46:33.384 W/IPCThreadState(  564): Sending oneway calls to frozen process.
+11-30 21:46:33.388 E/WifiNl80211Manager(  564): No valid wificond scanner interface handler for iface=wlan0
+11-30 21:46:33.393 W/AlarmManager(  564): Unrecognized alarm listener com.android.server.wifi.hotspot2.ANQPRequestManager$1@98c30a7
+11-30 21:46:33.408 W/unduz.yazboz101( 5217): Unexpected CPU variant for x86: x86_64.
+11-30 21:46:33.408 W/unduz.yazboz101( 5217): Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, kabylake, default
+11-30 21:46:33.412 W/ContextImpl(  564): Calling a method in the system process without a qualified user: android.app.ContextImpl.sendStickyBroadcast:1655 android.net.connectivity.com.android.server.ConnectivityService.sendStickyBroadcast:3944 android.net.connectivity.com.android.server.ConnectivityService.sendLegacyNetworkBroadcast:11525 android.net.connectivity.com.android.server.ConnectivityService$LegacyTypeTracker.remove:1296 android.net.connectivity.com.android.server.ConnectivityService$LegacyTypeTracker.remove:1313 
+11-30 21:46:33.415 W/resolv  (  366): resolv_stats_set_addrs: Network 100 not found for PROTO_DOT
+11-30 21:46:33.415 W/resolv  (  366): resolv_stats_set_addrs: Network 100 not found for PROTO_DOH
+11-30 21:46:33.417 E/WifiDataStall(  564): onDataConnectionStateChanged unexpected State: 4
+11-30 21:46:33.418 W/Settings( 1220): Setting airplane_mode_on has moved from android.provider.Settings.System to android.provider.Settings.Global, returning read-only value.
+11-30 21:46:33.423 W/ScanResultUtil(  564): Empty or null ScanResult list
+11-30 21:46:33.423 W/WifiService(  564): Attempt to retrieve WifiConfiguration with invalid scanResult List
+11-30 21:46:33.425 W/ScanResultUtil(  564): Empty or null ScanResult list
+11-30 21:46:33.425 W/WifiService(  564): Attempt to retrieve WifiConfiguration with invalid scanResult List
+11-30 21:46:33.427 W/ScanResultUtil(  564): Empty or null ScanResult list
+11-30 21:46:33.427 E/WifiService(  564): Attempt to retrieve passpoint with invalid scanResult List
+11-30 21:46:33.428 E/WakeLock( 1220): GCM_CONN_ALARM release without a matched acquire!
+11-30 21:46:33.428 W/WakeLock( 1220): GCM_CONN_ALARM counter does not exist
+11-30 21:46:33.431 W/ScanResultUtil(  564): Empty or null ScanResult list
+11-30 21:46:33.431 W/WifiService(  564): Attempt to retrieve OsuProviders with invalid scanResult List
+11-30 21:46:33.461 W/ziparchive( 5217): Unable to open '/data/app/~~ibVyYi5qzeqHrVjRrW1gGQ==/com.aygunduz.yazboz101-Z0N46lwmnbcwXkjX_3p1YA==/base.dm': No such file or directory
+11-30 21:46:33.462 W/ziparchive( 5217): Unable to open '/data/app/~~ibVyYi5qzeqHrVjRrW1gGQ==/com.aygunduz.yazboz101-Z0N46lwmnbcwXkjX_3p1YA==/base.dm': No such file or directory
+11-30 21:46:33.474 W/IPCThreadState(  564): Sending oneway calls to frozen process.
+11-30 21:46:33.534 W/OptProp (  564): Cannot read opt property android.window.PROPERTY_COMPAT_ENABLE_FAKE_FOCUS
+11-30 21:46:33.586 W/DynamiteModule( 5217): Local module descriptor class for com.google.mlkit.dynamite.text.latin not found.
+11-30 21:46:33.587 W/UserManagerService(  564): Requested status bar icon for non-badged user 0
+11-30 21:46:33.588 W/Looper  (  905): Slow dispatch took 48ms wmshell.main h=android.os.Handler c=com.android.wm.shell.transition.Transitions$TransitionPlayerImpl$$ExternalSyntheticLambda0@b00bdd5 m=0
+11-30 21:46:33.606 E/IPCThreadState(  564): Binder transaction failure. id: 398904, BR_*: 29189, error: -22 (Invalid argument)
+11-30 21:46:33.606 W/ActivityManager(  564): pid 564 system sent binder code 7 with flags 1 to frozen apps and got error -32
+11-30 21:46:33.623 W/WindowManager(  564): Exception thrown during dispatchAppVisibility Window{4890ff6 u0 com.aygunduz.yazboz101/com.yazboz101.app.MainActivity EXITING}
+11-30 21:46:33.623 W/WindowManager(  564): android.os.DeadObjectException
+11-30 21:46:33.623 W/WindowManager(  564): 	at android.os.BinderProxy.transactNative(Native Method)
+11-30 21:46:33.623 W/WindowManager(  564): 	at android.os.BinderProxy.transact(BinderProxy.java:586)
+11-30 21:46:33.623 W/WindowManager(  564): 	at android.view.IWindow$Stub$Proxy.dispatchAppVisibility(IWindow.java:553)
+11-30 21:46:33.623 W/WindowManager(  564): 	at com.android.server.wm.WindowState.sendAppVisibilityToClients(WindowState.java:3253)
+11-30 21:46:33.623 W/WindowManager(  564): 	at com.android.server.wm.WindowContainer.sendAppVisibilityToClients(WindowContainer.java:1289)
+11-30 21:46:33.623 W/WindowManager(  564): 	at com.android.server.wm.WindowToken.setClientVisible(WindowToken.java:403)
+11-30 21:46:33.623 W/WindowManager(  564): 	at com.android.server.wm.ActivityRecord.setClientVisible(ActivityRecord.java:7166)
+11-30 21:46:33.623 W/WindowManager(  564): 	at com.android.server.wm.ActivityRecord.postApplyAnimation(ActivityRecord.java:5881)
+11-30 21:46:33.623 W/WindowManager(  564): 	at com.android.server.wm.ActivityRecord.commitVisibility(ActivityRecord.java:5823)
+11-30 21:46:33.623 W/WindowManager(  564): 	at com.android.server.wm.Transition.finishTransition(Transition.java:1286)
+11-30 21:46:33.623 W/WindowManager(  564): 	at com.android.server.wm.TransitionController.finishTransition(TransitionController.java:937)
+11-30 21:46:33.623 W/WindowManager(  564): 	at com.android.server.wm.WindowOrganizerController.finishTransition(WindowOrganizerController.java:494)
+11-30 21:46:33.623 W/WindowManager(  564): 	at android.window.IWindowOrganizerController$Stub.onTransact(IWindowOrganizerController.java:289)
+11-30 21:46:33.623 W/WindowManager(  564): 	at com.android.server.wm.WindowOrganizerController.onTransact(WindowOrganizerController.java:204)
+11-30 21:46:33.623 W/WindowManager(  564): 	at android.os.Binder.execTransactInternal(Binder.java:1505)
+11-30 21:46:33.623 W/WindowManager(  564): 	at android.os.Binder.execTransact(Binder.java:1444)
+11-30 21:46:33.625 W/Process (  564): Unable to open /proc/5069/status
+11-30 21:46:33.668 W/Looper  (  905): Slow dispatch took 74ms wmshell.main h=android.os.Handler c=com.android.wm.shell.transition.DefaultTransitionHandler$$ExternalSyntheticLambda0@af3cb78 m=0
+11-30 21:46:33.702 W/UserManagerService(  564): Requested status bar icon for non-badged user 0
+11-30 21:46:33.715 W/UserManagerService(  564): Requested status bar icon for non-badged user 0
+11-30 21:46:33.720 W/UserManagerService(  564): Requested status bar icon for non-badged user 0
+11-30 21:46:33.760 E/BpTransactionCompletedListener(  443): Failed to transact (-32)
+11-30 21:46:33.809 W/ProviderHelper( 1220): Ignoring optional dynamite feature vision.ocr
+11-30 21:46:33.837 W/ziparchive( 5217): Unable to open '/data/app/~~mRJS0CqLHzxKhZ-7u4l-VQ==/com.google.android.trichromelibrary_636771938-XQenDRLRARYdabLFfQ11bA==/TrichromeLibrary.dm': No such file or directory
+11-30 21:46:33.837 W/ziparchive( 5217): Unable to open '/data/app/~~mRJS0CqLHzxKhZ-7u4l-VQ==/com.google.android.trichromelibrary_636771938-XQenDRLRARYdabLFfQ11bA==/TrichromeLibrary.dm': No such file or directory
+11-30 21:46:33.837 W/unduz.yazboz101( 5217): Entry not found
+11-30 21:46:33.882 W/DynamiteModule( 5217): Local module descriptor class for com.google.android.gms.vision.ocr not found.
+11-30 21:46:33.958 W/JobInfo (  564): Job 'com.google.android.settings.intelligence/.modules.routines.impl.RoutinesJobIntentService#1728' has a deadline with no functional constraints. The deadline won't improve job execution latency. Consider removing the deadline.
+11-30 21:46:33.984 W/ocessService0:0( 5262): Unexpected CPU variant for x86: x86_64.
+11-30 21:46:33.984 W/ocessService0:0( 5262): Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, kabylake, default
+11-30 21:46:33.985 E/ocessService0:0( 5262): Not starting debugger since process cannot load the jdwp agent.
+11-30 21:46:33.997 W/chromium( 5217): [WARNING:dns_config_service_android.cc(81)] Failed to read DnsConfig.
+11-30 21:46:34.229 W/servicemanager(    0): Isolated app with UID 99006 requested 'network_management', but the service is not allowed for isolated apps.
+11-30 21:46:34.006 W/IPCThreadState(  564): Sending oneway calls to frozen process.
+11-30 21:46:34.234 W/servicemanager(    0): Isolated app with UID 99006 requested 'connectivity', but the service is not allowed for isolated apps.
+11-30 21:46:34.246 W/servicemanager(    0): Isolated app with UID 99006 requested 'content_capture', but the service is not allowed for isolated apps.
+11-30 21:46:34.062 W/cr_media( 5217): BLUETOOTH_CONNECT permission is missing.
+11-30 21:46:34.062 W/cr_media( 5217): registerBluetoothIntentsIfNeeded: Requires BLUETOOTH permission
+11-30 21:46:34.074 W/SystemServiceRegistry( 5262): No service published for: uimode
+11-30 21:46:34.299 W/servicemanager(    0): Isolated app with UID 99006 requested 'uimode', but the service is not allowed for isolated apps.
+11-30 21:46:34.080 W/chromium( 5262): [WARNING:runtime_features.cc(694)] SharedStorage for M118+ cannot be enabled in this configuration. Use --enable-features=SharedStorageAPI,SharedStorageAPIM118 in addition.
+11-30 21:46:34.081 W/HWUI    ( 5217): Unknown dataspace 0
+11-30 21:46:34.140 W/HWUI    ( 5217): Failed to initialize 101010-2 format, error = EGL_SUCCESS
+11-30 21:46:34.166 W/gclk    ( 1220): [{0}] Failed to resolve name. status={1}
+11-30 21:46:34.183 W/gclk    ( 1441): [{0}] Failed to resolve name. status={1}
+11-30 21:46:34.229 W/gclk    ( 1220): [{0}] Failed to resolve name. status={1}
+11-30 21:46:34.312 W/gclk    ( 1441): [{0}] Failed to resolve name. status={1}
+11-30 21:46:34.332 E/MobileVisionBase( 5217): Error preloading model resource
+11-30 21:46:34.332 E/MobileVisionBase( 5217): com.google.mlkit.common.MlKitException: Waiting for the text optional module to be downloaded. Please wait.
+11-30 21:46:34.332 E/MobileVisionBase( 5217): 	at com.google.mlkit.vision.text.internal.zzd.zzb(com.google.android.gms:play-services-mlkit-text-recognition-common@@19.1.0:45)
+11-30 21:46:34.332 E/MobileVisionBase( 5217): 	at com.google.mlkit.vision.text.internal.TextRecognizerTaskWithResource.load(com.google.android.gms:play-services-mlkit-text-recognition-common@@19.1.0:1)
+11-30 21:46:34.332 E/MobileVisionBase( 5217): 	at com.google.mlkit.common.sdkinternal.ModelResource.zza(com.google.mlkit:common@@18.11.0:4)
+11-30 21:46:34.332 E/MobileVisionBase( 5217): 	at com.google.mlkit.common.sdkinternal.zzn.run(Unknown Source:10)
+11-30 21:46:34.332 E/MobileVisionBase( 5217): 	at com.google.mlkit.common.sdkinternal.zzt.run(com.google.mlkit:common@@18.11.0:2)
+11-30 21:46:34.332 E/MobileVisionBase( 5217): 	at com.google.mlkit.common.sdkinternal.MlKitThreadPool.zze(com.google.mlkit:common@@18.11.0:4)
+11-30 21:46:34.332 E/MobileVisionBase( 5217): 	at com.google.mlkit.common.sdkinternal.MlKitThreadPool.zzc(com.google.mlkit:common@@18.11.0:1)
+11-30 21:46:34.332 E/MobileVisionBase( 5217): 	at com.google.mlkit.common.sdkinternal.zzi.run(Unknown Source:2)
+11-30 21:46:34.332 E/MobileVisionBase( 5217): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+11-30 21:46:34.332 E/MobileVisionBase( 5217): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+11-30 21:46:34.332 E/MobileVisionBase( 5217): 	at com.google.mlkit.common.sdkinternal.MlKitThreadPool.zzd(com.google.mlkit:common@@18.11.0:2)
+11-30 21:46:34.332 E/MobileVisionBase( 5217): 	at com.google.mlkit.common.sdkinternal.zzk.run(Unknown Source:2)
+11-30 21:46:34.332 E/MobileVisionBase( 5217): 	at java.lang.Thread.run(Thread.java:1012)
+11-30 21:46:34.333 W/ziparchive(  564): Unable to open '/data/app/~~ibVyYi5qzeqHrVjRrW1gGQ==/com.aygunduz.yazboz101-Z0N46lwmnbcwXkjX_3p1YA==/base.dm': No such file or directory
+11-30 21:46:34.367 W/InputManager-JNI(  564): Input channel object '8a3bc75 Splash Screen com.aygunduz.yazboz101 (client)' was disposed without first being removed with the input manager!
+11-30 21:46:34.383 W/gclk    ( 1441): [{0}] Failed to resolve name. status={1}
+11-30 21:46:34.403 W/PackageConfigPersister(  564): App-specific configuration not found for packageName: com.aygunduz.yazboz101 and userId: 0
+11-30 21:46:34.426 W/gclk    ( 1441): [{0}] Failed to resolve name. status={1}
+11-30 21:46:34.486 W/gclk    ( 1441): [{0}] Failed to resolve name. status={1}
+11-30 21:46:34.489 W/gclk    ( 1441): [{0}] Failed to resolve name. status={1}
+11-30 21:46:34.498 W/.apps.wellbeing( 1357): ApkAssets: Deleting an ApkAssets object '<empty> and /product/app/YouTube/YouTube.apk' with 1 weak references
+11-30 21:46:34.499 W/.apps.wellbeing( 1357): ApkAssets: Deleting an ApkAssets object '<empty> and /product/overlay/DisplayCutoutEmulationCorner/DisplayCutoutEmulationCornerOverlay.apk' with 1 weak references
+11-30 21:46:34.499 W/.apps.wellbeing( 1357): ApkAssets: Deleting an ApkAssets object '<empty> and /apex/com.android.extservices/priv-app/GoogleExtServices@350820300/GoogleExtServices.apk' with 1 weak references
+11-30 21:46:34.499 W/.apps.wellbeing( 1357): ApkAssets: Deleting an ApkAssets object '<empty> and /product/overlay/DisplayCutoutEmulationDouble/DisplayCutoutEmulationDoubleOverlay.apk' with 1 weak references
+11-30 21:46:34.499 W/.apps.wellbeing( 1357): ApkAssets: Deleting an ApkAssets object '<empty> and /system/priv-app/TelephonyProvider/TelephonyProvider.apk' with 1 weak references
+11-30 21:46:34.499 W/.apps.wellbeing( 1357): ApkAssets: Deleting an ApkAssets object '/product/overlay/TelephonyProvider__sdk_gphone64_x86_64__auto_generated_rro_product.apk' with 1 weak references
+11-30 21:46:34.499 W/.apps.wellbeing( 1357): ApkAssets: Deleting an ApkAssets object '<empty> and /system/priv-app/DynamicSystemInstallationService/DynamicSystemInstallationService.apk' with 1 weak references
+11-30 21:46:34.499 W/.apps.wellbeing( 1357): ApkAssets: Deleting an ApkAssets object '<empty> and /product/priv-app/Velvet/Velvet.apk' with 1 weak references
+11-30 21:46:34.499 W/.apps.wellbeing( 1357): ApkAssets: Deleting an ApkAssets object '<empty> and /system/priv-app/CalendarProvider/CalendarProvider.apk' with 1 weak references
+11-30 21:46:34.499 W/.apps.wellbeing( 1357): ApkAssets: Deleting an ApkAssets object '<empty> and /product/priv-app/GoogleOneTimeInitializer/GoogleOneTimeInitializer.apk' with 1 weak references
+11-30 21:46:34.499 W/.apps.wellbeing( 1357): ApkAssets: Deleting an ApkAssets object '<empty> and /system/app/GoogleExtShared/GoogleExtShared.apk' with 1 weak references
+11-30 21:46:34.499 W/.apps.wellbeing( 1357): ApkAssets: Deleting an ApkAssets object '<empty> and /system/priv-app/ExternalStorageProvider/ExternalStorageProvider.apk' with 1 weak references
+11-30 21:46:34.499 W/.apps.wellbeing( 1357): ApkAssets: Deleting an ApkAssets object '<empty> and /system/app/HTMLViewer/HTMLViewer.apk' with 1 weak references
+11-30 21:46:34.499 W/.apps.wellbeing( 1357): ApkAssets: Deleting an ApkAssets object '<empty> and /system/app/CompanionDeviceManager/CompanionDeviceManager.apk' with 1 weak references
+11-30 21:46:34.499 W/.apps.wellbeing( 1357): ApkAssets: Deleting an ApkAssets object '<empty> and /system/priv-app/DownloadProvider/DownloadProvider.apk' with 1 weak references
+11-30 21:46:34.500 W/.apps.wellbeing( 1357): ApkAssets: Deleting an ApkAssets object '<empty> and /product/priv-app/PrebuiltBugle/PrebuiltBugle.apk' with 1 weak references
+11-30 21:46:34.500 W/.apps.wellbeing( 1357): ApkAssets: Deleting an ApkAssets object '<empty> and /product/app/SoundPickerPrebuilt/SoundPickerPrebuilt.apk' with 1 weak references
+11-30 21:46:34.500 W/.apps.wellbeing( 1357): ApkAssets: Deleting an ApkAssets object '<empty> and /apex/com.android.mediaprovider/priv-app/MediaProviderGoogle@350820300/MediaProviderGoogle.apk' with 1 weak references
+11-30 21:46:34.500 W/.apps.wellbeing( 1357): ApkAssets: Deleting an ApkAssets object '<empty> and /product/priv-app/SafetyHubPrebuilt/SafetyHubPrebuilt.apk' with 1 weak references
+11-30 21:46:34.500 W/.apps.wellbeing( 1357): ApkAssets: Deleting an ApkAssets object '<empty> and /system/priv-app/DownloadProviderUi/DownloadProviderUi.apk' with 1 weak references
+11-30 21:46:34.500 W/.apps.wellbeing( 1357): ApkAssets: Deleting an ApkAssets object '<empty> and /apex/com.android.wifi/app/OsuLoginGoogle@350820300/OsuLoginGoogle.apk' with 1 weak references
+11-30 21:46:34.500 W/.apps.wellbeing( 1357): ApkAssets: Deleting an ApkAssets object '<empty> and /system/app/PacProcessor/PacProcessor.apk' with 1 weak references
+11-30 21:46:34.500 W/.apps.wellbeing( 1357): ApkAssets: Deleting an ApkAssets object '<empty> and /system/app/SimAppDialog/SimAppDialog.apk' with 1 weak references
+11-30 21:46:34.500 W/.apps.wellbeing( 1357): ApkAssets: Deleting an ApkAssets object '/product/overlay/SimAppDialog__sdk_gphone64_x86_64__auto_generated_rro_product.apk' with 1 weak references
+11-30 21:46:34.500 W/.apps.wellbeing( 1357): ApkAssets: Deleting an ApkAssets object '<empty> and /apex/com.android.adservices/priv-app/AdServicesApkGoogle@350820260/AdServicesApkGoogle.apk' with 1 weak references
+11-30 21:46:34.501 W/.apps.wellbeing( 1357): ApkAssets: Deleting an ApkAssets object '<empty> and /product/overlay/DisplayCutoutEmulationHole/DisplayCutoutEmulationHoleOverlay.apk' with 1 weak references
+11-30 21:46:34.501 W/.apps.wellbeing( 1357): ApkAssets: Deleting an ApkAssets object '<empty> and /product/overlay/DisplayCutoutEmulationTall/DisplayCutoutEmulationTallOverlay.apk' with 1 weak references
+11-30 21:46:34.501 W/.apps.wellbeing( 1357): ApkAssets: Deleting an ApkAssets object '<empty> and /system/app/CertInstaller/CertInstaller.apk' with 1 weak references
+11-30 21:46:34.501 W/.apps.wellbeing( 1357): ApkAssets: Deleting an ApkAssets object '<empty> and /product/app/talkback/talkback.apk' with 1 weak references
+11-30 21:46:34.501 W/.apps.wellbeing( 1357): ApkAssets: Deleting an ApkAssets object '/vendor/overlay/EmulatorTalkBackOverlay/EmulatorTalkBackOverlay.apk' with 1 weak references
+11-30 21:46:34.501 W/.apps.wellbeing( 1357): ApkAssets: Deleting an ApkAssets object '<empty> and /product/overlay/NavigationBarMode3Button/NavigationBarMode3ButtonOverlay.apk' with 1 weak references
+11-30 21:46:34.501 W/.apps.wellbeing( 1357): ApkAssets: Deleting an ApkAssets object '<empty> and /product/app/Camera2/Camera2.apk' with 1 weak references
+11-30 21:46:34.501 W/.apps.wellbeing( 1357): ApkAssets: Deleting an ApkAssets object '<empty> and /system/app/EasterEgg/EasterEgg.apk' with 1 weak references
+11-30 21:46:34.501 W/.apps.wellbeing( 1357): ApkAssets: Deleting an ApkAssets object '<empty> and /system/priv-app/MtpService/MtpService.apk' with 1 weak references
+11-30 21:46:34.501 W/.apps.wellbeing( 1357): ApkAssets: Deleting an ApkAssets object '<empty> and /apex/com.android.nfcservices/priv-app/NfcNciApexGoogle@AE3A.240806.043/NfcNciApexGoogle.apk' with 1 weak references
+11-30 21:46:34.502 W/.apps.wellbeing( 1357): ApkAssets: Deleting an ApkAssets object '<empty> and /system/app/Stk/Stk.apk' with 1 weak references
+11-30 21:46:34.502 W/.apps.wellbeing( 1357): ApkAssets: Deleting an ApkAssets object '<empty> and /product/app/PrebuiltDeskClockGoogle/PrebuiltDeskClockGoogle.apk' with 1 weak references
+11-30 21:46:34.502 W/.apps.wellbeing( 1357): ApkAssets: Deleting an ApkAssets object '<empty> and /product/overlay/NavigationBarMode2Button/NavigationBarMode2ButtonOverlay.apk' with 1 weak references
+11-30 21:46:34.502 W/.apps.wellbeing( 1357): ApkAssets: Deleting an ApkAssets object '<empty> and /product/priv-app/DevicePersonalizationPrebuiltPixel2021-aiai_20240329.00_RC16/DevicePersonalizationPrebuiltPixel2021-aiai_20240329.00_RC16.apk' with 1 weak references
+11-30 21:46:34.502 W/.apps.wellbeing( 1357): ApkAssets: Deleting an ApkAssets object '<empty> and /product/app/PrebuiltGmail/PrebuiltGmail.apk' with 1 weak references
+11-30 21:46:34.502 W/.apps.wellbeing( 1357): ApkAssets: Deleting an ApkAssets object '<empty> and /apex/com.android.permission/priv-app/GooglePermissionController@350820360/GooglePermissionController.apk' with 1 weak references
+11-30 21:46:34.505 W/.apps.wellbeing( 1357): ApkAssets: Deleting an ApkAssets object '/product/overlay/GooglePermissionControllerOverlay.apk' with 1 weak references
+11-30 21:46:34.505 W/.apps.wellbeing( 1357): ApkAssets: Deleting an ApkAssets object '<empty> and /apex/com.android.btservices/app/BluetoothGoogle@342010060/BluetoothGoogle.apk' with 1 weak references
+11-30 21:46:34.506 W/.apps.wellbeing( 1357): ApkAssets: Deleting an ApkAssets object '<empty> and /system/priv-app/SettingsProvider/SettingsProvider.apk' with 1 weak references
+11-30 21:46:34.506 W/.apps.wellbeing( 1357): ApkAssets: Deleting an ApkAssets object '/product/overlay/LargeScreenSettingsProviderOverlay.apk' with 1 weak references
+11-30 21:46:34.506 W/.apps.wellbeing( 1357): ApkAssets: Deleting an ApkAssets object '/product/overlay/SettingsProvider__sdk_gphone64_x86_64__auto_generated_rro_product.apk' with 1 weak references
+11-30 21:46:34.506 W/.apps.wellbeing( 1357): ApkAssets: Deleting an ApkAssets object '<empty> and /system/app/PrintSpooler/PrintSpooler.apk' with 1 weak references
+11-30 21:46:34.506 W/.apps.wellbeing( 1357): ApkAssets: Deleting an ApkAssets object '<empty> and /system/app/BasicDreams/BasicDreams.apk' with 1 weak references
+11-30 21:46:34.506 W/.apps.wellbeing( 1357): ApkAssets: Deleting an ApkAssets object '<empty> and /product/priv-app/DeviceIntelligenceNetworkPrebuilt-astrea_20240329.00_RC02/DeviceIntelligenceNetworkPrebuilt-astrea_20240329.00_RC02.apk' with 1 weak references
+11-30 21:46:34.506 W/.apps.wellbeing( 1357): ApkAssets: Deleting an ApkAssets object '<empty> and /system/priv-app/InputDevices/InputDevices.apk' with 1 weak references
+11-30 21:46:34.506 W/.apps.wellbeing( 1357): ApkAssets: Deleting an ApkAssets object '<empty> and /apex/com.android.devicelock/priv-app/DeviceLockControllerGoogle@AE3A.240806.043/DeviceLockControllerGoogle.apk' with 1 weak references
+11-30 21:46:34.506 W/.apps.wellbeing( 1357): ApkAssets: Deleting an ApkAssets object '<empty> and /product/priv-app/GoogleDialer/GoogleDialer.apk' with 1 weak references
+11-30 21:46:34.506 W/.apps.wellbeing( 1357): ApkAssets: Deleting an ApkAssets object '<empty> and /system/priv-app/BuiltInPrintService/BuiltInPrintService.apk' with 1 weak references
+11-30 21:46:34.506 W/.apps.wellbeing( 1357): ApkAssets: Deleting an ApkAssets object '/product/overlay/BuiltInPrintService__sdk_gphone64_x86_64__auto_generated_rro_product.apk' with 1 weak references
+11-30 21:46:34.507 W/.apps.wellbeing( 1357): ApkAssets: Deleting an ApkAssets object '<empty> and /system/app/CaptivePortalLoginGoogle/CaptivePortalLoginGoogle.apk' with 1 weak references
+11-30 21:46:34.507 W/.apps.wellbeing( 1357): ApkAssets: Deleting an ApkAssets object '<empty> and /system/priv-app/MusicFX/MusicFX.apk' with 1 weak references
+11-30 21:46:34.507 W/.apps.wellbeing( 1357): ApkAssets: Deleting an ApkAssets object '<empty> and /product/app/Drive/Drive.apk' with 1 weak references
+11-30 21:46:34.507 W/.apps.wellbeing( 1357): ApkAssets: Deleting an ApkAssets object '<empty> and /product/app/Maps/Maps.apk' with 1 weak references
+11-30 21:46:34.507 W/.apps.wellbeing( 1357): ApkAssets: Deleting an ApkAssets object '<empty> and /product/app/ModuleMetadataGoogle/ModuleMetadataGoogle.apk' with 1 weak references
+11-30 21:46:34.507 W/.apps.wellbeing( 1357): ApkAssets: Deleting an ApkAssets object '<empty> and /product/overlay/DisplayCutoutEmulationEmu01/DisplayCutoutEmulationEmu01Overlay.apk' with 1 weak references
+11-30 21:46:34.507 W/.apps.wellbeing( 1357): ApkAssets: Deleting an ApkAssets object '<empty> and /system_ext/priv-app/AvatarPickerGoogle/AvatarPickerGoogle.apk' with 1 weak references
+11-30 21:46:34.507 W/.apps.wellbeing( 1357): ApkAssets: Deleting an ApkAssets object '<empty> and /product/app/MarkupGoogle_v2/MarkupGoogle_v2.apk' with 1 weak references
+11-30 21:46:34.507 W/.apps.wellbeing( 1357): ApkAssets: Deleting an ApkAssets object '<empty> and /system/priv-app/NetworkStackGoogle/NetworkStackGoogle.apk' with 1 weak references
+11-30 21:46:34.507 W/.apps.wellbeing( 1357): ApkAssets: Deleting an ApkAssets object '<empty> and /apex/com.android.rkpd/priv-app/rkpdapp.google@350820300/rkpdapp.google.apk' with 1 weak references
+11-30 21:46:34.507 W/.apps.wellbeing( 1357): ApkAssets: Deleting an ApkAssets object '<empty> and /product/app/GoogleContacts/GoogleContacts.apk' with 1 weak references
+11-30 21:46:34.507 W/.apps.wellbeing( 1357): ApkAssets: Deleting an ApkAssets object '<empty> and /system/priv-app/Telecom/Telecom.apk' with 1 weak references
+11-30 21:46:34.507 W/.apps.wellbeing( 1357): ApkAssets: Deleting an ApkAssets object '/product/overlay/Telecom__sdk_gphone64_x86_64__auto_generated_rro_product.apk' with 1 weak references
+11-30 21:46:34.508 W/.apps.wellbeing( 1357): ApkAssets: Deleting an ApkAssets object '<empty> and /system/app/KeyChain/KeyChain.apk' with 1 weak references
+11-30 21:46:34.508 W/.apps.wellbeing( 1357): ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~nVsusxPV5NOQBq4d-d45OQ==/com.android.chrome-A1om0U1aK-UBnhXSkCh8bw==/Chrome.apk' with 1 weak references
+11-30 21:46:34.508 W/.apps.wellbeing( 1357): ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~mRJS0CqLHzxKhZ-7u4l-VQ==/com.google.android.trichromelibrary_636771938-XQenDRLRARYdabLFfQ11bA==/TrichromeLibrary.apk' with 1 weak references
+11-30 21:46:34.508 W/.apps.wellbeing( 1357): ApkAssets: Deleting an ApkAssets object '<empty> and /system/priv-app/GooglePackageInstaller/GooglePackageInstaller.apk' with 1 weak references
+11-30 21:46:34.508 W/.apps.wellbeing( 1357): ApkAssets: Deleting an ApkAssets object '<empty> and /product/app/PixelThemesStub/PixelThemesStub.apk' with 1 weak references
+11-30 21:46:34.508 W/.apps.wellbeing( 1357): ApkAssets: Deleting an ApkAssets object '<empty> and /system_ext/priv-app/GoogleServicesFramework/GoogleServicesFramework.apk' with 1 weak references
+11-30 21:46:34.508 W/.apps.wellbeing( 1357): ApkAssets: Deleting an ApkAssets object '<empty> and /system/priv-app/TagGoogle/TagGoogle.apk' with 1 weak references
+11-30 21:46:34.508 W/.apps.wellbeing( 1357): ApkAssets: Deleting an ApkAssets object '<empty> and /product/app/GoogleTTS/GoogleTTS.apk' with 1 weak references
+11-30 21:46:34.508 W/.apps.wellbeing( 1357): ApkAssets: Deleting an ApkAssets object '<empty> and /system/priv-app/CallLogBackup/CallLogBackup.apk' with 1 weak references
+11-30 21:46:34.508 W/.apps.wellbeing( 1357): ApkAssets: Deleting an ApkAssets object '<empty> and /product/priv-app/PartnerSetupPrebuilt/PartnerSetupPrebuilt.apk' with 1 weak references
+11-30 21:46:34.509 W/.apps.wellbeing( 1357): ApkAssets: Deleting an ApkAssets object '<empty> and /system/app/CameraExtensionsProxy/CameraExtensionsProxy.apk' with 1 weak references
+11-30 21:46:34.509 W/.apps.wellbeing( 1357): ApkAssets: Deleting an ApkAssets object '<empty> and /product/app/NexusWallpapersStubPrebuilt2018/NexusWallpapersStubPrebuilt2018.apk' with 1 weak references
+11-30 21:46:34.509 W/.apps.wellbeing( 1357): ApkAssets: Deleting an ApkAssets object '<empty> and /system_ext/priv-app/NexusLauncherRelease/NexusLauncherRelease.apk' with 1 weak references
+11-30 21:46:34.509 W/.apps.wellbeing( 1357): ApkAssets: Deleting an ApkAssets object '<empty> and /system/app/CarrierDefaultApp/CarrierDefaultApp.apk' with 1 weak references
+11-30 21:46:34.509 W/.apps.wellbeing( 1357): ApkAssets: Deleting an ApkAssets object '<empty> and /system/priv-app/CredentialManager/CredentialManager.apk' with 1 weak references
+11-30 21:46:34.509 W/.apps.wellbeing( 1357): ApkAssets: Deleting an ApkAssets object '<empty> and /product/overlay/FontNotoSerifSource/FontNotoSerifSourceOverlay.apk' with 1 weak references
+11-30 21:46:34.509 W/.apps.wellbeing( 1357): ApkAssets: Deleting an ApkAssets object '<empty> and /system/priv-app/DeviceAsWebcam/DeviceAsWebcam.apk' with 1 weak references
+11-30 21:46:34.509 W/.apps.wellbeing( 1357): ApkAssets: Deleting an ApkAssets object '<empty> and /system/priv-app/ProxyHandler/ProxyHandler.apk' with 1 weak references
+11-30 21:46:34.509 W/.apps.wellbeing( 1357): ApkAssets: Deleting an ApkAssets object '<empty> and /apex/com.android.permission/priv-app/GoogleSafetyCenterResources@350820360/GoogleSafetyCenterResources.apk' with 1 weak references
+11-30 21:46:34.510 W/.apps.wellbeing( 1357): ApkAssets: Deleting an ApkAssets object '<empty> and /product/overlay/DisplayCutoutEmulationWaterfall/DisplayCutoutEmulationWaterfallOverlay.apk' with 1 weak references
+11-30 21:46:34.510 W/.apps.wellbeing( 1357): ApkAssets: Deleting an ApkAssets object '<empty> and /system/priv-app/IntentResolver/IntentResolver.apk' with 1 weak references
+11-30 21:46:34.510 W/.apps.wellbeing( 1357): ApkAssets: Deleting an ApkAssets object '<empty> and /product/overlay/TransparentNavigationBar/TransparentNavigationBarOverlay.apk' with 1 weak references
+11-30 21:46:34.510 W/.apps.wellbeing( 1357): ApkAssets: Deleting an ApkAssets object '<empty> and /system/priv-app/E2eeContactKeysProvider/E2eeContactKeysProvider.apk' with 1 weak references
+11-30 21:46:34.510 W/.apps.wellbeing( 1357): ApkAssets: Deleting an ApkAssets object '<empty> and /apex/com.android.tethering/priv-app/ServiceConnectivityResourcesGoogle@350820300/ServiceConnectivityResourcesGoogle.apk' with 1 weak references
+11-30 21:46:34.510 W/.apps.wellbeing( 1357): ApkAssets: Deleting an ApkAssets object '/vendor/overlay/goldfish_overlay_connectivity_google.apk' with 1 weak references
+11-30 21:46:34.510 W/.apps.wellbeing( 1357): ApkAssets: Deleting an ApkAssets object '<empty> and /system_ext/priv-app/GoogleFeedback/GoogleFeedback.apk' with 1 weak references
+11-30 21:46:34.510 W/.apps.wellbeing( 1357): ApkAssets: Deleting an ApkAssets object '<empty> and /system/app/GooglePrintRecommendationService/GooglePrintRecommendationService.apk' with 1 weak references
+11-30 21:46:34.510 W/.apps.wellbeing( 1357): ApkAssets: Deleting an ApkAssets object '<empty> and /product/app/Photos/Photos.apk' with 1 weak references
+11-30 21:46:34.510 W/.apps.wellbeing( 1357): ApkAssets: Deleting an ApkAssets object '<empty> and /product/app/CalendarGooglePrebuilt/CalendarGooglePrebuilt.apk' with 1 weak references
+11-30 21:46:34.510 W/.apps.wellbeing( 1357): ApkAssets: Deleting an ApkAssets object '<empty> and /system/priv-app/ManagedProvisioning/ManagedProvisioning.apk' with 1 weak references
+11-30 21:46:34.510 W/.apps.wellbeing( 1357): ApkAssets: Deleting an ApkAssets object '<empty> and /system/priv-app/SoundPicker/SoundPicker.apk' with 1 weak references
+11-30 21:46:34.511 W/.apps.wellbeing( 1357): ApkAssets: Deleting an ApkAssets object '<empty> and /system/priv-app/DocumentsUIGoogle/DocumentsUIGoogle.apk' with 1 weak references
+11-30 21:46:34.511 W/.apps.wellbeing( 1357): ApkAssets: Deleting an ApkAssets object '<empty> and /product/app/PrebuiltGoogleTelemetryTvp/PrebuiltGoogleTelemetryTvp.apk' with 1 weak references
+11-30 21:46:34.511 W/.apps.wellbeing( 1357): ApkAssets: Deleting an ApkAssets object '<empty> and /system_ext/priv-app/MultiDisplayProvider/MultiDisplayProvider.apk' with 1 weak references
+11-30 21:46:34.511 W/.apps.wellbeing( 1357): ApkAssets: Deleting an ApkAssets object '<empty> and /system/priv-app/DeviceDiagnostics/DeviceDiagnostics.apk' with 1 weak references
+11-30 21:46:34.511 W/.apps.wellbeing( 1357): ApkAssets: Deleting an ApkAssets object '/product/overlay/DeviceDiagnostics__sdk_gphone64_x86_64__auto_generated_rro_product.apk' with 1 weak references
+11-30 21:46:34.511 W/.apps.wellbeing( 1357): ApkAssets: Deleting an ApkAssets object '<empty> and /product/overlay/NotesRoleEnabled/NotesRoleEnabledOverlay.apk' with 1 weak references
+11-30 21:46:34.511 W/.apps.wellbeing( 1357): ApkAssets: Deleting an ApkAssets object '<empty> and /system/priv-app/LiveWallpapersPicker/LiveWallpapersPicker.apk' with 1 weak references
+11-30 21:46:34.511 W/.apps.wellbeing( 1357): ApkAssets: Deleting an ApkAssets object '<empty> and /product/app/PrebuiltGoogleAdservicesTvp/PrebuiltGoogleAdservicesTvp.apk' with 1 weak references
+11-30 21:46:34.511 W/.apps.wellbeing( 1357): ApkAssets: Deleting an ApkAssets object '<empty> and /apex/com.android.healthfitness/priv-app/HealthConnectControllerGoogle@350820300/HealthConnectControllerGoogle.apk' with 1 weak references
+11-30 21:46:34.511 W/.apps.wellbeing( 1357): ApkAssets: Deleting an ApkAssets object '<empty> and /product/priv-app/KidsSupervisionStub/KidsSupervisionStub.apk' with 1 weak references
+11-30 21:46:34.511 W/.apps.wellbeing( 1357): ApkAssets: Deleting an ApkAssets object '<empty> and /system_ext/priv-app/StorageManager/StorageManager.apk' with 1 weak references
+11-30 21:46:34.511 W/.apps.wellbeing( 1357): ApkAssets: Deleting an ApkAssets object '/product/overlay/StorageManager__sdk_gphone64_x86_64__auto_generated_rro_product.apk' with 1 weak references
+11-30 21:46:34.511 W/.apps.wellbeing( 1357): ApkAssets: Deleting an ApkAssets object '<empty> and /system/app/BookmarkProvider/BookmarkProvider.apk' with 1 weak references
+11-30 21:46:34.511 W/.apps.wellbeing( 1357): ApkAssets: Deleting an ApkAssets object '<empty> and /system_ext/priv-app/SettingsGoogle/SettingsGoogle.apk' with 1 weak references
+11-30 21:46:34.512 W/.apps.wellbeing( 1357): ApkAssets: Deleting an ApkAssets object '/product/overlay/SettingsGoogle__sdk_gphone64_x86_64__auto_generated_rro_product.apk' with 1 weak references
+11-30 21:46:34.512 W/.apps.wellbeing( 1357): ApkAssets: Deleting an ApkAssets object '<empty> and /product/priv-app/SettingsIntelligenceGooglePrebuilt/SettingsIntelligenceGooglePrebuilt.apk' with 1 weak references
+11-30 21:46:34.512 W/.apps.wellbeing( 1357): ApkAssets: Deleting an ApkAssets object '<empty> and /apex/com.android.uwb/priv-app/ServiceUwbResourcesGoogle@350820300/ServiceUwbResourcesGoogle.apk' with 1 weak references
+11-30 21:46:34.514 W/.apps.wellbeing( 1357): ApkAssets: Deleting an ApkAssets object '<empty> and /apex/com.android.wifi/priv-app/ServiceWifiResourcesGoogle@350820300/ServiceWifiResourcesGoogle.apk' with 1 weak references
+11-30 21:46:34.514 W/.apps.wellbeing( 1357): ApkAssets: Deleting an ApkAssets object '<empty> and /system_ext/priv-app/ThemePicker/ThemePicker.apk' with 1 weak references
+11-30 21:46:34.514 W/.apps.wellbeing( 1357): ApkAssets: Deleting an ApkAssets object '<empty> and /system_ext/priv-app/WallpaperPickerGoogleRelease/WallpaperPickerGoogleRelease.apk' with 1 weak references
+11-30 21:46:34.514 W/.apps.wellbeing( 1357): ApkAssets: Deleting an ApkAssets object '<empty> and /product/priv-app/OdadPrebuilt/OdadPrebuilt.apk' with 1 weak references
+11-30 21:46:34.514 W/.apps.wellbeing( 1357): ApkAssets: Deleting an ApkAssets object '<empty> and /system/priv-app/TeleService/TeleService.apk' with 1 weak references
+11-30 21:46:34.514 W/.apps.wellbeing( 1357): ApkAssets: Deleting an ApkAssets object '/vendor/overlay/TeleService__sdk_gphone64_x86_64__auto_generated_rro_vendor.apk' with 1 weak references
+11-30 21:46:34.514 W/.apps.wellbeing( 1357): ApkAssets: Deleting an ApkAssets object '/product/overlay/TeleService__sdk_gphone64_x86_64__auto_generated_rro_product.apk' with 1 weak references
+11-30 21:46:34.514 W/.apps.wellbeing( 1357): ApkAssets: Deleting an ApkAssets object '<empty> and /system/priv-app/Shell/Shell.apk' with 1 weak references
+11-30 21:46:34.514 W/.apps.wellbeing( 1357): ApkAssets: Deleting an ApkAssets object '<empty> and /system/priv-app/BlockedNumberProvider/BlockedNumberProvider.apk' with 1 weak references
+11-30 21:46:34.514 W/.apps.wellbeing( 1357): ApkAssets: Deleting an ApkAssets object '<empty> and /system/priv-app/UserDictionaryProvider/UserDictionaryProvider.apk' with 1 weak references
+11-30 21:46:34.514 W/.apps.wellbeing( 1357): ApkAssets: Deleting an ApkAssets object '<empty> and /system_ext/app/EmergencyInfoGoogleNoUi/EmergencyInfoGoogleNoUi.apk' with 1 weak references
+11-30 21:46:34.514 W/.apps.wellbeing( 1357): ApkAssets: Deleting an ApkAssets object '<empty> and /product/overlay/NavigationBarModeGestural/NavigationBarModeGesturalOverlay.apk' with 1 weak references
+11-30 21:46:34.514 W/.apps.wellbeing( 1357): ApkAssets: Deleting an ApkAssets object '<empty> and /system/priv-app/FusedLocation/FusedLocation.apk' with 1 weak references
+11-30 21:46:34.514 W/.apps.wellbeing( 1357): ApkAssets: Deleting an ApkAssets object '<empty> and /system_ext/priv-app/SystemUIGoogle/SystemUIGoogle.apk' with 1 weak references
+11-30 21:46:34.515 W/.apps.wellbeing( 1357): ApkAssets: Deleting an ApkAssets object '/vendor/overlay/SystemUIGoogle__sdk_gphone64_x86_64__auto_generated_rro_vendor.apk' with 1 weak references
+11-30 21:46:34.515 W/.apps.wellbeing( 1357): ApkAssets: Deleting an ApkAssets object '/product/overlay/SystemUIGoogle__sdk_gphone64_x86_64__auto_generated_rro_product.apk' with 1 weak references
+11-30 21:46:34.515 W/.apps.wellbeing( 1357): ApkAssets: Deleting an ApkAssets object '/product/overlay/SystemUIEmulationPixel7/SystemUIEmulationPixel7Overlay.apk' with 1 weak references
+11-30 21:46:34.515 W/.apps.wellbeing( 1357): ApkAssets: Deleting an ApkAssets object '<empty> and /product/app/YouTubeMusicPrebuilt/YouTubeMusicPrebuilt.apk' with 1 weak references
+11-30 21:46:34.515 W/.apps.wellbeing( 1357): ApkAssets: Deleting an ApkAssets object '<empty> and /system/app/BluetoothMidiService/BluetoothMidiService.apk' with 1 weak references
+11-30 21:46:34.515 W/.apps.wellbeing( 1357): ApkAssets: Deleting an ApkAssets object '<empty> and /system/app/Traceur/Traceur.apk' with 1 weak references
+11-30 21:46:34.515 W/.apps.wellbeing( 1357): ApkAssets: Deleting an ApkAssets object '<empty> and /apex/com.android.cellbroadcast/priv-app/GoogleCellBroadcastApp@350820300/GoogleCellBroadcastApp.apk' with 1 weak references
+11-30 21:46:34.516 W/.apps.wellbeing( 1357): ApkAssets: Deleting an ApkAssets object '<empty> and /system/priv-app/ContactsProvider/ContactsProvider.apk' with 1 weak references
+11-30 21:46:34.516 W/.apps.wellbeing( 1357): ApkAssets: Deleting an ApkAssets object '/product/overlay/ContactsProvider__sdk_gphone64_x86_64__auto_generated_rro_product.apk' with 1 weak references
+11-30 21:46:34.516 W/.apps.wellbeing( 1357): ApkAssets: Deleting an ApkAssets object '<empty> and /product/app/LatinIMEGooglePrebuilt/LatinIMEGooglePrebuilt.apk' with 1 weak references
+11-30 21:46:34.519 W/.apps.wellbeing( 1357): ApkAssets: Deleting an ApkAssets object '<empty> and /product/priv-app/GoogleRestorePrebuilt-v526684/GoogleRestorePrebuilt-v526684.apk' with 1 weak references
+11-30 21:46:34.526 W/ActivityManager(  564): Unable to start service Intent { act=com.google.android.finsky.BIND_PLAY_MODULE_SERVICE pkg=com.android.vending } U=0: not found
+11-30 21:46:34.527 E/ZappPhoneskyConn( 1441): Unable to bind to Phonesky
+11-30 21:46:34.535 W/ActivityManager(  564): Unable to start service Intent { act=com.google.android.finsky.BIND_PLAY_MODULE_SERVICE pkg=com.android.vending } U=0: not found
+11-30 21:46:34.535 E/ZappPhoneskyConn( 1441): Unable to bind to Phonesky
+11-30 21:46:34.535 E/DynamicModuleDownloader( 1441): Zapp module request failed: null
+11-30 21:46:34.581 W/ZappDownloader( 1441): No successful Zapp module downloads for requested modules [VisionOcr.optional:242335100000:permitMetered, MlkitOcrCommon.optional:242335100800:permitMetered, TfliteDynamiteDynamite.integ:264010405100800:permitMetered].
+11-30 21:46:34.595 W/ChimeraConfigService( 1441): Retry attempt was throttled. [CONTEXT service_id=264 ]
+11-30 21:46:35.799 W/gclk    ( 1220): [{0}] Failed to resolve name. status={1}
+11-30 21:46:35.880 W/gclk    ( 1441): [{0}] Failed to resolve name. status={1}
+11-30 21:46:35.882 W/gclk    ( 1441): [{0}] Failed to resolve name. status={1}
+11-30 21:46:35.892 W/gclk    ( 1220): [{0}] Failed to resolve name. status={1}
+11-30 21:46:36.071 W/gclk    ( 1441): [{0}] Failed to resolve name. status={1}
+11-30 21:46:36.079 W/gclk    ( 1441): [{0}] Failed to resolve name. status={1}
+11-30 21:46:36.115 W/gclk    ( 1441): [{0}] Failed to resolve name. status={1}
+11-30 21:46:36.340 W/gclk    ( 1441): [{0}] Failed to resolve name. status={1}
+11-30 21:46:37.211 E/TaskPersister(  564): File error accessing recents directory (directory doesn't exist?).
+11-30 21:46:38.011 W/gclk    ( 1220): [{0}] Failed to resolve name. status={1}
+11-30 21:46:38.121 W/gclk    ( 1441): [{0}] Failed to resolve name. status={1}
+11-30 21:46:38.226 W/gclk    ( 1441): [{0}] Failed to resolve name. status={1}
+11-30 21:46:38.287 W/gclk    ( 1441): [{0}] Failed to resolve name. status={1}
+11-30 21:46:38.402 W/BpBinder( 5327): Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+11-30 21:46:38.402 W/ProcessState( 5327): Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+11-30 21:46:38.542 W/gclk    ( 1441): [{0}] Failed to resolve name. status={1}
+11-30 21:46:38.687 W/gclk    ( 1220): [{0}] Failed to resolve name. status={1}
+11-30 21:46:38.722 W/android.hardware.wifi-service(  406): AIBinder_linkToDeath is being called with a non-null cookie and no onUnlink callback set. This might not be intended. AIBinder_DeathRecipient_setOnUnlinked should be called first.
+11-30 21:46:38.724 E/WifiChipAidlImpl(  564): getMode failed with service-specific exception: android.os.ServiceSpecificException:  (code 5)
+11-30 21:46:38.724 W/android.hardware.wifi-service(  406): No active wlan interfaces in use! Using default
+11-30 21:46:38.724 E/android.hardware.wifi-service(  406): Unknown iface name: wlan0
+11-30 21:46:38.724 E/android.hardware.wifi-service(  406): Unknown iface name: wlan0
+11-30 21:46:38.738 E/WifiChipAidlImpl(  564): getMode failed with service-specific exception: android.os.ServiceSpecificException:  (code 5)
+11-30 21:46:38.738 W/android.hardware.wifi-service(  406): No active wlan interfaces in use! Using default
+11-30 21:46:38.738 E/android.hardware.wifi-service(  406): Unknown iface name: wlan0
+11-30 21:46:38.738 E/android.hardware.wifi-service(  406): Unknown iface name: wlan0
+11-30 21:46:38.753 W/android.hardware.wifi-service(  406): No active wlan interfaces in use! Using default
+11-30 21:46:38.753 E/android.hardware.wifi-service(  406): Failed to register radio mode change callback
+11-30 21:46:38.753 W/android.hardware.wifi-service(  406): No active wlan interfaces in use! Using default
+11-30 21:46:38.753 E/android.hardware.wifi-service(  406): Failed to get SupportedIfaceCombinations matrix from legacy HAL: NOT_SUPPORTED
+11-30 21:46:38.753 W/android.hardware.wifi-service(  406): No active wlan interfaces in use! Using default
+11-30 21:46:38.757 E/android.hardware.wifi-service(  406): Failed to set DFS flag; DFS channels may be unavailable.
+11-30 21:46:38.760 W/AlarmManager( 1071): Unrecognized alarm listener com.android.internal.telephony.data.AutoDataSwitchController$$ExternalSyntheticLambda0@6f47e20
+11-30 21:46:38.767 W/android.hardware.wifi-service(  406): AIBinder_linkToDeath is being called with a non-null cookie and no onUnlink callback set. This might not be intended. AIBinder_DeathRecipient_setOnUnlinked should be called first.
+11-30 21:46:38.767 E/android.hardware.wifi-service(  406): twtRegisterEvents failed - %d-4
+11-30 21:46:38.771 W/android.hardware.wifi-service(  406): AIBinder_linkToDeath is being called with a non-null cookie and no onUnlink callback set. This might not be intended. AIBinder_DeathRecipient_setOnUnlinked should be called first.
+11-30 21:46:38.775 E/SupplicantStaIfaceHalAidlImpl(  564): Can't call getKeyMgmtCapabilities, ISupplicantStaIface is null for iface=wlan0
+11-30 21:46:38.781 W/ContextImpl(  564): Calling a method in the system process without a qualified user: android.app.ContextImpl.sendBroadcastMultiplePermissions:1332 android.content.Context.sendBroadcastMultiplePermissions:2468 android.content.Context.sendBroadcastMultiplePermissions:2456 com.android.server.TelephonyRegistry.broadcastDataConnectionStateChanged:3916 com.android.server.TelephonyRegistry.notifyDataConnectionForSubscriber:2228 
+11-30 21:46:38.786 E/SupplicantStaIfaceHalAidlImpl(  564): Can't call getWpaDriverCapabilities, ISupplicantStaIface is null for iface=wlan0
+11-30 21:46:38.788 E/WifiStaIfaceAidlImpl(  564): getTwtCapabilities failed with service-specific exception: android.os.ServiceSpecificException:  (code 4)
+11-30 21:46:38.788 E/WifiChipAidlImpl(  564): getUsableChannels failed with service-specific exception: android.os.ServiceSpecificException:  (code 4)
+11-30 21:46:38.790 E/WifiChipAidlImpl(  564): enableStaChannelForPeerNetwork failed with service-specific exception: android.os.ServiceSpecificException:  (code 4)
+11-30 21:46:38.791 E/Netd    (  366): no such netId 102
+11-30 21:46:38.793 W/ConnectivityService(  564): Exception adding interface: android.os.ServiceSpecificException: Machine is not on the network (code 64)
+11-30 21:46:38.803 E/Netd    (  366): no such netId 102
+11-30 21:46:38.803 E/ConnectivityService(  564): Exception in addRoute for non-gateway: android.os.ServiceSpecificException: Machine is not on the network (code 64)
+11-30 21:46:38.803 E/Netd    (  366): no such netId 102
+11-30 21:46:38.803 W/ContextImpl(  564): Calling a method in the system process without a qualified user: android.app.ContextImpl.sendBroadcastMultiplePermissions:1332 android.content.Context.sendBroadcastMultiplePermissions:2468 android.content.Context.sendBroadcastMultiplePermissions:2456 com.android.server.TelephonyRegistry.broadcastDataConnectionStateChanged:3916 com.android.server.TelephonyRegistry.notifyDataConnectionForSubscriber:2228 
+11-30 21:46:38.803 E/ConnectivityService(  564): Exception in addRoute for gateway: android.os.ServiceSpecificException: Machine is not on the network (code 64)
+11-30 21:46:38.825 W/IPCThreadState(  564): Sending oneway calls to frozen process.
+11-30 21:46:38.826 W/IPCThreadState(  564): Sending oneway calls to frozen process.
+11-30 21:46:38.826 W/IPCThreadState(  564): Sending oneway calls to frozen process.
+11-30 21:46:38.826 W/IPCThreadState(  564): Sending oneway calls to frozen process.
+11-30 21:46:38.826 W/IPCThreadState(  564): Sending oneway calls to frozen process.
+11-30 21:46:38.826 W/IPCThreadState(  564): Sending oneway calls to frozen process.
+11-30 21:46:38.826 W/IPCThreadState(  564): Sending oneway calls to frozen process.
+11-30 21:46:38.826 W/IPCThreadState(  564): Sending oneway calls to frozen process.
+11-30 21:46:38.826 W/IPCThreadState(  564): Sending oneway calls to frozen process.
+11-30 21:46:38.826 W/IPCThreadState(  564): Sending oneway calls to frozen process.
+11-30 21:46:38.826 W/IPCThreadState(  564): Sending oneway calls to frozen process.
+11-30 21:46:38.826 W/IPCThreadState(  564): Sending oneway calls to frozen process.
+11-30 21:46:38.826 W/IPCThreadState(  564): Sending oneway calls to frozen process.
+11-30 21:46:38.826 W/IPCThreadState(  564): Sending oneway calls to frozen process.
+11-30 21:46:38.826 W/IPCThreadState(  564): Sending oneway calls to frozen process.
+11-30 21:46:38.826 W/IPCThreadState(  564): Sending oneway calls to frozen process.
+11-30 21:46:38.826 W/IPCThreadState(  564): Sending oneway calls to frozen process.
+11-30 21:46:38.826 W/IPCThreadState(  564): Sending oneway calls to frozen process.
+11-30 21:46:38.826 W/IPCThreadState(  564): Sending oneway calls to frozen process.
+11-30 21:46:38.826 W/IPCThreadState(  564): Sending oneway calls to frozen process.
+11-30 21:46:38.826 W/IPCThreadState(  564): Sending oneway calls to frozen process.
+11-30 21:46:38.826 W/IPCThreadState(  564): Sending oneway calls to frozen process.
+11-30 21:46:38.826 W/IPCThreadState(  564): Sending oneway calls to frozen process.
+11-30 21:46:38.826 W/IPCThreadState(  564): Sending oneway calls to frozen process.
+11-30 21:46:38.826 W/IPCThreadState(  564): Sending oneway calls to frozen process.
+11-30 21:46:38.826 W/IPCThreadState(  564): Sending oneway calls to frozen process.
+11-30 21:46:38.826 W/IPCThreadState(  564): Sending oneway calls to frozen process.
+11-30 21:46:38.826 W/IPCThreadState(  564): Sending oneway calls to frozen process.
+11-30 21:46:38.826 W/IPCThreadState(  564): Sending oneway calls to frozen process.
+11-30 21:46:38.826 W/IPCThreadState(  564): Sending oneway calls to frozen process.
+11-30 21:46:38.826 W/IPCThreadState(  564): Sending oneway calls to frozen process.
+11-30 21:46:38.826 W/IPCThreadState(  564): Sending oneway calls to frozen process.
+11-30 21:46:38.826 W/IPCThreadState(  564): Sending oneway calls to frozen process.
+11-30 21:46:38.826 W/IPCThreadState(  564): Sending oneway calls to frozen process.
+11-30 21:46:38.826 W/IPCThreadState(  564): Sending oneway calls to frozen process.
+11-30 21:46:38.850 W/DnsManager(  564): updatePrivateDns(102, PrivateDnsConfig{opportunistic:/[], dohName=, dohIps=[], dohPath=, dohPort=-1})
+11-30 21:46:38.851 W/resolv  (  366): Validating DnsTlsServer {10.0.2.3/} with mark 0xf0066
+11-30 21:46:38.854 W/resolv  (  366): Socket failed to connect, errno=101: Network is unreachable
+11-30 21:46:38.854 W/resolv  (  366): TCP Handshake failed: 101
+11-30 21:46:38.854 W/resolv  (  366): query failed
+11-30 21:46:38.854 W/resolv  (  366): validateDnsTlsServer returned 0 for {10.0.2.3/}
+11-30 21:46:38.854 W/resolv  (  366): Validation failed
+11-30 21:46:38.857 W/IPCThreadState(  564): Sending oneway calls to frozen process.
+11-30 21:46:38.857 W/IPCThreadState(  564): Sending oneway calls to frozen process.
+11-30 21:46:38.857 W/IPCThreadState(  564): Sending oneway calls to frozen process.
+11-30 21:46:38.857 W/IPCThreadState(  564): Sending oneway calls to frozen process.
+11-30 21:46:38.857 W/IPCThreadState(  564): Sending oneway calls to frozen process.
+11-30 21:46:38.857 W/IPCThreadState(  564): Sending oneway calls to frozen process.
+11-30 21:46:38.857 W/IPCThreadState(  564): Sending oneway calls to frozen process.
+11-30 21:46:38.857 W/IPCThreadState(  564): Sending oneway calls to frozen process.
+11-30 21:46:38.857 W/IPCThreadState(  564): Sending oneway calls to frozen process.
+11-30 21:46:38.857 W/IPCThreadState(  564): Sending oneway calls to frozen process.
+11-30 21:46:38.857 W/IPCThreadState(  564): Sending oneway calls to frozen process.
+11-30 21:46:38.857 W/IPCThreadState(  564): Sending oneway calls to frozen process.
+11-30 21:46:38.857 W/IPCThreadState(  564): Sending oneway calls to frozen process.
+11-30 21:46:38.857 W/IPCThreadState(  564): Sending oneway calls to frozen process.
+11-30 21:46:38.857 W/IPCThreadState(  564): Sending oneway calls to frozen process.
+11-30 21:46:38.857 W/IPCThreadState(  564): Sending oneway calls to frozen process.
+11-30 21:46:38.857 W/IPCThreadState(  564): Sending oneway calls to frozen process.
+11-30 21:46:38.857 W/IPCThreadState(  564): Sending oneway calls to frozen process.
+11-30 21:46:38.857 W/IPCThreadState(  564): Sending oneway calls to frozen process.
+11-30 21:46:38.857 W/IPCThreadState(  564): Sending oneway calls to frozen process.
+11-30 21:46:38.857 W/IPCThreadState(  564): Sending oneway calls to frozen process.
+11-30 21:46:38.857 W/IPCThreadState(  564): Sending oneway calls to frozen process.
+11-30 21:46:38.857 W/IPCThreadState(  564): Sending oneway calls to frozen process.
+11-30 21:46:38.857 W/IPCThreadState(  564): Sending oneway calls to frozen process.
+11-30 21:46:38.857 W/IPCThreadState(  564): Sending oneway calls to frozen process.
+11-30 21:46:38.857 W/IPCThreadState(  564): Sending oneway calls to frozen process.
+11-30 21:46:38.857 W/IPCThreadState(  564): Sending oneway calls to frozen process.
+11-30 21:46:38.857 W/IPCThreadState(  564): Sending oneway calls to frozen process.
+11-30 21:46:38.857 W/IPCThreadState(  564): Sending oneway calls to frozen process.
+11-30 21:46:38.857 W/IPCThreadState(  564): Sending oneway calls to frozen process.
+11-30 21:46:38.857 W/IPCThreadState(  564): Sending oneway calls to frozen process.
+11-30 21:46:38.857 W/IPCThreadState(  564): Sending oneway calls to frozen process.
+11-30 21:46:38.857 W/IPCThreadState(  564): Sending oneway calls to frozen process.
+11-30 21:46:38.857 W/IPCThreadState(  564): Sending oneway calls to frozen process.
+11-30 21:46:38.857 W/IPCThreadState(  564): Sending oneway calls to frozen process.
+11-30 21:46:38.866 W/resolv  (  366): Validating DnsTlsServer {10.0.2.3/} with mark 0xf0066
+11-30 21:46:38.867 W/IPCThreadState(  564): Sending oneway calls to frozen process.
+11-30 21:46:38.867 W/IPCThreadState(  564): Sending oneway calls to frozen process.
+11-30 21:46:38.867 W/IPCThreadState(  564): Sending oneway calls to frozen process.
+11-30 21:46:38.867 W/IPCThreadState(  564): Sending oneway calls to frozen process.
+11-30 21:46:38.867 W/IPCThreadState(  564): Sending oneway calls to frozen process.
+11-30 21:46:38.867 W/IPCThreadState(  564): Sending oneway calls to frozen process.
+11-30 21:46:38.867 W/IPCThreadState(  564): Sending oneway calls to frozen process.
+11-30 21:46:38.868 W/IPCThreadState(  564): Sending oneway calls to frozen process.
+11-30 21:46:38.868 W/IPCThreadState(  564): Sending oneway calls to frozen process.
+11-30 21:46:38.868 W/IPCThreadState(  564): Sending oneway calls to frozen process.
+11-30 21:46:38.868 W/IPCThreadState(  564): Sending oneway calls to frozen process.
+11-30 21:46:38.868 W/IPCThreadState(  564): Sending oneway calls to frozen process.
+11-30 21:46:38.868 W/IPCThreadState(  564): Sending oneway calls to frozen process.
+11-30 21:46:38.868 W/IPCThreadState(  564): Sending oneway calls to frozen process.
+11-30 21:46:38.868 W/IPCThreadState(  564): Sending oneway calls to frozen process.
+11-30 21:46:38.868 W/IPCThreadState(  564): Sending oneway calls to frozen process.
+11-30 21:46:38.868 W/IPCThreadState(  564): Sending oneway calls to frozen process.
+11-30 21:46:38.869 W/IPCThreadState(  564): Sending oneway calls to frozen process.
+11-30 21:46:38.869 W/IPCThreadState(  564): Sending oneway calls to frozen process.
+11-30 21:46:38.869 W/IPCThreadState(  564): Sending oneway calls to frozen process.
+11-30 21:46:38.869 W/IPCThreadState(  564): Sending oneway calls to frozen process.
+11-30 21:46:38.869 W/IPCThreadState(  564): Sending oneway calls to frozen process.
+11-30 21:46:38.869 W/IPCThreadState(  564): Sending oneway calls to frozen process.
+11-30 21:46:38.869 W/IPCThreadState(  564): Sending oneway calls to frozen process.
+11-30 21:46:38.869 W/IPCThreadState(  564): Sending oneway calls to frozen process.
+11-30 21:46:38.869 W/IPCThreadState(  564): Sending oneway calls to frozen process.
+11-30 21:46:38.869 W/IPCThreadState(  564): Sending oneway calls to frozen process.
+11-30 21:46:38.869 W/IPCThreadState(  564): Sending oneway calls to frozen process.
+11-30 21:46:38.869 W/IPCThreadState(  564): Sending oneway calls to frozen process.
+11-30 21:46:38.869 W/IPCThreadState(  564): Sending oneway calls to frozen process.
+11-30 21:46:38.869 W/IPCThreadState(  564): Sending oneway calls to frozen process.
+11-30 21:46:38.869 W/IPCThreadState(  564): Sending oneway calls to frozen process.
+11-30 21:46:38.869 W/IPCThreadState(  564): Sending oneway calls to frozen process.
+11-30 21:46:38.869 W/IPCThreadState(  564): Sending oneway calls to frozen process.
+11-30 21:46:38.869 W/IPCThreadState(  564): Sending oneway calls to frozen process.
+11-30 21:46:38.873 W/resolv  (  366): SSL_connect ssl error =5, mark 0xf0066: Connection refused
+11-30 21:46:38.873 W/resolv  (  366): TLS Handshake failed
+11-30 21:46:38.873 W/resolv  (  366): query failed
+11-30 21:46:38.873 W/resolv  (  366): validateDnsTlsServer returned 0 for {10.0.2.3/}
+11-30 21:46:38.873 W/resolv  (  366): Validation failed
+11-30 21:46:38.897 E/NetlinkEvent(  366): NetlinkEvent::FindParam(): Parameter 'INTERFACE' not found
+11-30 21:46:38.897 E/NetlinkEvent(  366): NetlinkEvent::FindParam(): Parameter 'STATE' not found
+11-30 21:46:38.897 E/NetlinkEvent(  366): NetlinkEvent::FindParam(): Parameter 'TIME_NS' not found
+11-30 21:46:38.897 E/NetlinkEvent(  366): NetlinkEvent::FindParam(): Parameter 'UID' not found
+11-30 21:46:38.915 E/wpa_supplicant( 5351): nl80211: kernel reports: Registration to specific type not supported
+11-30 21:46:38.934 E/WifiStaIfaceAidlImpl(  564): getTwtCapabilities failed with service-specific exception: android.os.ServiceSpecificException:  (code 4)
+11-30 21:46:38.934 E/WifiChipAidlImpl(  564): getUsableChannels failed with service-specific exception: android.os.ServiceSpecificException:  (code 4)
+11-30 21:46:38.942 E/WifiChipAidlImpl(  564): setMultiStaUseCase failed with service-specific exception: android.os.ServiceSpecificException:  (code 4)
+11-30 21:46:38.942 E/WifiChipAidlImpl(  564): setMultiStaPrimaryConnection failed with service-specific exception: android.os.ServiceSpecificException:  (code 4)
+11-30 21:46:38.947 E/WifiStaIfaceAidlImpl(  564): getBackgroundScanCapabilities failed with service-specific exception: android.os.ServiceSpecificException:  (code 4)
+11-30 21:46:38.958 E/WifiScanningService(  564): wifi driver loaded received while already loaded
+11-30 21:46:38.959 W/IPCThreadState(  564): Sending oneway calls to frozen process.
+11-30 21:46:38.960 W/IPCThreadState(  564): Sending oneway calls to frozen process.
+11-30 21:46:38.964 W/ContextImpl(  564): Calling a method in the system process without a qualified user: android.app.ContextImpl.sendStickyBroadcast:1655 android.net.connectivity.com.android.server.ConnectivityService.sendStickyBroadcast:3944 android.net.connectivity.com.android.server.ConnectivityService.sendGeneralBroadcast:3914 android.net.connectivity.com.android.server.ConnectivityService.sendConnectedBroadcast:3887 android.net.connectivity.com.android.server.ConnectivityService.sendLegacyNetworkBroadcast:11497 
+11-30 21:46:38.968 E/WifiScoringParams(  564): Invalid frequency(-1), using 5G as default rssi array
+11-30 21:46:38.970 W/IPCThreadState(  564): Sending oneway calls to frozen process.
+11-30 21:46:38.970 W/IPCThreadState(  564): Sending oneway calls to frozen process.
+11-30 21:46:38.994 E/WifiChipAidlImpl(  564): getUsableChannels failed with service-specific exception: android.os.ServiceSpecificException:  (code 4)
+11-30 21:46:39.010 W/IPCThreadState(  564): Sending oneway calls to frozen process.
+11-30 21:46:39.010 W/IPCThreadState(  564): Sending oneway calls to frozen process.
+11-30 21:46:39.013 W/rules.WifiRx( 4004): FenceState currentState is not true
+11-30 21:46:39.019 W/resolv  (  366): Validating DnsTlsServer {10.0.2.3/} with mark 0xf0066
+11-30 21:46:39.019 W/resolv  (  366): SSL_connect ssl error =5, mark 0xf0066: Connection refused
+11-30 21:46:39.019 W/resolv  (  366): TLS Handshake failed
+11-30 21:46:39.020 W/resolv  (  366): query failed
+11-30 21:46:39.020 W/resolv  (  366): validateDnsTlsServer returned 0 for {10.0.2.3/}
+11-30 21:46:39.020 W/resolv  (  366): Validation failed
+11-30 21:46:39.020 W/IPCThreadState(  564): Sending oneway calls to frozen process.
+11-30 21:46:39.021 W/IPCThreadState(  564): Sending oneway calls to frozen process.
+11-30 21:46:39.021 W/IPCThreadState(  564): Sending oneway calls to frozen process.
+11-30 21:46:39.021 W/IPCThreadState(  564): Sending oneway calls to frozen process.
+11-30 21:46:39.021 W/IPCThreadState(  564): Sending oneway calls to frozen process.
+11-30 21:46:39.021 W/IPCThreadState(  564): Sending oneway calls to frozen process.
+11-30 21:46:39.021 W/IPCThreadState(  564): Sending oneway calls to frozen process.
+11-30 21:46:39.021 W/IPCThreadState(  564): Sending oneway calls to frozen process.
+11-30 21:46:39.021 W/IPCThreadState(  564): Sending oneway calls to frozen process.
+11-30 21:46:39.021 W/IPCThreadState(  564): Sending oneway calls to frozen process.
+11-30 21:46:39.021 W/IPCThreadState(  564): Sending oneway calls to frozen process.
+11-30 21:46:39.021 W/IPCThreadState(  564): Sending oneway calls to frozen process.
+11-30 21:46:39.021 W/IPCThreadState(  564): Sending oneway calls to frozen process.
+11-30 21:46:39.022 W/IPCThreadState(  564): Sending oneway calls to frozen process.
+11-30 21:46:39.023 W/IPCThreadState(  564): Sending oneway calls to frozen process.
+11-30 21:46:39.023 W/IPCThreadState(  564): Sending oneway calls to frozen process.
+11-30 21:46:39.023 W/IPCThreadState(  564): Sending oneway calls to frozen process.
+11-30 21:46:39.023 W/IPCThreadState(  564): Sending oneway calls to frozen process.
+11-30 21:46:39.023 W/IPCThreadState(  564): Sending oneway calls to frozen process.
+11-30 21:46:39.023 W/IPCThreadState(  564): Sending oneway calls to frozen process.
+11-30 21:46:39.023 W/IPCThreadState(  564): Sending oneway calls to frozen process.
+11-30 21:46:39.023 W/IPCThreadState(  564): Sending oneway calls to frozen process.
+11-30 21:46:39.023 W/IPCThreadState(  564): Sending oneway calls to frozen process.
+11-30 21:46:39.023 W/IPCThreadState(  564): Sending oneway calls to frozen process.
+11-30 21:46:39.023 W/IPCThreadState(  564): Sending oneway calls to frozen process.
+11-30 21:46:39.023 W/IPCThreadState(  564): Sending oneway calls to frozen process.
+11-30 21:46:39.023 W/IPCThreadState(  564): Sending oneway calls to frozen process.
+11-30 21:46:39.023 W/IPCThreadState(  564): Sending oneway calls to frozen process.
+11-30 21:46:39.023 W/IPCThreadState(  564): Sending oneway calls to frozen process.
+11-30 21:46:39.023 W/IPCThreadState(  564): Sending oneway calls to frozen process.
+11-30 21:46:39.023 W/IPCThreadState(  564): Sending oneway calls to frozen process.
+11-30 21:46:39.023 W/IPCThreadState(  564): Sending oneway calls to frozen process.
+11-30 21:46:39.023 W/IPCThreadState(  564): Sending oneway calls to frozen process.
+11-30 21:46:39.023 W/IPCThreadState(  564): Sending oneway calls to frozen process.
+11-30 21:46:39.023 W/IPCThreadState(  564): Sending oneway calls to frozen process.
+11-30 21:46:39.024 W/ContextImpl(  564): Calling a method in the system process without a qualified user: android.app.ContextImpl.sendStickyBroadcast:1655 android.net.connectivity.com.android.server.ConnectivityService.sendStickyBroadcast:3944 android.net.connectivity.com.android.server.ConnectivityService.sendGeneralBroadcast:3914 android.net.connectivity.com.android.server.ConnectivityService.sendInetConditionBroadcast:3891 android.net.connectivity.com.android.server.ConnectivityService.updateInetCondition:11152 

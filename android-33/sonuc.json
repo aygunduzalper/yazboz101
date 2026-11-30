@@ -1,0 +1,170 @@
+{
+  "platform": "android",
+  "cihaz": "sdk_gphone64_x86_64 · Android 13 · 1080x1920",
+  "webview": "com.google.android.webview, 109.0.5414.123",
+  "asamalar": {
+    "1 ilk açılış": {
+      "acilisMs": 2482,
+      "yuklenme": "complete",
+      "tanitim": true,
+      "anaSayfa": true,
+      "devamEt": false,
+      "oyunEkrani": false,
+      "yaziUzunlugu": 233,
+      "sayfaSuresiMs": 5348,
+      "tema": ""
+    },
+    "1b masa sunucuda": {
+      "kod": "DV32",
+      "var": true
+    },
+    "2 kapat-aç": {
+      "acilisMs": 2083,
+      "yuklenme": "complete",
+      "tanitim": false,
+      "anaSayfa": true,
+      "devamEt": true,
+      "oyunEkrani": false,
+      "yaziUzunlugu": 222,
+      "sayfaSuresiMs": 4912,
+      "tema": ""
+    },
+    "3 sil-yükle-aç": {
+      "acilisMs": 3169,
+      "yuklenme": "complete",
+      "tanitim": true,
+      "anaSayfa": true,
+      "devamEt": false,
+      "oyunEkrani": false,
+      "yaziUzunlugu": 233,
+      "sayfaSuresiMs": 10821,
+      "tema": "",
+      "uyariPenceresi": false
+    },
+    "4 gece modu": {
+      "yuklenme": "complete",
+      "tanitim": true,
+      "anaSayfa": true,
+      "devamEt": false,
+      "oyunEkrani": false,
+      "yaziUzunlugu": 233,
+      "sayfaSuresiMs": 5319,
+      "tema": ""
+    },
+    "4b QR ile katılma": {
+      "ayar": true,
+      "sunucu": true,
+      "kimlik": true,
+      "gonderildi": false,
+      "hata": null,
+      "kod": null,
+      "rol": "viewer",
+      "izleyici": "ok",
+      "katilim": "DV32",
+      "gorunum": "home"
+    },
+    "4c izleyici kimlik ve Elimi say": {
+      "soru": "Sen kimsin?",
+      "sonraAcilan": "Elimi say",
+      "izlenenler": "[{\"kod\":\"DV32\",\"el\":12}]"
+    },
+    "5 internetsiz açılış": {
+      "acilisMs": 2180,
+      "baglanti": "kurulamadı"
+    }
+  },
+  "senaryo": {
+    "platform": "android",
+    "ok": true,
+    "adimlar": [
+      {
+        "ad": "ilk ekran geldi",
+        "ms": 1
+      },
+      {
+        "ad": "tanıtım",
+        "ms": 2304
+      },
+      {
+        "ad": "ana sayfa",
+        "ms": 2305
+      },
+      {
+        "ad": "yeni oyun kurulumu",
+        "ms": 3201
+      },
+      {
+        "ad": "oyunu başlat",
+        "ms": 4745
+      },
+      {
+        "ad": "1. el girişi",
+        "ms": 10838
+      },
+      {
+        "ad": "2. el girişi",
+        "ms": 14031
+      },
+      {
+        "ad": "3. el girişi",
+        "ms": 17570
+      },
+      {
+        "ad": "ceza penceresi",
+        "ms": 21885
+      },
+      {
+        "ad": "paylaş penceresi",
+        "ms": 22955
+      },
+      {
+        "ad": "ayarlar",
+        "ms": 24266
+      },
+      {
+        "ad": "oyunu erken bitir",
+        "ms": 27216
+      },
+      {
+        "ad": "oyun geçmişi",
+        "ms": 29819
+      },
+      {
+        "ad": "kodla masaya katılma",
+        "ms": 34030
+      }
+    ],
+    "hatalar": [],
+    "bilgi": {
+      "tarayici": "Mozilla/5.0 (Linux; Android 13; sdk_gphone64_x86_64 Build/TE1A.240213.009; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/109.0.5414.123 Mobile Safari/537.36",
+      "ekran": "360x592 @3x",
+      "ilkEkranMs": 5355,
+      "canli": {
+        "ayar": true,
+        "sunucu": true,
+        "kimlik": true,
+        "gonderildi": true,
+        "hata": null,
+        "kod": "DV32",
+        "rol": "admin",
+        "izleyici": "idle",
+        "katilim": null,
+        "gorunum": "game"
+      },
+      "canliPaylasim": "açık",
+      "canliPaylasimMs": 6,
+      "kodlaKatilma": {
+        "rol": "viewer",
+        "katilim": "ZQ9X",
+        "izleyici": "missing"
+      },
+      "toplamMs": 34030
+    }
+  },
+  "konsol": [],
+  "sorunlar": [
+    "İnternetsiz açılışta ekran boş kaldı"
+  ],
+  "db": "https://yazboz101-359a3-default-rtdb.europe-west1.firebasedatabase.app",
+  "masaKodu": "DV32"
+}
