@@ -150,6 +150,23 @@
       await tap('[data-act=home]');
     });
 
+    // Kodu elle yazarak masaya katılma (iPhone'da eskiden ana menüye atıyordu). Olmayan bir kod: izleyici ekranında kalmalı.
+    await run('kodla masaya katılma', async () => {
+      await sleep(300);
+      if (!$('[data-act=join]')) { R.bilgi.kodlaKatilma = 'atlandı: canlı paylaşım ayarı yok'; return; }
+      await tap('[data-act=join]');
+      const inp = await waitFor(() => $(S + '#joincode'), 4000, 'kod kutusu');
+      inp.value = 'ZQ9X'; inp.dispatchEvent(new Event('input', { bubbles: true }));
+      await tap(S + '[data-a=go]');
+      await sleep(2500);
+      const d = window.ybDurum ? window.ybDurum() : {};
+      R.bilgi.kodlaKatilma = { rol: d.rol, katilim: d.katilim, izleyici: d.izleyici };
+      await shot('14-kodla-katil');
+      if (d.rol !== 'viewer' || d.katilim !== 'ZQ9X') throw new Error('kod girilince izleyici ekranında kalmadı (rol: ' + d.rol + ')');
+      await tap('[data-act=home]');
+      await sleep(400);
+    });
+
     R.bilgi.toplamMs = Math.round(performance.now() - t0);
     console.error = ce;
     return JSON.stringify(R);

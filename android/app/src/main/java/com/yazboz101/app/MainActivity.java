@@ -311,7 +311,7 @@ public class MainActivity extends Activity {
         @JavascriptInterface public void scan(String source) { runOnUiThread(() -> startScan(source)); }
         @JavascriptInterface public void ocr(String dataUrl) { new Thread(() -> ocrImage(dataUrl)).start(); }
         @JavascriptInterface public void bars(String theme) { runOnUiThread(() -> applyBars("dark".equals(theme) ? "dark" : "light")); }
-        @JavascriptInterface public String version() { return "1.2.0"; }
+        @JavascriptInterface public String version() { return "1.2.1"; }
         @JavascriptInterface public void ready() { pageReady = true; }
         /** Sayfanın altındaki renk (oyun ekranında ahşap şerit, diğer ekranlarda kâğıt): sistem gezinme çubuğu da aynı renkte olsun */
         @JavascriptInterface public void navColor(String hex) { runOnUiThread(() -> applyNav(hex)); }
