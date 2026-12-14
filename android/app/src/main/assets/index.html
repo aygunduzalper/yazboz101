@@ -101,12 +101,20 @@ table.yz{width:100%;border-collapse:collapse;table-layout:fixed}
 .yz tr.od td.hn{color:var(--gold)}
 .yz tr.cz td.hn{color:var(--red)}
 .yz tr.first-sum td{border-top:2px solid var(--line)}
+/* + hücreleri: o anki elin boş hücresi ve ceza/rekor satırı. Sütun oyuncunun adının altında, "kime" sorulmaz. */
+.yz td.addc{padding:4px 2px}
+.yz td .plus,.yz td .addp{display:grid;place-items:center;margin:0 auto;border-radius:50%;font:500 24px/1 Outfit,Inter,sans-serif;color:var(--green);border:1.5px dashed color-mix(in srgb,var(--green) 60%,transparent);background:color-mix(in srgb,var(--green) 8%,transparent)}
+.yz td .plus{width:38px;height:38px}
+.yz td.addc:active .plus{background:var(--green);color:var(--bg);border-style:solid}
+.yz td .addp{width:34px;height:34px;margin-top:5px;font-size:21px;color:var(--red);border-color:color-mix(in srgb,var(--red) 55%,transparent);background:color-mix(in srgb,var(--red) 6%,transparent)}
+.yz td .addp:active{background:var(--red);color:var(--bg);border-style:solid}
+.yz tr.sum td .bd+.addp{margin-top:6px}
+.qrb{position:relative}
+.qrb .cnt{position:absolute;top:4px;right:1px;min-width:17px;height:17px;border-radius:9px;background:var(--gold,#f2b62c);color:#1b1b1a;font-size:11px;font-weight:700;line-height:17px;padding:0 4px}
 .bd{display:inline-block;font:600 13px/1 Outfit,Inter,sans-serif;padding:4px 5px;border-radius:6px;margin:2px 1px;white-space:nowrap}
 .bd.c{color:var(--red);background:var(--redbg)}
 .bd.o{color:var(--gold);background:var(--goldbg)}
 .neg{color:var(--green)}
-.rwd{display:inline-flex;align-items:center;font:800 17px/1 Outfit,Inter,sans-serif;letter-spacing:-.04em;color:var(--gold);background:var(--goldbg);border-radius:6px;padding:2px 5px 3px;white-space:nowrap}
-.rwd:disabled{opacity:1;cursor:default}
 .home{max-width:520px;margin:0 auto}
 .hero-art{display:grid;place-items:center;padding:4px 0 0}
 .hero-art svg{width:min(300px,78%);height:auto}
@@ -343,17 +351,6 @@ body.has-sheet #toast.on{transform:translate(-50%,0)}
 #win .wfark{margin:-12px 0 16px;font-size:16px;font-weight:600;color:#f2c14e}
 #win .btn.pri{background:#fbf6ea;color:#0b5a40}
 @keyframes wpop{from{transform:scale(.6);opacity:0}to{transform:none;opacity:1}}
-#coach{position:fixed;inset:0;z-index:55}
-#coach[hidden]{display:none}
-#coach .ring{position:fixed;border-radius:18px;box-shadow:0 0 0 3px #f2c14e,0 0 0 200vmax rgba(6,10,8,.74);transition:left .25s ease,top .25s ease,width .25s ease,height .25s ease;pointer-events:none}
-#coach .bub{position:fixed;left:16px;right:16px;max-width:420px;margin:0 auto;background:#fbf6ea;color:#22231f;border-radius:18px;padding:14px 16px 12px;box-shadow:0 18px 40px rgba(0,0,0,.35);animation:cin .22s ease}
-#coach .bub small{display:block;color:#7a7364;font-size:12px;font-weight:600;letter-spacing:.04em}
-#coach .bub b{display:block;font:600 18px/1.25 Outfit,Inter,sans-serif;margin:2px 0 4px}
-#coach .bub p{margin:0;font-size:15px;line-height:1.45;color:#3b3830}
-#coach .cb{display:flex;justify-content:space-between;align-items:center;margin-top:12px}
-#coach .cb button{min-height:40px;padding:0 16px;border-radius:12px;font-weight:600}
-#coach .cb .nx{background:#0f6b4f;color:#fff}
-#coach .cb .sk{color:#6d665a}
 @keyframes cin{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 #onb{position:fixed;inset:0;z-index:50;background:var(--bg);color:var(--ink);display:flex;flex-direction:column}
 #onb[hidden]{display:none}
@@ -453,12 +450,9 @@ textarea.cp{width:100%;height:120px;border-radius:12px;border:1.5px solid var(--
 .ttw>.nm{position:relative;display:inline-block;max-width:100%;overflow:visible}
 .ttw>.nm .t{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .ttw>.nm .crown{position:absolute;left:auto;right:100%;top:50%;transform:translateY(-55%);margin:0 4px 0 0}
-.ttw>.nm .rwd{position:absolute;left:100%;top:50%;transform:translateY(-50%);margin:0 0 0 4px}
 .trow.al .ttw{padding:0 4px}
 .hnote{display:flex;align-items:center;justify-content:center;gap:6px;margin:12px 8px 0;font:600 12.5px/1.3 Inter,sans-serif;color:rgba(243,233,207,.85)}
 .hnote .ic{width:16px;height:16px;flex:none}
-.ttw>.nm .rwd{margin-left:4px;font-size:13px;padding:1px 4px 2px;vertical-align:1px;color:#4a3200;background:#f2c14e}
-.yz th .rwd{margin-top:2px}
 
 /* fark etiketi: iki satır, kime göre olduğu yazıyor */
 .fk{display:flex;flex-direction:column;align-items:center;gap:1px;padding:4px 8px 5px;border-radius:10px;line-height:1.15;max-width:calc(100% + 6px);text-align:center}
@@ -507,9 +501,12 @@ a.btn{text-decoration:none}
 
 /* seri ve sıra */
 .ttw>.nm .rkn{position:absolute;left:100%;top:50%;transform:translateY(-50%);margin-left:4px;font:600 11px Inter,sans-serif;color:rgba(243,233,207,.7)}
-.ttw>.nm .sdots{position:absolute;left:100%;top:50%;transform:translateY(-50%);margin-left:5px;display:flex;gap:3px}
-.sdots i{width:7px;height:7px;border-radius:50%;border:1.5px solid rgba(243,233,207,.75)}
-.sdots i.on{background:#f2c14e;border-color:#f2c14e}
+/* önde olanın taşı: altın çerçevenin anlamı yazıyla da belli olsun */
+.tt .onde{position:absolute;top:-10px;left:50%;transform:translateX(-50%);background:#f2c14e;color:#3b2a00;font:800 10.5px/1 Outfit,Inter,sans-serif;letter-spacing:.7px;text-transform:uppercase;padding:4px 7px 3px;border-radius:7px;box-shadow:0 2px 0 rgba(0,0,0,.25);white-space:nowrap;z-index:2;pointer-events:none}
+/* seri etiketi (başlık altında): dokununca serinin oyunları */
+.schip{display:inline-flex;align-items:center;vertical-align:1px;background:rgba(242,193,78,.18);border:1px solid rgba(242,193,78,.7);color:#f6d27a;font:700 12px/1 Inter,sans-serif;padding:3px 8px;border-radius:10px;margin-right:6px}
+@media(max-width:430px){#top .hr .ib{width:38px}}
+@media(max-width:360px){#top .hr .ib{width:35px}}
 .wseri{margin:10px 0 14px;font-size:14px;line-height:1.5;color:var(--mute)}
 .wseri strong{color:var(--gold);font-size:16px}
 #win .wseri{color:rgba(255,255,255,.86)}
@@ -553,7 +550,6 @@ a.btn{text-decoration:none}
 <div id="sheetRoot"></div>
 <div id="toast" role="status" aria-live="polite"></div>
 <div id="onb" hidden></div>
-<div id="coach" hidden></div>
 <div id="win" hidden></div>
 <input type="file" id="photo" accept="image/*" capture="environment" hidden>
 <script>
@@ -1822,7 +1818,7 @@ return {QRCode:R("index"),EC:R("QRErrorCorrectLevel")};})();
 'use strict';
 const APP_URL = 'https://claude.ai/artifact/JsZTdfHmPZpr41U3HkhEnA';
 /* Android uygulaması kendi sürümünü söyler (1.2.1); iPhone ve site için 1.2.0 */
-const APP_VER = (() => { try { if (window.YazbozAndroid && YazbozAndroid.version) return String(YazbozAndroid.version()); } catch (e) {} return '1.2.0'; })();
+const APP_VER = (() => { try { if (window.YazbozAndroid && YazbozAndroid.version) return String(YazbozAndroid.version()); } catch (e) {} return '1.3.0'; })();
 const SITE_HOME = 'https://yazboz101.com';
 const siteLink = p => (siteBase() || SITE_HOME) + p;
 /* Telefon uygulaması (Android/iOS kabuğu) mı? Sayfa yerel dosyadan açılır. */
@@ -2047,7 +2043,7 @@ function syncNavColor() {
 }
 /* Telefon sürümünde geri tuşu: tek bir geçmiş kaydıyla panel kapatır, ana menüye döner */
 let navEntry = false, navSkip = false;
-const atRoot = () => !sheets.length && role !== 'viewer' && view === 'home' && $('#onb').hidden && $('#coach').hidden && $('#win').hidden;
+const atRoot = () => !sheets.length && role !== 'viewer' && view === 'home' && $('#onb').hidden && $('#win').hidden;
 /* Geri tuşu yalnızca Android'de var: pencereleri ve ekranları geri tuşuyla kapatmak için geçmişe kayıt eklenir.
    iPhone uygulamasında geri hareketi yok; orada geçmişle oynamak yalnızca risk getiriyordu
    (kodla masaya katılınca gecikmeli bir geri adımı izleyiciyi ana menüye atıyordu). */
@@ -2062,7 +2058,6 @@ if (BACKNAV) window.addEventListener('popstate', () => {
   if (navSkip) { navSkip = false; return; }
   navEntry = false;
   if (!$('#win').hidden && $('#win')._close) $('#win')._close();
-  else if (!$('#coach').hidden) endCoach();
   else if (!$('#onb').hidden) { $('#onb').hidden = true; $('#onb').innerHTML = ''; prefs.onboarded = true; savePrefs(); }
   else if (sheets.length) closeSheet();
   else if (role === 'viewer') leaveViewer();
@@ -2105,11 +2100,12 @@ function tilesRow(g) {
   const fkKey = g.code + ':' + (g.created || 0), fkPrev = lastFk && lastFk.key === fkKey ? lastFk.txt : null, fkNow = g.sides.map((x, i) => fk(i));
   lastFk = {key: fkKey, txt: fkNow};
   const fkOut = i => fkPrev && fkNow[i] && fkPrev[i] !== fkNow[i] ? fkNow[i].replace('class="fk', 'class="fk flash') : fkNow[i];
+  const soloLead = n > 1 && t.filter(x => x === min).length === 1; // berabere liderlikte "Önde" yazmaz, fark satırı "berabere" der
   return `<div class="trow ${n <= 4 ? 'al' : ''}" data-n="${n}" style="--n:${n}">${g.sides.map((s, i) => {
     const lead = vis && any && t[i] === min;
     const bump = vis && prev && prev[i] !== t[i];
     const rk = g.mode !== 'esli' && vis && any && n > 2 ? `<span class="rkn">${rank[i] + 1 - [...order].slice(0, rank[i]).filter(j => t[j] === t[i]).length}.</span>` : '';
-    return `<div class="ttw"><span class="nm"><span class="t">${esc(sideName(g, i))}</span>${rk}${seriDots(g, i)}</span><div class="tt ${lead ? 'top1' : ''} ${vis ? '' : 'hid'} ${bump ? 'bump' : ''}" style="--c:${sideColor(g, i)}"><span class="v num">${vis ? fmt(t[i]) : '•••'}</span><span class="dt"></span></div>${fkOut(i)}</div>`;
+    return `<div class="ttw"><span class="nm"><span class="t">${esc(sideName(g, i))}</span>${rk}</span><div class="tt ${lead ? 'top1' : ''} ${vis ? '' : 'hid'} ${bump ? 'bump' : ''}" style="--c:${sideColor(g, i)}">${lead && soloLead ? '<span class="onde">Önde</span>' : ''}<span class="v num">${vis ? fmt(t[i]) : '•••'}</span><span class="dt"></span></div>${fkOut(i)}</div>`;
   }).join('')}</div>${hid}`;
 }
 function renderTop() {
@@ -2128,7 +2124,8 @@ function renderTop() {
       : `<span class="dot ${cap.db && live.ok ? 'on' : ''}"></span><span>${seriSub(game)}${esc(planText(game))} · Masa ${esc(game.code)}${cap.db ? (live.ok ? ' · canlı' : live.err ? ' · bağlanıyor…' : '') : ''}</span>`;
     const vis = showTotals(game);
     t.innerHTML = headRow({left: homeBtn, title: isOver(game) ? 'Oyun bitti' : esc(handTitle(game, curHand(game))), sub: st,
-      right: `<button class="ib" data-act="undo" aria-label="Geri al" title="Geri al" ${undoStack.length ? '' : 'disabled'}>${ic('undo')}</button>
+      right: `<button class="ib qrb" data-act="share" aria-label="Masayı paylaş" title="Masayı paylaş">${ic('qr')}${peers.length ? `<span class="cnt num">${peers.length}</span>` : ''}</button>
+        <button class="ib" data-act="undo" aria-label="Geri al" title="Geri al" ${undoStack.length ? '' : 'disabled'}>${ic('undo')}</button>
         <button class="ib" data-act="edit" aria-label="Düzelt" title="Düzelt">${ic('pencil')}</button>
         <button class="ib" data-act="eye" aria-label="${vis ? 'Toplamları gizle' : 'Toplamları göster'}" title="${vis ? 'Toplamları gizle' : 'Toplamları göster'}">${ic(vis ? 'eye' : 'eyeoff')}</button>${menuBtn}`}) + tilesRow(game);
     return;
@@ -2155,11 +2152,8 @@ function renderBar() {
     b.innerHTML = `<button class="bb pri" data-act="myhand">${ic('camera')}<span>Elimi say</span></button>`;
     return;
   }
-  if (view !== 'game' || !game) { b.innerHTML = ''; return; }
-  const n = peers.length;
-  b.innerHTML = `<button class="bb c" data-act="ceza">${ic('ceza')}<span>Ceza / Rekor</span></button>
-    <button class="bb pri" data-act="el">${ic('plus')}<span>El gir</span></button>
-    <button class="bb" data-act="share">${ic('qr')}<span>Paylaş</span>${n ? `<span class="cnt num">${n}</span>` : ''}</button>`;
+  /* yazbozcu: el ve ceza tablodaki + hücrelerinden girilir, Paylaş üstte QR simgesi; alt çubuk boş kalır */
+  b.innerHTML = '';
 }
 
 let lastView = '';
@@ -2191,11 +2185,6 @@ function homeView() {
     ${NATIVE ? '' : `<p class="homefoot"><a href="${siteLink('/destek')}" target="_blank" rel="noopener">Yardım</a><a href="${siteLink('/gizlilik')}" target="_blank" rel="noopener">Gizlilik</a><a href="${siteLink('/veri-silme')}" target="_blank" rel="noopener">Veri silme</a></p>`}</div>`;
 }
 
-/* Rekor işareti (+, ++): oyun ekranında oyuncu adının yanında, düzenlenebilir */
-function rekorBtn(g, i, admin) {
-  const c = g.entries.filter(e => e.k === 'odul' && e.s === i).length; if (!c) return '';
-  return `<button class="rwd" ${admin ? `data-act="cell" data-s="${i}" data-k="odul"` : 'disabled'} aria-label="${c} rekor">${c > 6 ? '+' + c : '+'.repeat(c)}</button>`;
-}
 /* head: tablo başlığı (isimler). Oyun ekranında 4 kişiye kadar gerek yok, çünkü üstteki taşlar sütunlarla hizalı. */
 function gameView(g, admin, head) {
   const t = totals(g), min = Math.min(...t), n = g.sides.length;
@@ -2211,13 +2200,14 @@ function gameView(g, admin, head) {
       const el = g.entries.filter(e => e.h === h && e.s === i && e.k === 'el');
       const sum = el.reduce((a, e) => a + e.v, 0);
       const main = el.length ? `<b class="${sum < 0 ? 'neg' : ''}">${fmt(sum)}</b>` : '';
+      if (admin && !over && h === cur && !el.length) return `<td class="addc" data-act="el" data-s="${i}" aria-label="${esc(sideName(g, i))}: el gir"><span class="plus">+</span></td>`;
       return `<td ${admin && (el.length || h <= g.done) ? `data-act="cell" data-h="${h}" data-s="${i}" data-k="el"` : ''}>${main}</td>`;
     }).join('')}</tr>`;
   }
   if (admin) rows += `<tr class="ext"><td colspan="${n + 1}"><div class="extr"><button class="extb" data-act="extra">${ic('plus')}Uzatma eli ekle</button>${!over && g.done >= 1 ? `<button class="extb endb" data-act="endgame">${ic('trophy')}Oyunu bitir</button>` : ''}</div></td></tr>`;
   rows += `<tr class="sum cz first-sum"><td class="hn"><span class="pl2">Ceza<br><i>Rekor</i></span></td>${g.sides.map((s, i) => {
     const es = g.entries.filter(e => (e.k === 'ceza' || e.k === 'odul') && e.s === i);
-    return `<td ${admin && es.length ? `data-act="cell" data-s="${i}" data-k="pen"` : ''}>${es.map(e => `<span class="bd ${e.k === 'ceza' ? 'c' : 'r'}">${e.k === 'ceza' ? fmtS(e.v) : fmt(-Math.abs(e.v))}</span>`).join('')}</td>`;
+    return `<td ${admin ? es.length ? `data-act="cell" data-s="${i}" data-k="pen"` : `data-act="ceza" data-s="${i}"` : ''}>${es.map(e => `<span class="bd ${e.k === 'ceza' ? 'c' : 'r'}">${e.k === 'ceza' ? fmtS(e.v) : fmt(-Math.abs(e.v))}</span>`).join('')}${admin ? `<button class="addp" data-act="ceza" data-s="${i}" aria-label="${esc(sideName(g, i))}: ceza ya da rekor yaz">+</button>` : ''}</td>`;
   }).join('')}</tr>`;
   const thead = head || n > 4 ? `<thead><tr><th class="hn">El</th>${g.sides.map((s, i) => `<th><span><span class="nm">${esc(sideName(g, i))}</span></span></th>`).join('')}</tr></thead>` : '';
   return `${note}<div class="tw"><table class="yz">${thead}<tbody>${rows}</tbody></table></div>`;
@@ -2282,7 +2272,7 @@ $('#app').addEventListener('click', e => {
     case 'hide': setup.hide = !setup.hide; renderMain(); break;
     case 'seri': setup.seri = +b.dataset.v || 1; renderMain(); break;
     case 'nextseri': nextSeriGame(); break;
-    case 'hseri': openSeri(b.dataset.id); break;
+    case 'hseri': case 'serig': openSeri(b.dataset.id); break;
     case 'start': startGame(); break;
     case 'join': openJoin(); break;
     case 'vals': openValues(); break;
@@ -2291,8 +2281,8 @@ $('#app').addEventListener('click', e => {
     case 'edit': openRecords(); break;
     case 'eye': toggleEye(); break;
     case 'menu': openMenu(); break;
-    case 'ceza': case 'odul': openPen(); break;
-    case 'el': openEl(); break;
+    case 'ceza': case 'odul': openPen(b.dataset.s != null ? +b.dataset.s : null); break;
+    case 'el': openEl(b.dataset.s != null ? +b.dataset.s : 0); break;
     case 'share': openShare(); break;
     case 'extra': addExtra(); break;
     case 'cell': openRecords({h: b.dataset.h ? +b.dataset.h : null, s: +b.dataset.s, k: b.dataset.k}); break;
@@ -2374,13 +2364,9 @@ function addExtra() {
 function seriSkor(g) { if (!g || !g.seri) return null; const k = [...(g.seri.kaz || [0, 0])]; if (isOver(g)) { const w = winners(g); if (w.idx.length === 1) k[w.idx[0]]++; } return k; }
 const seriBitti = g => { const k = seriSkor(g); return !!k && Math.max(...k) >= g.seri.hedef; };
 const seriDevam = g => !!(g && g.seri && isOver(g) && !seriBitti(g));
-const seriSub = g => g && g.seri ? `${g.seri.no}. oyun · ` : '';
+/* başlıktaki seri etiketi: dokununca serinin oyunları (önceki oyunların tabloları) açılır */
+const seriSub = g => { const k = seriSkor(g); return k ? `<button class="schip" data-act="serig" data-id="${esc(g.seri.id)}" aria-label="Seri ${k[0]}–${k[1]}, serinin oyunlarını göster">Seri ${k[0]}–${k[1]} ›</button>` : ''; };
 const seriLine = g => { const k = seriSkor(g); return k ? `${esc(sideName(g, 0))} ${k[0]} – ${k[1]} ${esc(sideName(g, 1))}` : ''; };
-function seriDots(g, i) {
-  if (!g || !g.seri) return '';
-  const k = seriSkor(g);
-  return `<span class="sdots" title="${k[i]} galibiyet · ${g.seri.hedef} galibiyet alan seriyi kazanır" aria-label="${k[i]} galibiyet, ${g.seri.hedef} galibiyet alan seriyi kazanır">${Array.from({length: g.seri.hedef}, (x, j) => `<i class="${j < k[i] ? 'on' : ''}"></i>`).join('')}</span>`;
-}
 function nextSeriGame() {
   const old = game; if (!seriDevam(old)) return;
   archive(old);
@@ -2528,11 +2514,11 @@ function kpShowFull(st, fb) {
 }
 
 /* ---------- El gir ---------- */
-function openEl() {
+function openEl(side = 0) {
   if (!game) return;
   if (isOver(game)) { toast(game.ended ? 'Oyun bitirildi.' : 'Oyun bitti. Uzatma eli ekleyebilirsin.'); openResults(); return; }
   const g = game, n = g.sides.length, h = curHand(g);
-  const st = {vals: Array(n).fill(null), labs: Array(n).fill(''), act: 0, buf: '', neg: false};
+  const st = {vals: Array(n).fill(null), labs: Array(n).fill(''), act: side >= 0 && side < n ? side : 0, buf: '', neg: false};
   const s = openSheet({title: handTitle(g, h) + ' · el gir'});
   s.ov.querySelector('.sh').classList.add('elsh');
   const cur = () => st.buf !== '' ? kpVal(st) : st.vals[st.act];
@@ -2588,7 +2574,7 @@ function openEl() {
 
 /* ---------- Ceza / Rekor ---------- */
 /* Ceza / Rekor: tek pencere. Artı değer ceza, eksi değer rekor olarak yazılır; ikisi de tablonun en altındaki satırda. */
-function openPen() {
+function openPen(side = null) {
   if (!game) return;
   const g = game, n = g.sides.length;
   const st = {side: null, buf: '', neg: false};
@@ -2622,6 +2608,7 @@ function openPen() {
     if (k) { const r = kpApply(st, k); if (r === 'go') { const v = kpVal(st); if (v) add(v); else toast('Önce bir değer yaz'); return; } draw(); }
   });
   if (n === 1) st.side = 0;
+  if (side != null && side >= 0 && side < n) { st.side = side; s.title(`${sideName(g, side)} · ceza / rekor`); }
   draw();
 }
 
@@ -3000,7 +2987,7 @@ async function joinRoomFor(code, asAdmin) {
   } catch (e) { roomRef = null; }
 }
 function leaveRoom() { if (roomRef) { try { roomRef.leave(); } catch (e) {} roomRef = null; peers = []; } }
-function onPeers() { if (role !== 'viewer') { renderBar(); sheets.forEach(s => { if (s.peerRedraw) s.peerRedraw(); }); } }
+function onPeers() { if (role !== 'viewer') { renderBar(); if (view === 'game') renderTop(); sheets.forEach(s => { if (s.peerRedraw) s.peerRedraw(); }); } }
 /* Telefondan gelen eller. Eşlide aynı takımdan iki el gelirse toplanır; biri bitirdiyse (eksi) takıma sadece bitiş puanı yazılır. */
 function claimHTML(cl, esli) {
   if (!cl.length) return '';
@@ -4109,9 +4096,9 @@ const sv = s => s.replace(/<([a-z]+)([^>]*?)(\/?)>/g, (m, tag, attrs, sl) => { l
 const ONB = [
   {t: 'Kağıt kalem yok', p: 'Yazboz 101 puanları senin yerine toplar. Sen oynarsın, o hesaplar.',
     art: `<svg viewBox="0 0 320 200">${tileArt(92, 108, 13, '#d23a2b', -14, 58)}${tileArt(160, 98, 7, '#2a63da', 0, 64)}${tileArt(228, 108, 1, '#1b1d21', 14, 58)}</svg>`},
-  {t: 'El girmek çok kolay', p: 'El gir’e bas, oyuncuyu seç, hazır değere dokun: 202, 404, Biter, Kafa… Seçince sıradaki oyuncuya geçer. El bitince ıstakanın fotoğrafını çek, uygulama taşları toplar. Puanları El ve ceza puanları’ndan masana göre ayarlarsın.',
+  {t: 'El girmek çok kolay', p: 'Tabloda oyuncunun altındaki +’ya dokun, hazır değere bas: 202, 404, Biter, Kafa… Sıradaki oyuncuya kendiliğinden geçer. El bitince ıstakanın fotoğrafını çek, uygulama taşları toplar. Puanları El ve ceza puanları’ndan masana göre ayarlarsın.',
     art: `<svg viewBox="0 0 320 200"><rect x="22" y="18" width="128" height="166" rx="18" fill="#14171a"/><rect x="30" y="34" width="112" height="118" rx="8" fill="#0f6c50"/>${tileArt(56, 96, 7, '#d23a2b', 0, 26)}${tileArt(86, 96, 12, '#2a63da', 0, 26)}${tileArt(116, 96, 3, '#d98f00', 0, 26)}<path d="M38 52v-10h10M134 52v-10h-10M38 136v10h10M134 136v10h-10" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/><circle cx="86" cy="168" r="9" fill="#ffffff"/><path d="M160 100h34" stroke="#f2c14e" stroke-width="3" stroke-dasharray="5 6" fill="none"/><path d="M192 92l10 8-10 8" fill="none" stroke="#f2c14e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><rect x="210" y="56" width="92" height="88" rx="16" fill="#fbf6ea"/><text x="256" y="110" text-anchor="middle" font-family="Outfit,sans-serif" font-weight="700" font-size="40" fill="#0f6c50">22</text><text x="256" y="132" text-anchor="middle" font-family="Inter,sans-serif" font-weight="500" font-size="13" fill="#5d5546">3 taş</text><g font-family="Outfit,sans-serif" font-weight="600" text-anchor="middle"><rect x="210" y="154" width="44" height="30" rx="9" fill="rgba(255,255,255,.14)"/><text x="232" y="175" font-size="15" fill="#ffffff">202</text><rect x="258" y="154" width="44" height="30" rx="9" fill="rgba(255,255,255,.14)"/><text x="280" y="175" font-size="15" fill="#ffffff">−101</text></g></svg>`},
-  {t: 'Masa birlikte izler', p: 'Paylaş’a bas, masadakiler QR’ı okutsun. Uygulaması olan uygulamada, olmayan tarayıcıda skoru canlı izler; elini sayıp sana gönderebilir. Yazan sadece sensin.',
+  {t: 'Masa birlikte izler', p: 'Sağ üstteki QR’a bas, masadakiler okutsun. Uygulaması olan uygulamada, olmayan tarayıcıda skoru canlı izler; elini sayıp sana gönderebilir. Yazan sadece sensin.',
     art: `<svg viewBox="0 0 320 200"><rect x="118" y="22" width="84" height="150" rx="16" fill="#14171a"/><rect x="126" y="36" width="68" height="68" rx="6" fill="#fff"/>${[[132, 42], [170, 42], [132, 80]].map(([x, y]) => `<rect x="${x}" y="${y}" width="18" height="18" fill="none" stroke="#000" stroke-width="5"/>`).join('')}<rect x="172" y="82" width="6" height="6" fill="#000"/><rect x="182" y="90" width="6" height="6" fill="#000"/><rect x="160" y="64" width="6" height="6" fill="#000"/>${[[44, 84], [276, 84]].map(([x, y]) => `<rect x="${x - 26}" y="${y}" width="52" height="92" rx="12" fill="#fbf6ea"/><rect x="${x - 16}" y="${y + 14}" width="32" height="8" rx="4" fill="#dcd3bf"/><rect x="${x - 16}" y="${y + 30}" width="22" height="8" rx="4" fill="#dcd3bf"/>`).join('')}<path d="M76 122 C 92 112, 100 106, 112 100" fill="none" stroke="#f2c14e" stroke-width="3" stroke-dasharray="5 6"/><path d="M244 122 C 228 112, 220 106, 208 100" fill="none" stroke="#f2c14e" stroke-width="3" stroke-dasharray="5 6"/></svg>`}
 ];
 function showOnb() {
@@ -4207,40 +4194,6 @@ function confetti(cv) {
   return () => { cancelAnimationFrame(raf); removeEventListener('resize', size); };
 }
 
-/* ---------- İlk oyunda ipuçları ---------- */
-function coachSteps() {
-  const live = !NATIVE || liveReady();
-  return [
-    {sel: '[data-act="el"]', t: 'El bitince buraya bas', p: 'Oyuncuyu seç, 202 ya da Biter gibi hazır değere dokun veya sayıyı yaz. Seçince sıradaki oyuncuya geçer.'},
-    {sel: '[data-act="ceza"]', t: 'Ceza için buraya bas', p: 'İşlek attı, okeyi attı… Kime olduğunu seç, 101 yazılır. Cezalar tablonun en altındaki Ceza satırında durur.'},
-    {sel: '[data-act="odul"]', t: 'Rekor açıldıysa buraya bas', p: 'Rekor ya da çift rekor seç. Rekor, oyuncunun adının yanında + olarak görünür.'},
-    {sel: '[data-act="share"]', t: 'Masayla paylaş', p: live ? 'Masadakiler QR’ı okutsun, skoru kendi telefonlarından canlı izlesinler.' : 'Skoru kopyalayıp gönderebilirsin. Site kurulunca QR ile canlı izleme de açılır.'},
-    {sel: '#top [data-act="undo"]', pad: 4, t: 'Yanlış mı yazdın?', p: 'Bu tuş son yazılanı geri alır. Yanındaki kalemle eski kayıtları düzeltirsin; tablodaki bir sayıya dokunmak da düzeltmeyi açar.', box: ['#top [data-act="undo"]', '#top [data-act="edit"]']},
-    {sel: '#top [data-act="eye"]', pad: 4, t: 'Toplamları gizle ya da göster', p: 'Gizliyse toplamlar son elden önce kendiliğinden açılır. Kurallar ve ayarlar sağdaki menüde.'}
-  ];
-}
-let coachI = 0;
-function showCoach() {
-  if (role === 'viewer' || view !== 'game' || !game) return;
-  closeAll();
-  coachI = 0; const c = $('#coach'); c.hidden = false;
-  c.onclick = e => { const a = e.target.closest('[data-c]')?.dataset.c; if (a === 'skip') endCoach(); else if (a === 'next') { coachI++; drawCoach(); } };
-  drawCoach(); navSync();
-}
-function drawCoach() {
-  const c = $('#coach'), steps = coachSteps();
-  while (coachI < steps.length && !$(steps[coachI].sel)) coachI++;
-  if (coachI >= steps.length) { endCoach(); return; }
-  const st = steps[coachI], rs = (st.box || [st.sel]).map(q => $(q)).filter(Boolean).map(el => el.getBoundingClientRect());
-  const pad = st.pad ?? 6, L = Math.min(...rs.map(r => r.left)) - pad, T = Math.min(...rs.map(r => r.top)) - pad,
-    R = Math.max(...rs.map(r => r.right)) + pad, B = Math.max(...rs.map(r => r.bottom)) + pad;
-  const below = (T + B) / 2 < innerHeight / 2, last = coachI === steps.length - 1;
-  c.innerHTML = `<div class="ring" style="left:${L}px;top:${T}px;width:${R - L}px;height:${B - T}px"></div>
-    <div class="bub" role="dialog" aria-label="İpucu" style="${below ? `top:${B + 14}px` : `bottom:${innerHeight - T + 14}px`}"><small>İPUCU ${coachI + 1}/${steps.length}</small><b>${esc(st.t)}</b><p>${esc(st.p)}</p>
-    <div class="cb">${last ? '<span></span>' : '<button class="sk" data-c="skip">Geç</button>'}<button class="nx" data-c="next">${last ? 'Anladım' : 'İleri'}</button></div></div>`;
-}
-function endCoach() { const c = $('#coach'); c.hidden = true; c.innerHTML = ''; prefs.coached = true; savePrefs(); navSync(); }
-window.addEventListener('resize', () => { if (!$('#coach').hidden) drawCoach(); });
 
 /* ---------- yetenekler (Claude) ---------- */
 async function initCaps() {
@@ -4395,9 +4348,11 @@ function seriCard(gs) {
 }
 function openSeri(id) {
   const gs = histGames().filter(x => x.seri && x.seri.id === id).sort((a, b) => a.seri.no - b.seri.no);
-  if (!gs.length) return;
+  if (!gs.length) { toast('Bu serinin önceki oyunları bu telefonda kayıtlı değil.'); return; }
   const s = openSheet({title: `Seri · ${gs.length} oyun`});
   s.body.innerHTML = `<p class="rseri">Seri: <b>${seriLine(gs[gs.length - 1])}</b></p>` + gs.map(g => histCard(g).replace('<span class="hd"><span>', `<span class="hd"><span>${g.seri.no}. oyun · `)).join('');
+  /* pencereler #app dışında: kartlara dokunmayı burada karşıla (önceden seri penceresindeki oyunlar açılmıyordu) */
+  s.body.addEventListener('click', e => { const c = e.target.closest('[data-act="hopen"]'); if (c) openHist(c.dataset.id); });
 }
 function histView() {
   const seg = '';
@@ -4431,7 +4386,7 @@ function histView() {
     (rec.length ? `<div class="hgrp">Rekorlar</div><div class="hrec">${rec.slice(0, 4).map(([a, n, v, c]) => `<div><small>${a}</small><b>${esc(n)}</b><span style="color:${c}">${v}</span></div>`).join('')}</div>` : '');
 }
 function openHist(id) {
-  if (game && !game.sample && histId(game) === id) { view = 'game'; render(); return; }
+  if (game && !game.sample && histId(game) === id) { closeAll(); view = 'game'; render(); return; }
   const g = (LS.get('yb.hist', []) || []).find(x => x && histId(x) === id); if (!g) return;
   g.vals = clone(prefs.vals);
   const s = openSheet({title: `${histDate(g.created)} · ${g.mode === 'esli' ? 'Eşli' : 'Tekli'}`});
