@@ -1,0 +1,599 @@
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at dqsz.run(PG:5)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at crzm.run(PG:3)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at cryq.run(PG:6)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at java.lang.Thread.run(Thread.java:1012)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at csaw.run(PG:64)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): Failed to add file group
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): java.util.concurrent.CancellationException: Task was cancelled.
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at dqod.q(PG:33)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at dqod.get(PG:3)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at dqtb.a(PG:2)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at dqrh.r(PG:10)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at dqra.run(PG:24)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at dqqd.execute(PG:1)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at dqod.o(PG:1)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at dqod.j(PG:95)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at dqod.cancel(PG:51)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at dqom.gT(PG:38)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at dqod.j(PG:30)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at dqod.cancel(PG:51)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at dqom.gT(PG:38)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at dqod.j(PG:30)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at dqod.cancel(PG:51)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at dqod.l(PG:17)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at dqoj.gT(PG:3)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at dqod.j(PG:30)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at dqod.cancel(PG:51)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at dqod.l(PG:17)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at dqoj.gT(PG:3)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at dqod.j(PG:30)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at dqod.cancel(PG:51)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at dqod.l(PG:17)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at dqoj.gT(PG:3)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at dqod.j(PG:30)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at dqod.cancel(PG:51)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at dqqt.cancel(PG:5)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at dqod.m(PG:78)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at dqsx.e(PG:5)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at dqrv.run(PG:75)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at dqsz.run(PG:5)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at crzm.run(PG:3)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at cryq.run(PG:6)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at java.lang.Thread.run(Thread.java:1012)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at csaw.run(PG:64)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): Failed to add file group
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): java.util.concurrent.CancellationException: Task was cancelled.
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at dqod.q(PG:33)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at dqod.get(PG:3)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at dqtb.a(PG:2)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at dqrh.r(PG:10)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at dqra.run(PG:24)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at dqqd.execute(PG:1)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at dqod.o(PG:1)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at dqod.j(PG:95)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at dqod.cancel(PG:51)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at dqom.gT(PG:38)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at dqod.j(PG:30)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at dqod.cancel(PG:51)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at dqom.gT(PG:38)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at dqod.j(PG:30)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at dqod.cancel(PG:51)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at dqod.l(PG:17)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at dqoj.gT(PG:3)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at dqod.j(PG:30)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at dqod.cancel(PG:51)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at dqod.l(PG:17)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at dqoj.gT(PG:3)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at dqod.j(PG:30)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at dqod.cancel(PG:51)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at dqod.l(PG:17)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at dqoj.gT(PG:3)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at dqod.j(PG:30)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at dqod.cancel(PG:51)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at dqqt.cancel(PG:5)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at dqod.m(PG:78)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at dqsx.e(PG:5)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at dqrv.run(PG:75)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at dqsz.run(PG:5)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at crzm.run(PG:3)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at cryq.run(PG:6)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at java.lang.Thread.run(Thread.java:1012)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at csaw.run(PG:64)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): Failed to add file group
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): java.util.concurrent.CancellationException: Task was cancelled.
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at dqod.q(PG:33)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at dqod.get(PG:3)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at dqtb.a(PG:2)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at dqrh.r(PG:10)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at dqra.run(PG:24)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at dqqd.execute(PG:1)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at dqod.o(PG:1)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at dqod.j(PG:95)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at dqod.cancel(PG:51)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at dqom.gT(PG:38)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at dqod.j(PG:30)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at dqod.cancel(PG:51)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at dqom.gT(PG:38)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at dqod.j(PG:30)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at dqod.cancel(PG:51)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at dqod.l(PG:17)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at dqoj.gT(PG:3)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at dqod.j(PG:30)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at dqod.cancel(PG:51)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at dqod.l(PG:17)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at dqoj.gT(PG:3)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at dqod.j(PG:30)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at dqod.cancel(PG:51)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at dqod.l(PG:17)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at dqoj.gT(PG:3)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at dqod.j(PG:30)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at dqod.cancel(PG:51)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at dqqt.cancel(PG:5)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at dqod.m(PG:78)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at dqsx.e(PG:5)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at dqrv.run(PG:75)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at dqsz.run(PG:5)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at crzm.run(PG:3)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at cryq.run(PG:6)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at java.lang.Thread.run(Thread.java:1012)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at csaw.run(PG:64)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): Failed to add file group
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): java.util.concurrent.CancellationException: Task was cancelled.
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at dqod.q(PG:33)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at dqod.get(PG:3)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at dqtb.a(PG:2)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at dqrh.r(PG:10)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at dqra.run(PG:24)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at dqqd.execute(PG:1)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at dqod.o(PG:1)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at dqod.j(PG:95)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at dqod.cancel(PG:51)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at dqom.gT(PG:38)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at dqod.j(PG:30)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at dqod.cancel(PG:51)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at dqom.gT(PG:38)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at dqod.j(PG:30)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at dqod.cancel(PG:51)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at dqod.l(PG:17)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at dqoj.gT(PG:3)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at dqod.j(PG:30)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at dqod.cancel(PG:51)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at dqod.l(PG:17)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at dqoj.gT(PG:3)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at dqod.j(PG:30)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at dqod.cancel(PG:51)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at dqod.l(PG:17)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at dqoj.gT(PG:3)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at dqod.j(PG:30)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at dqod.cancel(PG:51)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at dqqt.cancel(PG:5)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at dqod.m(PG:78)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at dqsx.e(PG:5)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at dqrv.run(PG:75)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at dqsz.run(PG:5)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at crzm.run(PG:3)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at cryq.run(PG:6)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at java.lang.Thread.run(Thread.java:1012)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at csaw.run(PG:64)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): Failed to add file group
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): java.util.concurrent.CancellationException: Task was cancelled.
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at dqod.q(PG:33)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at dqod.get(PG:3)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at dqtb.a(PG:2)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at dqrh.r(PG:10)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at dqra.run(PG:24)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at dqqd.execute(PG:1)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at dqod.o(PG:1)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at dqod.j(PG:95)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at dqod.cancel(PG:51)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at dqom.gT(PG:38)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at dqod.j(PG:30)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at dqod.cancel(PG:51)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at dqom.gT(PG:38)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at dqod.j(PG:30)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at dqod.cancel(PG:51)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at dqod.l(PG:17)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at dqoj.gT(PG:3)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at dqod.j(PG:30)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at dqod.cancel(PG:51)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at dqod.l(PG:17)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at dqoj.gT(PG:3)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at dqod.j(PG:30)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at dqod.cancel(PG:51)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at dqod.l(PG:17)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at dqoj.gT(PG:3)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at dqod.j(PG:30)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at dqod.cancel(PG:51)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at dqqt.cancel(PG:5)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at dqod.m(PG:78)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at dqsx.e(PG:5)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at dqrv.run(PG:75)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at dqsz.run(PG:5)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at crzm.run(PG:3)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at cryq.run(PG:6)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at java.lang.Thread.run(Thread.java:1012)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at csaw.run(PG:64)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): Failed to add file group
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): java.util.concurrent.CancellationException: Task was cancelled.
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at dqod.q(PG:33)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at dqod.get(PG:3)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at dqtb.a(PG:2)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at dqrh.r(PG:10)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at dqra.run(PG:24)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at dqqd.execute(PG:1)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at dqod.o(PG:1)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at dqod.j(PG:95)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at dqod.cancel(PG:51)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at dqom.gT(PG:38)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at dqod.j(PG:30)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at dqod.cancel(PG:51)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at dqom.gT(PG:38)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at dqod.j(PG:30)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at dqod.cancel(PG:51)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at dqod.l(PG:17)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at dqoj.gT(PG:3)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at dqod.j(PG:30)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at dqod.cancel(PG:51)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at dqod.l(PG:17)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at dqoj.gT(PG:3)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at dqod.j(PG:30)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at dqod.cancel(PG:51)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at dqod.l(PG:17)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at dqoj.gT(PG:3)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at dqod.j(PG:30)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at dqod.cancel(PG:51)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at dqqt.cancel(PG:5)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at dqod.m(PG:78)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at dqsx.e(PG:5)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at dqrv.run(PG:75)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at dqsz.run(PG:5)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at crzm.run(PG:3)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at cryq.run(PG:6)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at java.lang.Thread.run(Thread.java:1012)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at csaw.run(PG:64)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): Failed to add file group
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): java.util.concurrent.CancellationException: Task was cancelled.
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at dqod.q(PG:33)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at dqod.get(PG:3)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at dqtb.a(PG:2)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at dqrh.r(PG:10)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at dqra.run(PG:24)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at dqqd.execute(PG:1)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at dqod.o(PG:1)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at dqod.j(PG:95)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at dqod.cancel(PG:51)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at dqom.gT(PG:38)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at dqod.j(PG:30)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at dqod.cancel(PG:51)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at dqom.gT(PG:38)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at dqod.j(PG:30)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at dqod.cancel(PG:51)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at dqod.l(PG:17)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at dqoj.gT(PG:3)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at dqod.j(PG:30)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at dqod.cancel(PG:51)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at dqod.l(PG:17)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at dqoj.gT(PG:3)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at dqod.j(PG:30)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at dqod.cancel(PG:51)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at dqod.l(PG:17)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at dqoj.gT(PG:3)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at dqod.j(PG:30)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at dqod.cancel(PG:51)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at dqqt.cancel(PG:5)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at dqod.m(PG:78)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at dqsx.e(PG:5)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at dqrv.run(PG:75)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at dqsz.run(PG:5)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at crzm.run(PG:3)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at cryq.run(PG:6)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at java.lang.Thread.run(Thread.java:1012)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at csaw.run(PG:64)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): Failed to add file group
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): java.util.concurrent.CancellationException: Task was cancelled.
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at dqod.q(PG:33)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at dqod.get(PG:3)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at dqtb.a(PG:2)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at dqrh.r(PG:10)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at dqra.run(PG:24)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at dqqd.execute(PG:1)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at dqod.o(PG:1)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at dqod.j(PG:95)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at dqod.cancel(PG:51)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at dqom.gT(PG:38)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at dqod.j(PG:30)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at dqod.cancel(PG:51)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at dqom.gT(PG:38)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at dqod.j(PG:30)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at dqod.cancel(PG:51)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at dqod.l(PG:17)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at dqoj.gT(PG:3)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at dqod.j(PG:30)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at dqod.cancel(PG:51)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at dqod.l(PG:17)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at dqoj.gT(PG:3)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at dqod.j(PG:30)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at dqod.cancel(PG:51)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at dqod.l(PG:17)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at dqoj.gT(PG:3)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at dqod.j(PG:30)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at dqod.cancel(PG:51)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at dqqt.cancel(PG:5)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at dqod.m(PG:78)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at dqsx.e(PG:5)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at dqrv.run(PG:75)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at dqsz.run(PG:5)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at crzm.run(PG:3)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at cryq.run(PG:6)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at java.lang.Thread.run(Thread.java:1012)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at csaw.run(PG:64)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): Failed to add file group
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): java.util.concurrent.CancellationException: Task was cancelled.
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at dqod.q(PG:33)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at dqod.get(PG:3)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at dqtb.a(PG:2)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at dqrh.r(PG:10)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at dqra.run(PG:24)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at dqqd.execute(PG:1)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at dqod.o(PG:1)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at dqod.j(PG:95)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at dqod.cancel(PG:51)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at dqom.gT(PG:38)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at dqod.j(PG:30)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at dqod.cancel(PG:51)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at dqom.gT(PG:38)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at dqod.j(PG:30)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at dqod.cancel(PG:51)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at dqod.l(PG:17)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at dqoj.gT(PG:3)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at dqod.j(PG:30)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at dqod.cancel(PG:51)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at dqod.l(PG:17)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at dqoj.gT(PG:3)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at dqod.j(PG:30)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at dqod.cancel(PG:51)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at dqod.l(PG:17)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at dqoj.gT(PG:3)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at dqod.j(PG:30)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at dqod.cancel(PG:51)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at dqqt.cancel(PG:5)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at dqod.m(PG:78)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at dqsx.e(PG:5)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at dqrv.run(PG:75)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at dqsz.run(PG:5)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at crzm.run(PG:3)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at cryq.run(PG:6)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at java.lang.Thread.run(Thread.java:1012)
+12-14 22:18:14.111 E/PhFileGroupPop( 3470): 	at csaw.run(PG:64)
+12-14 22:18:14.117 W/DynamiteModule( 5242): Local module descriptor class for com.google.android.gms.vision.ocr not found.
+12-14 22:18:14.125 W/system_server(  558): ApkAssets: Deleting an ApkAssets object '<empty> and /product/app/LatinIMEGooglePrebuilt/LatinIMEGooglePrebuilt.apk' with 1 weak references
+12-14 22:18:14.125 W/system_server(  558): ApkAssets: Deleting an ApkAssets object '<empty> and /product/app/GoogleTTS/GoogleTTS.apk' with 1 weak references
+12-14 22:18:14.170 W/ocessService0:0( 5274): Unexpected CPU variant for x86: x86_64.
+12-14 22:18:14.170 W/ocessService0:0( 5274): Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, kabylake, default
+12-14 22:18:14.175 E/ocessService0:0( 5274): Not starting debugger since process cannot load the jdwp agent.
+12-14 22:18:14.207 W/chromium( 5242): [WARNING:dns_config_service_android.cc(81)] Failed to read DnsConfig.
+12-14 22:18:14.347 W/servicemanager(    0): Isolated app with UID 99005 requested 'network_management', but the service is not allowed for isolated apps.
+12-14 22:18:14.216 E/chromium( 5242): [ERROR:simple_file_enumerator.cc(21)] opendir /data/user/0/com.aygunduz.yazboz101/cache/WebView/Default/HTTP Cache/Code Cache/js: No such file or directory (2)
+12-14 22:18:14.216 E/chromium( 5242): [ERROR:simple_index_file.cc(614)] Could not reconstruct index from disk
+12-14 22:18:14.216 E/chromium( 5242): [ERROR:simple_file_enumerator.cc(21)] opendir /data/user/0/com.aygunduz.yazboz101/cache/WebView/Default/HTTP Cache/Code Cache/wasm: No such file or directory (2)
+12-14 22:18:14.216 E/chromium( 5242): [ERROR:simple_index_file.cc(614)] Could not reconstruct index from disk
+12-14 22:18:14.350 W/servicemanager(    0): Isolated app with UID 99005 requested 'connectivity', but the service is not allowed for isolated apps.
+12-14 22:18:14.220 W/IPCThreadState(  558): Sending oneway calls to frozen process.
+12-14 22:18:14.359 W/servicemanager(    0): Isolated app with UID 99005 requested 'content_capture', but the service is not allowed for isolated apps.
+12-14 22:18:14.285 W/cr_media( 5242): BLUETOOTH_CONNECT permission is missing.
+12-14 22:18:14.290 W/cr_media( 5242): registerBluetoothIntentsIfNeeded: Requires BLUETOOTH permission
+12-14 22:18:14.299 W/HWUI    ( 5242): Unknown dataspace 0
+12-14 22:18:14.440 W/servicemanager(    0): Isolated app with UID 99005 requested 'uimode', but the service is not allowed for isolated apps.
+12-14 22:18:14.305 W/SystemServiceRegistry( 5274): No service published for: uimode
+12-14 22:18:14.316 W/chromium( 5274): [WARNING:runtime_features.cc(694)] SharedStorage for M118+ cannot be enabled in this configuration. Use --enable-features=SharedStorageAPI,SharedStorageAPIM118 in addition.
+12-14 22:18:14.372 W/HWUI    ( 5242): Failed to initialize 101010-2 format, error = EGL_SUCCESS
+12-14 22:18:14.626 E/MobileVisionBase( 5242): Error preloading model resource
+12-14 22:18:14.626 E/MobileVisionBase( 5242): com.google.mlkit.common.MlKitException: Waiting for the text optional module to be downloaded. Please wait.
+12-14 22:18:14.626 E/MobileVisionBase( 5242): 	at com.google.mlkit.vision.text.internal.zzd.zzb(com.google.android.gms:play-services-mlkit-text-recognition-common@@19.1.0:45)
+12-14 22:18:14.626 E/MobileVisionBase( 5242): 	at com.google.mlkit.vision.text.internal.TextRecognizerTaskWithResource.load(com.google.android.gms:play-services-mlkit-text-recognition-common@@19.1.0:1)
+12-14 22:18:14.626 E/MobileVisionBase( 5242): 	at com.google.mlkit.common.sdkinternal.ModelResource.zza(com.google.mlkit:common@@18.11.0:4)
+12-14 22:18:14.626 E/MobileVisionBase( 5242): 	at com.google.mlkit.common.sdkinternal.zzn.run(Unknown Source:10)
+12-14 22:18:14.626 E/MobileVisionBase( 5242): 	at com.google.mlkit.common.sdkinternal.zzt.run(com.google.mlkit:common@@18.11.0:2)
+12-14 22:18:14.626 E/MobileVisionBase( 5242): 	at com.google.mlkit.common.sdkinternal.MlKitThreadPool.zze(com.google.mlkit:common@@18.11.0:4)
+12-14 22:18:14.626 E/MobileVisionBase( 5242): 	at com.google.mlkit.common.sdkinternal.MlKitThreadPool.zzc(com.google.mlkit:common@@18.11.0:1)
+12-14 22:18:14.626 E/MobileVisionBase( 5242): 	at com.google.mlkit.common.sdkinternal.zzi.run(Unknown Source:2)
+12-14 22:18:14.626 E/MobileVisionBase( 5242): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-14 22:18:14.626 E/MobileVisionBase( 5242): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-14 22:18:14.626 E/MobileVisionBase( 5242): 	at com.google.mlkit.common.sdkinternal.MlKitThreadPool.zzd(com.google.mlkit:common@@18.11.0:2)
+12-14 22:18:14.626 E/MobileVisionBase( 5242): 	at com.google.mlkit.common.sdkinternal.zzk.run(Unknown Source:2)
+12-14 22:18:14.626 E/MobileVisionBase( 5242): 	at java.lang.Thread.run(Thread.java:1012)
+12-14 22:18:14.633 W/ziparchive(  558): Unable to open '/data/app/~~kYDH5uVSBZjVWTRWDYYGPw==/com.aygunduz.yazboz101-fmyry9RhRJ4Uzsk3gzaG9A==/base.dm': No such file or directory
+12-14 22:18:14.676 W/InputManager-JNI(  558): Input channel object '1d6cc6b Splash Screen com.aygunduz.yazboz101 (client)' was disposed without first being removed with the input manager!
+12-14 22:18:14.680 W/ConnectivityService(  558): expected Net Transition WakeLock to be held
+12-14 22:18:14.717 W/ActivityManager(  558): Unable to start service Intent { act=com.google.android.finsky.BIND_PLAY_MODULE_SERVICE pkg=com.android.vending } U=0: not found
+12-14 22:18:14.718 E/ZappPhoneskyConn( 1378): Unable to bind to Phonesky
+12-14 22:18:14.718 W/ActivityManager(  558): Unable to start service Intent { act=com.google.android.finsky.BIND_PLAY_MODULE_SERVICE pkg=com.android.vending } U=0: not found
+12-14 22:18:14.719 E/ZappPhoneskyConn( 1378): Unable to bind to Phonesky
+12-14 22:18:14.719 E/DynamicModuleDownloader( 1378): Zapp module request failed: null
+12-14 22:18:14.745 W/PackageConfigPersister(  558): App-specific configuration not found for packageName: com.aygunduz.yazboz101 and userId: 0
+12-14 22:18:14.892 W/ZappDownloader( 1378): No successful Zapp module downloads for requested modules [VisionOcr.optional:242335100000:permitMetered, MlkitOcrCommon.optional:242335100800:permitMetered, TfliteDynamiteDynamite.integ:264010405100800:permitMetered].
+12-14 22:18:14.898 W/ChimeraConfigService( 1378): Retry attempt was throttled. [CONTEXT service_id=264 ]
+12-14 22:18:16.362 W/TapAndPay( 1196): NfcAdapter is null while obtaining CardEmulation instance. [CONTEXT service_id=79 ]
+12-14 22:18:16.362 W/TapAndPay( 1196): java.lang.NullPointerException: NfcAdapter is null
+12-14 22:18:16.362 W/TapAndPay( 1196): 	at android.nfc.cardemulation.CardEmulation.getInstance(CardEmulation.java:170)
+12-14 22:18:16.362 W/TapAndPay( 1196): 	at dhwn.<init>(:com.google.android.gms@242335041@24.23.35 (190800-646585959):15)
+12-14 22:18:16.362 W/TapAndPay( 1196): 	at com.google.android.gms.tapandpay.hce.task.TapAndPayAidRegistrationTaskOperation.a(:com.google.android.gms@242335041@24.23.35 (190800-646585959):50)
+12-14 22:18:16.362 W/TapAndPay( 1196): 	at com.google.android.gms.tapandpay.gcmtask.TapAndPayGcmTaskChimeraService.a(:com.google.android.gms@242335041@24.23.35 (190800-646585959):32)
+12-14 22:18:16.362 W/TapAndPay( 1196): 	at bpjj.call(:com.google.android.gms@242335041@24.23.35 (190800-646585959):32)
+12-14 22:18:16.362 W/TapAndPay( 1196): 	at java.util.concurrent.FutureTask.run(FutureTask.java:264)
+12-14 22:18:16.362 W/TapAndPay( 1196): 	at angs.c(:com.google.android.gms@242335041@24.23.35 (190800-646585959):50)
+12-14 22:18:16.362 W/TapAndPay( 1196): 	at angs.run(:com.google.android.gms@242335041@24.23.35 (190800-646585959):76)
+12-14 22:18:16.362 W/TapAndPay( 1196): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-14 22:18:16.362 W/TapAndPay( 1196): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-14 22:18:16.362 W/TapAndPay( 1196): 	at anmg.run(:com.google.android.gms@242335041@24.23.35 (190800-646585959):8)
+12-14 22:18:16.362 W/TapAndPay( 1196): 	at java.lang.Thread.run(Thread.java:1012)
+12-14 22:18:16.670 W/IPCThreadState(  558): Sending oneway calls to frozen process.
+12-14 22:18:16.670 W/IPCThreadState(  558): Sending oneway calls to frozen process.
+12-14 22:18:16.670 W/IPCThreadState(  558): Sending oneway calls to frozen process.
+12-14 22:18:16.670 W/IPCThreadState(  558): Sending oneway calls to frozen process.
+12-14 22:18:16.687 W/TikTokListenableWorker( 1336): TikTokListenableWorker was cancelled while running client worker: com.google.android.apps.wellbeing.winddown.impl.DarkThemeConfigurationObserverWorker
+12-14 22:18:17.163 E/TaskPersister(  558): File error accessing recents directory (directory doesn't exist?).
+12-14 22:18:18.227 W/healthd (    0): battery l=100 v=5000 t=25.0 h=2 st=2 c=900000 fc=3000000 cc=10 chg=a
+12-14 22:18:18.738 W/BpBinder( 5340): Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-14 22:18:18.739 W/ProcessState( 5340): Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-14 22:18:19.066 W/android.hardware.wifi-service(  383): AIBinder_linkToDeath is being called with a non-null cookie and no onUnlink callback set. This might not be intended. AIBinder_DeathRecipient_setOnUnlinked should be called first.
+12-14 22:18:19.067 E/WifiChipAidlImpl(  558): getMode failed with service-specific exception: android.os.ServiceSpecificException:  (code 5)
+12-14 22:18:19.067 W/android.hardware.wifi-service(  383): No active wlan interfaces in use! Using default
+12-14 22:18:19.067 E/android.hardware.wifi-service(  383): Unknown iface name: wlan0
+12-14 22:18:19.067 E/android.hardware.wifi-service(  383): Unknown iface name: wlan0
+12-14 22:18:19.071 E/WifiChipAidlImpl(  558): getMode failed with service-specific exception: android.os.ServiceSpecificException:  (code 5)
+12-14 22:18:19.072 W/android.hardware.wifi-service(  383): No active wlan interfaces in use! Using default
+12-14 22:18:19.072 E/android.hardware.wifi-service(  383): Unknown iface name: wlan0
+12-14 22:18:19.072 E/android.hardware.wifi-service(  383): Unknown iface name: wlan0
+12-14 22:18:19.073 W/android.hardware.wifi-service(  383): No active wlan interfaces in use! Using default
+12-14 22:18:19.073 E/android.hardware.wifi-service(  383): Failed to register radio mode change callback
+12-14 22:18:19.074 W/android.hardware.wifi-service(  383): No active wlan interfaces in use! Using default
+12-14 22:18:19.075 E/android.hardware.wifi-service(  383): Failed to get SupportedIfaceCombinations matrix from legacy HAL: NOT_SUPPORTED
+12-14 22:18:19.075 W/android.hardware.wifi-service(  383): No active wlan interfaces in use! Using default
+12-14 22:18:19.075 E/android.hardware.wifi-service(  383): Failed to set DFS flag; DFS channels may be unavailable.
+12-14 22:18:19.076 W/android.hardware.wifi-service(  383): AIBinder_linkToDeath is being called with a non-null cookie and no onUnlink callback set. This might not be intended. AIBinder_DeathRecipient_setOnUnlinked should be called first.
+12-14 22:18:19.076 E/android.hardware.wifi-service(  383): twtRegisterEvents failed - %d-4
+12-14 22:18:19.076 W/android.hardware.wifi-service(  383): AIBinder_linkToDeath is being called with a non-null cookie and no onUnlink callback set. This might not be intended. AIBinder_DeathRecipient_setOnUnlinked should be called first.
+12-14 22:18:19.078 E/SupplicantStaIfaceHalAidlImpl(  558): Can't call getKeyMgmtCapabilities, ISupplicantStaIface is null for iface=wlan0
+12-14 22:18:19.082 E/SupplicantStaIfaceHalAidlImpl(  558): Can't call getWpaDriverCapabilities, ISupplicantStaIface is null for iface=wlan0
+12-14 22:18:19.084 E/WifiStaIfaceAidlImpl(  558): getTwtCapabilities failed with service-specific exception: android.os.ServiceSpecificException:  (code 4)
+12-14 22:18:19.084 E/WifiChipAidlImpl(  558): getUsableChannels failed with service-specific exception: android.os.ServiceSpecificException:  (code 4)
+12-14 22:18:19.085 E/WifiChipAidlImpl(  558): enableStaChannelForPeerNetwork failed with service-specific exception: android.os.ServiceSpecificException:  (code 4)
+12-14 22:18:19.098 W/AlarmManager( 1077): Unrecognized alarm listener com.android.internal.telephony.data.AutoDataSwitchController$$ExternalSyntheticLambda0@717d5c0
+12-14 22:18:19.107 W/ContextImpl(  558): Calling a method in the system process without a qualified user: android.app.ContextImpl.sendBroadcastMultiplePermissions:1332 android.content.Context.sendBroadcastMultiplePermissions:2468 android.content.Context.sendBroadcastMultiplePermissions:2456 com.android.server.TelephonyRegistry.broadcastDataConnectionStateChanged:3916 com.android.server.TelephonyRegistry.notifyDataConnectionForSubscriber:2228 
+12-14 22:18:19.136 W/ContextImpl(  558): Calling a method in the system process without a qualified user: android.app.ContextImpl.sendBroadcastMultiplePermissions:1332 android.content.Context.sendBroadcastMultiplePermissions:2468 android.content.Context.sendBroadcastMultiplePermissions:2456 com.android.server.TelephonyRegistry.broadcastDataConnectionStateChanged:3916 com.android.server.TelephonyRegistry.notifyDataConnectionForSubscriber:2228 
+12-14 22:18:19.138 E/Netd    (  359): no such netId 102
+12-14 22:18:19.139 W/ConnectivityService(  558): Exception adding interface: android.os.ServiceSpecificException: Machine is not on the network (code 64)
+12-14 22:18:19.139 E/Netd    (  359): no such netId 102
+12-14 22:18:19.139 E/ConnectivityService(  558): Exception in addRoute for non-gateway: android.os.ServiceSpecificException: Machine is not on the network (code 64)
+12-14 22:18:19.139 E/Netd    (  359): no such netId 102
+12-14 22:18:19.139 E/ConnectivityService(  558): Exception in addRoute for gateway: android.os.ServiceSpecificException: Machine is not on the network (code 64)
+12-14 22:18:19.140 W/IPCThreadState(  558): Sending oneway calls to frozen process.
+12-14 22:18:19.140 W/IPCThreadState(  558): Sending oneway calls to frozen process.
+12-14 22:18:19.140 W/IPCThreadState(  558): Sending oneway calls to frozen process.
+12-14 22:18:19.140 W/IPCThreadState(  558): Sending oneway calls to frozen process.
+12-14 22:18:19.140 W/IPCThreadState(  558): Sending oneway calls to frozen process.
+12-14 22:18:19.140 W/IPCThreadState(  558): Sending oneway calls to frozen process.
+12-14 22:18:19.140 W/IPCThreadState(  558): Sending oneway calls to frozen process.
+12-14 22:18:19.140 W/IPCThreadState(  558): Sending oneway calls to frozen process.
+12-14 22:18:19.140 W/IPCThreadState(  558): Sending oneway calls to frozen process.
+12-14 22:18:19.140 W/IPCThreadState(  558): Sending oneway calls to frozen process.
+12-14 22:18:19.140 W/IPCThreadState(  558): Sending oneway calls to frozen process.
+12-14 22:18:19.140 W/IPCThreadState(  558): Sending oneway calls to frozen process.
+12-14 22:18:19.140 W/IPCThreadState(  558): Sending oneway calls to frozen process.
+12-14 22:18:19.140 W/IPCThreadState(  558): Sending oneway calls to frozen process.
+12-14 22:18:19.140 W/IPCThreadState(  558): Sending oneway calls to frozen process.
+12-14 22:18:19.140 W/IPCThreadState(  558): Sending oneway calls to frozen process.
+12-14 22:18:19.140 W/IPCThreadState(  558): Sending oneway calls to frozen process.
+12-14 22:18:19.140 W/IPCThreadState(  558): Sending oneway calls to frozen process.
+12-14 22:18:19.140 W/IPCThreadState(  558): Sending oneway calls to frozen process.
+12-14 22:18:19.140 W/IPCThreadState(  558): Sending oneway calls to frozen process.
+12-14 22:18:19.140 W/IPCThreadState(  558): Sending oneway calls to frozen process.
+12-14 22:18:19.140 W/IPCThreadState(  558): Sending oneway calls to frozen process.
+12-14 22:18:19.140 W/IPCThreadState(  558): Sending oneway calls to frozen process.
+12-14 22:18:19.140 W/IPCThreadState(  558): Sending oneway calls to frozen process.
+12-14 22:18:19.140 W/IPCThreadState(  558): Sending oneway calls to frozen process.
+12-14 22:18:19.140 W/IPCThreadState(  558): Sending oneway calls to frozen process.
+12-14 22:18:19.140 W/IPCThreadState(  558): Sending oneway calls to frozen process.
+12-14 22:18:19.140 W/IPCThreadState(  558): Sending oneway calls to frozen process.
+12-14 22:18:19.140 W/IPCThreadState(  558): Sending oneway calls to frozen process.
+12-14 22:18:19.140 W/IPCThreadState(  558): Sending oneway calls to frozen process.
+12-14 22:18:19.140 W/IPCThreadState(  558): Sending oneway calls to frozen process.
+12-14 22:18:19.140 W/IPCThreadState(  558): Sending oneway calls to frozen process.
+12-14 22:18:19.144 W/IPCThreadState(  558): Sending oneway calls to frozen process.
+12-14 22:18:19.168 W/DnsManager(  558): updatePrivateDns(102, PrivateDnsConfig{opportunistic:/[], dohName=, dohIps=[], dohPath=, dohPort=-1})
+12-14 22:18:19.168 W/resolv  (  359): Validating DnsTlsServer {10.0.2.3/} with mark 0xf0066
+12-14 22:18:19.172 W/IPCThreadState(  558): Sending oneway calls to frozen process.
+12-14 22:18:19.172 W/IPCThreadState(  558): Sending oneway calls to frozen process.
+12-14 22:18:19.172 W/IPCThreadState(  558): Sending oneway calls to frozen process.
+12-14 22:18:19.172 W/IPCThreadState(  558): Sending oneway calls to frozen process.
+12-14 22:18:19.172 W/IPCThreadState(  558): Sending oneway calls to frozen process.
+12-14 22:18:19.172 W/IPCThreadState(  558): Sending oneway calls to frozen process.
+12-14 22:18:19.172 W/IPCThreadState(  558): Sending oneway calls to frozen process.
+12-14 22:18:19.172 W/IPCThreadState(  558): Sending oneway calls to frozen process.
+12-14 22:18:19.172 W/IPCThreadState(  558): Sending oneway calls to frozen process.
+12-14 22:18:19.172 W/IPCThreadState(  558): Sending oneway calls to frozen process.
+12-14 22:18:19.172 W/IPCThreadState(  558): Sending oneway calls to frozen process.
+12-14 22:18:19.172 W/IPCThreadState(  558): Sending oneway calls to frozen process.
+12-14 22:18:19.172 W/IPCThreadState(  558): Sending oneway calls to frozen process.
+12-14 22:18:19.172 W/IPCThreadState(  558): Sending oneway calls to frozen process.
+12-14 22:18:19.172 W/IPCThreadState(  558): Sending oneway calls to frozen process.
+12-14 22:18:19.172 W/IPCThreadState(  558): Sending oneway calls to frozen process.
+12-14 22:18:19.172 W/IPCThreadState(  558): Sending oneway calls to frozen process.
+12-14 22:18:19.172 W/IPCThreadState(  558): Sending oneway calls to frozen process.
+12-14 22:18:19.172 W/IPCThreadState(  558): Sending oneway calls to frozen process.
+12-14 22:18:19.172 W/IPCThreadState(  558): Sending oneway calls to frozen process.
+12-14 22:18:19.172 W/IPCThreadState(  558): Sending oneway calls to frozen process.
+12-14 22:18:19.172 W/IPCThreadState(  558): Sending oneway calls to frozen process.
+12-14 22:18:19.172 W/IPCThreadState(  558): Sending oneway calls to frozen process.
+12-14 22:18:19.172 W/IPCThreadState(  558): Sending oneway calls to frozen process.
+12-14 22:18:19.172 W/IPCThreadState(  558): Sending oneway calls to frozen process.
+12-14 22:18:19.172 W/IPCThreadState(  558): Sending oneway calls to frozen process.
+12-14 22:18:19.172 W/IPCThreadState(  558): Sending oneway calls to frozen process.
+12-14 22:18:19.172 W/IPCThreadState(  558): Sending oneway calls to frozen process.
+12-14 22:18:19.172 W/IPCThreadState(  558): Sending oneway calls to frozen process.
+12-14 22:18:19.172 W/IPCThreadState(  558): Sending oneway calls to frozen process.
+12-14 22:18:19.172 W/IPCThreadState(  558): Sending oneway calls to frozen process.
+12-14 22:18:19.172 W/IPCThreadState(  558): Sending oneway calls to frozen process.
+12-14 22:18:19.172 W/IPCThreadState(  558): Sending oneway calls to frozen process.
+12-14 22:18:19.186 W/IPCThreadState(  558): Sending oneway calls to frozen process.
+12-14 22:18:19.187 W/IPCThreadState(  558): Sending oneway calls to frozen process.
+12-14 22:18:19.187 W/IPCThreadState(  558): Sending oneway calls to frozen process.
+12-14 22:18:19.187 W/IPCThreadState(  558): Sending oneway calls to frozen process.
+12-14 22:18:19.187 W/IPCThreadState(  558): Sending oneway calls to frozen process.
+12-14 22:18:19.194 W/IPCThreadState(  558): Sending oneway calls to frozen process.
+12-14 22:18:19.194 W/IPCThreadState(  558): Sending oneway calls to frozen process.
+12-14 22:18:19.194 W/IPCThreadState(  558): Sending oneway calls to frozen process.
+12-14 22:18:19.194 W/IPCThreadState(  558): Sending oneway calls to frozen process.
+12-14 22:18:19.194 W/IPCThreadState(  558): Sending oneway calls to frozen process.
+12-14 22:18:19.194 W/IPCThreadState(  558): Sending oneway calls to frozen process.
+12-14 22:18:19.194 W/IPCThreadState(  558): Sending oneway calls to frozen process.
+12-14 22:18:19.194 W/IPCThreadState(  558): Sending oneway calls to frozen process.
+12-14 22:18:19.194 W/IPCThreadState(  558): Sending oneway calls to frozen process.
+12-14 22:18:19.194 W/IPCThreadState(  558): Sending oneway calls to frozen process.
+12-14 22:18:19.194 W/IPCThreadState(  558): Sending oneway calls to frozen process.
+12-14 22:18:19.194 W/IPCThreadState(  558): Sending oneway calls to frozen process.
+12-14 22:18:19.194 W/IPCThreadState(  558): Sending oneway calls to frozen process.
+12-14 22:18:19.194 W/IPCThreadState(  558): Sending oneway calls to frozen process.
+12-14 22:18:19.194 W/IPCThreadState(  558): Sending oneway calls to frozen process.
+12-14 22:18:19.194 W/IPCThreadState(  558): Sending oneway calls to frozen process.
+12-14 22:18:19.194 W/IPCThreadState(  558): Sending oneway calls to frozen process.
+12-14 22:18:19.194 W/IPCThreadState(  558): Sending oneway calls to frozen process.
+12-14 22:18:19.194 W/IPCThreadState(  558): Sending oneway calls to frozen process.
+12-14 22:18:19.194 W/IPCThreadState(  558): Sending oneway calls to frozen process.
+12-14 22:18:19.194 W/IPCThreadState(  558): Sending oneway calls to frozen process.
+12-14 22:18:19.194 W/IPCThreadState(  558): Sending oneway calls to frozen process.
+12-14 22:18:19.194 W/IPCThreadState(  558): Sending oneway calls to frozen process.
+12-14 22:18:19.194 W/IPCThreadState(  558): Sending oneway calls to frozen process.
+12-14 22:18:19.194 W/IPCThreadState(  558): Sending oneway calls to frozen process.
+12-14 22:18:19.194 W/IPCThreadState(  558): Sending oneway calls to frozen process.
+12-14 22:18:19.194 W/IPCThreadState(  558): Sending oneway calls to frozen process.
+12-14 22:18:19.194 W/IPCThreadState(  558): Sending oneway calls to frozen process.
+12-14 22:18:19.206 E/NetlinkEvent(  359): NetlinkEvent::FindParam(): Parameter 'INTERFACE' not found
+12-14 22:18:19.206 E/NetlinkEvent(  359): NetlinkEvent::FindParam(): Parameter 'STATE' not found
+12-14 22:18:19.206 E/NetlinkEvent(  359): NetlinkEvent::FindParam(): Parameter 'TIME_NS' not found
+12-14 22:18:19.206 E/NetlinkEvent(  359): NetlinkEvent::FindParam(): Parameter 'UID' not found
+12-14 22:18:19.207 W/resolv  (  359): SSL_connect ssl error =5, mark 0xf0066: Connection refused
+12-14 22:18:19.207 W/resolv  (  359): TLS Handshake failed
+12-14 22:18:19.207 W/resolv  (  359): query failed
+12-14 22:18:19.207 W/resolv  (  359): validateDnsTlsServer returned 0 for {10.0.2.3/}
+12-14 22:18:19.207 W/resolv  (  359): Validation failed
+12-14 22:18:19.209 E/wpa_supplicant( 5361): nl80211: kernel reports: Registration to specific type not supported
+12-14 22:18:19.219 E/WifiStaIfaceAidlImpl(  558): getTwtCapabilities failed with service-specific exception: android.os.ServiceSpecificException:  (code 4)
+12-14 22:18:19.219 E/WifiChipAidlImpl(  558): getUsableChannels failed with service-specific exception: android.os.ServiceSpecificException:  (code 4)
+12-14 22:18:19.227 E/WifiChipAidlImpl(  558): setMultiStaUseCase failed with service-specific exception: android.os.ServiceSpecificException:  (code 4)
+12-14 22:18:19.228 E/WifiStaIfaceAidlImpl(  558): getBackgroundScanCapabilities failed with service-specific exception: android.os.ServiceSpecificException:  (code 4)
+12-14 22:18:19.231 E/WifiChipAidlImpl(  558): setMultiStaPrimaryConnection failed with service-specific exception: android.os.ServiceSpecificException:  (code 4)
+12-14 22:18:19.243 E/WifiScanningService(  558): wifi driver loaded received while already loaded
+12-14 22:18:19.249 W/IPCThreadState(  558): Sending oneway calls to frozen process.
+12-14 22:18:19.253 W/IPCThreadState(  558): Sending oneway calls to frozen process.
+12-14 22:18:19.268 E/WifiScoringParams(  558): Invalid frequency(-1), using 5G as default rssi array
+12-14 22:18:19.282 W/IPCThreadState(  558): Sending oneway calls to frozen process.
+12-14 22:18:19.294 W/ContextImpl(  558): Calling a method in the system process without a qualified user: android.app.ContextImpl.sendStickyBroadcast:1655 android.net.connectivity.com.android.server.ConnectivityService.sendStickyBroadcast:3944 android.net.connectivity.com.android.server.ConnectivityService.sendGeneralBroadcast:3914 android.net.connectivity.com.android.server.ConnectivityService.sendConnectedBroadcast:3887 android.net.connectivity.com.android.server.ConnectivityService.sendLegacyNetworkBroadcast:11497 
+12-14 22:18:19.303 W/IPCThreadState(  558): Sending oneway calls to frozen process.
+12-14 22:18:19.304 W/IPCThreadState(  558): Sending oneway calls to frozen process.
+12-14 22:18:19.304 W/IPCThreadState(  558): Sending oneway calls to frozen process.
+12-14 22:18:19.334 E/WifiChipAidlImpl(  558): getUsableChannels failed with service-specific exception: android.os.ServiceSpecificException:  (code 4)
+12-14 22:18:19.345 W/IPCThreadState(  558): Sending oneway calls to frozen process.
+12-14 22:18:19.352 W/IPCThreadState(  558): Sending oneway calls to frozen process.
+12-14 22:18:19.355 W/IPCThreadState(  558): Sending oneway calls to frozen process.

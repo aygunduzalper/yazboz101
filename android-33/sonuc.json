@@ -1,0 +1,177 @@
+{
+  "platform": "android",
+  "cihaz": "sdk_gphone64_x86_64 · Android 13 · 1080x1920",
+  "webview": "com.google.android.webview, 109.0.5414.123",
+  "asamalar": {
+    "1 ilk açılış": {
+      "acilisMs": 8788,
+      "yuklenme": "complete",
+      "tanitim": true,
+      "anaSayfa": true,
+      "devamEt": false,
+      "oyunEkrani": false,
+      "yaziUzunlugu": 233,
+      "sayfaSuresiMs": 4782,
+      "tema": ""
+    },
+    "1b masa sunucuda": {
+      "kod": "PATR",
+      "var": true
+    },
+    "2 kapat-aç": {
+      "acilisMs": 2678,
+      "yuklenme": "complete",
+      "tanitim": false,
+      "anaSayfa": true,
+      "devamEt": true,
+      "oyunEkrani": false,
+      "yaziUzunlugu": 222,
+      "sayfaSuresiMs": 4602,
+      "tema": ""
+    },
+    "3 sil-yükle-aç": {
+      "acilisMs": 2161,
+      "yuklenme": "complete",
+      "tanitim": true,
+      "anaSayfa": true,
+      "devamEt": false,
+      "oyunEkrani": false,
+      "yaziUzunlugu": 233,
+      "sayfaSuresiMs": 9991,
+      "tema": "",
+      "uyariPenceresi": false
+    },
+    "4 gece modu": {
+      "yuklenme": "complete",
+      "tanitim": true,
+      "anaSayfa": true,
+      "devamEt": false,
+      "oyunEkrani": false,
+      "yaziUzunlugu": 233,
+      "sayfaSuresiMs": 6412,
+      "tema": ""
+    },
+    "4b QR ile katılma": {
+      "ayar": true,
+      "sunucu": true,
+      "kimlik": true,
+      "gonderildi": false,
+      "hata": null,
+      "kod": null,
+      "rol": "viewer",
+      "izleyici": "ok",
+      "katilim": "PATR",
+      "gorunum": "home"
+    },
+    "4c izleyici kimlik ve Elimi say": {
+      "soru": "Sen kimsin?",
+      "sonraAcilan": "Elimi say",
+      "izlenenler": "[{\"kod\":\"PATR\",\"el\":12}]"
+    },
+    "5 internetsiz açılış": {
+      "acilisMs": 2851,
+      "yuklenme": "complete",
+      "tanitim": true,
+      "anaSayfa": true,
+      "devamEt": false,
+      "oyunEkrani": false,
+      "yaziUzunlugu": 233,
+      "sayfaSuresiMs": 6093,
+      "tema": ""
+    }
+  },
+  "senaryo": {
+    "platform": "android",
+    "ok": true,
+    "adimlar": [
+      {
+        "ad": "ilk ekran geldi",
+        "ms": 1
+      },
+      {
+        "ad": "tanıtım",
+        "ms": 4432
+      },
+      {
+        "ad": "ana sayfa",
+        "ms": 4432
+      },
+      {
+        "ad": "yeni oyun kurulumu",
+        "ms": 5531
+      },
+      {
+        "ad": "oyunu başlat",
+        "ms": 7121
+      },
+      {
+        "ad": "1. el girişi",
+        "ms": 12908
+      },
+      {
+        "ad": "2. el girişi",
+        "ms": 16048
+      },
+      {
+        "ad": "3. el girişi",
+        "ms": 19665
+      },
+      {
+        "ad": "ceza penceresi",
+        "ms": 24525
+      },
+      {
+        "ad": "paylaş penceresi",
+        "ms": 26009
+      },
+      {
+        "ad": "ayarlar",
+        "ms": 27618
+      },
+      {
+        "ad": "oyunu erken bitir",
+        "ms": 30127
+      },
+      {
+        "ad": "oyun geçmişi",
+        "ms": 33401
+      },
+      {
+        "ad": "kodla masaya katılma",
+        "ms": 38002
+      }
+    ],
+    "hatalar": [],
+    "bilgi": {
+      "tarayici": "Mozilla/5.0 (Linux; Android 13; sdk_gphone64_x86_64 Build/TE1A.240213.009; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/109.0.5414.123 Mobile Safari/537.36",
+      "ekran": "360x592 @3x",
+      "ilkEkranMs": 4791,
+      "canli": {
+        "ayar": true,
+        "sunucu": true,
+        "kimlik": true,
+        "gonderildi": true,
+        "hata": null,
+        "kod": "PATR",
+        "rol": "admin",
+        "izleyici": "idle",
+        "katilim": null,
+        "gorunum": "game"
+      },
+      "canliPaylasim": "açık",
+      "canliPaylasimMs": 16,
+      "kodlaKatilma": {
+        "rol": "viewer",
+        "katilim": "ZQ9X",
+        "izleyici": "missing"
+      },
+      "toplamMs": 38002
+    }
+  },
+  "konsol": [
+    "[internetsiz] network: Failed to load resource: net::ERR_INTERNET_DISCONNECTED https://yazboz101.com/surum.json?t=1797286779068"
+  ],
+  "sorunlar": [],
+  "db": "https://yazboz101-359a3-default-rtdb.europe-west1.firebasedatabase.app",
+  "masaKodu": "PATR"
+}

@@ -1,0 +1,94 @@
+{
+  "platform": "ios",
+  "cihaz": "iPhone 17 · iOS 26.5",
+  "senaryo": {
+    "platform": "ios",
+    "ok": true,
+    "adimlar": [
+      {
+        "ad": "ilk ekran geldi",
+        "ms": 13
+      },
+      {
+        "ad": "tanıtım",
+        "ms": 1327
+      },
+      {
+        "ad": "ana sayfa",
+        "ms": 1332
+      },
+      {
+        "ad": "yeni oyun kurulumu",
+        "ms": 1717
+      },
+      {
+        "ad": "oyunu başlat",
+        "ms": 2214
+      },
+      {
+        "ad": "1. el girişi",
+        "ms": 6708
+      },
+      {
+        "ad": "2. el girişi",
+        "ms": 9883
+      },
+      {
+        "ad": "3. el girişi",
+        "ms": 13468
+      },
+      {
+        "ad": "ceza penceresi",
+        "ms": 16114
+      },
+      {
+        "ad": "paylaş penceresi",
+        "ms": 16740
+      },
+      {
+        "ad": "ayarlar",
+        "ms": 17567
+      },
+      {
+        "ad": "oyunu erken bitir",
+        "ms": 19790
+      },
+      {
+        "ad": "oyun geçmişi",
+        "ms": 21746
+      },
+      {
+        "ad": "kodla masaya katılma",
+        "ms": 25724
+      }
+    ],
+    "hatalar": [],
+    "bilgi": {
+      "tarayici": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148",
+      "ekran": "402x874 @3x",
+      "ilkEkranMs": 2704,
+      "canli": {
+        "ayar": true,
+        "sunucu": true,
+        "kimlik": true,
+        "gonderildi": true,
+        "hata": null,
+        "kod": "U29V",
+        "rol": "admin",
+        "izleyici": "idle",
+        "katilim": null,
+        "gorunum": "game"
+      },
+      "canliPaylasim": "açık",
+      "canliPaylasimMs": 5,
+      "kodlaKatilma": {
+        "rol": "viewer",
+        "katilim": "ZQ9X",
+        "izleyici": "missing"
+      },
+      "toplamMs": 25724
+    }
+  },
+  "konsol": [],
+  "sorunlar": []
+}

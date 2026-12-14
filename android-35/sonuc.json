@@ -1,0 +1,158 @@
+{
+  "platform": "android",
+  "cihaz": "sdk_gphone64_x86_64 · Android 15 · 1080x2400",
+  "webview": "com.google.android.webview, 124.0.6367.219",
+  "asamalar": {
+    "1 ilk açılış": {
+      "acilisMs": 6112,
+      "yuklenme": "complete",
+      "tanitim": true,
+      "anaSayfa": true,
+      "devamEt": false,
+      "oyunEkrani": false,
+      "yaziUzunlugu": 220,
+      "sayfaSuresiMs": 4273,
+      "tema": ""
+    },
+    "1b masa sunucuda": {
+      "kod": "7FS7",
+      "ayar": false,
+      "not": "canlı paylaşım ayarı yok"
+    },
+    "2 kapat-aç": {
+      "acilisMs": 2754,
+      "yuklenme": "complete",
+      "tanitim": false,
+      "anaSayfa": true,
+      "devamEt": true,
+      "oyunEkrani": false,
+      "yaziUzunlugu": 222,
+      "sayfaSuresiMs": 5898,
+      "tema": ""
+    },
+    "3 sil-yükle-aç": {
+      "acilisMs": 1802,
+      "yuklenme": "complete",
+      "tanitim": true,
+      "anaSayfa": true,
+      "devamEt": false,
+      "oyunEkrani": false,
+      "yaziUzunlugu": 233,
+      "sayfaSuresiMs": 9625,
+      "tema": "",
+      "uyariPenceresi": false
+    },
+    "4 gece modu": {
+      "yuklenme": "complete",
+      "tanitim": true,
+      "anaSayfa": true,
+      "devamEt": false,
+      "oyunEkrani": false,
+      "yaziUzunlugu": 233,
+      "sayfaSuresiMs": 4366,
+      "tema": ""
+    },
+    "5 internetsiz açılış": {
+      "acilisMs": 1685,
+      "yuklenme": "complete",
+      "tanitim": true,
+      "anaSayfa": true,
+      "devamEt": false,
+      "oyunEkrani": false,
+      "yaziUzunlugu": 233,
+      "sayfaSuresiMs": 4763,
+      "tema": ""
+    }
+  },
+  "senaryo": {
+    "platform": "android",
+    "ok": true,
+    "adimlar": [
+      {
+        "ad": "ilk ekran geldi",
+        "ms": 1
+      },
+      {
+        "ad": "tanıtım",
+        "ms": 2291
+      },
+      {
+        "ad": "ana sayfa",
+        "ms": 2291
+      },
+      {
+        "ad": "yeni oyun kurulumu",
+        "ms": 3054
+      },
+      {
+        "ad": "oyunu başlat",
+        "ms": 4304
+      },
+      {
+        "ad": "1. el girişi",
+        "ms": 10177
+      },
+      {
+        "ad": "2. el girişi",
+        "ms": 13328
+      },
+      {
+        "ad": "3. el girişi",
+        "ms": 16858
+      },
+      {
+        "ad": "ceza penceresi",
+        "ms": 21004
+      },
+      {
+        "ad": "paylaş penceresi",
+        "ms": 32382
+      },
+      {
+        "ad": "ayarlar",
+        "ms": 33701
+      },
+      {
+        "ad": "oyunu erken bitir",
+        "ms": 36363
+      },
+      {
+        "ad": "oyun geçmişi",
+        "ms": 38913
+      },
+      {
+        "ad": "kodla masaya katılma",
+        "ms": 39214
+      }
+    ],
+    "hatalar": [],
+    "bilgi": {
+      "tarayici": "Mozilla/5.0 (Linux; Android 15; sdk_gphone64_x86_64 Build/AE3A.240806.043; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/124.0.6367.219 Mobile Safari/537.36",
+      "ekran": "412x839 @2.625x",
+      "ilkEkranMs": 4276,
+      "canli": {
+        "ayar": false,
+        "sunucu": false,
+        "kimlik": false,
+        "gonderildi": false,
+        "hata": null,
+        "kod": "7FS7",
+        "rol": "admin",
+        "izleyici": "idle",
+        "katilim": null,
+        "gorunum": "game"
+      },
+      "canliPaylasim": "yok",
+      "canliPaylasimMs": 10052,
+      "kodlaKatilma": "atlandı: canlı paylaşım ayarı yok",
+      "toplamMs": 39214
+    }
+  },
+  "konsol": [
+    "[ilk açılış] network: Failed to load resource: net::ERR_NAME_NOT_RESOLVED https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@500;600;700&display=swap",
+    "[ilk açılış] network: Failed to load resource: net::ERR_NAME_NOT_RESOLVED https://yazboz101.com/surum.json?t=1797286615047",
+    "[ilk açılış] network: Failed to load resource: net::ERR_NAME_NOT_RESOLVED https://yazboz101.com/config.js",
+    "[internetsiz] network: Failed to load resource: net::ERR_INTERNET_DISCONNECTED https://yazboz101.com/surum.json?t=1797286695139"
+  ],
+  "sorunlar": []
+}

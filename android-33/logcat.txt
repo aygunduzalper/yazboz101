@@ -1,0 +1,599 @@
+12-14 22:19:36.073 W/ContextImpl(  483): Calling a method in the system process without a qualified user: android.app.ContextImpl.sendBroadcastMultiplePermissions:1272 android.content.Context.sendBroadcastMultiplePermissions:2281 com.android.server.TelephonyRegistry.broadcastDataConnectionStateChanged:3281 com.android.server.TelephonyRegistry.notifyDataConnectionForSubscriber:2036 com.android.internal.telephony.ITelephonyRegistry$Stub.onTransact:571 
+12-14 22:19:36.090 W/AlarmManager(  483): Unrecognized alarm listener com.android.server.wifi.InsecureEapNetworkHandler$1@ba3c1ed
+12-14 22:19:36.101 W/system_server(  483): Long monitor contention with owner ConnectivityServiceThread (705) at void android.net.connectivity.com.android.server.net.NetworkStatsService.handleNotifyNetworkStatus(android.net.Network[], android.net.NetworkStateSnapshot[], java.lang.String)(SourceFile:-1) waiters=0 in void android.net.connectivity.com.android.server.net.NetworkStatsService.noteUidForeground(int, boolean) for 105ms
+12-14 22:19:36.114 W/ContextImpl(  483): Calling a method in the system process without a qualified user: android.app.ContextImpl.sendStickyBroadcast:1586 android.net.connectivity.com.android.server.ConnectivityService.sendStickyBroadcast:105 android.net.connectivity.com.android.server.ConnectivityService.sendLegacyNetworkBroadcast:156 android.net.connectivity.com.android.server.ConnectivityService$LegacyTypeTracker.remove:49 android.net.connectivity.com.android.server.ConnectivityService$LegacyTypeTracker.remove:6 
+12-14 22:19:36.116 E/NetlinkEvent(  284): NetlinkEvent::FindParam(): Parameter 'INTERFACE' not found
+12-14 22:19:36.116 E/NetlinkEvent(  284): NetlinkEvent::FindParam(): Parameter 'STATE' not found
+12-14 22:19:36.116 E/NetlinkEvent(  284): NetlinkEvent::FindParam(): Parameter 'TIME_NS' not found
+12-14 22:19:36.116 E/NetlinkEvent(  284): NetlinkEvent::FindParam(): Parameter 'UID' not found
+12-14 22:19:36.197 E/WifiVendorHal(  483): setMultiStaUseCase(l.24) failed {.code = ERROR_NOT_SUPPORTED, .description = }
+12-14 22:19:36.202 W/system_server(  483): Long monitor contention with owner binder:483_8 (877) at boolean com.android.server.job.JobSchedulerService.isBatteryCharging()(JobSchedulerService.java:3423) waiters=1 in void com.android.server.job.controllers.BackgroundJobsController$1.updateJobsForUid(int, boolean) for 410ms
+12-14 22:19:36.205 W/Looper  (  483): Slow delivery took 466ms main h=com.android.server.job.controllers.QuotaController$QcHandler c=null m=3
+12-14 22:19:36.205 W/Looper  (  483): Slow dispatch took 154ms main h=com.android.server.job.controllers.QuotaController$QcHandler c=null m=3
+12-14 22:19:36.205 W/Settings( 4702): Setting airplane_mode_on has moved from android.provider.Settings.System to android.provider.Settings.Global, returning read-only value.
+12-14 22:19:36.285 E/WifiScanningService(  483): wifi driver loaded received while already loaded
+12-14 22:19:36.335 W/android.hardware.wifi@1.0-service(  319): setScanModeInternal(1) not supported
+12-14 22:19:36.429 W/Looper  (  483): Drained
+12-14 22:19:36.451 E/WifiVendorHal(  483): setScanMode(l.14) failed {.code = ERROR_NOT_SUPPORTED, .description = }
+12-14 22:19:36.451 W/WifiConnectivityManager(  483): Ignoring call from non primary Mode Manager ConcreteClientModeManager{id=33183 iface=wlan0 role=ROLE_CLIENT_SCAN_ONLY}
+12-14 22:19:36.451 W/WifiConnectivityManager(  483): java.lang.Throwable
+12-14 22:19:36.451 W/WifiConnectivityManager(  483): 	at com.android.server.wifi.WifiConnectivityManager.handleConnectionStateChanged(Unknown Source:31)
+12-14 22:19:36.451 W/WifiConnectivityManager(  483): 	at com.android.server.wifi.ClientModeImpl$DisconnectedState.exit(Unknown Source:13)
+12-14 22:19:36.451 W/WifiConnectivityManager(  483): 	at com.android.wifi.x.com.android.internal.util.StateMachine$SmHandler.invokeExitMethods(StateMachine.java:1022)
+12-14 22:19:36.451 W/WifiConnectivityManager(  483): 	at com.android.wifi.x.com.android.internal.util.StateMachine$SmHandler.performTransitions(StateMachine.java:878)
+12-14 22:19:36.451 W/WifiConnectivityManager(  483): 	at com.android.wifi.x.com.android.internal.util.StateMachine$SmHandler.handleMessage(StateMachine.java:820)
+12-14 22:19:36.451 W/WifiConnectivityManager(  483): 	at android.os.Handler.dispatchMessage(Handler.java:106)
+12-14 22:19:36.451 W/WifiConnectivityManager(  483): 	at android.os.Looper.loopOnce(Looper.java:201)
+12-14 22:19:36.451 W/WifiConnectivityManager(  483): 	at android.os.Looper.loop(Looper.java:288)
+12-14 22:19:36.451 W/WifiConnectivityManager(  483): 	at android.os.HandlerThread.run(HandlerThread.java:67)
+12-14 22:19:36.451 E/SupplicantStaIfaceHalAidlImpl(  483): Can't call listNetworks, ISupplicantStaIface is null for iface=wlan0
+12-14 22:19:36.451 E/SupplicantStaIfaceHalAidlImpl(  483): removeAllNetworks failed, got null networks
+12-14 22:19:36.451 E/WifiClientModeImpl[33339:wlan0](  483): Failed to remove networks on exiting connect mode
+12-14 22:19:36.451 E/SupplicantStaIfaceHalAidlImpl(  483): Can't call setPowerSave, ISupplicantStaIface is null for iface=wlan0
+12-14 22:19:36.451 E/SupplicantStaIfaceHalAidlImpl(  483): Can't call setBtCoexistenceMode, ISupplicantStaIface is null for iface=wlan0
+12-14 22:19:36.536 W/ContextImpl(  483): Calling a method in the system process without a qualified user: android.app.ContextImpl.sendStickyBroadcast:1586 android.net.connectivity.com.android.server.ConnectivityService.sendStickyBroadcast:105 android.net.connectivity.com.android.server.ConnectivityService.sendGeneralBroadcast:4 android.net.connectivity.com.android.server.ConnectivityService.sendConnectedBroadcast:2 android.net.connectivity.com.android.server.ConnectivityService.sendLegacyNetworkBroadcast:25 
+12-14 22:19:36.570 E/WifiVendorHal(  483): resetLogHandler(l.35) failed {.code = ERROR_NOT_SUPPORTED, .description = }
+12-14 22:19:36.570 W/WifiDiags(  483): Fail to reset log handler
+12-14 22:19:36.607 W/unduz.yazboz101( 6779): Unexpected CPU variant for x86: x86_64.
+12-14 22:19:36.607 W/unduz.yazboz101( 6779): Known variants: atom, sandybridge, silvermont, kabylake, default
+12-14 22:19:36.615 W/resolv  (  284): resolv_stats_set_addrs: Network 101 not found for PROTO_DOT
+12-14 22:19:36.626 W/resolv  (  284): resolv_stats_set_addrs: Network 101 not found for PROTO_DOH
+12-14 22:19:36.657 W/TransactionTracing(  364): Could not find layer handle 0x7b4263e63650
+12-14 22:19:36.679 W/A       ( 1807): Fetch failed. Renderable stream failure reason: USER_SIGNED_OUT
+12-14 22:19:36.679 W/A       ( 1807): DiscoverPrecheckException(precheckFailureReason=com.google.android.apps.search.googleapp.discover.w.a.c@7c2c70d)
+12-14 22:19:36.679 W/A       ( 1807): 	at com.google.android.apps.search.googleapp.discover.w.bb.d(PG:16)
+12-14 22:19:36.679 W/A       ( 1807): 	at com.google.android.apps.search.googleapp.discover.w.ax.invokeSuspend(PG:5)
+12-14 22:19:36.679 W/A       ( 1807): 	at com.google.android.apps.search.googleapp.discover.w.ax.invoke(PG:1)
+12-14 22:19:36.679 W/A       ( 1807): 	at kotlinx.coroutines.f.b.a(PG:1)
+12-14 22:19:36.679 W/A       ( 1807): 	at kotlinx.coroutines.m.a(PG:11)
+12-14 22:19:36.679 W/A       ( 1807): 	at com.google.android.apps.search.googleapp.discover.w.bb.c(PG:2)
+12-14 22:19:36.679 W/A       ( 1807): 	at com.google.android.apps.search.googleapp.discover.v.am.invokeSuspend(PG:5)
+12-14 22:19:36.679 W/A       ( 1807): 	at com.google.android.apps.search.googleapp.discover.v.am.invoke(PG:1)
+12-14 22:19:36.679 W/A       ( 1807): 	at kotlinx.coroutines.f.b.a(PG:1)
+12-14 22:19:36.679 W/A       ( 1807): 	at kotlinx.coroutines.m.a(PG:11)
+12-14 22:19:36.679 W/A       ( 1807): 	at com.google.android.apps.search.googleapp.discover.v.al.invokeSuspend(PG:4)
+12-14 22:19:36.679 W/A       ( 1807): 	at i.c.b.a.a.resumeWith(PG:4)
+12-14 22:19:36.679 W/A       ( 1807): 	at kotlinx.coroutines.bk.run(PG:14)
+12-14 22:19:36.679 W/A       ( 1807): 	at com.google.apps.tiktok.coroutines.f.run(PG:1)
+12-14 22:19:36.679 W/A       ( 1807): 	at com.google.android.libraries.i.ae.run(PG:1)
+12-14 22:19:36.679 W/A       ( 1807): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1137)
+12-14 22:19:36.679 W/A       ( 1807): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:637)
+12-14 22:19:36.679 W/A       ( 1807): 	at com.google.android.libraries.i.k.run(PG:2)
+12-14 22:19:36.679 W/A       ( 1807): 	at com.google.android.libraries.i.p.run(PG:4)
+12-14 22:19:36.679 W/A       ( 1807): 	at java.lang.Thread.run(Thread.java:1012)
+12-14 22:19:36.712 W/NotificationHistory(  483): Attempted to add notif for locked/gone/disabled user 0
+12-14 22:19:36.747 W/system_server(  483): Long monitor contention with owner ActivityManager (520) at void com.android.server.am.BroadcastQueue.processNextBroadcast(boolean)(BroadcastQueue.java:1156) waiters=0 in int com.android.server.am.ActivityManagerService.broadcastIntentWithFeature(android.app.IApplicationThread, java.lang.String, android.content.Intent, java.lang.String, android.content.IIntentReceiver, int, java.lang.String, android.os.Bundle, java.lang.String[], java.lang.String[], java.lang.String[], int, android.os.Bundle, boolean, boolean, int) for 145ms
+12-14 22:19:36.750 W/GCM     ( 4702): ACTIVE NETWORK NOT CONNECTED
+12-14 22:19:36.753 E/WakeLock( 4702): GCM_HB_ALARM release without a matched acquire!
+12-14 22:19:36.753 W/WakeLock( 4702): GCM_HB_ALARM counter does not exist
+12-14 22:19:36.757 W/ContextImpl(  483): Calling a method in the system process without a qualified user: android.app.ContextImpl.sendStickyBroadcast:1586 android.net.connectivity.com.android.server.ConnectivityService.sendStickyBroadcast:105 android.net.connectivity.com.android.server.ConnectivityService.sendLegacyNetworkBroadcast:156 android.net.connectivity.com.android.server.ConnectivityService$LegacyTypeTracker.remove:49 android.net.connectivity.com.android.server.ConnectivityService$LegacyTypeTracker.remove:6 
+12-14 22:19:36.769 W/System  (  990): A resource failed to call AbstractCursor.close. 
+12-14 22:19:36.770 W/System  (  990): A resource failed to call AbstractCursor.close. 
+12-14 22:19:36.807 W/enyb    ( 4740): [{0}] Failed to resolve name. status={1}
+12-14 22:19:36.816 W/resolv  (  284): resolv_stats_set_addrs: Network 100 not found for PROTO_DOT
+12-14 22:19:36.816 W/resolv  (  284): resolv_stats_set_addrs: Network 100 not found for PROTO_DOH
+12-14 22:19:36.845 W/enyb    ( 4740): [{0}] Failed to resolve name. status={1}
+12-14 22:19:36.854 W/A       ( 1807): Failed RenderableStream callback; SubscriptionCallbacks#onError(Throwable) called.
+12-14 22:19:36.854 W/A       ( 1807): com.google.android.apps.search.googleapp.discover.v.i: DiscoverPrecheckException(precheckFailureReason=com.google.android.apps.search.googleapp.discover.w.a.c@7c2c70d)
+12-14 22:19:36.854 W/A       ( 1807): 	at com.google.android.apps.search.googleapp.discover.v.ak.a(PG:1)
+12-14 22:19:36.854 W/A       ( 1807): 	at com.google.android.apps.search.googleapp.discover.v.am.invokeSuspend(PG:17)
+12-14 22:19:36.854 W/A       ( 1807): 	at com.google.android.apps.search.googleapp.discover.v.am.invoke(PG:1)
+12-14 22:19:36.854 W/A       ( 1807): 	at kotlinx.coroutines.f.b.a(PG:1)
+12-14 22:19:36.854 W/A       ( 1807): 	at kotlinx.coroutines.m.a(PG:11)
+12-14 22:19:36.854 W/A       ( 1807): 	at com.google.android.apps.search.googleapp.discover.v.al.invokeSuspend(PG:4)
+12-14 22:19:36.854 W/A       ( 1807): 	at i.c.b.a.a.resumeWith(PG:4)
+12-14 22:19:36.854 W/A       ( 1807): 	at kotlinx.coroutines.bk.run(PG:14)
+12-14 22:19:36.854 W/A       ( 1807): 	at com.google.apps.tiktok.coroutines.f.run(PG:1)
+12-14 22:19:36.854 W/A       ( 1807): 	at com.google.android.libraries.i.ae.run(PG:1)
+12-14 22:19:36.854 W/A       ( 1807): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1137)
+12-14 22:19:36.854 W/A       ( 1807): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:637)
+12-14 22:19:36.854 W/A       ( 1807): 	at com.google.android.libraries.i.k.run(PG:2)
+12-14 22:19:36.854 W/A       ( 1807): 	at com.google.android.libraries.i.p.run(PG:4)
+12-14 22:19:36.854 W/A       ( 1807): 	at java.lang.Thread.run(Thread.java:1012)
+12-14 22:19:36.854 W/A       ( 1807): Caused by: DiscoverPrecheckException(precheckFailureReason=com.google.android.apps.search.googleapp.discover.w.a.c@7c2c70d)
+12-14 22:19:36.854 W/A       ( 1807): 	at com.google.android.apps.search.googleapp.discover.w.bb.d(PG:16)
+12-14 22:19:36.854 W/A       ( 1807): 	at com.google.android.apps.search.googleapp.discover.w.ax.invokeSuspend(PG:5)
+12-14 22:19:36.854 W/A       ( 1807): 	at com.google.android.apps.search.googleapp.discover.w.ax.invoke(PG:1)
+12-14 22:19:36.854 W/A       ( 1807): 	at kotlinx.coroutines.f.b.a(PG:1)
+12-14 22:19:36.854 W/A       ( 1807): 	at kotlinx.coroutines.m.a(PG:11)
+12-14 22:19:36.854 W/A       ( 1807): 	at com.google.android.apps.search.googleapp.discover.w.bb.c(PG:2)
+12-14 22:19:36.854 W/A       ( 1807): 	at com.google.android.apps.search.googleapp.discover.v.am.invokeSuspend(PG:5)
+12-14 22:19:36.854 W/A       ( 1807): 	... 13 more
+12-14 22:19:36.861 W/enyb    ( 4740): [{0}] Failed to resolve name. status={1}
+12-14 22:19:36.867 E/WifiDataStall(  483): onDataConnectionStateChanged unexpected State: 4
+12-14 22:19:36.910 W/ActivityManager(  483): Slow operation: 80ms so far, now at attachApplicationLocked: after mServices.attachApplicationLocked
+12-14 22:19:36.928 W/ContentCaptureService( 1667): handleSendEvents() received empty list of events
+12-14 22:19:36.972 W/enyb    ( 4702): [{0}] Failed to resolve name. status={1}
+12-14 22:19:37.002 W/Looper  (  483): Slow dispatch took 157ms main h=android.app.ActivityThread$H c=android.app.LoadedApk$ServiceDispatcher$RunConnection@d6614ae m=0
+12-14 22:19:37.002 W/Looper  (  483): Slow delivery took 214ms main h=android.app.PropertyInvalidatedCache$AutoCorker$1 c=null m=0
+12-14 22:19:37.003 W/ziparchive( 6779): Unable to open '/data/app/~~lT7IZPeUhdmWyPZ8qb9uWA==/com.aygunduz.yazboz101-FCuexjrjZ5ILamOqsxI4mA==/base.dm': No such file or directory
+12-14 22:19:37.003 W/ziparchive( 6779): Unable to open '/data/app/~~lT7IZPeUhdmWyPZ8qb9uWA==/com.aygunduz.yazboz101-FCuexjrjZ5ILamOqsxI4mA==/base.dm': No such file or directory
+12-14 22:19:37.009 W/Looper  (  483): Drained
+12-14 22:19:37.027 W/AiAiEcho( 1667): SmartspaceNotificationPredictor no parser can handle this notification or notification is invalid
+12-14 22:19:37.072 W/View    ( 1807): requestLayout() improperly called by android.widget.FrameLayout{f87bee0 V.E...... ......ID 0,0-1080,600 #7f0b0fee app:id/googleapp_discover_header_container} during layout: running second layout pass
+12-14 22:19:37.076 E/WakeLock( 4702): GCM_HB_ALARM release without a matched acquire!
+12-14 22:19:37.076 W/WakeLock( 4702): GCM_HB_ALARM counter does not exist
+12-14 22:19:37.105 W/SearchServiceCore( 1807): Abort, client detached.
+12-14 22:19:37.105 W/SearchServiceCore( 1807): Abort, client detached.
+12-14 22:19:37.105 W/SearchServiceCore( 1807): Abort, client detached.
+12-14 22:19:37.182 W/A       ( 1807): Batch timed out; batchId=2 taskId=-1000007
+12-14 22:19:37.319 W/Role    ( 6477): Default holder doesn't have required signing certificate: com.google.android.apps.work.clouddpc:23962F4B43B9857638EA66F4D419518EAE282491ACDA4B94707BD59003C45E58
+12-14 22:19:37.398 W/earchbox:search( 1807): Long monitor contention with owner Blocking Thread #1 (2386) at boolean com.google.android.libraries.ae.a.t.j(com.google.android.libraries.ae.a.i)(PG:5) waiters=1 in boolean com.google.android.libraries.ae.a.t.k(com.google.android.libraries.ae.a.j) for 136ms
+12-14 22:19:37.405 W/DynamiteModule( 6779): Local module descriptor class for com.google.mlkit.dynamite.text.latin not found.
+12-14 22:19:37.413 W/SearchServiceCore( 1807): Abort, client detached.
+12-14 22:19:37.413 W/SearchServiceCore( 1807): Abort, client detached.
+12-14 22:19:37.413 W/SearchServiceCore( 1807): Abort, client detached.
+12-14 22:19:37.415 W/JobScheduler(  483): Job didn't exist in JobStore: bf2ad5a #u0a119/-45 com.google.android.googlequicksearchbox/com.google.android.apps.gsa.tasks.BackgroundTasksJobService
+12-14 22:19:37.492 W/SearchServiceCore( 1807): Abort, client detached.
+12-14 22:19:37.492 W/SearchServiceCore( 1807): Abort, client detached.
+12-14 22:19:37.492 W/SearchServiceCore( 1807): Abort, client detached.
+12-14 22:19:37.492 W/SearchServiceCore( 1807): Abort, client detached.
+12-14 22:19:37.508 W/ProviderHelper( 4702): Ignoring optional dynamite feature vision.ocr
+12-14 22:19:37.524 W/JobScheduler(  483): Job didn't exist in JobStore: 81168ec #u0a119/-369 com.google.android.googlequicksearchbox/com.google.android.apps.gsa.tasks.BackgroundTasksJobService
+12-14 22:19:37.531 W/ziparchive( 6779): Unable to open '/data/app/~~c7BV3P-ogqtnhPOcwfTViA==/com.google.android.trichromelibrary_541412337-GQmYzvxSUxF1_usS2eAqig==/TrichromeLibrary.dm': No such file or directory
+12-14 22:19:37.531 W/ziparchive( 6779): Unable to open '/data/app/~~c7BV3P-ogqtnhPOcwfTViA==/com.google.android.trichromelibrary_541412337-GQmYzvxSUxF1_usS2eAqig==/TrichromeLibrary.dm': No such file or directory
+12-14 22:19:37.531 W/unduz.yazboz101( 6779): Entry not found
+12-14 22:19:37.534 W/DynamiteModule( 6779): Local module descriptor class for com.google.android.gms.vision.ocr not found.
+12-14 22:19:37.563 W/ChimeraUtils( 4740): Module com.google.android.gms.growth missing resource growth_module_display_name(0)
+12-14 22:19:37.566 W/ChimeraUtils( 4740): Module com.google.android.gms.growth missing resource growth_module_display_name(0)
+12-14 22:19:37.621 W/MobileDataHub( 4740): [Service] appsupload-periodic periodic task disabled
+12-14 22:19:37.627 W/unduz.yazboz101( 6779): Accessing hidden method Landroid/os/Trace;->isTagEnabled(J)Z (unsupported, reflection, allowed)
+12-14 22:19:37.627 W/unduz.yazboz101( 6779): Accessing hidden method Landroid/os/Trace;->traceBegin(JLjava/lang/String;)V (unsupported, reflection, allowed)
+12-14 22:19:37.627 W/unduz.yazboz101( 6779): Accessing hidden method Landroid/os/Trace;->traceEnd(J)V (unsupported, reflection, allowed)
+12-14 22:19:37.627 W/unduz.yazboz101( 6779): Accessing hidden method Landroid/os/Trace;->asyncTraceBegin(JLjava/lang/String;I)V (unsupported, reflection, allowed)
+12-14 22:19:37.627 W/unduz.yazboz101( 6779): Accessing hidden method Landroid/os/Trace;->asyncTraceEnd(JLjava/lang/String;I)V (unsupported, reflection, allowed)
+12-14 22:19:37.714 W/SearchServiceCore( 1807): Abort, client detached.
+12-14 22:19:37.714 W/SearchServiceCore( 1807): Abort, client detached.
+12-14 22:19:37.715 W/SearchServiceCore( 1807): Abort, client detached.
+12-14 22:19:37.717 W/JobScheduler(  483): Job didn't exist in JobStore: 7b6e51c #u0a119/-237 com.google.android.googlequicksearchbox/com.google.android.apps.gsa.tasks.BackgroundTasksJobService
+12-14 22:19:37.778 W/chromium( 6779): [WARNING:dns_config_service_android.cc(115)] Failed to read DnsConfig.
+12-14 22:19:37.782 W/ocessService0:0( 6838): Unexpected CPU variant for x86: x86_64.
+12-14 22:19:37.782 W/ocessService0:0( 6838): Known variants: atom, sandybridge, silvermont, kabylake, default
+12-14 22:19:37.823 E/chromium( 6779): [ERROR:simple_file_enumerator.cc(21)] opendir /data/user/0/com.aygunduz.yazboz101/cache/WebView/Default/HTTP Cache/Code Cache/wasm: No such file or directory (2)
+12-14 22:19:37.827 E/chromium( 6779): [ERROR:simple_index_file.cc(614)] Could not reconstruct index from disk
+12-14 22:19:37.830 E/chromium( 6779): [ERROR:simple_file_enumerator.cc(21)] opendir /data/user/0/com.aygunduz.yazboz101/cache/WebView/Default/HTTP Cache/Code Cache/js: No such file or directory (2)
+12-14 22:19:37.832 E/chromium( 6779): [ERROR:simple_index_file.cc(614)] Could not reconstruct index from disk
+12-14 22:19:37.900 W/System  ( 6654): A resource failed to call AbstractCursor.close. 
+12-14 22:19:37.923 W/unduz.yazboz101( 6779): Accessing hidden method Landroid/media/AudioManager;->getOutputLatency(I)I (unsupported, reflection, allowed)
+12-14 22:19:37.929 W/SystemServiceRegistry( 6838): No service published for: uimode
+12-14 22:19:37.933 W/MagicTether( 4740): [MagicTetherInitializer] Invalid account list. [CONTEXT service_id=276 ]
+12-14 22:19:37.969 W/cr_media( 6779): BLUETOOTH_CONNECT permission is missing.
+12-14 22:19:37.969 W/cr_media( 6779): registerBluetoothIntentsIfNeeded: Requires BLUETOOTH permission
+12-14 22:19:38.039 W/Parcel  ( 6779): Expecting binder but got null!
+12-14 22:19:38.105 W/ZappDownloader( 4740): No successful module downloads for requested features [maps_core].
+12-14 22:19:38.117 W/ChimeraConfigService( 4740): Retry attempt was throttled. [CONTEXT service_id=264 ]
+12-14 22:19:38.139 W/MagicTether( 4702): [TetherListenerService] Invalid account list. [CONTEXT service_id=276 ]
+12-14 22:19:38.165 W/OpenGLRenderer( 6779): Failed to initialize 101010-2 format, error = EGL_SUCCESS
+12-14 22:19:38.209 W/OverlayManager(  483): service 'idmap' died
+12-14 22:19:38.246 W/Gralloc4( 6779): allocator 4.x is not supported
+12-14 22:19:38.302 W/MDM     ( 4740): [222] aywf.d: Q+ devices does not need device admin.
+12-14 22:19:38.330 W/PackageParser( 4740): Unknown element under <manifest>: queries at /data/user_de/0/com.google.android.gms/app_chimera/m/00000000/AdsDynamite.apk Binary XML file line #15
+12-14 22:19:38.359 W/ChimeraUtils( 4740): Module com.google.android.gms.mobiledataplan missing resource null(0)
+12-14 22:19:38.387 W/PackageParser( 4740): Unknown element under <manifest>: queries at /data/user_de/0/com.google.android.gms/app_chimera/m/00000004/DynamiteModulesC.apk Binary XML file line #15
+12-14 22:19:38.412 E/prng_seeder(  116): main: Launch terminated: Err(hwrng.read_exact in reseed
+12-14 22:19:38.412 E/prng_seeder(  116): 
+12-14 22:19:38.412 E/prng_seeder(  116): Caused by:
+12-14 22:19:38.412 E/prng_seeder(  116):     Try again (os error 11))
+12-14 22:19:38.593 W/prng_seeder(    0): launch terminated: Err(hwrng.read_exact in reseed
+12-14 22:19:38.595 W/Caused by(    0):  
+12-14 22:19:38.596 W/        (    0): Try again (os error 11))
+12-14 22:19:38.451 W/enyb    ( 4740): [{0}] Failed to resolve name. status={1}
+12-14 22:19:38.480 E/MobileVisionBase( 6779): Error preloading model resource
+12-14 22:19:38.480 E/MobileVisionBase( 6779): com.google.mlkit.common.MlKitException: Waiting for the text optional module to be downloaded. Please wait.
+12-14 22:19:38.480 E/MobileVisionBase( 6779): 	at com.google.mlkit.vision.text.internal.zzd.zzb(com.google.android.gms:play-services-mlkit-text-recognition-common@@19.1.0:45)
+12-14 22:19:38.480 E/MobileVisionBase( 6779): 	at com.google.mlkit.vision.text.internal.TextRecognizerTaskWithResource.load(com.google.android.gms:play-services-mlkit-text-recognition-common@@19.1.0:1)
+12-14 22:19:38.480 E/MobileVisionBase( 6779): 	at com.google.mlkit.common.sdkinternal.ModelResource.zza(com.google.mlkit:common@@18.11.0:4)
+12-14 22:19:38.480 E/MobileVisionBase( 6779): 	at com.google.mlkit.common.sdkinternal.zzn.run(Unknown Source:10)
+12-14 22:19:38.480 E/MobileVisionBase( 6779): 	at com.google.mlkit.common.sdkinternal.zzt.run(com.google.mlkit:common@@18.11.0:2)
+12-14 22:19:38.480 E/MobileVisionBase( 6779): 	at com.google.mlkit.common.sdkinternal.MlKitThreadPool.zze(com.google.mlkit:common@@18.11.0:4)
+12-14 22:19:38.480 E/MobileVisionBase( 6779): 	at com.google.mlkit.common.sdkinternal.MlKitThreadPool.zzc(com.google.mlkit:common@@18.11.0:1)
+12-14 22:19:38.480 E/MobileVisionBase( 6779): 	at com.google.mlkit.common.sdkinternal.zzi.run(Unknown Source:2)
+12-14 22:19:38.480 E/MobileVisionBase( 6779): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1137)
+12-14 22:19:38.480 E/MobileVisionBase( 6779): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:637)
+12-14 22:19:38.480 E/MobileVisionBase( 6779): 	at com.google.mlkit.common.sdkinternal.MlKitThreadPool.zzd(com.google.mlkit:common@@18.11.0:2)
+12-14 22:19:38.480 E/MobileVisionBase( 6779): 	at com.google.mlkit.common.sdkinternal.zzk.run(Unknown Source:2)
+12-14 22:19:38.480 E/MobileVisionBase( 6779): 	at java.lang.Thread.run(Thread.java:1012)
+12-14 22:19:38.566 W/ziparchive(  483): Unable to open '/data/app/~~lT7IZPeUhdmWyPZ8qb9uWA==/com.aygunduz.yazboz101-FCuexjrjZ5ILamOqsxI4mA==/base.dm': No such file or directory
+12-14 22:19:38.592 W/A       ( 1807): Could not collect restore state: The DisplayCoordinator's controller has not taken over yet.
+12-14 22:19:38.638 W/SessionLifecycleManager( 1807): Client : AttachedClient[7949067332235552, ClientConfig[mFlags=[10c8100008082] mSuggestFlags=[111] mClientId=ACETONE_NOW mSessionType=search publicSearchServiceCallerUid=-1]] has no associated SessionController
+12-14 22:19:38.638 W/SearchServiceCore( 1807): Abort, client detached.
+12-14 22:19:38.639 W/SearchServiceCore( 1807): Abort, client detached.
+12-14 22:19:38.642 W/enyb    ( 4740): [{0}] Failed to resolve name. status={1}
+12-14 22:19:38.656 W/Looper  (  483): Slow dispatch took 109ms android.fg h=android.os.Handler c=com.android.server.wm.ActivityMetricsLogger$$ExternalSyntheticLambda5@fa4b577 m=0
+12-14 22:19:38.661 W/InputManager-JNI(  483): Input channel object 'b2e12c3 Splash Screen com.aygunduz.yazboz101 (client)' was disposed without first being removed with the input manager!
+12-14 22:19:38.676 W/TransactionTracing(  364): Could not find layer handle 0x7b4263e673d0
+12-14 22:19:38.676 W/TransactionTracing(  364): Could not find layer handle 0x7b4263e69050
+12-14 22:19:38.676 W/TransactionTracing(  364): Could not find layer handle 0x7b4263e67850
+12-14 22:19:38.723 W/enyb    ( 4740): [{0}] Failed to resolve name. status={1}
+12-14 22:19:38.757 W/enyb    ( 4702): [{0}] Failed to resolve name. status={1}
+12-14 22:19:38.771 W/ChimeraUtils( 4702): Module com.google.android.gms.nearby_en missing resource null(0)
+12-14 22:19:38.809 W/ChimeraUtils( 4702): Module com.google.android.gms.nearby_en missing resource null(0)
+12-14 22:19:38.828 W/ChimeraUtils( 4702): Module com.google.android.gms.nearby_en missing resource null(0)
+12-14 22:19:38.835 W/libc    ( 4740): Access denied finding property "ro.hardware.chipname"
+12-14 22:19:38.848 W/ChipsetHelper( 4740): Unknown chipset! [CONTEXT service_id=301 ]
+12-14 22:19:38.949 W/Role    ( 6477): Default holder doesn't have required signing certificate: com.google.android.apps.work.clouddpc:23962F4B43B9857638EA66F4D419518EAE282491ACDA4B94707BD59003C45E58
+12-14 22:19:39.079 W/ctxmgr  ( 4702): [PendingIntentCompat] Timed out delivering to pendingIntent=PendingIntent{7a2c6cf: android.os.BinderProxy@4143747}, package=com.google.android.settings.intelligence, permission=null [CONTEXT service_id=47 ]
+12-14 22:19:39.093 W/ctxmgr  ( 4702): [WorkManager] Long workInfo: pkg=com.google.android.gms, lbl=DispatcherDeliver, start=2026-12-14 22:19:29.064+0000, stop=2026-12-14 22:19:39.089+0000, durtn=10025ms [CONTEXT service_id=47 ]
+12-14 22:19:39.178 W/Pay     ( 4740): Active account was null, notification task will be cancelled. [CONTEXT service_id=198 ]
+12-14 22:19:39.178 W/Pay     ( 4740): [eMoney card recovery task] exiting without init: active tapandpay account not found! [CONTEXT service_id=198 ]
+12-14 22:19:39.188 W/Pay     ( 4740): Active account was null, notification task will be cancelled. [CONTEXT service_id=198 ]
+12-14 22:19:39.188 W/Pay     ( 4740): [eMoney txn sync] exiting without init: active tapandpay account not found! [CONTEXT service_id=198 ]
+12-14 22:19:39.193 W/Pay     ( 4740): Mdl not supported. Not triggering periodic MSO refresh task. [CONTEXT service_id=198 ]
+12-14 22:19:39.200 W/PeoplePU( 4740): getServiceInfo failed.
+12-14 22:19:39.200 W/PeoplePU( 4740): android.content.pm.PackageManager$NameNotFoundException: ComponentInfo{com.google.android.gms/com.google.android.gms.people.sync.focus.ContactsSyncAdapterService}
+12-14 22:19:39.200 W/PeoplePU( 4740): 	at android.app.ApplicationPackageManager.getServiceInfo(ApplicationPackageManager.java:613)
+12-14 22:19:39.200 W/PeoplePU( 4740): 	at android.app.ApplicationPackageManager.getServiceInfo(ApplicationPackageManager.java:596)
+12-14 22:19:39.200 W/PeoplePU( 4740): 	at bvox.b(:com.google.android.gms@231818047@23.18.18 (190800-535401451):3)
+12-14 22:19:39.200 W/PeoplePU( 4740): 	at bvgq.a(:com.google.android.gms@231818047@23.18.18 (190800-535401451):3)
+12-14 22:19:39.200 W/PeoplePU( 4740): 	at com.google.android.gms.people.api.init.PeopleModuleInitIntentOperation.b(:com.google.android.gms@231818047@23.18.18 (190800-535401451):9)
+12-14 22:19:39.200 W/PeoplePU( 4740): 	at zdm.onHandleIntent(:com.google.android.gms@231818047@23.18.18 (190800-535401451):7)
+12-14 22:19:39.200 W/PeoplePU( 4740): 	at com.google.android.chimera.IntentOperation.onHandleIntent(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+12-14 22:19:39.200 W/PeoplePU( 4740): 	at zhv.onHandleIntent(:com.google.android.gms@231818047@23.18.18 (190800-535401451):4)
+12-14 22:19:39.200 W/PeoplePU( 4740): 	at hjm.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):3)
+12-14 22:19:39.200 W/PeoplePU( 4740): 	at hjl.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):11)
+12-14 22:19:39.200 W/PeoplePU( 4740): 	at dfhf.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+12-14 22:19:39.200 W/PeoplePU( 4740): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1137)
+12-14 22:19:39.200 W/PeoplePU( 4740): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:637)
+12-14 22:19:39.200 W/PeoplePU( 4740): 	at java.lang.Thread.run(Thread.java:1012)
+12-14 22:19:39.212 W/PeoplePU( 4740): getComponentEnabledSetting failed.
+12-14 22:19:39.212 W/PeoplePU( 4740): java.lang.IllegalArgumentException: Unknown component: ComponentInfo{com.google.android.syncadapters.contacts/com.google.android.syncadapters.contacts.ContactsSyncAdapterService}
+12-14 22:19:39.212 W/PeoplePU( 4740): 	at android.os.Parcel.createExceptionOrNull(Parcel.java:3015)
+12-14 22:19:39.212 W/PeoplePU( 4740): 	at android.os.Parcel.createException(Parcel.java:2995)
+12-14 22:19:39.212 W/PeoplePU( 4740): 	at android.os.Parcel.readException(Parcel.java:2978)
+12-14 22:19:39.212 W/PeoplePU( 4740): 	at android.os.Parcel.readException(Parcel.java:2920)
+12-14 22:19:39.212 W/PeoplePU( 4740): 	at android.content.pm.IPackageManager$Stub$Proxy.getComponentEnabledSetting(IPackageManager.java:5916)
+12-14 22:19:39.212 W/PeoplePU( 4740): 	at android.app.ApplicationPackageManager.getComponentEnabledSetting(ApplicationPackageManager.java:3068)
+12-14 22:19:39.212 W/PeoplePU( 4740): 	at bvox.b(:com.google.android.gms@231818047@23.18.18 (190800-535401451):1)
+12-14 22:19:39.212 W/PeoplePU( 4740): 	at bvgq.a(:com.google.android.gms@231818047@23.18.18 (190800-535401451):5)
+12-14 22:19:39.212 W/PeoplePU( 4740): 	at com.google.android.gms.people.api.init.PeopleModuleInitIntentOperation.b(:com.google.android.gms@231818047@23.18.18 (190800-535401451):9)
+12-14 22:19:39.212 W/PeoplePU( 4740): 	at zdm.onHandleIntent(:com.google.android.gms@231818047@23.18.18 (190800-535401451):7)
+12-14 22:19:39.212 W/PeoplePU( 4740): 	at com.google.android.chimera.IntentOperation.onHandleIntent(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+12-14 22:19:39.212 W/PeoplePU( 4740): 	at zhv.onHandleIntent(:com.google.android.gms@231818047@23.18.18 (190800-535401451):4)
+12-14 22:19:39.212 W/PeoplePU( 4740): 	at hjm.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):3)
+12-14 22:19:39.212 W/PeoplePU( 4740): 	at hjl.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):11)
+12-14 22:19:39.212 W/PeoplePU( 4740): 	at dfhf.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+12-14 22:19:39.212 W/PeoplePU( 4740): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1137)
+12-14 22:19:39.212 W/PeoplePU( 4740): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:637)
+12-14 22:19:39.212 W/PeoplePU( 4740): 	at java.lang.Thread.run(Thread.java:1012)
+12-14 22:19:39.212 W/PeoplePU( 4740): Caused by: android.os.RemoteException: Remote stack trace:
+12-14 22:19:39.212 W/PeoplePU( 4740): 	at com.android.server.pm.ComputerEngine.getComponentEnabledSettingInternal(ComputerEngine.java:5234)
+12-14 22:19:39.212 W/PeoplePU( 4740): 	at com.android.server.pm.ComputerEngine.getComponentEnabledSetting(ComputerEngine.java:5216)
+12-14 22:19:39.212 W/PeoplePU( 4740): 	at com.android.server.pm.IPackageManagerBase.getComponentEnabledSetting(IPackageManagerBase.java:387)
+12-14 22:19:39.212 W/PeoplePU( 4740): 	at android.content.pm.IPackageManager$Stub.onTransact(IPackageManager.java:2953)
+12-14 22:19:39.212 W/PeoplePU( 4740): 	at com.android.server.pm.PackageManagerService$IPackageManagerImpl.onTransact(PackageManagerService.java:5980)
+12-14 22:19:39.212 W/PeoplePU( 4740): 
+12-14 22:19:39.216 W/PeoplePU( 4740): getComponentEnabledSetting failed.
+12-14 22:19:39.216 W/PeoplePU( 4740): java.lang.IllegalArgumentException: Unknown component: ComponentInfo{com.google.android.syncadapters.contacts/com.google.android.syncadapters.contacts.ContactsSyncAdapterService}
+12-14 22:19:39.216 W/PeoplePU( 4740): 	at android.os.Parcel.createExceptionOrNull(Parcel.java:3015)
+12-14 22:19:39.216 W/PeoplePU( 4740): 	at android.os.Parcel.createException(Parcel.java:2995)
+12-14 22:19:39.216 W/PeoplePU( 4740): 	at android.os.Parcel.readException(Parcel.java:2978)
+12-14 22:19:39.216 W/PeoplePU( 4740): 	at android.os.Parcel.readException(Parcel.java:2920)
+12-14 22:19:39.216 W/PeoplePU( 4740): 	at android.content.pm.IPackageManager$Stub$Proxy.getComponentEnabledSetting(IPackageManager.java:5916)
+12-14 22:19:39.216 W/PeoplePU( 4740): 	at android.app.ApplicationPackageManager.getComponentEnabledSetting(ApplicationPackageManager.java:3068)
+12-14 22:19:39.216 W/PeoplePU( 4740): 	at bvox.b(:com.google.android.gms@231818047@23.18.18 (190800-535401451):1)
+12-14 22:19:39.216 W/PeoplePU( 4740): 	at bvgq.a(:com.google.android.gms@231818047@23.18.18 (190800-535401451):29)
+12-14 22:19:39.216 W/PeoplePU( 4740): 	at com.google.android.gms.people.api.init.PeopleModuleInitIntentOperation.b(:com.google.android.gms@231818047@23.18.18 (190800-535401451):9)
+12-14 22:19:39.216 W/PeoplePU( 4740): 	at zdm.onHandleIntent(:com.google.android.gms@231818047@23.18.18 (190800-535401451):7)
+12-14 22:19:39.216 W/PeoplePU( 4740): 	at com.google.android.chimera.IntentOperation.onHandleIntent(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+12-14 22:19:39.216 W/PeoplePU( 4740): 	at zhv.onHandleIntent(:com.google.android.gms@231818047@23.18.18 (190800-535401451):4)
+12-14 22:19:39.216 W/PeoplePU( 4740): 	at hjm.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):3)
+12-14 22:19:39.216 W/PeoplePU( 4740): 	at hjl.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):11)
+12-14 22:19:39.216 W/PeoplePU( 4740): 	at dfhf.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+12-14 22:19:39.216 W/PeoplePU( 4740): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1137)
+12-14 22:19:39.216 W/PeoplePU( 4740): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:637)
+12-14 22:19:39.216 W/PeoplePU( 4740): 	at java.lang.Thread.run(Thread.java:1012)
+12-14 22:19:39.218 W/PeoplePU( 4740): getComponentEnabledSetting failed.
+12-14 22:19:39.218 W/PeoplePU( 4740): java.lang.IllegalArgumentException: Unknown component: ComponentInfo{com.google.android.syncadapters.contacts/com.google.android.syncadapters.contacts.ProxyGalProvider}
+12-14 22:19:39.218 W/PeoplePU( 4740): 	at android.os.Parcel.createExceptionOrNull(Parcel.java:3015)
+12-14 22:19:39.218 W/PeoplePU( 4740): 	at android.os.Parcel.createException(Parcel.java:2995)
+12-14 22:19:39.218 W/PeoplePU( 4740): 	at android.os.Parcel.readException(Parcel.java:2978)
+12-14 22:19:39.218 W/PeoplePU( 4740): 	at android.os.Parcel.readException(Parcel.java:2920)
+12-14 22:19:39.218 W/PeoplePU( 4740): 	at android.content.pm.IPackageManager$Stub$Proxy.getComponentEnabledSetting(IPackageManager.java:5916)
+12-14 22:19:39.218 W/PeoplePU( 4740): 	at android.app.ApplicationPackageManager.getComponentEnabledSetting(ApplicationPackageManager.java:3068)
+12-14 22:19:39.218 W/PeoplePU( 4740): 	at bvox.b(:com.google.android.gms@231818047@23.18.18 (190800-535401451):1)
+12-14 22:19:39.218 W/PeoplePU( 4740): 	at buru.a(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+12-14 22:19:39.218 W/PeoplePU( 4740): 	at com.google.android.gms.people.api.init.PeopleModuleInitIntentOperation.b(:com.google.android.gms@231818047@23.18.18 (190800-535401451):10)
+12-14 22:19:39.218 W/PeoplePU( 4740): 	at zdm.onHandleIntent(:com.google.android.gms@231818047@23.18.18 (190800-535401451):7)
+12-14 22:19:39.218 W/PeoplePU( 4740): 	at com.google.android.chimera.IntentOperation.onHandleIntent(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+12-14 22:19:39.218 W/PeoplePU( 4740): 	at zhv.onHandleIntent(:com.google.android.gms@231818047@23.18.18 (190800-535401451):4)
+12-14 22:19:39.218 W/PeoplePU( 4740): 	at hjm.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):3)
+12-14 22:19:39.218 W/PeoplePU( 4740): 	at hjl.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):11)
+12-14 22:19:39.218 W/PeoplePU( 4740): 	at dfhf.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+12-14 22:19:39.218 W/PeoplePU( 4740): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1137)
+12-14 22:19:39.218 W/PeoplePU( 4740): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:637)
+12-14 22:19:39.218 W/PeoplePU( 4740): 	at java.lang.Thread.run(Thread.java:1012)
+12-14 22:19:39.234 W/ActivityManager(  483): Unable to start service Intent { act=com.google.android.finsky.BIND_PLAY_MODULE_SERVICE pkg=com.android.vending } U=0: not found
+12-14 22:19:39.237 E/ZappPhoneskyConn( 4740): Unable to bind to Phonesky
+12-14 22:19:39.239 W/ctxmgr  ( 4702): [NetworkStateProducer] No state change for network connection context [CONTEXT service_id=47 ]
+12-14 22:19:39.244 W/ctxmgr  ( 4702): [NetworkStateProducer] No state change for network connection context [CONTEXT service_id=47 ]
+12-14 22:19:39.244 W/ctxmgr  ( 4702): [NetworkStateProducer] No state change for network connection context [CONTEXT service_id=47 ]
+12-14 22:19:39.269 W/ActivityManager(  483): Unable to start service Intent { act=com.google.android.finsky.BIND_PLAY_MODULE_SERVICE pkg=com.android.vending } U=0: not found
+12-14 22:19:39.271 E/ZappPhoneskyConn( 4740): Unable to bind to Phonesky
+12-14 22:19:39.271 E/DynamicModuleDownloader( 4740): Zapp module request failed: null
+12-14 22:19:39.453 W/PrereqChecker( 4740): No rear-facing camera detected.
+12-14 22:19:39.526 W/ZappDownloader( 4740): No successful module downloads for requested features [vision.ocr].
+12-14 22:19:39.545 W/ChimeraConfigService( 4740): Retry attempt was throttled. [CONTEXT service_id=264 ]
+12-14 22:19:39.595 W/ChimeraUtils( 4740): Module com.google.android.gms.phonesky_recovery missing resource null(0)
+12-14 22:19:39.790 W/Pay     ( 4740): Active account was null, notification task will be cancelled. [CONTEXT service_id=198 ]
+12-14 22:19:39.790 W/Pay     ( 4740): No account found on the task or the device. Notification task will not be rescheduled. [CONTEXT service_id=198 ]
+12-14 22:19:39.815 W/GmsPipelineLogger( 4740): GmsPipelineLogger Failed to obtain device id [CONTEXT service_id=256 ]
+12-14 22:19:39.815 W/GmsPipelineLogger( 4740): java.lang.NullPointerException
+12-14 22:19:39.815 W/GmsPipelineLogger( 4740): 	at dhat.y(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+12-14 22:19:39.815 W/GmsPipelineLogger( 4740): 	at avot.b(:com.google.android.gms@231818047@23.18.18 (190800-535401451):6)
+12-14 22:19:39.815 W/GmsPipelineLogger( 4740): 	at avot.a(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+12-14 22:19:39.815 W/GmsPipelineLogger( 4740): 	at avor.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+12-14 22:19:39.815 W/GmsPipelineLogger( 4740): 	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:463)
+12-14 22:19:39.815 W/GmsPipelineLogger( 4740): 	at java.util.concurrent.FutureTask.run(FutureTask.java:264)
+12-14 22:19:39.815 W/GmsPipelineLogger( 4740): 	at aced.c(:com.google.android.gms@231818047@23.18.18 (190800-535401451):6)
+12-14 22:19:39.815 W/GmsPipelineLogger( 4740): 	at aced.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):7)
+12-14 22:19:39.815 W/GmsPipelineLogger( 4740): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1137)
+12-14 22:19:39.815 W/GmsPipelineLogger( 4740): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:637)
+12-14 22:19:39.815 W/GmsPipelineLogger( 4740): 	at acjn.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+12-14 22:19:39.815 W/GmsPipelineLogger( 4740): 	at java.lang.Thread.run(Thread.java:1012)
+12-14 22:19:39.827 W/NetworkScheduler( 4702): The extras of the task (com.google.android.gms.ocr.service.ModelCleanUpTaskService:type_[2]) are not valid to be persisted so that the task is not persisted [CONTEXT service_id=218 ]
+12-14 22:19:39.827 W/NetworkScheduler( 4702): java.lang.IllegalArgumentException: Only the following extra parameter types are supported: Integer, Long, Double, String, Boolean, and nested Bundles with the same restrictions.
+12-14 22:19:39.827 W/NetworkScheduler( 4702): 	at awaz.e(:com.google.android.gms@231818047@23.18.18 (190800-535401451):10)
+12-14 22:19:39.827 W/NetworkScheduler( 4702): 	at byui.f(:com.google.android.gms@231818047@23.18.18 (190800-535401451):44)
+12-14 22:19:39.827 W/NetworkScheduler( 4702): 	at bytb.n(:com.google.android.gms@231818047@23.18.18 (190800-535401451):3)
+12-14 22:19:39.827 W/NetworkScheduler( 4702): 	at bytb.u(:com.google.android.gms@231818047@23.18.18 (190800-535401451):20)
+12-14 22:19:39.827 W/NetworkScheduler( 4702): 	at bytb.h(:com.google.android.gms@231818047@23.18.18 (190800-535401451):3)
+12-14 22:19:39.827 W/NetworkScheduler( 4702): 	at byot.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):9)
+12-14 22:19:39.827 W/NetworkScheduler( 4702): 	at aced.c(:com.google.android.gms@231818047@23.18.18 (190800-535401451):6)
+12-14 22:19:39.827 W/NetworkScheduler( 4702): 	at aced.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):8)
+12-14 22:19:39.827 W/NetworkScheduler( 4702): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1137)
+12-14 22:19:39.827 W/NetworkScheduler( 4702): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:637)
+12-14 22:19:39.827 W/NetworkScheduler( 4702): 	at acjn.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+12-14 22:19:39.827 W/NetworkScheduler( 4702): 	at java.lang.Thread.run(Thread.java:1012)
+12-14 22:19:39.833 W/ZappDownloader( 4740): No successful module downloads for requested features [mlkit.barcode.ui].
+12-14 22:19:39.899 W/ChimeraConfigService( 4740): Retry attempt was throttled. [CONTEXT service_id=264 ]
+12-14 22:19:40.129 W/GmsTaskScheduler( 4740): com.google.android.gms.semanticlocationhistory.federated.FederatedTaskIdentityDataService is not available. This may cause the task to be lost.
+12-14 22:19:40.130 W/GmsTaskScheduler( 4740): com.google.android.gms.semanticlocationhistory.federated.FederatedJobHistoryService is not available. This may cause the task to be lost.
+12-14 22:19:40.150 W/PackageParser( 4740): Unknown element under <manifest>: queries at /data/user_de/0/com.google.android.gms/app_chimera/m/00000000/AdsDynamite.apk Binary XML file line #15
+12-14 22:19:40.156 W/Role    ( 6477): Default holder doesn't have required signing certificate: com.google.android.apps.work.clouddpc:23962F4B43B9857638EA66F4D419518EAE282491ACDA4B94707BD59003C45E58
+12-14 22:19:40.166 W/PackageParser( 4740): Unknown element under <manifest>: queries at /data/user_de/0/com.google.android.gms/app_chimera/m/00000004/DynamiteModulesC.apk Binary XML file line #15
+12-14 22:19:40.192 W/ChimeraUtils( 4740): Module com.google.android.gms.smartdevice missing resource null(0)
+12-14 22:19:40.410 W/ActiveUnlock( 4740): Tried to set empty triggers [CONTEXT service_id=327 ]
+12-14 22:19:40.411 W/ChimeraUtils( 4740): Module com.google.android.gms.activeunlock_primary missing resource null(0)
+12-14 22:19:40.476 W/JobScheduler(  483): Job didn't exist in JobStore: 5247645 #u0a121/7 com.google.android.contacts/com.google.android.apps.contacts.shortcut.ShortcutJobService
+12-14 22:19:40.566 E/Vision  ( 4740): Couldn't read checkbot setting: android.provider.Settings$SettingNotFoundException: multi_cb
+12-14 22:19:40.712 W/ZappDownloader( 4740): No successful module downloads for requested features [vision.ocr].
+12-14 22:19:40.718 W/ChimeraConfigService( 4740): Retry attempt was throttled. [CONTEXT service_id=264 ]
+12-14 22:19:40.722 W/Vision  ( 4740): Request for optional module download of ocr failed. Request again.
+12-14 22:19:40.723 W/Vision  ( 4740): Would have logged:
+12-14 22:19:40.723 W/Vision  ( 4740): # dsae@44f943d5
+12-14 22:19:40.792 W/.gms.persistent( 4702): Long monitor contention with owner netscheduler-queue-handler (4958) at void bytb.o(int)(:com.google.android.gms@231818047@23.18.18 (190800-535401451):4) waiters=0 in void bytb.u(byps, int) for 691ms
+12-14 22:19:40.803 W/ZappDownloader( 4740): No successful module downloads for requested features [tflite_dynamite].
+12-14 22:19:40.843 W/ChimeraConfigService( 4740): Retry attempt was throttled. [CONTEXT service_id=264 ]
+12-14 22:19:41.083 W/enyb    ( 4740): [{0}] Failed to resolve name. status={1}
+12-14 22:19:41.311 E/AndroidFutures( 1921): Failed updating experiments for package com.google.android.apps.messaging.auto#com.google.android.apps.messaging
+12-14 22:19:41.311 E/AndroidFutures( 1921): byzf: 
+12-14 22:19:41.311 E/AndroidFutures( 1921): 	at tk_trace.PhenotypeApi.getConfigurationSnapshot(Unknown Source:0)
+12-14 22:19:41.311 E/AndroidFutures( 1921): 	at tk_trace.Fetching experiments for device(Unknown Source:0)
+12-14 22:19:41.311 E/AndroidFutures( 1921): 	at tk_trace.Updating experiments(Unknown Source:0)
+12-14 22:19:41.311 E/AndroidFutures( 1921): 	at tk_trace.handleBroadcast(Unknown Source:0)
+12-14 22:19:41.311 E/AndroidFutures( 1921): 	at tk_trace.Broadcast to com.google.apps.tiktok.experiments.phenotype.ConfigurationUpdatedReceiver_Receiver com.google.android.gms.phenotype.UPDATE(Unknown Source:0)
+12-14 22:19:41.311 E/AndroidFutures( 1921): 	Suppressed: byze: 
+12-14 22:19:41.311 E/AndroidFutures( 1921): 		at tk_trace.PhenotypeApi.getConfigurationSnapshot(unfinished)(Unknown Source:0)
+12-14 22:19:41.360 W/enyb    ( 4740): [{0}] Failed to resolve name. status={1}
+12-14 22:19:41.364 W/Bugle   ( 1921): TextClassifierLibManagerImpl: Reclaiming memory at level: 40
+12-14 22:19:41.421 W/Bugle   ( 1921): TextClassifierLibManagerImpl: Reclaiming memory at level: 40
+12-14 22:19:41.423 W/Role    ( 6477): Default holder doesn't have required signing certificate: com.google.android.apps.work.clouddpc:23962F4B43B9857638EA66F4D419518EAE282491ACDA4B94707BD59003C45E58
+12-14 22:19:41.447 W/enyb    ( 4702): [{0}] Failed to resolve name. status={1}
+12-14 22:19:41.501 W/enyb    ( 4740): [{0}] Failed to resolve name. status={1}
+12-14 22:19:41.537 W/System  ( 1028): A resource failed to call release. 
+12-14 22:19:41.616 W/Bugle   ( 1921): TextClassifierLibManagerImpl: Reclaiming memory at level: 40
+12-14 22:19:41.791 E/android.hardware.power.stats@1.0-service-mock(  314): Failed to getEnergyData
+12-14 22:19:42.098 W/Pay     ( 4740): Active account was null, notification task will be cancelled. [CONTEXT service_id=198 ]
+12-14 22:19:42.098 E/Pay     ( 4740): [Migration operation] Active tapandpay account not found! [CONTEXT service_id=198 ]
+12-14 22:19:42.293 W/Bugle   ( 1921): TextClassifierLibManagerImpl: Reclaiming memory at level: 40
+12-14 22:19:42.483 E/RoleControllerManager(  483): Error calling grantDefaultRoles()
+12-14 22:19:42.483 E/RoleControllerManager(  483): java.util.concurrent.TimeoutException
+12-14 22:19:42.483 E/RoleControllerManager(  483): 	at com.android.permission.jarjar.com.android.internal.infra.AndroidFuture.triggerTimeout(AndroidFuture.java:289)
+12-14 22:19:42.483 E/RoleControllerManager(  483): 	at com.android.permission.jarjar.com.android.internal.infra.AndroidFuture$$ExternalSyntheticLambda2.run(Unknown Source:2)
+12-14 22:19:42.483 E/RoleControllerManager(  483): 	at android.os.Handler.handleCallback(Handler.java:942)
+12-14 22:19:42.483 E/RoleControllerManager(  483): 	at android.os.Handler.dispatchMessage(Handler.java:99)
+12-14 22:19:42.483 E/RoleControllerManager(  483): 	at android.os.Looper.loopOnce(Looper.java:201)
+12-14 22:19:42.483 E/RoleControllerManager(  483): 	at android.os.Looper.loop(Looper.java:288)
+12-14 22:19:42.483 E/RoleControllerManager(  483): 	at com.android.server.SystemServer.run(SystemServer.java:962)
+12-14 22:19:42.483 E/RoleControllerManager(  483): 	at com.android.server.SystemServer.main(SystemServer.java:647)
+12-14 22:19:42.483 E/RoleControllerManager(  483): 	at java.lang.reflect.Method.invoke(Native Method)
+12-14 22:19:42.483 E/RoleControllerManager(  483): 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:548)
+12-14 22:19:42.483 E/RoleControllerManager(  483): 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:914)
+12-14 22:19:42.688 W/PhenotypeConfigurationU( 4702): Update for unknown DeviceConfig package com.google.android.gms.platformconfigurator [CONTEXT service_id=204 ]
+12-14 22:19:42.688 W/PhenotypeConfigurationU( 4702): bwix: No package exists for config package: com.google.android.gms.platformconfigurator
+12-14 22:19:42.688 W/PhenotypeConfigurationU( 4702): 	at com.google.android.gms.platformconfigurator.PhenotypeConfigurationUpdateListener.b(:com.google.android.gms@231818047@23.18.18 (190800-535401451):6)
+12-14 22:19:42.688 W/PhenotypeConfigurationU( 4702): 	at com.google.android.gms.platformconfigurator.PhenotypeConfigurationUpdateListener.a(:com.google.android.gms@231818047@23.18.18 (190800-535401451):4)
+12-14 22:19:42.688 W/PhenotypeConfigurationU( 4702): 	at com.google.android.gms.platformconfigurator.PhenotypeConfigurationUpdateListener.onHandleIntent(:com.google.android.gms@231818047@23.18.18 (190800-535401451):21)
+12-14 22:19:42.688 W/PhenotypeConfigurationU( 4702): 	at com.google.android.chimera.IntentOperation.onHandleIntent(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+12-14 22:19:42.688 W/PhenotypeConfigurationU( 4702): 	at zhv.onHandleIntent(:com.google.android.gms@231818047@23.18.18 (190800-535401451):4)
+12-14 22:19:42.688 W/PhenotypeConfigurationU( 4702): 	at hjm.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):3)
+12-14 22:19:42.688 W/PhenotypeConfigurationU( 4702): 	at hjl.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):11)
+12-14 22:19:42.688 W/PhenotypeConfigurationU( 4702): 	at dfhf.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+12-14 22:19:42.688 W/PhenotypeConfigurationU( 4702): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1137)
+12-14 22:19:42.688 W/PhenotypeConfigurationU( 4702): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:637)
+12-14 22:19:42.688 W/PhenotypeConfigurationU( 4702): 	at java.lang.Thread.run(Thread.java:1012)
+12-14 22:19:42.688 W/.gms.persistent( 4702): Long monitor contention with owner [com.google.android.gms.chimera.container.intentoperation.PersistentIntentOperationChimeraService-Executor] processing com.google.android.gms.platformconfigurator.PhenotypeConfigurationUpdateListener for action com.google.android.gms.phenotype.UPDATE (5565) at void hjm.run()(:com.google.android.gms@231818047@23.18.18 (190800-535401451):3) waiters=1 in void hjm.run() for 3.015s
+12-14 22:19:42.688 W/.gms.persistent( 4702): Long monitor contention with owner [com.google.android.gms.chimera.container.intentoperation.PersistentIntentOperationChimeraService-Executor] processing com.google.android.gms.platformconfigurator.PhenotypeConfigurationUpdateListener for action com.google.android.gms.phenotype.UPDATE (5565) at void hjm.run()(:com.google.android.gms@231818047@23.18.18 (190800-535401451):3) waiters=0 in void hjm.run() for 16.291s
+12-14 22:19:42.780 W/Bugle   ( 1921): TextClassifierLibManagerImpl: Reclaiming memory at level: 40
+12-14 22:19:43.019 W/ProcessState( 6997): Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-14 22:19:43.247 W/HeterodyneSyncer( 4702): Sync failed [CONTEXT service_id=51 ]
+12-14 22:19:43.247 W/HeterodyneSyncer( 4702): bwdx: 29504: Network error
+12-14 22:19:43.247 W/HeterodyneSyncer( 4702): 	at bwhy.D(:com.google.android.gms@231818047@23.18.18 (190800-535401451):210)
+12-14 22:19:43.247 W/HeterodyneSyncer( 4702): 	at bwhy.p(:com.google.android.gms@231818047@23.18.18 (190800-535401451):61)
+12-14 22:19:43.247 W/HeterodyneSyncer( 4702): 	at bwhy.w(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+12-14 22:19:43.247 W/HeterodyneSyncer( 4702): 	at bwhy.o(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+12-14 22:19:43.247 W/HeterodyneSyncer( 4702): 	at com.google.android.gms.phenotype.sync.HeterodyneSyncTaskChimeraService.d(:com.google.android.gms@231818047@23.18.18 (190800-535401451):29)
+12-14 22:19:43.247 W/HeterodyneSyncer( 4702): 	at com.google.android.gms.phenotype.sync.HeterodyneSyncTaskChimeraService.a(:com.google.android.gms@231818047@23.18.18 (190800-535401451):10)
+12-14 22:19:43.247 W/HeterodyneSyncer( 4702): 	at avzs.call(:com.google.android.gms@231818047@23.18.18 (190800-535401451):4)
+12-14 22:19:43.247 W/HeterodyneSyncer( 4702): 	at java.util.concurrent.FutureTask.run(FutureTask.java:264)
+12-14 22:19:43.247 W/HeterodyneSyncer( 4702): 	at aced.c(:com.google.android.gms@231818047@23.18.18 (190800-535401451):6)
+12-14 22:19:43.247 W/HeterodyneSyncer( 4702): 	at aced.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):7)
+12-14 22:19:43.247 W/HeterodyneSyncer( 4702): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1137)
+12-14 22:19:43.247 W/HeterodyneSyncer( 4702): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:637)
+12-14 22:19:43.247 W/HeterodyneSyncer( 4702): 	at acjn.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+12-14 22:19:43.247 W/HeterodyneSyncer( 4702): 	at java.lang.Thread.run(Thread.java:1012)
+12-14 22:19:43.247 W/HeterodyneSyncer( 4702): Caused by: java.io.IOException: request causes GmsNetworkException without UrlResponseInfo at execution
+12-14 22:19:43.247 W/HeterodyneSyncer( 4702): 	at bwia.a(:com.google.android.gms@231818047@23.18.18 (190800-535401451):38)
+12-14 22:19:43.247 W/HeterodyneSyncer( 4702): 	at bwhy.D(:com.google.android.gms@231818047@23.18.18 (190800-535401451):166)
+12-14 22:19:43.247 W/HeterodyneSyncer( 4702): 	... 13 more
+12-14 22:19:43.247 W/HeterodyneSyncer( 4702): Caused by: avvw: Failed to process request
+12-14 22:19:43.247 W/HeterodyneSyncer( 4702): 	at avxk.onFailed(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+12-14 22:19:43.247 W/HeterodyneSyncer( 4702): 	at jf.onFailed(:com.google.android.gms.dynamite_cronetdynamite@231818047@23.18.18 (190800-0):0)
+12-14 22:19:43.247 W/HeterodyneSyncer( 4702): 	at ih.run(:com.google.android.gms.dynamite_cronetdynamite@231818047@23.18.18 (190800-0):1)
+12-14 22:19:43.247 W/HeterodyneSyncer( 4702): 	... 6 more
+12-14 22:19:43.247 W/HeterodyneSyncer( 4702): Caused by: iq: Exception in CronetUrlRequest: net::ERR_INTERNET_DISCONNECTED, ErrorCode=2, InternalErrorCode=-106, Retryable=false
+12-14 22:19:43.247 W/HeterodyneSyncer( 4702): 	at org.chromium.net.impl.CronetUrlRequest.onError(:com.google.android.gms.dynamite_cronetdynamite@231818047@23.18.18 (190800-0):5)
+12-14 22:19:43.261 E/bwfc    ( 4702): Phenotype API error. Event # edax@b96a9525, EventCode: 5 [CONTEXT service_id=51 ]
+12-14 22:19:43.261 E/bwfc    ( 4702): bwdx: 29501: Stale snapshot for com.google.android.libraries.notifications.platform#com.google.android.apps.photos(change count changed - expected 3  but was 2)
+12-14 22:19:43.261 E/bwfc    ( 4702): 	at bwfg.b(:com.google.android.gms@231818047@23.18.18 (190800-535401451):16)
+12-14 22:19:43.261 E/bwfc    ( 4702): 	at bwff.g(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+12-14 22:19:43.261 E/bwfc    ( 4702): 	at bwfc.e(:com.google.android.gms@231818047@23.18.18 (190800-535401451):4)
+12-14 22:19:43.261 E/bwfc    ( 4702): 	at bwfc.f(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+12-14 22:19:43.261 E/bwfc    ( 4702): 	at avsy.eo(:com.google.android.gms@231818047@23.18.18 (190800-535401451):1)
+12-14 22:19:43.261 E/bwfc    ( 4702): 	at avtf.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):14)
+12-14 22:19:43.261 E/bwfc    ( 4702): 	at dfhf.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+12-14 22:19:43.261 E/bwfc    ( 4702): 	at aced.c(:com.google.android.gms@231818047@23.18.18 (190800-535401451):6)
+12-14 22:19:43.261 E/bwfc    ( 4702): 	at aced.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):8)
+12-14 22:19:43.261 E/bwfc    ( 4702): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1137)
+12-14 22:19:43.261 E/bwfc    ( 4702): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:637)
+12-14 22:19:43.261 E/bwfc    ( 4702): 	at acjn.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+12-14 22:19:43.261 E/bwfc    ( 4702): 	at java.lang.Thread.run(Thread.java:1012)
+12-14 22:19:43.261 W/AsyncOperation( 4702): operation=CommitToConfigurationOperationCall, opStatusCode=29501 [CONTEXT service_id=51 ]
+12-14 22:19:43.261 W/AsyncOperation( 4702): OperationException[Status{statusCode=Stale snapshot for com.google.android.libraries.notifications.platform#com.google.android.apps.photos(change count changed - expected 3  but was 2), resolution=null}]
+12-14 22:19:43.261 W/AsyncOperation( 4702): 	at bwfc.e(:com.google.android.gms@231818047@23.18.18 (190800-535401451):6)
+12-14 22:19:43.261 W/AsyncOperation( 4702): 	at bwfc.f(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+12-14 22:19:43.261 W/AsyncOperation( 4702): 	at avsy.eo(:com.google.android.gms@231818047@23.18.18 (190800-535401451):1)
+12-14 22:19:43.261 W/AsyncOperation( 4702): 	at avtf.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):14)
+12-14 22:19:43.261 W/AsyncOperation( 4702): 	at dfhf.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+12-14 22:19:43.261 W/AsyncOperation( 4702): 	at aced.c(:com.google.android.gms@231818047@23.18.18 (190800-535401451):6)
+12-14 22:19:43.261 W/AsyncOperation( 4702): 	at aced.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):8)
+12-14 22:19:43.261 W/AsyncOperation( 4702): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1137)
+12-14 22:19:43.261 W/AsyncOperation( 4702): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:637)
+12-14 22:19:43.261 W/AsyncOperation( 4702): 	at acjn.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+12-14 22:19:43.261 W/AsyncOperation( 4702): 	at java.lang.Thread.run(Thread.java:1012)
+12-14 22:19:43.874 E/bwfc    ( 4702): Phenotype API error. Event # edax@b581fe38, EventCode: 5 [CONTEXT service_id=51 ]
+12-14 22:19:43.874 E/bwfc    ( 4702): bwdx: 29501: Stale snapshot for com.google.android.libraries.communications.conference.device#com.google.android.gm(change count changed - expected 5  but was 4)
+12-14 22:19:43.874 E/bwfc    ( 4702): 	at bwfg.b(:com.google.android.gms@231818047@23.18.18 (190800-535401451):16)
+12-14 22:19:43.874 E/bwfc    ( 4702): 	at bwff.g(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+12-14 22:19:43.874 E/bwfc    ( 4702): 	at bwfc.e(:com.google.android.gms@231818047@23.18.18 (190800-535401451):4)
+12-14 22:19:43.874 E/bwfc    ( 4702): 	at bwfc.f(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+12-14 22:19:43.874 E/bwfc    ( 4702): 	at avsy.eo(:com.google.android.gms@231818047@23.18.18 (190800-535401451):1)
+12-14 22:19:43.874 E/bwfc    ( 4702): 	at avtf.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):14)
+12-14 22:19:43.874 E/bwfc    ( 4702): 	at dfhf.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+12-14 22:19:43.874 E/bwfc    ( 4702): 	at aced.c(:com.google.android.gms@231818047@23.18.18 (190800-535401451):6)
+12-14 22:19:43.874 E/bwfc    ( 4702): 	at aced.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):8)
+12-14 22:19:43.874 E/bwfc    ( 4702): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1137)
+12-14 22:19:43.874 E/bwfc    ( 4702): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:637)
+12-14 22:19:43.874 E/bwfc    ( 4702): 	at acjn.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+12-14 22:19:43.874 E/bwfc    ( 4702): 	at java.lang.Thread.run(Thread.java:1012)
+12-14 22:19:43.874 W/AsyncOperation( 4702): operation=CommitToConfigurationOperationCall, opStatusCode=29501 [CONTEXT service_id=51 ]
+12-14 22:19:43.874 W/AsyncOperation( 4702): OperationException[Status{statusCode=Stale snapshot for com.google.android.libraries.communications.conference.device#com.google.android.gm(change count changed - expected 5  but was 4), resolution=null}]
+12-14 22:19:43.874 W/AsyncOperation( 4702): 	at bwfc.e(:com.google.android.gms@231818047@23.18.18 (190800-535401451):6)
+12-14 22:19:43.874 W/AsyncOperation( 4702): 	at bwfc.f(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+12-14 22:19:43.874 W/AsyncOperation( 4702): 	at avsy.eo(:com.google.android.gms@231818047@23.18.18 (190800-535401451):1)
+12-14 22:19:43.874 W/AsyncOperation( 4702): 	at avtf.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):14)
+12-14 22:19:43.874 W/AsyncOperation( 4702): 	at dfhf.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+12-14 22:19:43.874 W/AsyncOperation( 4702): 	at aced.c(:com.google.android.gms@231818047@23.18.18 (190800-535401451):6)
+12-14 22:19:43.874 W/AsyncOperation( 4702): 	at aced.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):8)
+12-14 22:19:43.874 W/AsyncOperation( 4702): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1137)
+12-14 22:19:43.874 W/AsyncOperation( 4702): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:637)
+12-14 22:19:43.874 W/AsyncOperation( 4702): 	at acjn.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+12-14 22:19:43.874 W/AsyncOperation( 4702): 	at java.lang.Thread.run(Thread.java:1012)
+12-14 22:19:43.886 E/HeterodyneSyncTaskChime( 4702): Sync task failure [CONTEXT service_id=51 ]
+12-14 22:19:43.886 E/HeterodyneSyncTaskChime( 4702): bwdx: 29504: Network error
+12-14 22:19:43.886 E/HeterodyneSyncTaskChime( 4702): 	at bwhy.D(:com.google.android.gms@231818047@23.18.18 (190800-535401451):210)
+12-14 22:19:43.886 E/HeterodyneSyncTaskChime( 4702): 	at bwhy.p(:com.google.android.gms@231818047@23.18.18 (190800-535401451):61)
+12-14 22:19:43.886 E/HeterodyneSyncTaskChime( 4702): 	at bwhy.w(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+12-14 22:19:43.886 E/HeterodyneSyncTaskChime( 4702): 	at bwhy.o(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+12-14 22:19:43.886 E/HeterodyneSyncTaskChime( 4702): 	at com.google.android.gms.phenotype.sync.HeterodyneSyncTaskChimeraService.d(:com.google.android.gms@231818047@23.18.18 (190800-535401451):29)
+12-14 22:19:43.886 E/HeterodyneSyncTaskChime( 4702): 	at com.google.android.gms.phenotype.sync.HeterodyneSyncTaskChimeraService.a(:com.google.android.gms@231818047@23.18.18 (190800-535401451):10)
+12-14 22:19:43.886 E/HeterodyneSyncTaskChime( 4702): 	at avzs.call(:com.google.android.gms@231818047@23.18.18 (190800-535401451):4)
+12-14 22:19:43.886 E/HeterodyneSyncTaskChime( 4702): 	at java.util.concurrent.FutureTask.run(FutureTask.java:264)
+12-14 22:19:43.886 E/HeterodyneSyncTaskChime( 4702): 	at aced.c(:com.google.android.gms@231818047@23.18.18 (190800-535401451):6)
+12-14 22:19:43.886 E/HeterodyneSyncTaskChime( 4702): 	at aced.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):7)
+12-14 22:19:43.886 E/HeterodyneSyncTaskChime( 4702): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1137)
+12-14 22:19:43.886 E/HeterodyneSyncTaskChime( 4702): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:637)
+12-14 22:19:43.886 E/HeterodyneSyncTaskChime( 4702): 	at acjn.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+12-14 22:19:43.886 E/HeterodyneSyncTaskChime( 4702): 	at java.lang.Thread.run(Thread.java:1012)
+12-14 22:19:43.886 E/HeterodyneSyncTaskChime( 4702): Caused by: java.io.IOException: request causes GmsNetworkException without UrlResponseInfo at execution
+12-14 22:19:43.886 E/HeterodyneSyncTaskChime( 4702): 	at bwia.a(:com.google.android.gms@231818047@23.18.18 (190800-535401451):38)
+12-14 22:19:43.886 E/HeterodyneSyncTaskChime( 4702): 	at bwhy.D(:com.google.android.gms@231818047@23.18.18 (190800-535401451):166)
+12-14 22:19:43.886 E/HeterodyneSyncTaskChime( 4702): 	... 13 more
+12-14 22:19:43.886 E/HeterodyneSyncTaskChime( 4702): Caused by: avvw: Failed to process request
+12-14 22:19:43.886 E/HeterodyneSyncTaskChime( 4702): 	at avxk.onFailed(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+12-14 22:19:43.886 E/HeterodyneSyncTaskChime( 4702): 	at jf.onFailed(:com.google.android.gms.dynamite_cronetdynamite@231818047@23.18.18 (190800-0):0)
+12-14 22:19:43.886 E/HeterodyneSyncTaskChime( 4702): 	at ih.run(:com.google.android.gms.dynamite_cronetdynamite@231818047@23.18.18 (190800-0):1)
+12-14 22:19:43.886 E/HeterodyneSyncTaskChime( 4702): 	... 6 more
+12-14 22:19:43.886 E/HeterodyneSyncTaskChime( 4702): Caused by: iq: Exception in CronetUrlRequest: net::ERR_INTERNET_DISCONNECTED, ErrorCode=2, InternalErrorCode=-106, Retryable=false
+12-14 22:19:43.886 E/HeterodyneSyncTaskChime( 4702): 	at org.chromium.net.impl.CronetUrlRequest.onError(:com.google.android.gms.dynamite_cronetdynamite@231818047@23.18.18 (190800-0):5)
+12-14 22:19:43.911 E/bwfc    ( 4702): Phenotype API error. Event # edax@609c660f, EventCode: 5 [CONTEXT service_id=51 ]
+12-14 22:19:43.911 E/bwfc    ( 4702): bwdx: 29501: Stale snapshot for com.google.android.libraries.internal.growth.growthkit#com.google.android.gm(change count changed - expected 2  but was 1)
+12-14 22:19:43.911 E/bwfc    ( 4702): 	at bwfg.b(:com.google.android.gms@231818047@23.18.18 (190800-535401451):16)
+12-14 22:19:43.911 E/bwfc    ( 4702): 	at bwff.g(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+12-14 22:19:43.911 E/bwfc    ( 4702): 	at bwfc.e(:com.google.android.gms@231818047@23.18.18 (190800-535401451):4)
+12-14 22:19:43.911 E/bwfc    ( 4702): 	at bwfc.f(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+12-14 22:19:43.911 E/bwfc    ( 4702): 	at avsy.eo(:com.google.android.gms@231818047@23.18.18 (190800-535401451):1)
+12-14 22:19:43.911 E/bwfc    ( 4702): 	at avtf.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):14)
+12-14 22:19:43.911 E/bwfc    ( 4702): 	at dfhf.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+12-14 22:19:43.911 E/bwfc    ( 4702): 	at aced.c(:com.google.android.gms@231818047@23.18.18 (190800-535401451):6)
+12-14 22:19:43.911 E/bwfc    ( 4702): 	at aced.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):8)
+12-14 22:19:43.911 E/bwfc    ( 4702): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1137)
+12-14 22:19:43.911 E/bwfc    ( 4702): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:637)
+12-14 22:19:43.911 E/bwfc    ( 4702): 	at acjn.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+12-14 22:19:43.911 E/bwfc    ( 4702): 	at java.lang.Thread.run(Thread.java:1012)
+12-14 22:19:43.911 W/AsyncOperation( 4702): operation=CommitToConfigurationOperationCall, opStatusCode=29501 [CONTEXT service_id=51 ]
+12-14 22:19:43.911 W/AsyncOperation( 4702): OperationException[Status{statusCode=Stale snapshot for com.google.android.libraries.internal.growth.growthkit#com.google.android.gm(change count changed - expected 2  but was 1), resolution=null}]
+12-14 22:19:43.911 W/AsyncOperation( 4702): 	at bwfc.e(:com.google.android.gms@231818047@23.18.18 (190800-535401451):6)
+12-14 22:19:43.911 W/AsyncOperation( 4702): 	at bwfc.f(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+12-14 22:19:43.911 W/AsyncOperation( 4702): 	at avsy.eo(:com.google.android.gms@231818047@23.18.18 (190800-535401451):1)
+12-14 22:19:43.911 W/AsyncOperation( 4702): 	at avtf.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):14)
+12-14 22:19:43.911 W/AsyncOperation( 4702): 	at dfhf.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+12-14 22:19:43.911 W/AsyncOperation( 4702): 	at aced.c(:com.google.android.gms@231818047@23.18.18 (190800-535401451):6)
+12-14 22:19:43.911 W/AsyncOperation( 4702): 	at aced.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):8)
+12-14 22:19:43.911 W/AsyncOperation( 4702): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1137)
+12-14 22:19:43.911 W/AsyncOperation( 4702): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:637)
+12-14 22:19:43.911 W/AsyncOperation( 4702): 	at acjn.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+12-14 22:19:43.911 W/AsyncOperation( 4702): 	at java.lang.Thread.run(Thread.java:1012)
+12-14 22:19:43.912 W/MobStoreFlagStore( 6309): Failed to commit due to stale snapshot for com.google.android.libraries.internal.growth.growthkit#com.google.android.gm, triggering flag update. Experiments may be delayed til next app start.
+12-14 22:19:43.924 E/bwfc    ( 4702): Phenotype API error. Event # edax@90b2c150, EventCode: 5 [CONTEXT service_id=51 ]
+12-14 22:19:43.924 E/bwfc    ( 4702): bwdx: 29501: Stale snapshot for com.google.android.libraries.notifications.platform#com.google.android.gm(change count changed - expected 3  but was 2)
+12-14 22:19:43.924 E/bwfc    ( 4702): 	at bwfg.b(:com.google.android.gms@231818047@23.18.18 (190800-535401451):16)
+12-14 22:19:43.924 E/bwfc    ( 4702): 	at bwff.g(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+12-14 22:19:43.924 E/bwfc    ( 4702): 	at bwfc.e(:com.google.android.gms@231818047@23.18.18 (190800-535401451):4)
+12-14 22:19:43.924 E/bwfc    ( 4702): 	at bwfc.f(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+12-14 22:19:43.924 E/bwfc    ( 4702): 	at avsy.eo(:com.google.android.gms@231818047@23.18.18 (190800-535401451):1)
+12-14 22:19:43.924 E/bwfc    ( 4702): 	at avtf.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):14)
+12-14 22:19:43.924 E/bwfc    ( 4702): 	at dfhf.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+12-14 22:19:43.924 E/bwfc    ( 4702): 	at aced.c(:com.google.android.gms@231818047@23.18.18 (190800-535401451):6)
+12-14 22:19:43.924 E/bwfc    ( 4702): 	at aced.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):8)
+12-14 22:19:43.924 E/bwfc    ( 4702): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1137)
+12-14 22:19:43.924 E/bwfc    ( 4702): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:637)
+12-14 22:19:43.924 E/bwfc    ( 4702): 	at acjn.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+12-14 22:19:43.924 E/bwfc    ( 4702): 	at java.lang.Thread.run(Thread.java:1012)
+12-14 22:19:43.924 W/AsyncOperation( 4702): operation=CommitToConfigurationOperationCall, opStatusCode=29501 [CONTEXT service_id=51 ]
+12-14 22:19:43.924 W/AsyncOperation( 4702): OperationException[Status{statusCode=Stale snapshot for com.google.android.libraries.notifications.platform#com.google.android.gm(change count changed - expected 3  but was 2), resolution=null}]
+12-14 22:19:43.924 W/AsyncOperation( 4702): 	at bwfc.e(:com.google.android.gms@231818047@23.18.18 (190800-535401451):6)
+12-14 22:19:43.924 W/AsyncOperation( 4702): 	at bwfc.f(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+12-14 22:19:43.924 W/AsyncOperation( 4702): 	at avsy.eo(:com.google.android.gms@231818047@23.18.18 (190800-535401451):1)
+12-14 22:19:43.924 W/AsyncOperation( 4702): 	at avtf.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):14)
+12-14 22:19:43.924 W/AsyncOperation( 4702): 	at dfhf.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+12-14 22:19:43.924 W/AsyncOperation( 4702): 	at aced.c(:com.google.android.gms@231818047@23.18.18 (190800-535401451):6)
+12-14 22:19:43.924 W/AsyncOperation( 4702): 	at aced.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):8)
+12-14 22:19:43.924 W/AsyncOperation( 4702): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1137)
+12-14 22:19:43.924 W/AsyncOperation( 4702): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:637)
+12-14 22:19:43.924 W/AsyncOperation( 4702): 	at acjn.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+12-14 22:19:43.924 W/AsyncOperation( 4702): 	at java.lang.Thread.run(Thread.java:1012)
+12-14 22:19:43.926 W/MobStoreFlagStore( 6309): Failed to commit due to stale snapshot for com.google.android.libraries.notifications.platform#com.google.android.gm, triggering flag update. Experiments may be delayed til next app start.
+12-14 22:19:44.155 W/ContextImpl(  483): Calling a method in the system process without a qualified user: android.app.ContextImpl.sendBroadcastMultiplePermissions:1272 android.content.Context.sendBroadcastMultiplePermissions:2281 com.android.server.TelephonyRegistry.broadcastDataConnectionStateChanged:3281 com.android.server.TelephonyRegistry.notifyDataConnectionForSubscriber:2036 com.android.internal.telephony.ITelephonyRegistry$Stub.onTransact:571 
+12-14 22:19:44.204 E/Netd    (  284): no such netId 102
+12-14 22:19:44.218 W/ConnectivityService(  483): Exception adding interface: android.os.ServiceSpecificException: Machine is not on the network (code 64)
+12-14 22:19:44.229 E/Netd    (  284): no such netId 102
+12-14 22:19:44.232 E/ConnectivityService(  483): Exception in networkAddRouteParcel for non-gateway: android.os.ServiceSpecificException: Machine is not on the network (code 64)
+12-14 22:19:44.232 E/Netd    (  284): no such netId 102
+12-14 22:19:44.238 E/ConnectivityService(  483): Exception in networkAddRouteParcel for gateway: android.os.ServiceSpecificException: Machine is not on the network (code 64)
+12-14 22:19:44.242 E/WifiVendorHal(  483): lambda$getUsableChannels$24(l.0) failed {.code = ERROR_NOT_SUPPORTED, .description = }
+12-14 22:19:44.266 W/ContextImpl(  483): Calling a method in the system process without a qualified user: android.app.ContextImpl.sendBroadcastMultiplePermissions:1272 android.content.Context.sendBroadcastMultiplePermissions:2281 com.android.server.TelephonyRegistry.broadcastDataConnectionStateChanged:3281 com.android.server.TelephonyRegistry.notifyDataConnectionForSubscriber:2036 com.android.internal.telephony.ITelephonyRegistry$Stub.onTransact:571 
+12-14 22:19:44.275 W/android.hardware.wifi@1.0-service(  319): setScanModeInternal(0) not supported
+12-14 22:19:44.275 E/WifiVendorHal(  483): setScanMode(l.14) failed {.code = ERROR_NOT_SUPPORTED, .description = }
+12-14 22:19:44.293 W/ctxmgr  ( 4702): [PendingIntentCompat] Timed out delivering to pendingIntent=PendingIntent{7a2c6cf: android.os.BinderProxy@4143747}, package=com.google.android.settings.intelligence, permission=null [CONTEXT service_id=47 ]
+12-14 22:19:44.305 E/WifiScanningService(  483): wifi driver loaded received while already loaded
