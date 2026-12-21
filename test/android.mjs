@@ -44,9 +44,11 @@ function wsAc(url) {
     let id = 0;
     const bekleyen = new Map(), dinleyici = [];
     const c = {
-      send: (method, params = {}) => new Promise((ok, no) => {
+      send: (method, params = {}, sureMs = 0) => new Promise((ok, no) => {
+        if (ws.readyState !== 1) return no(new Error('WebView bağlantısı kapalı'));
         const i = ++id;
-        bekleyen.set(i, { ok, no });
+        const t = sureMs ? setTimeout(() => { bekleyen.delete(i); no(new Error(method + ' ' + sureMs / 1000 + ' sn içinde yanıt vermedi')); }, sureMs) : 0;
+        bekleyen.set(i, { ok: v => { clearTimeout(t); ok(v); }, no: e => { clearTimeout(t); no(e); } });
         ws.send(JSON.stringify({ id: i, method, params }));
       }),
       on: fn => dinleyici.push(fn),
@@ -54,6 +56,11 @@ function wsAc(url) {
     };
     ws.onopen = () => res(c);
     ws.onerror = () => rej(new Error('WebSocket hatası'));
+    // Bağlantı koparsa (uygulama kapandı, WebView yeniden başladı) bekleyen istekler sonsuza dek beklemesin
+    ws.onclose = () => {
+      for (const w of bekleyen.values()) w.no(new Error('WebView bağlantısı koptu (uygulama kapanmış ya da sayfa yeniden başlamış olabilir)'));
+      bekleyen.clear();
+    };
     ws.onmessage = ev => {
       const m = JSON.parse(ev.data);
       if (m.id && bekleyen.has(m.id)) {
@@ -145,7 +152,7 @@ async function main() {
       const r = await c.send('Runtime.evaluate', {
         expression: SENARYO + `\n;window.__ybRun('android', n => __ybShot(n))`,
         awaitPromise: true, returnByValue: true,
-      });
+      }, 240000);
       S.senaryo = r.result && typeof r.result.value === 'string' ? JSON.parse(r.result.value) : { ok: false, hata: JSON.stringify(r.exceptionDetails || r.result) };
     } catch (e) { S.senaryo = { ok: false, hata: String(e.message || e) }; }
     // Uygulamanın açtığı masa gerçekten sunucuya yazıldı mı? (izleyicilerin "masa bulunamadı" sorunu)
