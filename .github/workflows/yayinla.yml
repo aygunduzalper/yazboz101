@@ -1,12 +1,18 @@
 # Tek düğmeyle yayın: Actions > Yayınla > Run workflow.
 # Sürüm numarası surum.txt'den, mağazadaki "Yenilikler" metni yenilikler.txt'den gelir.
-#   Android : derler, Google Play'e yükler (kutuyu işaretlemezsen taslak kalır, Play Console'da "İncelemeye gönder" dersin)
-#   iPhone  : derler, App Store Connect'e yükler (orada yeni sürümü açıp bu derlemeyi seçersin)
+#   Android : derler, Google Play'e yükler ve incelemeye gönderir
+#   iPhone  : derler, App Store Connect'e yükler, sürümü açar, Yenilikler'i yazar ve incelemeye gönderir
 #   Site    : yazboz101.com'u günceller (uygulama/index.html + site/ klasörü)
+# "İncelemeye gönder" kutusu boş bırakılırsa paketler yalnızca yüklenir (Play'de taslak, Apple'da TestFlight).
+# site/ klasöründe bir şey değişince (ör. surum.json) site kendiliğinden güncellenir; uygulamanın yayındaki hâli korunur.
 # Gerekli gizli değişkenler ve bir kerelik kurulum: KURULUM.md
 name: Yayınla
+run-name: ${{ github.event_name == 'push' && 'Site güncellemesi' || format('Yayınla · {0}', inputs.ne) }}
 
 on:
+  push:
+    branches: [main]
+    paths: ['site/**']
   workflow_dispatch:
     inputs:
       ne:
@@ -19,10 +25,10 @@ on:
         type: choice
         default: production
         options: ['production', 'alpha', 'internal']
-      play_incele:
-        description: Google Play'de doğrudan incelemeye gönder (işaretlemezsen taslak kalır)
+      incele:
+        description: Mağazalarda incelemeye gönder (Google Play ve App Store)
         type: boolean
-        default: false
+        default: true
 
 env:
   FIREBASE_PROJE: yazboz101-359a3
@@ -31,7 +37,7 @@ env:
 jobs:
   android:
     name: Android → Google Play
-    if: inputs.ne == 'hepsi' || inputs.ne == 'sadece Android' || inputs.ne == 'Android + iPhone'
+    if: github.event_name == 'workflow_dispatch' && (inputs.ne == 'hepsi' || inputs.ne == 'sadece Android' || inputs.ne == 'Android + iPhone')
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -100,14 +106,14 @@ jobs:
           releaseFiles: android/app/build/outputs/bundle/release/app-release.aab
           releaseName: ${{ steps.s.outputs.v }}
           track: ${{ inputs.play_kanal }}
-          status: ${{ inputs.play_incele && 'completed' || 'draft' }}
+          status: ${{ inputs.incele && 'completed' || 'draft' }}
           whatsNewDirectory: play-notlar
 
   iphone:
     name: iPhone → App Store Connect
-    if: inputs.ne == 'hepsi' || inputs.ne == 'sadece iPhone' || inputs.ne == 'Android + iPhone'
+    if: github.event_name == 'workflow_dispatch' && (inputs.ne == 'hepsi' || inputs.ne == 'sadece iPhone' || inputs.ne == 'Android + iPhone')
     runs-on: macos-latest
-    timeout-minutes: 45
+    timeout-minutes: 100
     env:
       APP_STORE_CONNECT_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
       APP_STORE_CONNECT_KEY_IDENTIFIER: ${{ secrets.ASC_KEY_ID }}
@@ -151,12 +157,26 @@ jobs:
           name: Yazboz101-iphone
           path: build/ios/ipa/*.ipa
 
+      # İncelemeye gönderilecekse: Apple paketi işlerken bekler (genelde 10-30 dk), sonra App Store'da sürümü
+      # açar (surum.txt'deki numara), Yenilikler'i yazar, bu derlemeyi seçer ve incelemeye gönderir.
+      # Onaylanınca kendiliğinden yayına girer.
       - name: App Store Connect'e yükle
-        run: app-store-connect publish --path build/ios/ipa/*.ipa
+        env:
+          INCELE: ${{ inputs.incele }}
+        run: |
+          if [ "$INCELE" = "true" ]; then
+            app-store-connect publish --path build/ios/ipa/*.ipa \
+              --app-store --whats-new "$(cat yenilikler.txt)" --release-type AFTER_APPROVAL \
+              --max-build-processing-wait 60
+            echo "App Store: incelemeye gönderildi" >> "$GITHUB_STEP_SUMMARY"
+          else
+            app-store-connect publish --path build/ios/ipa/*.ipa
+            echo "App Store: yalnızca yüklendi (TestFlight)" >> "$GITHUB_STEP_SUMMARY"
+          fi
 
   site:
     name: Site → yazboz101.com
-    if: inputs.ne == 'hepsi' || inputs.ne == 'sadece site'
+    if: github.event_name == 'push' || inputs.ne == 'hepsi' || inputs.ne == 'sadece site'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -168,7 +188,14 @@ jobs:
           KEY: ${{ secrets.FIREBASE_API_KEY }}
         run: |
           if [ -z "$SA" ]; then echo "::error::FIREBASE_SERVICE_ACCOUNT_YAZBOZ101_359A3 gizli değişkeni eklenmemiş (KURULUM.md 1. adım)"; exit 1; fi
-          cp uygulama/index.html site/public/index.html
+          if [ "$GITHUB_EVENT_NAME" = "push" ]; then
+            # Yalnızca site/ değişti: uygulamanın şu an yayındaki hâli aynen kalsın (henüz yayınlanmamış değişiklikler çıkmasın)
+            curl -fsSL https://yazboz101.com/ -o site/public/index.html
+            grep -q 'YAZBOZ_CONFIG' site/public/index.html && [ "$(wc -c < site/public/index.html)" -gt 100000 ] \
+              || { echo "::error::Yayındaki uygulama dosyası alınamadı"; exit 1; }
+          else
+            cp uygulama/index.html site/public/index.html
+          fi
           # Firebase'in web anahtarı herkese açıktır (sitede de görünür) ama depoya yazılmaz.
           # Gizli değişken yoksa şu an yayındaki siteden alınır.
           if [ -z "$KEY" ]; then

@@ -49,7 +49,7 @@ Kurulumdan ve ilk başarılı **Yayınla**'dan sonra bilgisayarda yalnızca şun
 - `feedback.txt`
 
 `Yazboz101-site`, `Yazboz101-guncelleme-1.3.0` (görseller dışında) ve `Yazboz101-simge-duzeltme` klasörlerindeki her şey
-artık GitHub'da. Bu klasörleri istersen silebilirsin. Site artık `yayinla.bat` ile değil, **Yayınla › sadece site** ile güncellenir.
+artık GitHub'da. Bu klasörleri istersen silebilirsin. Site artık `yayinla.bat` ile değil, GitHub'dan güncellenir.
 
 ## İsteğe bağlı
 

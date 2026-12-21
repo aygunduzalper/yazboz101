@@ -17,15 +17,16 @@
 
 1. Claude değişiklikleri yapar, `surum.txt` ve `yenilikler.txt`'yi günceller ve GitHub'a gönderir.
    **Uygulama denemesi** kendiliğinden çalışır (sonuçlar `test-sonuclari` dalında).
-2. Sen: **Actions › Yayınla › Run workflow** › `hepsi` › **Run workflow**. Yaklaşık 15 dakikada:
-   - Android paketi Google Play'e yüklenir (taslak). Play Console › Üretim › **İncelemeye gönder**.
-   - iPhone paketi App Store Connect'e yüklenir. App Store Connect'te **+ sürüm** (surum.txt'deki numara) ›
-     derlemeyi seç › Yenilikler'e `yenilikler.txt`'yi yapıştır › **İncelemeye gönder**.
+2. Sen: **Actions › Yayınla › Run workflow** › `hepsi` › **Run workflow** (telefondan da olur).
+   - Android paketi Google Play'e yüklenir ve incelemeye gönderilir.
+   - iPhone paketi App Store Connect'e yüklenir; sürüm açılır, Yenilikler yazılır, incelemeye gönderilir
+     ve onaylanınca kendiliğinden yayına girer. (Apple paketi işlerken bekler; bu iş 30-60 dk sürebilir.)
    - yazboz101.com güncellenir.
-3. Mağazalar onaylayınca Claude `site/public/surum.json`'u günceller; sen **Yayınla › `sadece site`** çalıştırırsın.
-   Böylece eski sürümü kullananlar "Yeni sürüm var" kartını görür.
+3. Mağazalar onaylayınca Claude'a "yayında" dersin. Claude `site/public/surum.json`'u günceller, site kendiliğinden
+   yayınlanır ve eski sürümü kullananlar "Yeni sürüm var" kartını görür.
 
-Yalnızca sitede bir değişiklik (ör. destek sayfası) varsa: **Yayınla › `sadece site`**.
+"İncelemeye gönder" kutusunu boş bırakırsan paketler yalnızca yüklenir (Play'de taslak, Apple'da TestFlight).
+`site/` klasöründe bir şey değişince site kendiliğinden güncellenir; uygulamanın yayındaki hâli korunur.
 
 ## Gizli anahtarlar
 
