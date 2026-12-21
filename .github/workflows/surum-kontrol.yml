@@ -7,6 +7,10 @@ on:
   schedule:
     - cron: '17 */3 * * *'
   workflow_dispatch:
+  # Bu dosya ya da kontrol betiği değişince de hemen bir kez çalışır
+  push:
+    branches: [main]
+    paths: ['.github/surum_kontrol.py', '.github/workflows/surum-kontrol.yml']
 
 concurrency:
   group: surum-kontrol
