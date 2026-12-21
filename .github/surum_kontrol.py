@@ -1,6 +1,9 @@
-# Mağazalarda yayında olan sürümlere bakar; site/public/surum.json'daki "son" daha eskiyse yükseltir.
+# App Store'da yayında olan sürüme bakar; site/public/surum.json'daki "son" daha eskiyse yükseltir.
 # Böylece eski sürümü kullananlar, yeni sürüm mağazada gerçekten yayına girdikten sonra "Yeni sürüm var" kartını görür.
-# "min" hiç değiştirilmez. Bir mağazaya ulaşılamazsa o mağaza atlanır (bir şey bozulmaz, sonraki kontrolde yeniden denenir).
+# Android: Google Play sürüm numarasını açıkça göstermiyor. Google incelemesi Apple'dan hızlı bittiği için kural şu:
+#   iPhone'da X yayına girince, Google Play üretim kanalında X adlı bir sürüm de varsa Android'in "son"u da X olur.
+#   (Yayınla, Play'deki sürüme surum.txt'deki numarayı ad olarak verir.) Yalnızca iPhone'a çıkan bir sürümde Android değişmez.
+# "min" hiç değiştirilmez. Bir yere ulaşılamazsa o adım atlanır (bir şey bozulmaz, sonraki kontrolde yeniden denenir).
 import json
 import os
 import re
@@ -28,25 +31,59 @@ def app_store():
     return (d.get('results') or [{}])[0].get('version')
 
 
-def google_play():
-    from google_play_scraper import app
-    return app(PAKET, lang='tr', country='tr').get('version')
+def play_uretimde_mi(v):
+    """Google Play üretim kanalında adı v olan, gönderilmiş (taslak olmayan) bir sürüm var mı? Hiçbir şeyi değiştirmez."""
+    sa = os.environ.get('PLAY_SA')
+    if not sa:
+        raise RuntimeError('Google Play anahtarı yok')
+    from google.oauth2 import service_account
+    from google.auth.transport.requests import AuthorizedSession
+    cr = service_account.Credentials.from_service_account_info(
+        json.loads(sa), scopes=['https://www.googleapis.com/auth/androidpublisher'])
+    s = AuthorizedSession(cr)
+    taban = f'https://androidpublisher.googleapis.com/androidpublisher/v3/applications/{PAKET}/edits'
+    e = s.post(taban, timeout=30)
+    e.raise_for_status()
+    eid = e.json()['id']
+    try:
+        t = s.get(f'{taban}/{eid}/tracks/production', timeout=30)
+        t.raise_for_status()
+        surumler = t.json().get('releases', [])
+        print('android: Play üretim kanalı: ' + ', '.join(f"{r.get('name')} ({r.get('status')})" for r in surumler))
+        return any(r.get('name') == v and r.get('status') in ('completed', 'inProgress') for r in surumler)
+    finally:
+        s.delete(f'{taban}/{eid}', timeout=30)  # açılan düzenleme taslağı kaydedilmeden silinir
 
 
 def main():
     veri = json.load(open(DOSYA, encoding='utf-8'))
     degisen = []
-    for anahtar, oku in (('ios', app_store), ('android', google_play)):
+    try:
+        v = (app_store() or '').strip()
+        print(f'ios: App Store\'da {v or "?"}, surum.json {veri["ios"]["son"]}')
+        if gecerli(v) and sayi(v) > sayi(veri['ios']['son']):
+            veri['ios']['son'] = v
+            degisen.append(f'ios {v}')
+    except Exception as e:  # App Store yanıt vermedi
+        print(f'ios: okunamadı ({e})')
+
+    ios_son, and_son = veri['ios']['son'], veri['android']['son']
+    print(f'android: surum.json {and_son}')
+    if sayi(ios_son) > sayi(and_son):
         try:
-            v = (oku() or '').strip()
-        except Exception as e:  # mağaza yanıt vermedi ya da sayfa değişti
-            print(f'{anahtar}: okunamadı ({e})')
-            continue
-        simdiki = veri[anahtar].get('son', '0')
-        print(f'{anahtar}: mağazada {v or "?"}, surum.json {simdiki}')
-        if gecerli(v) and sayi(v) > sayi(simdiki):
-            veri[anahtar]['son'] = v
-            degisen.append(f'{anahtar} {v}')
+            if play_uretimde_mi(ios_son):
+                veri['android']['son'] = ios_son
+                degisen.append(f'android {ios_son}')
+            else:
+                print(f'android: Play üretim kanalında {ios_son} yok; Android değişmedi')
+        except Exception as e:
+            print(f'android: Google Play\'e bakılamadı ({e})')
+    elif os.environ.get('GITHUB_EVENT_NAME') in ('push', 'workflow_dispatch'):
+        # Elle ya da değişiklikle çalışınca Google Play bağlantısını da dene (yalnızca okur)
+        try:
+            print('android: Play bağlantısı ' + ('çalışıyor' if play_uretimde_mi(and_son) is not None else '?'))
+        except Exception as e:
+            print(f'android: Google Play\'e bakılamadı ({e})')
     if degisen:
         with open(DOSYA, 'w', encoding='utf-8') as f:
             json.dump(veri, f, ensure_ascii=False, indent=2)

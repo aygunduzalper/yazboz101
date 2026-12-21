@@ -1,6 +1,7 @@
-# Üç saatte bir App Store ve Google Play'de yayında olan sürüme bakar.
-# Yeni sürüm mağazada yayına girmişse site/public/surum.json'u günceller ve siteyi yayınlar;
-# eski sürümü kullananlar "Yeni sürüm var" kartını görür. Elle: Actions > Mağaza sürüm kontrolü > Run workflow.
+# Üç saatte bir App Store'da yayında olan sürüme bakar. Yeni sürüm yayına girmişse site/public/surum.json'u günceller
+# ve siteyi yayınlar; eski sürümü kullananlar "Yeni sürüm var" kartını görür. iPhone'da yayına giren sürüm Google Play
+# üretim kanalında da varsa Android de aynı anda güncellenir (ayrıntı: .github/surum_kontrol.py).
+# Elle: Actions > Mağaza sürüm kontrolü > Run workflow.
 name: Mağaza sürüm kontrolü
 
 on:
@@ -36,8 +37,10 @@ jobs:
 
       - name: Kontrol et
         id: k
+        env:
+          PLAY_SA: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON || secrets.FIREBASE_SERVICE_ACCOUNT_YAZBOZ101_359A3 }}
         run: |
-          pip install --quiet google-play-scraper || echo "::warning::google-play-scraper kurulamadı; yalnızca App Store'a bakılacak"
+          pip install --quiet google-auth requests
           python .github/surum_kontrol.py
 
       - name: surum.json'u kaydet
