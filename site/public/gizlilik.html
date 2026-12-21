@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gizlilik politikası · Yazboz 101</title>
+<meta name="description" content="Yazboz 101 okey skor uygulamasının gizlilik politikası.">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="/favicon-32.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<style>
+:root{--bg:#ebe8e0;--card:#f7f5ef;--ink:#22231f;--mute:#67645b;--line:#d5d0c5;--felt1:#15805c;--felt2:#0c5640;--pri:#0f6b4f}
+@media (prefers-color-scheme:dark){:root{--bg:#0e1211;--card:#172019;--ink:#eef2ef;--mute:#9aa6a0;--line:#29332e;--felt1:#125a44;--felt2:#0a3226;--pri:#5fd896}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{color:#fff;background:radial-gradient(140% 120% at 50% -20%,var(--felt1),var(--felt2));padding:28px 20px 30px;border-radius:0 0 24px 24px}
+header .in,main{max-width:720px;margin:0 auto}
+header a{color:#fff;text-decoration:none;font-weight:700;opacity:.9}
+h1{margin:10px 0 4px;font-size:28px;line-height:1.2}
+header p{margin:0;opacity:.85}
+main{padding:22px 20px 48px}
+section{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:4px 20px 8px;margin:0 0 14px}
+h2{font-size:19px;margin:16px 0 6px}
+ul{padding-left:20px}
+li{margin:4px 0}
+a{color:var(--pri)}
+.fine{color:var(--mute);font-size:14px}
+</style>
+</head>
+<body>
+<header><div class="in">
+  <a href="/">← Yazboz 101</a>
+  <h1>Gizlilik politikası</h1>
+  <p>Son güncelleme: 1 Aralık 2026</p>
+</div></header>
+<main>
+  <section>
+    <h2>Kısaca</h2>
+    <ul>
+      <li>Hesap açman gerekmez. Adını, e-postanı ya da telefon numaranı istemeyiz.</li>
+      <li>Oyun geçmişin ve istatistiklerin kendi cihazında saklanır.</li>
+      <li>Istaka fotoğrafları cihazında işlenir, hiçbir yere gönderilmez ve saklanmaz.</li>
+      <li>Oynadığın masa (oyuncu adları ve skorlar), masadakiler QR ya da kodla katılıp skoru canlı izleyebilsin diye isimsiz olarak sunucuya gönderilir.</li>
+      <li>Reklam, takip ya da analiz aracı yoktur. Verini satmayız, kimseyle paylaşmayız.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Bu politika neyi kapsar?</h2>
+    <p>Bu politika Yazboz 101'in Android ve iPhone uygulamalarını ve <a href="https://yazboz101.com">yazboz101.com</a> sitesini kapsar ("Yazboz 101", "biz"). Yazboz 101, 101 Okey oyununun skorunu tutmaya yarayan ücretsiz bir uygulamadır.</p>
+  </section>
+
+  <section>
+    <h2>Cihazında kalan bilgiler</h2>
+    <p>Oyuncu ya da takım adları, girdiğin eller, cezalar, rekorlar, oyun geçmişi ve tercihlerin (tema, değerler gibi) cihazındaki uygulama belleğinde tutulur. Oyun geçmişin bize gelmez; o an oynadığın masa ise canlı izlenebilmesi için ayrıca sunucuya gönderilir (aşağıdaki “Canlı paylaşım” bölümüne bak). Uygulamayı silersen ya da tarayıcı verilerini temizlersen bunlar da silinir.</p>
+  </section>
+
+  <section>
+    <h2>Fotoğrafla sayma</h2>
+    <p>Kalan taşları saymak için kamerayla çektiğin ya da galeriden seçtiğin fotoğraf, cihazının kendi yazı tanıma özelliğiyle (Android'de Google ML Kit, iPhone'da Apple Vision, sitede tarayıcıda çalışan bir yazı tanıma kütüphanesi) <b>cihazında</b> okunur. Fotoğraf sunucumuza ya da başka bir yere yüklenmez, sayım bitince saklanmaz. Kameraya ve fotoğraflarına yalnızca bu özelliği kullandığında, senin iznini isteyerek erişilir.</p>
+    <p>Android'de yazı tanıma modeli Google Play hizmetleri üzerinden telefona bir kez indirilir. Sitede yazı tanıma kütüphanesi ilk kullanımda jsDelivr adlı dağıtım ağından indirilir. Bu indirmelerde, internetteki her istekte olduğu gibi, cihazının IP adresi ilgili hizmete ulaşır.</p>
+  </section>
+
+  <section>
+    <h2>Canlı paylaşım (masayı birlikte izleme)</h2>
+    <p>Uygulamada bir oyun başlattığında, masadakiler QR koduyla ya da masa koduyla katılıp skoru canlı izleyebilsin diye şu bilgiler Google'ın Firebase hizmetinde saklanır:</p>
+    <ul>
+      <li>masa kodu, oyuncu ya da takım adları ve skorlar, el geçmişi, oyun ayarları,</li>
+      <li>masayı açan ve izleyen cihazlar için rastgele üretilen, isimsiz bir kimlik (Firebase anonim oturumu) ve kaç kişinin izlediğini göstermek için çevrim içi bilgisi,</li>
+      <li>izleyenlerin <b>Elimi say</b> ile yazbozcuya gönderdiği el puanları,</li>
+      <li>uygulama ayarların (tema, puan değerleri gibi), aynı isimsiz kimlikle.</li>
+    </ul>
+    <p>Bu bilgiler yalnızca canlı paylaşımın ve ayarların çalışması için kullanılır; seni tanımlayan bir bilgiyle (ad, e-posta, telefon) eşleştirilmez. <b>Masa kodunu ya da bağlantısını bilen herkes</b> o masanın skorunu görebilir, bu yüzden oyuncu adı olarak kişisel bilgi yazmamanı öneririz. Masayı yalnızca açan cihaz değiştirebilir. Bilgiler aktarılırken şifrelenir (HTTPS). Firebase sunucuları Türkiye dışında bulunabilir.</p>
+    <p>Bir masanın silinmesini istersen masa koduyla birlikte <a href="mailto:destek@yazboz101.com">destek@yazboz101.com</a> adresine yaz, silelim. Ayrıntılar: <a href="/veri-silme">Veri silme isteği</a>.</p>
+  </section>
+
+  <section>
+    <h2>Site ve barındırma</h2>
+    <p>yazboz101.com, Google Firebase Hosting üzerinde çalışır; alan adının DNS hizmeti Cloudflare'dadır. Firebase Hosting, siteyi sunabilmek ve kötüye kullanımı önlemek için IP adresi, tarayıcı türü ve istek zamanı gibi teknik kayıtları kısa süre tutabilir. Bu kayıtları reklam ya da profil çıkarmak için kullanmayız.</p>
+  </section>
+
+  <section>
+    <h2>Kullandığımız hizmetler</h2>
+    <ul>
+      <li>Google Firebase (canlı paylaşım veritabanı, anonim oturum, site barındırma): <a href="https://firebase.google.com/support/privacy" rel="noopener">gizlilik bilgisi</a></li>
+      <li>Google ML Kit (Android'de cihaz üzerinde yazı tanıma)</li>
+      <li>Apple Vision (iPhone'da cihaz üzerinde yazı tanıma)</li>
+      <li>Cloudflare (alan adı DNS hizmeti)</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Çocuklar</h2>
+    <p>Yazboz 101 çocuklara yönelik değildir ve bilerek 13 yaşından küçüklerden kişisel bilgi toplamaz.</p>
+  </section>
+
+  <section>
+    <h2>Hakların</h2>
+    <p>6698 sayılı Kişisel Verilerin Korunması Kanunu (KVKK) ve benzeri düzenlemeler kapsamında, hakkında tutulan bilgileri öğrenme, düzeltilmesini ya da silinmesini isteme hakkın var. Sunucuda yalnızca masalar ve isimsiz ayarlar tutulduğu için bu taleplerini masa koduyla birlikte <a href="mailto:destek@yazboz101.com">destek@yazboz101.com</a> adresine iletebilirsin.</p>
+  </section>
+
+  <section>
+    <h2>Değişiklikler ve iletişim</h2>
+    <p>Bu politikayı değiştirirsek güncel hâlini bu sayfada, yeni tarihiyle yayınlarız. Sorun ya da isteğin için: <a href="mailto:destek@yazboz101.com">destek@yazboz101.com</a></p>
+  </section>
+
+  <section lang="en">
+    <h2>Summary in English</h2>
+    <p>Yazboz 101 is a free scorekeeping app for the tile game 101 Okey. It requires no account and contains no ads, analytics or tracking. Games and settings are stored only on the device. Photos used for counting tiles are processed on the device (Google ML Kit on Android, Apple Vision on iPhone, an in-browser OCR library on the website) and are never uploaded or stored. Only when the user turns on Live sharing (sharing a table via QR code), the table code, player/team names, scores, hand history and a random anonymous Firebase ID are stored in Google Firebase so others can follow the game; anyone with the table code can view that table. Data is sent over HTTPS, is used only to provide live sharing, and is never sold or shared. To delete a shared table, email <a href="mailto:destek@yazboz101.com">destek@yazboz101.com</a> with the table code.</p>
+  </section>
+
+  <p class="fine"><a href="/destek">Yardım ve destek</a> · <a href="/veri-silme">Veri silme isteği</a> · <a href="/">Yazboz 101'i aç</a></p>
+</main>
+</body>
+</html>

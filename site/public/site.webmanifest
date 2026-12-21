@@ -1,0 +1,15 @@
+{
+  "name": "Yazboz 101",
+  "short_name": "Yazboz 101",
+  "description": "101 okey için sade yazboz: el, ceza, rekor, fotoğrafla sayma ve QR ile canlı skor.",
+  "lang": "tr",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#0b5a3e",
+  "theme_color": "#137a56",
+  "icons": [
+    { "src": "/icon-192.png?v=2", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icon-512.png?v=2", "sizes": "512x512", "type": "image/png" }
+  ]
+}

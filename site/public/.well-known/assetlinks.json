@@ -1,0 +1,27 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.aygunduz.yazboz101",
+      "sha256_cert_fingerprints": [
+        "64:6D:2D:A7:5B:2A:0A:F7:F9:11:C7:52:4F:82:10:B5:D1:35:E7:3F:A6:FC:CE:C9:A7:11:04:1C:0D:44:41:A5",
+        "6D:3C:4C:8B:13:0B:6F:F8:79:B0:33:37:A4:1B:20:41:40:9F:99:1E:98:1C:64:AA:37:EA:F9:F2:E0:7E:8B:42"
+      ]
+    }
+  },
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.yazboz101.app",
+      "sha256_cert_fingerprints": [
+        "6D:3C:4C:8B:13:0B:6F:F8:79:B0:33:37:A4:1B:20:41:40:9F:99:1E:98:1C:64:AA:37:EA:F9:F2:E0:7E:8B:42"
+      ]
+    }
+  }
+]

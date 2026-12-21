@@ -1,0 +1,18 @@
+# Uygulamanın tek kopyası uygulama/index.html. GitHub derlerken onu buralara kopyalar; buradakileri elle düzenleme.
+android/app/src/main/assets/index.html
+ios/Yazboz101/Web/index.html
+site/public/index.html
+
+# Gizli dosyalar asla depoya girmez
+*.p12
+*.jks
+*.keystore
+*.p8
+android/imza/
+
+# Derleme çıktıları
+android/.gradle/
+android/build/
+android/app/build/
+build/
+.firebase/

@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Yardım ve destek · Yazboz 101</title>
+<meta name="description" content="Yazboz 101 okey skor uygulaması: sık sorulan sorular ve iletişim.">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="/favicon-32.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<style>
+:root{--bg:#ebe8e0;--card:#f7f5ef;--ink:#22231f;--mute:#67645b;--line:#d5d0c5;--felt1:#15805c;--felt2:#0c5640;--pri:#0f6b4f}
+@media (prefers-color-scheme:dark){:root{--bg:#0e1211;--card:#172019;--ink:#eef2ef;--mute:#9aa6a0;--line:#29332e;--felt1:#125a44;--felt2:#0a3226;--pri:#5fd896}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{color:#fff;background:radial-gradient(140% 120% at 50% -20%,var(--felt1),var(--felt2));padding:28px 20px 30px;border-radius:0 0 24px 24px}
+header .in,main{max-width:720px;margin:0 auto}
+header a{color:#fff;text-decoration:none;font-weight:700;opacity:.9}
+h1{margin:10px 0 4px;font-size:28px;line-height:1.2}
+header p{margin:0;opacity:.85}
+main{padding:22px 20px 48px}
+.mail{display:flex;gap:14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 20px;margin:0 0 18px}
+.mail b{display:block}
+.mail a{font-weight:700;font-size:18px}
+details{background:var(--card);border:1px solid var(--line);border-radius:16px;margin:0 0 10px;padding:0 18px}
+summary{cursor:pointer;font-weight:700;padding:14px 0;list-style-position:inside}
+details p,details ul{margin:0 0 14px}
+ul{padding-left:20px}
+a{color:var(--pri)}
+h2{font-size:19px;margin:24px 0 10px}
+.fine{color:var(--mute);font-size:14px}
+</style>
+</head>
+<body>
+<header><div class="in">
+  <a href="/">← Yazboz 101</a>
+  <h1>Yardım ve destek</h1>
+  <p>101 Okey skorunu kolayca tut.</p>
+</div></header>
+<main>
+  <div class="mail">
+    <div><b>Bize yaz</b>Sorun, öneri, hata bildirimi:<br><a href="mailto:destek@yazboz101.com">destek@yazboz101.com</a></div>
+  </div>
+
+  <h2>Oyun</h2>
+  <details>
+    <summary>Yeni oyun nasıl başlatılır?</summary>
+    <p>Ana ekranda <b>Yeni oyun</b>a dokun, <b>tekli</b> ya da <b>eşli</b> oyunu seç, oyuncu veya takım adlarını yaz ve kaç el oynanacağını belirle. Tanıtımı yeniden görmek istersen Ayarlar › Tanıtımı tekrar göster'e dokun.</p>
+  </details>
+  <details>
+    <summary>El nasıl yazılır?</summary>
+    <p>Tabloda o an oynanan elin satırında her oyuncunun altında bir <b>+</b> durur. Birinin +’sına dokun, elde kalan sayısını yaz; <b>Sonraki</b> ile sıradaki oyuncuya geçersin, herkes girilince <b>Eli kaydet</b>e bas. Açmadı, biter ve kafa/elden hazır düğme olarak gelir; başka bir değeri tuşlarla yazabilirsin. Eşli oyunda "biri açmadı" ve "ikisi açmadı" değerleri ayrı ayrı vardır. Eksi değer için <b>−</b> tuşuna, toplamak için <b>+</b> tuşuna bas: 45 + 62 yazarsan 107 yazılır.</p>
+  </details>
+  <details>
+    <summary>Ceza ve rekor nasıl eklenir?</summary>
+    <p>Tablonun en altındaki <b>Ceza / Rekor</b> satırında, cezayı alan oyuncunun sütunundaki <b>+</b>’ya dokun; pencere o oyuncu için açılır. <b>+101 ceza</b> ve <b>−101 rekor</b> hazır gelir. Başka bir değer için tuşlarla yaz: artı değer ceza, eksi değer rekor olarak yazılır. Hepsi aynı satırda görünür; yanlış yazdığına dokunup düzeltebilir ya da silebilirsin. Puanları ana menüdeki <b>El ve ceza puanları</b> › Değerleri ayarla'dan değiştirebilirsin.</p>
+  </details>
+  <details>
+    <summary>Kim önde, nasıl anlarım?</summary>
+    <p>101’de puanı az olan öndedir. Üstteki taşlarda önde olanın taşında altın renkli <b>Önde</b> yazar; taşların altında da her oyuncunun bir üstündekinden ne kadar önde ya da geride olduğu yazar.</p>
+  </details>
+  <details>
+    <summary>Toplamları gizlemek ne işe yarar?</summary>
+    <p>Oyunu kurarken <b>toplamları gizle</b>yi seçersen son ele kadar kimin önde olduğu görünmez, heyecan sona kalır. Uzatma eli eklerken istersen toplamları yeniden gizleyebilirsin. Göz simgesiyle her an açıp kapatabilirsin.</p>
+  </details>
+  <details>
+    <summary>Yanlış yazdığım eli nasıl düzeltirim?</summary>
+    <p>Son işlemi geri almak için geri al düğmesini kullan. Daha eski bir değeri değiştirmek için tablodaki hücresine dokun: yeni değeri yaz ya da <b>Sil</b>e bas. Silinen hücre boş kalır; ona dokunup yeniden yazabilirsin. Bütün kayıtları kalem düğmesinden de görebilirsin.</p>
+  </details>
+  <details>
+    <summary>El sayısını oyun sırasında değiştirebilir miyim?</summary>
+    <p>Artırmak için tablonun altındaki <b>Uzatma eli ekle</b>ye dokun. Azaltmak için henüz oynanmamış son elin yanındaki <b>−</b> düğmesine bas; el sayısı bir azalır. Toplamlar gizliyse açılacakları el de buna göre öne kayar. Kalan son eli kaldırırsan oyun biter ve kazanan ilan edilir.</p>
+  </details>
+  <details>
+    <summary>Eşlide birkaç oyunluk seri nasıl oynanır?</summary>
+    <p>Eşli oyun kurarken <b>Kaç galibiyet alan kazanır</b> sorusunda 2 ya da 3 galibiyeti seç. Her oyun seçtiğin el sayısı kadar sürer. Oyun bitince <b>Sonraki oyuna geç</b>e dokun; yeni oyun aynı masa koduyla başlar, izleyenlerin yeniden katılması gerekmez. Seri durumu başlıkta <b>Seri 1–0</b> gibi görünür; ona dokununca serinin önceki oyunlarını ve tablolarını görürsün. Seri, oyun geçmişinde tek kart olarak durur.</p>
+  </details>
+  <details>
+    <summary>Oyun geçmişi ve istatistikler</summary>
+    <p>Ana menüdeki <b>Oyun geçmişi ve istatistik</b>te biten ve yarım kalan oyunların durur. <b>Oyunlar</b> ve <b>İstatistik</b> sekmeleri arasında geçebilir, Bu hafta / Bu ay / Tümü ile hangi dönemi göreceğini seçebilirsin. İstatistikler oyuncu adına göre tutulur; kimin kaç kez kazandığı, bitirdiği ve ceza yediği görünür.</p>
+  </details>
+
+  <h2>Fotoğrafla sayma</h2>
+  <details>
+    <summary>Fotoğrafla say nasıl çalışır?</summary>
+    <p><b>Fotoğrafla say</b>a dokun, ıstakanın fotoğrafını çek ya da galeriden seç. Uygulama ıstakadaki taşları bulur, üzerindeki sayıları okur ve toplamı hesaplar. Fotoğraf telefonunda işlenir, hiçbir yere gönderilmez.</p>
+  </details>
+  <details>
+    <summary>Daha doğru sonuç için ipuçları</summary>
+    <ul>
+      <li>Istakayı tam karşıdan, mümkün olduğunca düz çek. Bütün taşlar kadraja girsin.</li>
+      <li>İyi ışıkta çek. Taşların üstüne parlama ya da gölge düşmesin.</li>
+      <li>Fotoğraf bulanık olmasın. Telefonu bir an sabit tut.</li>
+      <li>Uygulama objektife en yakın ıstakayı sayar; masada açılmış perler ve yanda atılmış taşlar sayılmaz. Yeşil kutular sayılan taşlardır, kontrol et.</li>
+      <li>Sarı çerçeveli taşlardan uygulama emin değildir: bir bak, yanlışsa üstüne dokunup doğru sayıyı seç. Sayılmaması gereken taşı "Sayma" ile çıkar.</li>
+      <li>Istakada sahte okey varsa uygulama sorar. Okeyin değerini seçince hesaba katılır.</li>
+    </ul>
+  </details>
+
+  <h2>Canlı paylaşım</h2>
+  <details>
+    <summary>Masadakiler skoru nasıl izler?</summary>
+    <p>Oyun ekranında sağ üstteki <b>QR</b> simgesine dokun, açılan QR kodu masadakiler telefon kamerasıyla okutsun. Uygulaması olanlarda uygulama açılır, olmayanlar skoru tarayıcıdan canlı izler. Puanı yalnızca masayı açan kişi yazar.</p>
+  </details>
+  <details>
+    <summary>İzlerken elimi nasıl gönderirim?</summary>
+    <p>Masaya katılınca uygulama kim olduğunu sorar (eşlide hangi takımda olduğunu). Sonra alttaki <b>Elimi say</b>a dokun: elini fotoğrafla saydırabilir, bitirdiysen hazır düğmeye basabilir ya da tuşlarla yazıp <b>Gönder</b>ebilirsin. Yazbozcu el girerken puanını görür ve tek dokunuşla ekler. Eşlide iki ortak da gönderirse elleri toplanır; biriniz bitirdiyse takıma yalnızca bitiş puanı yazılır. Sadece izlemek istersen "Sadece izliyorum"u seç; seçimini sonra menüden değiştirebilirsin.</p>
+  </details>
+  <details>
+    <summary>İzlediğim oyun geçmişime kaydedilir mi?</summary>
+    <p>Evet. İzlediğin oyun kendi oyun geçmişine <b>İzledin</b> etiketiyle gelir ve istatistiklerine sayılır.</p>
+  </details>
+  <details>
+    <summary>"Canlı paylaşım sunucusuna bağlanılamadı" diyor</summary>
+    <p>İnternet bağlantını kontrol et. İnternet olmasa da skor telefonunda tutulmaya devam eder; bağlantı gelince uygulama masayı kendiliğinden yeniden gönderir.</p>
+  </details>
+  <details>
+    <summary>Paylaştığım bir masayı sildirmek istiyorum</summary>
+    <p>Masa kodunu <a href="mailto:destek@yazboz101.com">destek@yazboz101.com</a> adresine gönder, silelim. Nasıl yapılacağı <a href="/veri-silme">veri silme isteği</a> sayfasında.</p>
+  </details>
+
+  <h2>Verilerin</h2>
+  <details>
+    <summary>Oyunlarım nerede saklanıyor?</summary>
+    <p>Telefonunda. Hesap açman gerekmez. Uygulamayı silersen kayıtlı oyunlar da silinir.</p>
+  </details>
+  <details>
+    <summary>Uygulamayı indirmeden kullanabilir miyim?</summary>
+    <p>Evet. <a href="/">yazboz101.com</a> adresini telefonunun tarayıcısında açman yeterli. Ana ekrana ekleyerek uygulama gibi de kullanabilirsin.</p>
+  </details>
+
+  <p class="fine"><a href="/gizlilik">Gizlilik politikası</a> · <a href="/veri-silme">Veri silme isteği</a> · <a href="/">Yazboz 101'i aç</a></p>
+</main>
+</body>
+</html>

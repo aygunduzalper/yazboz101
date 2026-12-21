@@ -1,5 +1,5 @@
 # Uygulamayı GitHub'ın bilgisayarlarında gerçek bir Android emülatöründe ve iPhone simülatöründe dener.
-# Kendiliğinden çalışır: android/, ios/ ya da test/ klasöründe bir dosya değişince (ör. yeni index.html yükleyince).
+# Kendiliğinden çalışır: uygulama/, android/, ios/ ya da test/ klasöründe bir dosya değişince.
 # Elle çalıştırmak için: Actions > "Uygulama denemesi" > Run workflow.
 # Sonuçlar (özet, ekran görüntüleri, hata kayıtları) "test-sonuclari" dalına yazılır; Claude oradan okur.
 # Gizli değişken gerekmez: deneme sürümü geçici bir imzayla derlenir, mağaza imzasına dokunulmaz.
@@ -9,7 +9,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main, master]
-    paths: ['android/**', 'ios/**', 'test/**', '.github/workflows/test.yml']
+    paths: ['uygulama/**', 'surum.txt', 'android/**', 'ios/**', 'test/**', '.github/workflows/test.yml']
 
 concurrency:
   group: deneme-${{ github.ref }}
@@ -58,8 +58,9 @@ jobs:
           echo "YAZBOZ_KEYSTORE_PASSWORD=deneme123" >> "$GITHUB_ENV"
 
       - name: Deneme sürümünü derle
-        working-directory: android
-        run: gradle --no-daemon assembleDebug
+        run: |
+          cp uygulama/index.html android/app/src/main/assets/index.html
+          cd android && gradle --no-daemon assembleDebug
 
       - name: Emülatörde dene
         uses: reactivecircus/android-emulator-runner@v2
@@ -87,7 +88,9 @@ jobs:
       - uses: actions/checkout@v4
 
       - name: Simülatörde dene
-        run: bash test/ios.sh sonuc
+        run: |
+          cp uygulama/index.html ios/Yazboz101/Web/index.html
+          bash test/ios.sh sonuc
 
       - uses: actions/upload-artifact@v4
         if: always()

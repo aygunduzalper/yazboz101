@@ -1,0 +1,2 @@
+• Oyun ekranında üstteki puan taşları artık tablodaki sütunların tam üstünde; hangi taşın kime ait olduğu bir bakışta belli.
+• Fotoğrafla saymada kamera arka kamerayla açılıyor.

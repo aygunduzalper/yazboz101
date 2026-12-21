@@ -1,0 +1,10 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["N8U75ZCNKA.com.aygunduz.yazboz101"],
+        "components": [{ "/": "/m/*" }]
+      }
+    ]
+  }
+}

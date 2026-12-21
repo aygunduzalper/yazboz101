@@ -1,0 +1,22 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "tables": {
+      "$code": {
+        ".read": true,
+        ".write": "auth != null && newData.exists() && newData.child('adminId').val() === auth.uid && (!data.exists() || data.child('adminId').val() === auth.uid)",
+        ".validate": "$code.length >= 4 && $code.length <= 8 && $code.matches(/^[A-Z0-9]+$/) && newData.hasChildren(['adminId', 'at', 'g']) && newData.child('g').isString() && newData.child('g').val().length < 300000 && newData.child('at').isNumber()"
+      }
+    },
+    "presence": {
+      "$code": {
+        ".read": true,
+        "$uid": {
+          ".write": "auth != null && auth.uid === $uid",
+          ".validate": "newData.hasChildren(['t']) && newData.child('t').isNumber()"
+        }
+      }
+    }
+  }
+}

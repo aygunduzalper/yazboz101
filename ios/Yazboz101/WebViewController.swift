@@ -20,6 +20,9 @@ final class WebViewController: UIViewController, WKScriptMessageHandler, WKNavig
     override func loadView() {
         let conf = WKWebViewConfiguration()
         conf.userContentController.add(WeakHandler(self), name: "yazboz")
+        // Uygulamanın sürüm numarası (Xcode/GitHub'da ayarlanan) sayfaya bildirilir; güncelleme kartı bunu kullanır
+        let surum = (Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "").filter { $0.isNumber || $0 == "." }
+        conf.userContentController.addUserScript(WKUserScript(source: "window.YAZBOZ_SURUM='\(surum)';", injectionTime: .atDocumentStart, forMainFrameOnly: true))
         #if DEBUG
         // Sadece test sürümünde: sayfadaki hatalar kayda geçer (mağaza sürümüne girmez)
         conf.userContentController.addUserScript(WKUserScript(source: Self.consoleHook, injectionTime: .atDocumentStart, forMainFrameOnly: true))

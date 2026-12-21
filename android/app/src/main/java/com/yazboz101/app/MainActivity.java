@@ -311,7 +311,9 @@ public class MainActivity extends Activity {
         @JavascriptInterface public void scan(String source) { runOnUiThread(() -> startScan(source)); }
         @JavascriptInterface public void ocr(String dataUrl) { new Thread(() -> ocrImage(dataUrl)).start(); }
         @JavascriptInterface public void bars(String theme) { runOnUiThread(() -> applyBars("dark".equals(theme) ? "dark" : "light")); }
-        @JavascriptInterface public String version() { return "1.3.0"; }
+        @JavascriptInterface public String version() {
+            try { return getPackageManager().getPackageInfo(getPackageName(), 0).versionName; } catch (Exception e) { return ""; }
+        }
         @JavascriptInterface public void ready() { pageReady = true; }
         /** Sayfanın altındaki renk (oyun ekranında ahşap şerit, diğer ekranlarda kâğıt): sistem gezinme çubuğu da aynı renkte olsun */
         @JavascriptInterface public void navColor(String hex) { runOnUiThread(() -> applyNav(hex)); }
@@ -329,6 +331,10 @@ public class MainActivity extends Activity {
                 cameraUri = FileProvider.getUriForFile(this, getPackageName() + ".dosya", new File(dir, "istaka.jpg"));
                 i = new Intent(MediaStore.ACTION_IMAGE_CAPTURE);
                 i.putExtra(MediaStore.EXTRA_OUTPUT, cameraUri);
+                // Arka kamerayla açılsın (bazı telefonlar son kullanılan kamerayı, yani ön kamerayı açıyor)
+                i.putExtra("android.intent.extras.CAMERA_FACING", 0);
+                i.putExtra("android.intent.extras.LENS_FACING_BACK", 1);
+                i.putExtra("android.intent.extra.USE_FRONT_CAMERA", false);
                 i.addFlags(Intent.FLAG_GRANT_WRITE_URI_PERMISSION | Intent.FLAG_GRANT_READ_URI_PERMISSION);
             } catch (Exception e) { scanFail("no_camera"); return; }
         } else {
