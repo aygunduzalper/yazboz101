@@ -22,8 +22,9 @@
    - iPhone paketi App Store Connect'e yüklenir; sürüm açılır, Yenilikler yazılır, incelemeye gönderilir
      ve onaylanınca kendiliğinden yayına girer. (Apple paketi işlerken bekler; bu iş 30-60 dk sürebilir.)
    - yazboz101.com güncellenir.
-3. Mağazalar onaylayınca Claude'a "yayında" dersin. Claude `site/public/surum.json`'u günceller, site kendiliğinden
-   yayınlanır ve eski sürümü kullananlar "Yeni sürüm var" kartını görür.
+3. Bir şey yapmana gerek yok: **Mağaza sürüm kontrolü** üç saatte bir App Store ve Google Play'e bakar. Yeni sürüm
+   yayına girince `site/public/surum.json`'u günceller, siteyi yayınlar ve eski sürümü kullananlar "Yeni sürüm var"
+   kartını görür. (Google Play'in sayfası okunamazsa Claude'a "Android'de yayında" demen yeter.)
 
 "İncelemeye gönder" kutusunu boş bırakırsan paketler yalnızca yüklenir (Play'de taslak, Apple'da TestFlight).
 `site/` klasöründe bir şey değişince site kendiliğinden güncellenir; uygulamanın yayındaki hâli korunur.

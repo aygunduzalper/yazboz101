@@ -1,0 +1,53 @@
+# Üç saatte bir App Store ve Google Play'de yayında olan sürüme bakar.
+# Yeni sürüm mağazada yayına girmişse site/public/surum.json'u günceller ve siteyi yayınlar;
+# eski sürümü kullananlar "Yeni sürüm var" kartını görür. Elle: Actions > Mağaza sürüm kontrolü > Run workflow.
+name: Mağaza sürüm kontrolü
+
+on:
+  schedule:
+    - cron: '17 */3 * * *'
+  workflow_dispatch:
+
+concurrency:
+  group: surum-kontrol
+  cancel-in-progress: false
+
+jobs:
+  kontrol:
+    name: Mağazalara bak
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    outputs:
+      degisen: ${{ steps.k.outputs.degisen }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Kontrol et
+        id: k
+        run: |
+          pip install --quiet google-play-scraper || echo "::warning::google-play-scraper kurulamadı; yalnızca App Store'a bakılacak"
+          python .github/surum_kontrol.py
+
+      - name: surum.json'u kaydet
+        if: steps.k.outputs.degisen != ''
+        run: |
+          git config user.name "yazboz-surum"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add site/public/surum.json
+          git commit -m "surum.json: mağazada yayında (${{ steps.k.outputs.degisen }})"
+          git push origin HEAD:main
+          echo "Güncellendi: ${{ steps.k.outputs.degisen }}" >> "$GITHUB_STEP_SUMMARY"
+
+  site:
+    needs: kontrol
+    if: needs.kontrol.outputs.degisen != ''
+    uses: ./.github/workflows/site.yml
+    secrets: inherit

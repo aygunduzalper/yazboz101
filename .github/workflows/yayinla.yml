@@ -4,15 +4,11 @@
 #   iPhone  : derler, App Store Connect'e yükler, sürümü açar, Yenilikler'i yazar ve incelemeye gönderir
 #   Site    : yazboz101.com'u günceller (uygulama/index.html + site/ klasörü)
 # "İncelemeye gönder" kutusu boş bırakılırsa paketler yalnızca yüklenir (Play'de taslak, Apple'da TestFlight).
-# site/ klasöründe bir şey değişince (ör. surum.json) site kendiliğinden güncellenir; uygulamanın yayındaki hâli korunur.
 # Gerekli gizli değişkenler ve bir kerelik kurulum: KURULUM.md
 name: Yayınla
-run-name: ${{ github.event_name == 'push' && 'Site güncellemesi' || format('Yayınla · {0}', inputs.ne) }}
+run-name: Yayınla · ${{ inputs.ne }}
 
 on:
-  push:
-    branches: [main]
-    paths: ['site/**']
   workflow_dispatch:
     inputs:
       ne:
@@ -31,13 +27,12 @@ on:
         default: true
 
 env:
-  FIREBASE_PROJE: yazboz101-359a3
   PAKET: com.aygunduz.yazboz101
 
 jobs:
   android:
     name: Android → Google Play
-    if: github.event_name == 'workflow_dispatch' && (inputs.ne == 'hepsi' || inputs.ne == 'sadece Android' || inputs.ne == 'Android + iPhone')
+    if: inputs.ne == 'hepsi' || inputs.ne == 'sadece Android' || inputs.ne == 'Android + iPhone'
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -111,7 +106,7 @@ jobs:
 
   iphone:
     name: iPhone → App Store Connect
-    if: github.event_name == 'workflow_dispatch' && (inputs.ne == 'hepsi' || inputs.ne == 'sadece iPhone' || inputs.ne == 'Android + iPhone')
+    if: inputs.ne == 'hepsi' || inputs.ne == 'sadece iPhone' || inputs.ne == 'Android + iPhone'
     runs-on: macos-latest
     timeout-minutes: 100
     env:
@@ -176,39 +171,8 @@ jobs:
 
   site:
     name: Site → yazboz101.com
-    if: github.event_name == 'push' || inputs.ne == 'hepsi' || inputs.ne == 'sadece site'
-    runs-on: ubuntu-latest
-    timeout-minutes: 15
-    steps:
-      - uses: actions/checkout@v4
-
-      - name: Siteyi hazırla
-        env:
-          SA: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_YAZBOZ101_359A3 }}
-          KEY: ${{ secrets.FIREBASE_API_KEY }}
-        run: |
-          if [ -z "$SA" ]; then echo "::error::FIREBASE_SERVICE_ACCOUNT_YAZBOZ101_359A3 gizli değişkeni eklenmemiş (KURULUM.md 1. adım)"; exit 1; fi
-          if [ "$GITHUB_EVENT_NAME" = "push" ]; then
-            # Yalnızca site/ değişti: uygulamanın şu an yayındaki hâli aynen kalsın (henüz yayınlanmamış değişiklikler çıkmasın)
-            curl -fsSL https://yazboz101.com/ -o site/public/index.html
-            grep -q 'YAZBOZ_CONFIG' site/public/index.html && [ "$(wc -c < site/public/index.html)" -gt 100000 ] \
-              || { echo "::error::Yayındaki uygulama dosyası alınamadı"; exit 1; }
-          else
-            cp uygulama/index.html site/public/index.html
-          fi
-          # Firebase'in web anahtarı herkese açıktır (sitede de görünür) ama depoya yazılmaz.
-          # Gizli değişken yoksa şu an yayındaki siteden alınır.
-          if [ -z "$KEY" ]; then
-            KEY=$(curl -fsSL https://yazboz101.com/config.js | grep -o '"apiKey": *"[^"]*"' | sed 's/.*"\([^"]*\)"$/\1/')
-          fi
-          case "$KEY" in AIza*) ;; *) echo "::error::Firebase apiKey bulunamadı; FIREBASE_API_KEY gizli değişkenini ekle (KURULUM.md)"; exit 1;; esac
-          sed -i "s/__FIREBASE_API_KEY__/$KEY/" site/public/config.js
-          grep -q '__FIREBASE_API_KEY__' site/public/config.js && { echo "::error::config.js doldurulamadı"; exit 1; } || true
-
-      - name: Yayınla
-        uses: FirebaseExtended/action-hosting-deploy@v0
-        with:
-          firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_YAZBOZ101_359A3 }}
-          projectId: ${{ env.FIREBASE_PROJE }}
-          channelId: live
-          entryPoint: site
+    if: inputs.ne == 'hepsi' || inputs.ne == 'sadece site'
+    uses: ./.github/workflows/site.yml
+    with:
+      yeni_uygulama: true
+    secrets: inherit
