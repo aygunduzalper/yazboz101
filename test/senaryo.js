@@ -136,6 +136,25 @@
       await shot('11-kazanan');
       await tap('#win [data-w=ok]');
       await sleep(400);
+      await shot('15-sonuclar');
+    });
+
+    let resim = null;
+    await run('sonuç resmi', async () => {
+      if (!vis($(S + '[data-a=resim]'))) throw new Error('Paylaş düğmesi yok');
+      resim = await window.ybSonucResmi();
+      R.bilgi.sonucResmi = resim ? Math.round(resim.length / 1024) + ' KB' : 'yok';
+      if (!resim || resim.length < 40000) throw new Error('resim çizilemedi');
+    });
+
+    await run('aynı oyuncularla yeni oyun', async () => {
+      const once = window.ybDurum().kod;
+      await tap(S + '[data-a=again]');
+      await waitFor(() => $('.yz .addc') || $('[data-act=el]'), 4000, 'yeni oyun tablosu');
+      const d = window.ybDurum();
+      if (d.kod !== once || d.gorunum !== 'game') throw new Error('masa kodu değişti ya da oyun açılmadı');
+      if (!d.ekranAcik) throw new Error('oyun ekranında ekranı açık tutma çalışmıyor');
+      await sleep(300);
       closeAll();
     });
 
@@ -166,6 +185,16 @@
       await tap('[data-act=home]');
       await sleep(400);
     });
+
+    // En son: telefonun kendi paylaş menüsü (uygulamanın üstünde açılır, ekran görüntüsünde görünür)
+    if (resim && platform !== 'web') {
+      await run('telefonun paylaş menüsü', async () => {
+        if (window.YazbozAndroid) window.YazbozAndroid.shareImage(resim);
+        else window.webkit.messageHandlers.yazboz.postMessage({ cmd: 'share', img: resim });
+        await sleep(3500);
+        await shot('16-paylas-menusu');
+      });
+    }
 
     R.bilgi.toplamMs = Math.round(performance.now() - t0);
     console.error = ce;

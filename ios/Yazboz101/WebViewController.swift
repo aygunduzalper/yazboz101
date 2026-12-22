@@ -112,6 +112,21 @@ final class WebViewController: UIViewController, WKScriptMessageHandler, WKNavig
         #endif
         if cmd == "scan" { scan(source: b["source"] as? String ?? "gallery") }
         else if cmd == "ocr", let s = b["img"] as? String { ocr(dataURL: s) }
+        else if cmd == "awake" { UIApplication.shared.isIdleTimerDisabled = b["on"] as? Bool ?? false }
+        else if cmd == "share", let s = b["img"] as? String { share(dataURL: s) }
+    }
+
+    // MARK: sonuç resmini paylaşma
+
+    private func share(dataURL: String) {
+        guard let k = dataURL.firstIndex(of: ","),
+              let d = Data(base64Encoded: String(dataURL[dataURL.index(after: k)...])),
+              let img = UIImage(data: d) else { return }
+        let v = UIActivityViewController(activityItems: [img], applicationActivities: nil)
+        // iPad'de çalıştırılırsa menünün bir yere tutunması gerekir
+        v.popoverPresentationController?.sourceView = view
+        v.popoverPresentationController?.sourceRect = CGRect(x: view.bounds.midX, y: view.bounds.maxY - 60, width: 1, height: 1)
+        present(v, animated: true)
     }
 
     // MARK: fotoğraf

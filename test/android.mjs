@@ -98,6 +98,8 @@ async function baglan(etiket, sureMs = 25000) {
                 S.konsol.push(`[${etiket}] ${p.entry.source}: ${p.entry.text} ${p.entry.url || ''}`);
               } else if (m.method === 'Runtime.bindingCalled' && p.name === '__ybShot') {
                 shot(p.payload);
+                if (p.payload === '07-oyun') S.ekranKilidi = /SCREEN_BRIGHT_WAKE_LOCK/.test(adb('shell', 'dumpsys', 'power'));
+                if (p.payload === '16-paylas-menusu') S.paylasMenusu = (adb('shell', 'dumpsys', 'window').match(/mCurrentFocus=.*/) || [''])[0].trim();
                 c.send('Runtime.evaluate', { expression: `window.__ybShotDone && __ybShotDone(${JSON.stringify(p.payload)})` }).catch(() => {});
               }
             });
@@ -171,6 +173,9 @@ async function main() {
     c.close();
   } else S.sorunlar.push('İlk açılışta sayfaya bağlanılamadı (beyaz ekran olabilir)');
   if (S.senaryo && !S.senaryo.ok) S.sorunlar.push('Senaryoda başarısız adım var');
+  asama('1c ekran açık ve paylaş menüsü', { oyundaEkranAcik: S.ekranKilidi, paylasMenusu: S.paylasMenusu });
+  if (S.senaryo && S.senaryo.ok && !/chooser|resolver/i.test(S.paylasMenusu || '')) S.sorunlar.push('Sonuç resminde telefonun paylaş menüsü açılmadı');
+  adb('shell', 'input', 'keyevent', 'BACK');
   kaydet();
 
   // 2) Kapat-aç: oyun geri gelmeli

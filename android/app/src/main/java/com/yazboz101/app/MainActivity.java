@@ -5,6 +5,7 @@ import android.annotation.TargetApi;
 import android.app.Activity;
 import android.app.AlertDialog;
 import android.content.pm.PackageInfo;
+import android.content.ClipData;
 import android.content.ActivityNotFoundException;
 import android.content.Intent;
 import android.content.res.Configuration;
@@ -18,12 +19,14 @@ import android.os.Build;
 import android.os.Bundle;
 import android.provider.MediaStore;
 import android.util.Base64;
+import android.util.Log;
 import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.Window;
 import android.view.WindowInsets;
 import android.view.WindowInsetsController;
+import android.view.WindowManager;
 import android.webkit.ConsoleMessage;
 import android.webkit.JavascriptInterface;
 import android.webkit.WebResourceError;
@@ -52,6 +55,7 @@ import org.json.JSONObject;
 
 import java.io.ByteArrayOutputStream;
 import java.io.File;
+import java.io.FileOutputStream;
 import java.io.InputStream;
 
 /**
@@ -315,8 +319,39 @@ public class MainActivity extends Activity {
             try { return getPackageManager().getPackageInfo(getPackageName(), 0).versionName; } catch (Exception e) { return ""; }
         }
         @JavascriptInterface public void ready() { pageReady = true; }
+        /** Oyun ekranı açıkken ekran kararmasın (süresini sayfa ayarlar) */
+        @JavascriptInterface public void awake(boolean on) {
+            runOnUiThread(() -> {
+                if (on) getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
+                else getWindow().clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
+            });
+        }
+        /** Sonuç resmini telefonun paylaş menüsüyle gönder */
+        @JavascriptInterface public void shareImage(String dataUrl) { new Thread(() -> shareResult(dataUrl)).start(); }
         /** Sayfanın altındaki renk (oyun ekranında ahşap şerit, diğer ekranlarda kâğıt): sistem gezinme çubuğu da aynı renkte olsun */
         @JavascriptInterface public void navColor(String hex) { runOnUiThread(() -> applyNav(hex)); }
+    }
+
+    // ---------- sonuç resmini paylaşma ----------
+
+    private void shareResult(String dataUrl) {
+        try {
+            byte[] png = Base64.decode(dataUrl.substring(dataUrl.indexOf(',') + 1), Base64.DEFAULT);
+            File dir = new File(getCacheDir(), "foto");
+            //noinspection ResultOfMethodCallIgnored
+            dir.mkdirs();
+            File f = new File(dir, "Yazboz101-sonuc.png");
+            try (FileOutputStream o = new FileOutputStream(f)) { o.write(png); }
+            Uri u = FileProvider.getUriForFile(this, getPackageName() + ".dosya", f);
+            Intent i = new Intent(Intent.ACTION_SEND);
+            i.setType("image/png");
+            i.putExtra(Intent.EXTRA_STREAM, u);
+            i.setClipData(ClipData.newRawUri("", u)); // menüdeki küçük önizleme ve okuma izni için
+            i.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+            runOnUiThread(() -> {
+                try { startActivity(Intent.createChooser(i, null)); } catch (Exception e) { Log.w("Yazboz101", "paylaşma menüsü açılamadı", e); }
+            });
+        } catch (Exception e) { Log.w("Yazboz101", "sonuç resmi paylaşılamadı", e); }
     }
 
     // ---------- fotoğrafla sayma ----------

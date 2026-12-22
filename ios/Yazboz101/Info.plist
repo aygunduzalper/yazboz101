@@ -37,6 +37,8 @@
 	<true/>
 	<key>NSCameraUsageDescription</key>
 	<string>Istakanın fotoğrafını çekip el sonunda kalan taşları saymak için kamera kullanılır.</string>
+	<key>NSPhotoLibraryAddUsageDescription</key>
+	<string>Paylaş menüsünden "Görüntüyü Kaydet" seçilirse sonuç resmini Fotoğraflar'a kaydetmek için.</string>
 	<key>NSPhotoLibraryUsageDescription</key>
 	<string>Galeriden ıstaka fotoğrafı seçmek için.</string>
 	<key>UILaunchScreen</key>

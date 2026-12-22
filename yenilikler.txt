@@ -1,2 +1,3 @@
-• Oyun ekranında üstteki puan taşları artık tablodaki sütunların tam üstünde; hangi taşın kime ait olduğu bir bakışta belli.
-• Fotoğrafla saymada kamera arka kamerayla açılıyor.
+• Oyun ekranı açıkken telefon artık kararmıyor. Son dokunuştan 20 dakika sonra normale döner.
+• Oyun bitince "Aynı oyuncularla yeni oyun": isimleri yeniden seçmeden hemen başla.
+• Sonucu resim olarak paylaş: kazanan, sıralama ve oyunun enleri tek resimde.
