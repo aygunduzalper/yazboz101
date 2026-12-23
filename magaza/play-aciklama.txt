@@ -6,7 +6,7 @@ FOTOĞRAFLA ISTAKA SAYMA
 • Fotoğraf telefonunda işlenir, hiçbir yere gönderilmez.
 
 101 OKEY SKOR TABLOSU
-• Tekli (2-6 oyuncu) ve eşli 101
+• Tekli (2-4 oyuncu) ve eşli 101
 • Hazır düğmeler: açmadı (202, 404, 808), biter, kafa, okeyle kafa. Eşlide "biri açmadı" ve "ikisi açmadı" (202, 404, 808, 1616)
 • Ceza ve rekor tek dokunuşla; rekorlar ismin yanında artı olarak görünür.
 • Yanlış yazdığın puanı hücresine dokunarak düzelt ya da sil.

@@ -11,7 +11,7 @@
 | `yenilikler.txt` | Mağazadaki "Yenilikler" metni (en fazla 500 karakter). |
 | `magaza/` | Mağaza açıklamaları. **Yayınla** bunları App Store'a ve (izin varsa) Google Play'e gönderir. |
 | `site/` | yazboz101.com'un geri kalanı: destek, gizlilik sayfaları, simgeler, `surum.json`. |
-| `android/`, `ios/` | Telefon uygulamalarının kabukları (kamera, yazı tanıma, bildirim çubuğu vb.). |
+| `android/`, `ios/` | Telefon uygulamalarının kabukları (kamera, yazı tanıma, paylaşma, puan penceresi). |
 | `test/` | Otomatik deneme (Android emülatörü ve iPhone simülatörü). |
 
 ## Yeni güncelleme nasıl çıkar
@@ -30,6 +30,17 @@
 
 "İncelemeye gönder" kutusunu boş bırakırsan paketler yalnızca yüklenir (Play'de taslak, Apple'da TestFlight).
 `site/` klasöründe bir şey değişince site kendiliğinden güncellenir; uygulamanın yayındaki hâli korunur.
+Önceki sürüm App Store'da hâlâ incelemedeyse geri çekilir, yerine yenisi gönderilir.
+
+## Telefon uygulamaları hakkında
+
+- **Android** (`android/`, paket `com.aygunduz.yazboz101`): yazı tanıma Google ML Kit, kamera ekranı `CameraActivity`
+  (hep arka kamera, yalnızca çerçevenin içi okunur). Paket R8 ile küçültülür.
+- **iPhone** (`ios/`): yazı tanıma Apple Vision, telefonun kendi kamera ekranı.
+- İkisi de `uygulama/index.html`'i GitHub'da derlenirken içine alır. Bilgisayarda elle derlenecekse önce bu dosya
+  `android/app/src/main/assets/` ya da `ios/Yazboz101/Web/` içine kopyalanır.
+- QR bağlantıları (`https://yazboz101.com/m/KOD`) uygulama yüklüyse doğrudan uygulamada açılır
+  (`site/public/.well-known/` içindeki iki dosya bunun için).
 
 ## Gizli anahtarlar
 

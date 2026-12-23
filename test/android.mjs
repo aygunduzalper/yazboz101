@@ -1,6 +1,6 @@
 // Android emülatöründe Yazboz 101 denemesi (GitHub Actions'ta çalışır).
 // Kullanım: node test/android.mjs <apk> <çıktı klasörü>
-// Yaptıkları: ilk açılış + senaryo, kapat-aç, sil-yükle-aç (beyaz ekran kontrolü), gece modu, internetsiz açılış.
+// Yaptıkları: ilk açılış + senaryo, kapat-aç, kamera ekranı (emülatörün yapay kamerasıyla), sil-yükle-aç (beyaz ekran kontrolü), gece modu, internetsiz açılış.
 // Her aşamada ekran görüntüsü alır; sayfanın içine WebView hata ayıklama bağlantısıyla (CDP) bakar.
 import { spawnSync } from 'node:child_process';
 import fs from 'node:fs';
@@ -187,7 +187,25 @@ async function main() {
   let d = await durum(c);
   asama('2 kapat-aç', { acilisMs: ms, ...d });
   if (!d.devamEt) S.sorunlar.push('Kapatıp açınca ana menüde "Devam et" görünmedi (oyun kaybolmuş olabilir)');
-  if (c) c.close();
+
+  // 2b) Fotoğrafla sayma: kamera ekranı açılmalı, çekince fotoğraf sayfaya gelmeli. Yazı tanıma modeli emülatöre
+  // inmeyebilir; o zaman "fail" gelir, bu sorun sayılmaz. "no_camera" ya da yanıt gelmemesi sorundur.
+  if (c) {
+    const ev = async x => { try { return (await c.send('Runtime.evaluate', { expression: x, returnByValue: true }, 5000)).result.value; } catch (e) { return null; } };
+    await ev("window.__kam='';ybNative.scanDone=j=>{const o=JSON.parse(j);__kam='tamam '+o.w+'x'+o.h};ybNative.scanFail=k=>{__kam=k};YazbozAndroid.scan('camera')");
+    await sleep(8000);
+    const odak = (adb('shell', 'dumpsys', 'window').match(/mCurrentFocus=.*/) || [''])[0].trim();
+    shot('h-kamera');
+    const [w, h] = adb('shell', 'wm', 'size').match(/(\d+)x(\d+)/).slice(1).map(Number), dp = +adb('shell', 'wm', 'density').match(/(\d+)/)[1] / 160;
+    adb('shell', 'input', 'tap', String(w / 2), String(Math.round(h - 105 * dp))); // deklanşör: alt şeridin ortası
+    let son = '';
+    for (let i = 0; i < 40 && !son; i++) { await sleep(500); son = await ev('window.__kam'); }
+    shot('h-kamera-sonrasi');
+    asama('2b kamera', { odak, sonuc: son || 'yanıt yok' });
+    if (!/CameraActivity/.test(odak)) S.sorunlar.push('Kamera ekranı açılmadı');
+    else if (!son || son === 'no_camera') S.sorunlar.push('Kamera ekranında fotoğraf çekilemedi');
+    c.close();
+  }
 
   // 3) Sil-yükle-aç: Play'deki beyaz ekran sorununun denemesi
   adb('uninstall', PKG);

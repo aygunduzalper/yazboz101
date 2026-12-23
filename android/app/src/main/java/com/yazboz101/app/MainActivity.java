@@ -1,10 +1,12 @@
 package com.yazboz101.app;
 
+import android.Manifest;
 import android.annotation.SuppressLint;
 import android.annotation.TargetApi;
 import android.app.Activity;
 import android.app.AlertDialog;
 import android.content.pm.PackageInfo;
+import android.content.pm.PackageManager;
 import android.content.ClipData;
 import android.content.ActivityNotFoundException;
 import android.content.Intent;
@@ -17,7 +19,6 @@ import android.graphics.Rect;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
-import android.provider.MediaStore;
 import android.util.Base64;
 import android.util.Log;
 import android.view.Gravity;
@@ -31,7 +32,6 @@ import android.webkit.ConsoleMessage;
 import android.webkit.JavascriptInterface;
 import android.webkit.WebResourceError;
 import android.webkit.RenderProcessGoneDetail;
-import android.webkit.ValueCallback;
 import android.webkit.WebChromeClient;
 import android.webkit.WebResourceRequest;
 import android.webkit.WebSettings;
@@ -44,6 +44,8 @@ import android.window.OnBackInvokedDispatcher;
 import androidx.core.content.FileProvider;
 import androidx.exifinterface.media.ExifInterface;
 
+import com.google.android.play.core.review.ReviewManager;
+import com.google.android.play.core.review.ReviewManagerFactory;
 import com.google.mlkit.vision.common.InputImage;
 import com.google.mlkit.vision.text.Text;
 import com.google.mlkit.vision.text.TextRecognition;
@@ -55,16 +57,13 @@ import org.json.JSONObject;
 
 import java.io.ByteArrayOutputStream;
 import java.io.File;
-import com.google.android.play.core.review.ReviewManager;
-import com.google.android.play.core.review.ReviewManagerFactory;
-
 import java.io.FileOutputStream;
 import java.io.InputStream;
 
 /**
  * Yazboz 101 telefon kabuğu: uygulamanın kendisi assets/index.html'dedir (sitedekiyle aynı dosya).
  * Bu sınıf yalnızca WebView'i açar ve sayfaya "YazbozAndroid" adıyla şu yetenekleri verir:
- *   scan('camera'|'gallery')  → fotoğraf alır, ML Kit ile yazıları okur, ybNative.scanDone({w,h,img,items}) çağırır
+ *   scan('camera'|'gallery')  → fotoğraf alır (CameraActivity ya da galeri), ML Kit ile yazıları okur, ybNative.scanDone({w,h,img,items}) çağırır
  *   ocr(dataURL)              → sayfanın hazırladığı siyah-beyaz taş sayfasını okur, ybNative.ocrDone({items}) çağırır
  *   bars('light'|'dark')      → uygulamanın teması değişince durum/gezinme çubuğu renklerini ona uydurur
  * Gece modu adres satırıyla (#t=dark) ve değişince ybNative.theme() ile, derin bağlantılar (&yz=) ve ybNative.deepLink() ile iletilir.
@@ -73,7 +72,7 @@ import java.io.InputStream;
  * Android 16 (hedef API 36): geri tuşu onBackPressed yerine OnBackInvokedCallback ile gelir (tahminli geri hareketi).
  */
 public class MainActivity extends Activity {
-    private static final int REQ_SCAN = 11, REQ_FILE = 12;
+    private static final int REQ_CAMERA = 11, REQ_GALLERY = 12;
     // Uygulamadaki renklerle aynı: --felt1 (üst şerit) ve --bg (zemin)
     private static final int FELT_LIGHT = 0xff226b4c, FELT_DARK = 0xff15442f, BG_LIGHT = 0xffefe7d4, BG_DARK = 0xff000000;
 
@@ -81,8 +80,6 @@ public class MainActivity extends Activity {
     private FrameLayout root;
     private View topBar;
     private TextRecognizer recognizer;
-    private Uri cameraUri;
-    private ValueCallback<Uri[]> fileCb;
     private String barTheme;
     private Object backCb;      // API 33+: OnBackInvokedCallback (eski telefonlarda sınıf yüklenmesin diye Object)
     private boolean backOn;
@@ -133,15 +130,6 @@ public class MainActivity extends Activity {
                 if (m.messageLevel() == ConsoleMessage.MessageLevel.ERROR) note("JS: " + m.message() + " @" + m.lineNumber());
                 return false;
             }
-
-            @Override
-            public boolean onShowFileChooser(WebView v, ValueCallback<Uri[]> cb, FileChooserParams p) {
-                if (fileCb != null) fileCb.onReceiveValue(null);
-                fileCb = cb;
-                try { startActivityForResult(p.createIntent(), REQ_FILE); }
-                catch (ActivityNotFoundException e) { fileCb = null; return false; }
-                return true;
-            }
         });
 
         root = new FrameLayout(this);
@@ -172,7 +160,7 @@ public class MainActivity extends Activity {
         String text;
         synchronized (diag) {
             text = "Uygulama ekranı yüklenemedi. Bu pencerenin ekran görüntüsünü destek@yazboz101.com adresine gönderirsen düzeltebiliriz.\n\n"
-                    + "Sayfa bitti: " + pageFinished + " · Android " + Build.VERSION.SDK_INT + " · WebView " + wv + " · Sürüm 1.0.1\n"
+                    + "Sayfa bitti: " + pageFinished + " · Android " + Build.VERSION.SDK_INT + " · WebView " + wv + " · Sürüm " + new Bridge().version() + "\n"
                     + (diag.length() > 0 ? diag.toString() : "• Hata kaydı yok");
         }
         new AlertDialog.Builder(this)
@@ -371,41 +359,42 @@ public class MainActivity extends Activity {
     // ---------- fotoğrafla sayma ----------
 
     private void startScan(String source) {
-        Intent i;
-        if ("camera".equals(source)) {
-            try {
-                File dir = new File(getCacheDir(), "foto");
-                //noinspection ResultOfMethodCallIgnored
-                dir.mkdirs();
-                cameraUri = FileProvider.getUriForFile(this, getPackageName() + ".dosya", new File(dir, "istaka.jpg"));
-                i = new Intent(MediaStore.ACTION_IMAGE_CAPTURE);
-                i.putExtra(MediaStore.EXTRA_OUTPUT, cameraUri);
-                // Arka kamerayla açılsın (bazı telefonlar son kullanılan kamerayı, yani ön kamerayı açıyor)
-                i.putExtra("android.intent.extras.CAMERA_FACING", 0);
-                i.putExtra("android.intent.extras.LENS_FACING_BACK", 1);
-                i.putExtra("android.intent.extra.USE_FRONT_CAMERA", false);
-                i.addFlags(Intent.FLAG_GRANT_WRITE_URI_PERMISSION | Intent.FLAG_GRANT_READ_URI_PERMISSION);
-            } catch (Exception e) { scanFail("no_camera"); return; }
-        } else {
-            cameraUri = null;
-            i = new Intent(Intent.ACTION_GET_CONTENT);
-            i.setType("image/*");
-            i.addCategory(Intent.CATEGORY_OPENABLE);
-        }
-        try { startActivityForResult(i, REQ_SCAN); }
-        catch (ActivityNotFoundException e) { scanFail("no_camera"); }
+        if (!"camera".equals(source)) { openGallery(); return; }
+        // İzin uygulama açılırken değil, ilk kez "Fotoğraf çek"e basınca istenir
+        if (checkSelfPermission(Manifest.permission.CAMERA) != PackageManager.PERMISSION_GRANTED) requestPermissions(new String[]{Manifest.permission.CAMERA}, REQ_CAMERA);
+        else openCamera();
+    }
+
+    private void openCamera() { startActivityForResult(new Intent(this, CameraActivity.class), REQ_CAMERA); }
+
+    private void openGallery() {
+        Intent i = new Intent(Intent.ACTION_GET_CONTENT);
+        i.setType("image/*");
+        i.addCategory(Intent.CATEGORY_OPENABLE);
+        try { startActivityForResult(i, REQ_GALLERY); }
+        catch (ActivityNotFoundException e) { scanFail("fail"); }
+    }
+
+    @Override
+    public void onRequestPermissionsResult(int req, String[] perms, int[] res) {
+        super.onRequestPermissionsResult(req, perms, res);
+        if (req != REQ_CAMERA) return;
+        if (res.length == 0) scanFail("cancelled");
+        else if (res[0] == PackageManager.PERMISSION_GRANTED) openCamera();
+        else scanFail("no_permission");
     }
 
     @Override
     protected void onActivityResult(int req, int res, Intent data) {
         super.onActivityResult(req, res, data);
-        if (req == REQ_FILE) {
-            if (fileCb != null) { fileCb.onReceiveValue(WebChromeClient.FileChooserParams.parseResult(res, data)); fileCb = null; }
-            return;
-        }
-        if (req != REQ_SCAN) return;
+        final Uri u;
+        if (req == REQ_CAMERA) {
+            if (res == CameraActivity.GALERI) { openGallery(); return; }
+            if (res == CameraActivity.HATA) { scanFail("no_camera"); return; }
+            u = Uri.fromFile(CameraActivity.photo(this));
+        } else if (req == REQ_GALLERY) u = data != null ? data.getData() : null;
+        else return;
         if (res != RESULT_OK) { scanFail("cancelled"); return; }
-        final Uri u = cameraUri != null ? cameraUri : (data != null ? data.getData() : null);
         if (u == null) { scanFail("fail"); return; }
         new Thread(() -> readPhoto(u)).start();
     }
@@ -414,6 +403,8 @@ public class MainActivity extends Activity {
     private void readPhoto(Uri u) {
         try {
             final Bitmap bm = load(u, 1600);
+            //noinspection ResultOfMethodCallIgnored
+            if ("file".equals(u.getScheme())) CameraActivity.photo(this).delete(); // fotoğraf telefonda da saklanmaz
             recognizer.process(InputImage.fromBitmap(bm, 0))
                     .addOnSuccessListener(t -> {
                         try {

@@ -66,26 +66,42 @@
     await run('ana sayfa', () => waitFor(() => $('[data-act=newgame]'), 6000, 'yeni oyun düğmesi'));
     await shot('03-ana-sayfa');
 
+    // Eşli masa: karşılıklı oturanlar eş, takım adı iki isimden kendiliğinden çıkar
+    await run('eşli kurulum', async () => {
+      await tap('[data-act=newgame]');
+      await tap('[data-act=mode][data-v=esli]');
+      ['Ali', 'Ayşe', 'Mehmet', 'Zeynep'].forEach((n, i) => {
+        const f = $('#nm-' + i);
+        f.value = n; f.dispatchEvent(new Event('input', { bubbles: true }));
+      });
+      const ad = [0, 1].map(t => $('#tk-' + t).textContent).join(' / ');
+      if (ad !== 'Ali – Mehmet / Ayşe – Zeynep') throw new Error('takım adları: ' + ad);
+      await shot('17-esli-kurulum');
+      await tap('[data-act=mode][data-v=tekli]');
+      await tap('[data-act=home]');
+    });
     await run('yeni oyun kurulumu', async () => {
       await tap('[data-act=newgame]');
+      if ($('[data-act=mode].on').dataset.v !== 'tekli') await tap('[data-act=mode][data-v=tekli]');
       ['Ali', 'Ayşe', 'Mehmet', 'Zeynep'].forEach((n, i) => {
         const f = $('#nm-' + i);
         if (f) { f.value = n; f.dispatchEvent(new Event('input', { bubbles: true })); }
       });
     });
     const dagitan = () => [...document.querySelectorAll('.trow .tt')].findIndex(t => t.querySelector('.dgt'));
-    await run('dağıtanı göster', async () => {
-      const sw = $('[data-act=dag]');
-      if (!sw) throw new Error('Dağıtanı göster seçeneği yok');
-      if (sw.getAttribute('aria-checked') !== 'true') await tap('[data-act=dag]');
-      await tap('[data-act=dagilk][data-i="0"]');
-      if (document.querySelectorAll('.names .grip').length !== 4) throw new Error('sürükleme tutamakları yok');
-      $('[data-act=dagilk]').scrollIntoView({ block: 'center' });
-      await sleep(200);
+    await run('dolu masa', () => {
+      if (document.querySelectorAll('.masa .seat input').length !== 4) throw new Error('masada dört oyuncu yok');
+      if ($('.masa [data-act=addp]')) throw new Error('masa doluyken oyuncu ekle görünüyor');
     });
     await shot('04-kurulum');
 
-    await run('oyunu başlat', () => tap('[data-act=start]'));
+    await run('oyunu başlat', async () => {
+      await tap('[data-act=start]');
+      await waitFor(() => vis($(S + '.sec .seat')), 4000, 'ilk kim dağıtıyor sorusu');
+      await sleep(300);
+      await shot('18-ilk-dagitan');
+      await tap(S + '.sec [data-i="0"]');
+    });
     await sleep(500);
     if (vis($('#coach'))) {
       await shot('05-ipucu');

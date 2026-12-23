@@ -2,11 +2,12 @@
 
 **Yayınla** düğmesinin siteyi güncelleyebilmesi ve Android paketini Google Play'e yükleyebilmesi için GitHub'a bir
 Google anahtarı gerekir. Aynı anahtar ikisinde de kullanılır. Aşağıdaki adımlar bir kez yapılır.
-(Android imza anahtarı ve App Store anahtarları zaten ekli, onlara dokunma.)
+(Android imza anahtarı ve App Store anahtarları zaten ekli, onlara dokunma. Bu adımlar 21 Aralık 2026'da yapıldı;
+yalnızca anahtarlar yenilenirse gerekir.)
 
 ## 1. Firebase anahtarını GitHub'a ekle (site için)
 
-1. Bilgisayarda `Yazboz101-site\yazboz-site` klasörünü aç, adres çubuğuna `cmd` yazıp Enter'a bas.
+1. Bu deponun `site` klasörünü bilgisayara indir, klasörü aç, adres çubuğuna `cmd` yazıp Enter'a bas.
 2. Şunu yaz ve Enter'a bas:
    ```
    firebase init hosting:github
@@ -41,16 +42,12 @@ Klasörde oluşan `.github` alt klasörünü önemseme; depoya gitmiyor.
 Google'da bu iznin çalışmaya başlaması birkaç saat sürebilir. O zamana kadar **Yayınla** Android paketini yine derler;
 çalıştırmanın **Artifacts** bölümünden indirip Play Console'a elle yükleyebilirsin.
 
-## 3. Bilgisayardaki klasörler
+## 3. Bilgisayarda ne kalmalı
 
-Kurulumdan ve ilk başarılı **Yayınla**'dan sonra bilgisayarda yalnızca şunlar gerekir:
+Derleme ve yayın tamamen GitHub'da yapılır. Bilgisayarda yalnızca şunları sakla:
 
-- `GIZLI-anahtarlar`: Android imza anahtarı. **Asla silme**, yedeğini de sakla.
-- Logo ve mağaza görselleri (`Yazbız101-logo`, `Yazboz101-guncelleme-1.3.0\magaza-gorselleri`).
-- `feedback.txt`
-
-`Yazboz101-site`, `Yazboz101-guncelleme-1.3.0` (görseller dışında) ve `Yazboz101-simge-duzeltme` klasörlerindeki her şey
-artık GitHub'da. Bu klasörleri istersen silebilirsin. Site artık `yayinla.bat` ile değil, GitHub'dan güncellenir.
+- `GIZLI-anahtarlar`: Android imza dosyası (`yazboz101.p12`) ve iPhone sertifika anahtarı. **Asla silme**, yedeğini de al.
+- Logo ve mağaza görselleri.
 
 ## İsteğe bağlı
 

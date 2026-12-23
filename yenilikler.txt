@@ -1,3 +1,5 @@
-• Dağıtanı göster: sıra kimdeyse taşının köşesinde deste simgesi çıkar, her elde sıradakine geçer. Yeni oyun kurarken açabilirsin (tekli oyunda).
-• Oyunu bitirdikten sonra fikir değiştirirseniz "Oyuna devam et" ya da "Oyunu uzat" ile kaldığınız yerden sürdürün.
-• Ayarlar'dan uygulamayı puanlayabilirsin.
+• Yeni oyun ekranı okey masası gibi: herkes adını oturduğu yere yazar. Eşlide karşılıklı oturanlar eş olur.
+• Oyun başlarken ilk kim dağıtıyor diye sorulur, sıra her elde sağdakine geçer. İstemezsen kapatabilirsin.
+• Eşlide ceza kişiye yazılır, oyun sonunda kimin kaç ceza yedirdiği görünür.
+• Bitirdiğin oyuna devam edebilir ya da oyunu uzatabilirsin.
+• Yazı tipleri internetsiz de aynı görünür.

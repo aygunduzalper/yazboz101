@@ -75,6 +75,7 @@ jobs:
         with:
           name: Yazboz101-android-${{ steps.s.outputs.v }}
           path: android/app/build/outputs/bundle/release/app-release.aab
+          retention-days: 30
 
       - name: Yenilikler metni
         id: n
@@ -161,10 +162,11 @@ jobs:
         with:
           name: Yazboz101-iphone
           path: build/ios/ipa/*.ipa
+          retention-days: 30
 
       # İncelemeye gönderilecekse: Apple paketi işlerken bekler (genelde 10-30 dk), sonra App Store'da sürümü
       # açar (surum.txt'deki numara), Yenilikler'i yazar, bu derlemeyi seçer ve incelemeye gönderir.
-      # Onaylanınca kendiliğinden yayına girer.
+      # Onaylanınca kendiliğinden yayına girer. Önceki sürüm hâlâ incelemedeyse geri çekilir, yerine bu gönderilir.
       - name: App Store Connect'e yükle
         env:
           INCELE: ${{ inputs.incele }}
@@ -174,7 +176,7 @@ jobs:
               --app-store --whats-new "$(cat yenilikler.txt)" --release-type AFTER_APPROVAL \
               --description "$(cat magaza/ios-aciklama.txt)" --promotional-text "$(cat magaza/ios-tanitim.txt)" \
               --keywords "$(cat magaza/ios-anahtar-kelimeler.txt)" \
-              --max-build-processing-wait 60
+              --cancel-previous-submissions --max-build-processing-wait 60
             echo "App Store: incelemeye gönderildi" >> "$GITHUB_STEP_SUMMARY"
           else
             app-store-connect publish --path build/ios/ipa/*.ipa
