@@ -1,0 +1,197 @@
+{
+  "platform": "android",
+  "cihaz": "sdk_gphone64_x86_64 · Android 13 · 1080x1920",
+  "webview": "com.google.android.webview, 109.0.5414.123",
+  "asamalar": {
+    "1 ilk açılış": {
+      "acilisMs": 5647,
+      "yuklenme": "complete",
+      "tanitim": true,
+      "anaSayfa": true,
+      "devamEt": false,
+      "oyunEkrani": false,
+      "yaziUzunlugu": 220,
+      "sayfaSuresiMs": 4276,
+      "tema": ""
+    },
+    "1b masa sunucuda": {
+      "kod": "8PPC",
+      "ayar": false,
+      "not": "canlı paylaşım ayarı yok"
+    },
+    "1c ekran açık ve paylaş menüsü": {
+      "oyundaEkranAcik": true,
+      "paylasMenusu": "mCurrentFocus=Window{72f09c3 u0 android/com.android.internal.app.ChooserActivity}"
+    },
+    "2 kapat-aç": {
+      "acilisMs": 3381,
+      "yuklenme": "complete",
+      "tanitim": false,
+      "anaSayfa": true,
+      "devamEt": true,
+      "oyunEkrani": false,
+      "yaziUzunlugu": 217,
+      "sayfaSuresiMs": 4673,
+      "tema": ""
+    },
+    "2b kamera": {
+      "odak": "mCurrentFocus=Window{52b6766 u0 com.aygunduz.yazboz101/com.yazboz101.app.CameraActivity}",
+      "sonuc": "fail"
+    },
+    "3 sil-yükle-aç": {
+      "acilisMs": 3125,
+      "yuklenme": "complete",
+      "tanitim": true,
+      "anaSayfa": true,
+      "devamEt": false,
+      "oyunEkrani": false,
+      "yaziUzunlugu": 233,
+      "sayfaSuresiMs": 10636,
+      "tema": "",
+      "uyariPenceresi": false
+    },
+    "4 gece modu": {
+      "yuklenme": "complete",
+      "tanitim": true,
+      "anaSayfa": true,
+      "devamEt": false,
+      "oyunEkrani": false,
+      "yaziUzunlugu": 233,
+      "sayfaSuresiMs": 5144,
+      "tema": ""
+    },
+    "5 internetsiz açılış": {
+      "acilisMs": 2940,
+      "yuklenme": "complete",
+      "tanitim": true,
+      "anaSayfa": true,
+      "devamEt": false,
+      "oyunEkrani": false,
+      "yaziUzunlugu": 233,
+      "sayfaSuresiMs": 5910,
+      "tema": ""
+    }
+  },
+  "senaryo": {
+    "platform": "android",
+    "ok": true,
+    "adimlar": [
+      {
+        "ad": "ilk ekran geldi",
+        "ms": 2
+      },
+      {
+        "ad": "tanıtım",
+        "ms": 3138
+      },
+      {
+        "ad": "ana sayfa",
+        "ms": 3138
+      },
+      {
+        "ad": "eşli kurulum",
+        "ms": 6147
+      },
+      {
+        "ad": "yeni oyun kurulumu",
+        "ms": 6353
+      },
+      {
+        "ad": "dolu masa",
+        "ms": 6353
+      },
+      {
+        "ad": "oyunu başlat",
+        "ms": 8328
+      },
+      {
+        "ad": "1. el girişi",
+        "ms": 13846
+      },
+      {
+        "ad": "2. el girişi",
+        "ms": 16986
+      },
+      {
+        "ad": "3. el girişi",
+        "ms": 20595
+      },
+      {
+        "ad": "dağıtan sırası",
+        "ms": 22692
+      },
+      {
+        "ad": "ceza penceresi",
+        "ms": 25960
+      },
+      {
+        "ad": "paylaş penceresi",
+        "ms": 37554
+      },
+      {
+        "ad": "ayarlar",
+        "ms": 39110
+      },
+      {
+        "ad": "biten oyuna devam et",
+        "ms": 41088
+      },
+      {
+        "ad": "oyunu erken bitir",
+        "ms": 44535
+      },
+      {
+        "ad": "sonuç resmi",
+        "ms": 46684
+      },
+      {
+        "ad": "aynı oyuncularla yeni oyun",
+        "ms": 47196
+      },
+      {
+        "ad": "oyun geçmişi",
+        "ms": 50005
+      },
+      {
+        "ad": "kodla masaya katılma",
+        "ms": 50306
+      },
+      {
+        "ad": "telefonun pencereleri",
+        "ms": 58251
+      }
+    ],
+    "hatalar": [],
+    "bilgi": {
+      "tarayici": "Mozilla/5.0 (Linux; Android 13; sdk_gphone64_x86_64 Build/TE1A.240213.009; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/109.0.5414.123 Mobile Safari/537.36",
+      "ekran": "360x592 @3x",
+      "ilkEkranMs": 4285,
+      "canli": {
+        "ayar": false,
+        "sunucu": false,
+        "kimlik": false,
+        "gonderildi": false,
+        "hata": null,
+        "kod": "8PPC",
+        "rol": "admin",
+        "izleyici": "idle",
+        "katilim": null,
+        "gorunum": "game",
+        "ekranAcik": true
+      },
+      "canliPaylasim": "yok",
+      "canliPaylasimMs": 10045,
+      "sonucResmi": "786 KB",
+      "kodlaKatilma": "atlandı: canlı paylaşım ayarı yok",
+      "toplamMs": 58252
+    }
+  },
+  "konsol": [
+    "[ilk açılış] network: Failed to load resource: net::ERR_INTERNET_DISCONNECTED https://yazboz101.com/surum.json?t=1798034153257",
+    "[ilk açılış] network: Failed to load resource: net::ERR_INTERNET_DISCONNECTED https://yazboz101.com/config.js",
+    "[internetsiz] network: Failed to load resource: net::ERR_INTERNET_DISCONNECTED https://yazboz101.com/surum.json?t=1798034275360"
+  ],
+  "sorunlar": [],
+  "ekranKilidi": true,
+  "paylasMenusu": "mCurrentFocus=Window{72f09c3 u0 android/com.android.internal.app.ChooserActivity}"
+}

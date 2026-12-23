@@ -1,0 +1,599 @@
+12-23 13:57:51.915 E/SystemServiceRegistry(  980): 	at android.os.Looper.loop(Looper.java:288)
+12-23 13:57:51.915 E/SystemServiceRegistry(  980): 	at android.os.HandlerThread.run(HandlerThread.java:67)
+12-23 13:57:51.932 W/PageIndicator( 1067): Total number of pages invalid: 0. Assuming 1 page.
+12-23 13:57:51.933 W/BcSmartspaceView( 1067): Current card is not present in the Adapter; cannot log.
+12-23 13:57:51.948 E/SupplicantStaIfaceHalAidlImpl(  488): Can't call getWpaDriverCapabilities, ISupplicantStaIface is null for iface=wlan0
+12-23 13:57:51.954 W/InputManager-JNI(  488): Input channel object '990ca7e SecondaryHomeHandle0 (client)' was disposed without first being removed with the input manager!
+12-23 13:57:51.963 E/WifiVendorHal(  488): lambda$getUsableChannels$24(l.0) failed {.code = ERROR_NOT_SUPPORTED, .description = }
+12-23 13:57:51.970 W/LastMileLogger(  488): Failed to read event trace: /sys/kernel/debug/tracing/instances/wifi/trace
+12-23 13:57:51.979 W/ecovery_process( 6736): Unexpected CPU variant for x86: x86_64.
+12-23 13:57:51.979 W/ecovery_process( 6736): Known variants: atom, sandybridge, silvermont, kabylake, default
+12-23 13:57:51.982 E/WifiVendorHal(  488): stopRssiMonitoring(l.21) failed {.code = ERROR_NOT_AVAILABLE, .description = }
+12-23 13:57:51.982 E/SupplicantStaIfaceHalAidlImpl(  488): Can't call setPowerSave, ISupplicantStaIface is null for iface=wlan0
+12-23 13:57:51.982 E/SupplicantStaIfaceHalAidlImpl(  488): Can't call setBtCoexistenceMode, ISupplicantStaIface is null for iface=wlan0
+12-23 13:57:52.016 W/ActivityTaskManager(  488): Force removing ActivityRecord{177c58d u0 com.aygunduz.yazboz101/com.yazboz101.app.MainActivity} t12 f}}: app died, no saved state
+12-23 13:57:52.029 W/InputManager-JNI(  488): Input channel object '5b56e28 com.aygunduz.yazboz101/com.yazboz101.app.MainActivity (client)' was disposed without first being removed with the input manager!
+12-23 13:57:52.053 W/TransactionTracing(  371): Could not find layer handle 0x78ee482786f0
+12-23 13:57:52.053 W/TransactionTracing(  371): Could not find layer handle 0x78ee48276a10
+12-23 13:57:52.053 W/TransactionTracing(  371): Could not find layer handle 0x78ee48276fb0
+12-23 13:57:52.054 W/TransactionTracing(  371): Could not find layer handle 0x78ee48276a10
+12-23 13:57:52.055 W/TransactionTracing(  371): Could not find layer handle 0x78ee482786f0
+12-23 13:57:52.056 E/BpTransactionCompletedListener(  371): Failed to transact (-32)
+12-23 13:57:52.096 W/TransactionTracing(  371): Could not find layer handle 0x78ee482775b0
+12-23 13:57:52.096 W/TransactionTracing(  371): Could not find layer handle 0x78ee48277bb0
+12-23 13:57:52.096 W/TransactionTracing(  371): Could not find layer handle 0x78ee48278870
+12-23 13:57:52.120 W/System  ( 1067): A resource failed to call release. 
+12-23 13:57:52.139 W/enyb    ( 1313): [{0}] Failed to resolve name. status={1}
+12-23 13:57:52.141 W/enyb    ( 1313): [{0}] Failed to resolve name. status={1}
+12-23 13:57:52.145 W/enyb    ( 1313): [{0}] Failed to resolve name. status={1}
+12-23 13:57:52.146 W/enyb    ( 1313): [{0}] Failed to resolve name. status={1}
+12-23 13:57:52.150 W/enyb    ( 1104): [{0}] Failed to resolve name. status={1}
+12-23 13:57:52.153 W/enyb    ( 1104): [{0}] Failed to resolve name. status={1}
+12-23 13:57:52.154 E/WakeLock( 1104): GCM_HB_ALARM release without a matched acquire!
+12-23 13:57:52.155 W/WakeLock( 1104): GCM_HB_ALARM counter does not exist
+12-23 13:57:52.155 W/enyb    ( 1104): [{0}] Failed to resolve name. status={1}
+12-23 13:57:52.156 W/enyb    ( 1313): [{0}] Failed to resolve name. status={1}
+12-23 13:57:52.177 W/ActivityManager(  488): setHasOverlayUi called on unknown pid: 6394
+12-23 13:57:52.180 W/Parcel  (  800): Expecting binder but got null!
+12-23 13:57:52.182 W/Parcel  (  800): Expecting binder but got null!
+12-23 13:57:52.314 W/unduz.yazboz101( 6767): Unexpected CPU variant for x86: x86_64.
+12-23 13:57:52.314 W/unduz.yazboz101( 6767): Known variants: atom, sandybridge, silvermont, kabylake, default
+12-23 13:57:52.321 W/Parcel  ( 1067): Expecting binder but got null!
+12-23 13:57:52.322 W/ActivityManager(  488): Slow operation: 144ms so far, now at startProcess: done updating battery stats
+12-23 13:57:52.322 W/ActivityManager(  488): Slow operation: 144ms so far, now at startProcess: building log message
+12-23 13:57:52.322 W/ActivityManager(  488): Slow operation: 144ms so far, now at startProcess: starting to update pids map
+12-23 13:57:52.332 W/ContextImpl(  488): Calling a method in the system process without a qualified user: android.app.ContextImpl.sendBroadcastMultiplePermissions:1272 android.content.Context.sendBroadcastMultiplePermissions:2281 com.android.server.TelephonyRegistry.broadcastDataConnectionStateChanged:3281 com.android.server.TelephonyRegistry.notifyDataConnectionForSubscriber:2036 com.android.internal.telephony.ITelephonyRegistry$Stub.onTransact:571 
+12-23 13:57:52.332 W/ActivityManager(  488): Slow operation: 155ms so far, now at startProcess: done updating pids map
+12-23 13:57:52.344 W/BcSmartspaceView( 1067): Unable to register Doze Always on content observer.
+12-23 13:57:52.344 W/BcSmartspaceView( 1067): java.lang.SecurityException: No access to content://settings/secure/doze_always_on: Neither user 10152 nor current process has android.permission.INTERACT_ACROSS_USERS_FULL.
+12-23 13:57:52.344 W/BcSmartspaceView( 1067): 	at android.os.Parcel.createExceptionOrNull(Parcel.java:3011)
+12-23 13:57:52.344 W/BcSmartspaceView( 1067): 	at android.os.Parcel.createException(Parcel.java:2995)
+12-23 13:57:52.344 W/BcSmartspaceView( 1067): 	at android.os.Parcel.readException(Parcel.java:2978)
+12-23 13:57:52.344 W/BcSmartspaceView( 1067): 	at android.os.Parcel.readException(Parcel.java:2920)
+12-23 13:57:52.344 W/BcSmartspaceView( 1067): 	at android.content.IContentService$Stub$Proxy.registerContentObserver(IContentService.java:1032)
+12-23 13:57:52.344 W/BcSmartspaceView( 1067): 	at android.content.ContentResolver.registerContentObserver(ContentResolver.java:2712)
+12-23 13:57:52.344 W/BcSmartspaceView( 1067): 	at com.google.android.systemui.smartspace.BcSmartspaceView.onAttachedToWindow(Unknown Source:222)
+12-23 13:57:52.344 W/BcSmartspaceView( 1067): 	at android.view.View.dispatchAttachedToWindow(View.java:21357)
+12-23 13:57:52.344 W/BcSmartspaceView( 1067): 	at android.view.ViewGroup.dispatchAttachedToWindow(ViewGroup.java:3491)
+12-23 13:57:52.344 W/BcSmartspaceView( 1067): 	at android.view.ViewGroup.dispatchAttachedToWindow(ViewGroup.java:3498)
+12-23 13:57:52.344 W/BcSmartspaceView( 1067): 	at android.view.ViewGroup.dispatchAttachedToWindow(ViewGroup.java:3498)
+12-23 13:57:52.344 W/BcSmartspaceView( 1067): 	at android.view.ViewGroup.dispatchAttachedToWindow(ViewGroup.java:3498)
+12-23 13:57:52.344 W/BcSmartspaceView( 1067): 	at android.view.ViewGroup.dispatchAttachedToWindow(ViewGroup.java:3498)
+12-23 13:57:52.344 W/BcSmartspaceView( 1067): 	at android.view.ViewGroup.dispatchAttachedToWindow(ViewGroup.java:3498)
+12-23 13:57:52.344 W/BcSmartspaceView( 1067): 	at android.view.ViewGroup.dispatchAttachedToWindow(ViewGroup.java:3498)
+12-23 13:57:52.344 W/BcSmartspaceView( 1067): 	at android.view.ViewGroup.dispatchAttachedToWindow(ViewGroup.java:3498)
+12-23 13:57:52.344 W/BcSmartspaceView( 1067): 	at android.view.ViewGroup.dispatchAttachedToWindow(ViewGroup.java:3498)
+12-23 13:57:52.344 W/BcSmartspaceView( 1067): 	at android.view.ViewGroup.dispatchAttachedToWindow(ViewGroup.java:3498)
+12-23 13:57:52.344 W/BcSmartspaceView( 1067): 	at android.view.ViewRootImpl.performTraversals(ViewRootImpl.java:2900)
+12-23 13:57:52.344 W/BcSmartspaceView( 1067): 	at android.view.ViewRootImpl.doTraversal(ViewRootImpl.java:2371)
+12-23 13:57:52.344 W/BcSmartspaceView( 1067): 	at android.view.ViewRootImpl$TraversalRunnable.run(ViewRootImpl.java:9297)
+12-23 13:57:52.344 W/BcSmartspaceView( 1067): 	at android.view.Choreographer$CallbackRecord.run(Choreographer.java:1231)
+12-23 13:57:52.344 W/BcSmartspaceView( 1067): 	at android.view.Choreographer$CallbackRecord.run(Choreographer.java:1239)
+12-23 13:57:52.344 W/BcSmartspaceView( 1067): 	at android.view.Choreographer.doCallbacks(Choreographer.java:899)
+12-23 13:57:52.344 W/BcSmartspaceView( 1067): 	at android.view.Choreographer.doFrame(Choreographer.java:832)
+12-23 13:57:52.344 W/BcSmartspaceView( 1067): 	at android.view.Choreographer$FrameDisplayEventReceiver.run(Choreographer.java:1214)
+12-23 13:57:52.344 W/BcSmartspaceView( 1067): 	at android.os.Handler.handleCallback(Handler.java:942)
+12-23 13:57:52.344 W/BcSmartspaceView( 1067): 	at android.os.Handler.dispatchMessage(Handler.java:99)
+12-23 13:57:52.344 W/BcSmartspaceView( 1067): 	at android.os.Looper.loopOnce(Looper.java:201)
+12-23 13:57:52.344 W/BcSmartspaceView( 1067): 	at android.os.Looper.loop(Looper.java:288)
+12-23 13:57:52.344 W/BcSmartspaceView( 1067): 	at android.app.ActivityThread.main(ActivityThread.java:7924)
+12-23 13:57:52.344 W/BcSmartspaceView( 1067): 	at java.lang.reflect.Method.invoke(Native Method)
+12-23 13:57:52.344 W/BcSmartspaceView( 1067): 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:548)
+12-23 13:57:52.344 W/BcSmartspaceView( 1067): 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:936)
+12-23 13:57:52.344 W/BcSmartspaceView( 1067): Caused by: android.os.RemoteException: Remote stack trace:
+12-23 13:57:52.344 W/BcSmartspaceView( 1067): 	at android.app.ContextImpl.enforce(ContextImpl.java:2240)
+12-23 13:57:52.344 W/BcSmartspaceView( 1067): 	at android.app.ContextImpl.enforceCallingOrSelfPermission(ContextImpl.java:2268)
+12-23 13:57:52.344 W/BcSmartspaceView( 1067): 	at com.android.server.content.ContentService.handleIncomingUser(ContentService.java:1397)
+12-23 13:57:52.344 W/BcSmartspaceView( 1067): 	at com.android.server.content.ContentService.registerContentObserver(ContentService.java:369)
+12-23 13:57:52.344 W/BcSmartspaceView( 1067): 	at android.content.IContentService$Stub.onTransact(IContentService.java:486)
+12-23 13:57:52.344 W/BcSmartspaceView( 1067): 
+12-23 13:57:52.363 W/Looper  (  488): Slow dispatch took 102ms android.fg h=android.net.ConnectivityManager$CallbackHandler c=null m=4
+12-23 13:57:52.364 W/InputManager-JNI(  488): Input channel object 'd698822 EdgeBackGestureHandler0 (client)' was disposed without first being removed with the input manager!
+12-23 13:57:52.367 E/SupplicantStaIfaceHalAidlImpl(  488): Can't call setCountryCode, ISupplicantStaIface is null for iface=wlan0
+12-23 13:57:52.368 E/SupplicantStaIfaceHalAidlImpl(  488): Can't call disableCurrentNetwork, SupplicantStaNetwork for iface=wlan0 is null.
+12-23 13:57:52.371 W/system_server(  488): Long monitor contention with owner NetworkPolicy (730) at android.telephony.SubscriptionPlan com.android.server.net.NetworkPolicyManagerService.getSubscriptionPlan(android.net.NetworkTemplate)(NetworkPolicyManagerService.java:3510) waiters=0 in void com.android.server.net.NetworkPolicyManagerService$11.onLost(android.net.Network) for 113ms
+12-23 13:57:52.371 E/WifiScoringParams(  488): Invalid frequency(-1), using 5G as default rssi array
+12-23 13:57:52.374 W/TransactionTracing(  371): Could not find layer handle 0x78ee482770d0
+12-23 13:57:52.374 W/TransactionTracing(  371): Could not find layer handle 0x78ee48279470
+12-23 13:57:52.386 W/AlarmManager(  488): Unrecognized alarm listener com.android.server.wifi.InsecureEapNetworkHandler$1@e68ac80
+12-23 13:57:52.387 E/MboOceController(  488): onDataConnectionStateChanged unexpected State: 4
+12-23 13:57:52.393 E/WifiScanningService(  488): wifi driver loaded received while already loaded
+12-23 13:57:52.394 W/WakeLock( 1104): GCM_CONN_ALARM counter does not exist
+12-23 13:57:52.394 W/ContextImpl(  488): Calling a method in the system process without a qualified user: android.app.ContextImpl.sendBroadcastMultiplePermissions:1272 android.content.Context.sendBroadcastMultiplePermissions:2281 com.android.server.TelephonyRegistry.broadcastDataConnectionStateChanged:3281 com.android.server.TelephonyRegistry.notifyDataConnectionForSubscriber:2036 com.android.internal.telephony.ITelephonyRegistry$Stub.onTransact:571 
+12-23 13:57:52.398 W/ziparchive( 6767): Unable to open '/data/app/~~PZRwBgDl7hIqOexDKpF8bg==/com.aygunduz.yazboz101-3sr8NTf3AiDv691mCSiltw==/base.dm': No such file or directory
+12-23 13:57:52.398 W/ziparchive( 6767): Unable to open '/data/app/~~PZRwBgDl7hIqOexDKpF8bg==/com.aygunduz.yazboz101-3sr8NTf3AiDv691mCSiltw==/base.dm': No such file or directory
+12-23 13:57:52.403 W/ContextImpl(  488): Calling a method in the system process without a qualified user: android.app.ContextImpl.sendStickyBroadcast:1586 android.net.connectivity.com.android.server.ConnectivityService.sendStickyBroadcast:105 android.net.connectivity.com.android.server.ConnectivityService.sendLegacyNetworkBroadcast:156 android.net.connectivity.com.android.server.ConnectivityService$LegacyTypeTracker.remove:49 android.net.connectivity.com.android.server.ConnectivityService$LegacyTypeTracker.remove:6 
+12-23 13:57:52.430 W/Settings( 1104): Setting airplane_mode_on has moved from android.provider.Settings.System to android.provider.Settings.Global, returning read-only value.
+12-23 13:57:52.430 E/WifiVendorHal(  488): setMultiStaUseCase(l.24) failed {.code = ERROR_NOT_SUPPORTED, .description = }
+12-23 13:57:52.436 E/NetlinkEvent(  283): NetlinkEvent::FindParam(): Parameter 'INTERFACE' not found
+12-23 13:57:52.436 E/NetlinkEvent(  283): NetlinkEvent::FindParam(): Parameter 'STATE' not found
+12-23 13:57:52.436 E/NetlinkEvent(  283): NetlinkEvent::FindParam(): Parameter 'TIME_NS' not found
+12-23 13:57:52.436 E/NetlinkEvent(  283): NetlinkEvent::FindParam(): Parameter 'UID' not found
+12-23 13:57:52.455 W/BcSmartspaceCard( 1067): No title view to update
+12-23 13:57:52.461 W/ecovery_process( 6785): Unexpected CPU variant for x86: x86_64.
+12-23 13:57:52.461 W/ecovery_process( 6785): Known variants: atom, sandybridge, silvermont, kabylake, default
+12-23 13:57:52.465 W/android.hardware.wifi@1.0-service(  346): setScanModeInternal(1) not supported
+12-23 13:57:52.467 E/WifiVendorHal(  488): setScanMode(l.14) failed {.code = ERROR_NOT_SUPPORTED, .description = }
+12-23 13:57:52.467 W/WifiConnectivityManager(  488): Ignoring call from non primary Mode Manager ConcreteClientModeManager{id=70664 iface=wlan0 role=ROLE_CLIENT_SCAN_ONLY}
+12-23 13:57:52.467 W/WifiConnectivityManager(  488): java.lang.Throwable
+12-23 13:57:52.467 W/WifiConnectivityManager(  488): 	at com.android.server.wifi.WifiConnectivityManager.handleConnectionStateChanged(Unknown Source:31)
+12-23 13:57:52.467 W/WifiConnectivityManager(  488): 	at com.android.server.wifi.ClientModeImpl$DisconnectedState.exit(Unknown Source:13)
+12-23 13:57:52.467 W/WifiConnectivityManager(  488): 	at com.android.wifi.x.com.android.internal.util.StateMachine$SmHandler.invokeExitMethods(StateMachine.java:1022)
+12-23 13:57:52.467 W/WifiConnectivityManager(  488): 	at com.android.wifi.x.com.android.internal.util.StateMachine$SmHandler.performTransitions(StateMachine.java:878)
+12-23 13:57:52.467 W/WifiConnectivityManager(  488): 	at com.android.wifi.x.com.android.internal.util.StateMachine$SmHandler.handleMessage(StateMachine.java:820)
+12-23 13:57:52.467 W/WifiConnectivityManager(  488): 	at android.os.Handler.dispatchMessage(Handler.java:106)
+12-23 13:57:52.467 W/WifiConnectivityManager(  488): 	at android.os.Looper.loopOnce(Looper.java:201)
+12-23 13:57:52.467 W/WifiConnectivityManager(  488): 	at android.os.Looper.loop(Looper.java:288)
+12-23 13:57:52.467 W/WifiConnectivityManager(  488): 	at android.os.HandlerThread.run(HandlerThread.java:67)
+12-23 13:57:52.467 E/SupplicantStaIfaceHalAidlImpl(  488): Can't call listNetworks, ISupplicantStaIface is null for iface=wlan0
+12-23 13:57:52.467 E/SupplicantStaIfaceHalAidlImpl(  488): removeAllNetworks failed, got null networks
+12-23 13:57:52.467 E/WifiClientModeImpl[71512:wlan0](  488): Failed to remove networks on exiting connect mode
+12-23 13:57:52.467 E/SupplicantStaIfaceHalAidlImpl(  488): Can't call setPowerSave, ISupplicantStaIface is null for iface=wlan0
+12-23 13:57:52.467 E/SupplicantStaIfaceHalAidlImpl(  488): Can't call setBtCoexistenceMode, ISupplicantStaIface is null for iface=wlan0
+12-23 13:57:52.473 E/WifiVendorHal(  488): resetLogHandler(l.35) failed {.code = ERROR_NOT_SUPPORTED, .description = }
+12-23 13:57:52.473 W/WifiDiags(  488): Fail to reset log handler
+12-23 13:57:52.483 W/BugleTachygram( 3163): Not using Tachygram because PEv3 is disabled
+12-23 13:57:52.546 E/WifiDataStall(  488): onDataConnectionStateChanged unexpected State: 4
+12-23 13:57:52.559 W/Parcel  (  488): Expecting binder but got null!
+12-23 13:57:52.642 W/TextView( 1067): onProvideContentCaptureStructure(): calling assumeLayout()
+12-23 13:57:52.774 W/NotificationHistory(  488): Attempted to add notif for locked/gone/disabled user 0
+12-23 13:57:52.794 W/Looper  (  488): Slow dispatch took 106ms main h=com.android.server.notification.NotificationManagerService$WorkerHandler c=com.android.server.notification.NotificationManagerService$PostNotificationRunnable@7f8496c m=0
+12-23 13:57:52.826 W/OpenGLRenderer(  488): Failed to initialize 101010-2 format, error = EGL_SUCCESS
+12-23 13:57:52.845 W/ContextImpl(  488): Calling a method in the system process without a qualified user: android.app.ContextImpl.sendStickyBroadcast:1586 android.net.connectivity.com.android.server.ConnectivityService.sendStickyBroadcast:105 android.net.connectivity.com.android.server.ConnectivityService.sendGeneralBroadcast:4 android.net.connectivity.com.android.server.ConnectivityService.sendConnectedBroadcast:2 android.net.connectivity.com.android.server.ConnectivityService.sendLegacyNetworkBroadcast:25 
+12-23 13:57:52.853 W/AiAiEcho( 1648): SmartspaceNotificationPredictor no parser can handle this notification or notification is invalid
+12-23 13:57:52.865 W/resolv  (  283): resolv_stats_set_addrs: Network 100 not found for PROTO_DOT
+12-23 13:57:52.873 W/resolv  (  283): resolv_stats_set_addrs: Network 100 not found for PROTO_DOH
+12-23 13:57:52.874 W/BugleTachygram( 3163): Not using Tachygram because PEv3 is disabled
+12-23 13:57:52.918 E/WakeLock( 1104): GCM_HB_ALARM release without a matched acquire!
+12-23 13:57:52.918 W/WakeLock( 1104): GCM_HB_ALARM counter does not exist
+12-23 13:57:52.956 W/Looper  (  488): Slow dispatch took 364ms android.ui h=android.view.Choreographer$FrameHandler c=android.view.Choreographer$FrameDisplayEventReceiver@1aa28ed m=0
+12-23 13:57:52.970 W/enyb    ( 1104): [{0}] Failed to resolve name. status={1}
+12-23 13:57:52.992 W/Looper  (  488): Slow delivery took 362ms android.ui h=com.android.server.am.ActivityManagerService$UiHandler c=null m=31
+12-23 13:57:52.999 W/DynamiteModule( 6767): Local module descriptor class for com.google.mlkit.dynamite.text.latin not found.
+12-23 13:57:53.027 W/enyb    ( 1313): [{0}] Failed to resolve name. status={1}
+12-23 13:57:53.104 W/enyb    ( 1104): [{0}] Failed to resolve name. status={1}
+12-23 13:57:53.112 W/Parcel  ( 1820): Expecting binder but got null!
+12-23 13:57:53.119 W/InputManager-JNI(  488): Input channel object 'e359bea com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity (client)' was disposed without first being removed with the input manager!
+12-23 13:57:53.153 W/TransactionTracing(  371): Could not find layer handle 0x78ee48279230
+12-23 13:57:53.189 W/enyb    ( 1313): [{0}] Failed to resolve name. status={1}
+12-23 13:57:53.221 W/ContextImpl(  488): Calling a method in the system process without a qualified user: android.app.ContextImpl.sendStickyBroadcast:1586 android.net.connectivity.com.android.server.ConnectivityService.sendStickyBroadcast:105 android.net.connectivity.com.android.server.ConnectivityService.sendLegacyNetworkBroadcast:156 android.net.connectivity.com.android.server.ConnectivityService$LegacyTypeTracker.remove:49 android.net.connectivity.com.android.server.ConnectivityService$LegacyTypeTracker.remove:6 
+12-23 13:57:53.274 W/enyb    ( 1313): [{0}] Failed to resolve name. status={1}
+12-23 13:57:53.277 W/enyb    ( 1313): [{0}] Failed to resolve name. status={1}
+12-23 13:57:53.277 W/enyb    ( 1104): [{0}] Failed to resolve name. status={1}
+12-23 13:57:53.317 W/system_server(  488): Long monitor contention with owner main (488) at boolean com.android.server.job.JobSchedulerService.isBatteryCharging()(JobSchedulerService.java:3423) waiters=0 in void com.android.server.job.controllers.ConnectivityController$2.onLost(android.net.Network) for 105ms
+12-23 13:57:53.333 W/enyb    ( 1313): [{0}] Failed to resolve name. status={1}
+12-23 13:57:53.350 W/resolv  (  283): resolv_stats_set_addrs: Network 101 not found for PROTO_DOT
+12-23 13:57:53.350 W/resolv  (  283): resolv_stats_set_addrs: Network 101 not found for PROTO_DOH
+12-23 13:57:53.364 W/ProviderHelper( 1104): Unknown dynamite feature vision.ocr
+12-23 13:57:53.368 W/BugleTachygram( 3163): Not using Tachygram because PEv3 is disabled
+12-23 13:57:53.370 W/TextView( 1067): onProvideContentCaptureStructure(): calling assumeLayout()
+12-23 13:57:53.370 W/TextView( 1067): onProvideContentCaptureStructure(): calling assumeLayout()
+12-23 13:57:53.401 W/unduz.yazboz101( 6767): Verification of void com.google.android.gms.internal.mlkit_vision_text_common.zzmq.configure(com.google.firebase.encoders.config.EncoderConfig) took 154.806ms (9050.02 bytecodes/s) (54520B approximate peak alloc)
+12-23 13:57:53.418 W/ziparchive( 6767): Unable to open '/data/app/~~ZlbE9kSWe1obV-qtTIjmqw==/com.google.android.trichromelibrary_541412337-enqHKIAz4rILEurtUU3RXQ==/TrichromeLibrary.dm': No such file or directory
+12-23 13:57:53.418 W/ziparchive( 6767): Unable to open '/data/app/~~ZlbE9kSWe1obV-qtTIjmqw==/com.google.android.trichromelibrary_541412337-enqHKIAz4rILEurtUU3RXQ==/TrichromeLibrary.dm': No such file or directory
+12-23 13:57:53.418 W/unduz.yazboz101( 6767): Entry not found
+12-23 13:57:53.435 W/DynamiteModule( 6767): Local module descriptor class for com.google.android.gms.vision.ocr not found.
+12-23 13:57:53.536 W/ecovery_process( 6817): Unexpected CPU variant for x86: x86_64.
+12-23 13:57:53.536 W/ecovery_process( 6817): Known variants: atom, sandybridge, silvermont, kabylake, default
+12-23 13:57:53.546 E/WakeLock( 1104): GCM_HB_ALARM release without a matched acquire!
+12-23 13:57:53.546 W/WakeLock( 1104): GCM_HB_ALARM counter does not exist
+12-23 13:57:53.612 W/unduz.yazboz101( 6767): Accessing hidden method Landroid/os/Trace;->isTagEnabled(J)Z (unsupported, reflection, allowed)
+12-23 13:57:53.613 W/unduz.yazboz101( 6767): Accessing hidden method Landroid/os/Trace;->traceBegin(JLjava/lang/String;)V (unsupported, reflection, allowed)
+12-23 13:57:53.613 W/unduz.yazboz101( 6767): Accessing hidden method Landroid/os/Trace;->traceEnd(J)V (unsupported, reflection, allowed)
+12-23 13:57:53.613 W/unduz.yazboz101( 6767): Accessing hidden method Landroid/os/Trace;->asyncTraceBegin(JLjava/lang/String;I)V (unsupported, reflection, allowed)
+12-23 13:57:53.614 W/unduz.yazboz101( 6767): Accessing hidden method Landroid/os/Trace;->asyncTraceEnd(JLjava/lang/String;I)V (unsupported, reflection, allowed)
+12-23 13:57:53.767 W/OpenGLRenderer(  488): Incorrectly called buildLayer on View: RelativeLayout, destroying layer...
+12-23 13:57:53.781 W/Looper  (  488): Slow dispatch took 789ms android.ui h=android.view.Choreographer$FrameHandler c=android.view.Choreographer$FrameDisplayEventReceiver@1aa28ed m=0
+12-23 13:57:53.824 W/SearchServiceCore( 1820): Abort, client detached.
+12-23 13:57:53.824 W/SearchServiceCore( 1820): Abort, client detached.
+12-23 13:57:53.890 W/ocessService0:0( 6840): Unexpected CPU variant for x86: x86_64.
+12-23 13:57:53.890 W/ocessService0:0( 6840): Known variants: atom, sandybridge, silvermont, kabylake, default
+12-23 13:57:53.943 W/ZappDownloader( 1313): No successful module downloads for requested features [vision.ocr].
+12-23 13:57:53.973 W/ChimeraConfigService( 1313): Retry attempt was throttled. [CONTEXT service_id=264 ]
+12-23 13:57:54.021 W/Bugle   ( 3163): TextClassifierLibManagerImpl: Reclaiming memory at level: 40
+12-23 13:57:54.030 W/Looper  (  488): Slow dispatch took 248ms android.ui h=com.android.server.wm.ImmersiveModeConfirmation$H c=null m=2
+12-23 13:57:54.030 W/Looper  (  488): Slow dispatch took 156ms main h=android.app.ActivityThread$H c=<recycled PooledLambda@9d744cf> m=0
+12-23 13:57:54.050 W/InputManager-JNI(  488): Input channel object 'd1224ba ImmersiveModeConfirmation (client)' was disposed without first being removed with the input manager!
+12-23 13:57:54.082 W/InputMethodManager(  488): No current root view, ignoring closeCurrentInput()
+12-23 13:57:54.082 W/Looper  (  488): Drained
+12-23 13:57:54.139 W/ActivityManager(  488): Slow operation: 58ms so far, now at startProcess: returned from zygote!
+12-23 13:57:54.139 W/ActivityManager(  488): Slow operation: 58ms so far, now at startProcess: done updating battery stats
+12-23 13:57:54.139 W/ActivityManager(  488): Slow operation: 58ms so far, now at startProcess: building log message
+12-23 13:57:54.141 W/TransactionTracing(  371): Could not find layer handle 0x78ee48278030
+12-23 13:57:54.141 W/TransactionTracing(  371): Could not find layer handle 0x78ee482770d0
+12-23 13:57:54.141 W/TransactionTracing(  371): Could not find layer handle 0x78ee48276a10
+12-23 13:57:54.141 W/ActivityManager(  488): Slow operation: 60ms so far, now at startProcess: starting to update pids map
+12-23 13:57:54.141 W/ActivityManager(  488): Slow operation: 61ms so far, now at startProcess: done updating pids map
+12-23 13:57:54.194 W/system_server(  488): Long monitor contention with owner binder:488_1C (2023) at boolean com.android.server.job.JobServiceContext.executeRunnableJob(com.android.server.job.controllers.JobStatus, int)(JobServiceContext.java:382) waiters=0 in java.util.List com.android.server.job.JobSchedulerService.getPendingJobs(int) for 214ms
+12-23 13:57:54.194 W/system_server(  488): Long monitor contention with owner binder:488_1C (2023) at boolean com.android.server.job.JobServiceContext.executeRunnableJob(com.android.server.job.controllers.JobStatus, int)(JobServiceContext.java:382) waiters=1 in void com.android.server.job.JobSchedulerService$JobHandler.handleMessage(android.os.Message) for 165ms
+12-23 13:57:54.194 W/Looper  (  488): Slow dispatch took 165ms main h=com.android.server.job.JobSchedulerService$JobHandler c=null m=8
+12-23 13:57:54.195 W/Looper  (  488): Slow delivery took 238ms main h=com.android.server.power.Notifier$NotifierHandler c=null m=7
+12-23 13:57:54.195 W/Looper  (  488): Drained
+12-23 13:57:54.201 W/PackageParser( 1313): Unknown element under <manifest>: queries at /data/user_de/0/com.google.android.gms/app_chimera/m/00000000/AdsDynamite.apk Binary XML file line #15
+12-23 13:57:54.213 W/CAMPeriodicRefresh( 1820): Refreshing not complete, unable to upload top contacts.
+12-23 13:57:54.214 W/SearchServiceCore( 1820): Abort, client detached.
+12-23 13:57:54.214 W/SearchServiceCore( 1820): Abort, client detached.
+12-23 13:57:54.232 W/ecovery_process( 6858): Unexpected CPU variant for x86: x86_64.
+12-23 13:57:54.232 W/ecovery_process( 6858): Known variants: atom, sandybridge, silvermont, kabylake, default
+12-23 13:57:54.246 W/chromium( 6767): [WARNING:dns_config_service_android.cc(115)] Failed to read DnsConfig.
+12-23 13:57:54.254 W/YouTubeMusic( 1788): Could not register for notifications with InnerTube: 
+12-23 13:57:54.254 W/YouTubeMusic( 1788): xvd: dla: bbjm: Exception in CronetUrlRequest: net::ERR_INTERNET_DISCONNECTED, ErrorCode=2, InternalErrorCode=-106, Retryable=false
+12-23 13:57:54.254 W/YouTubeMusic( 1788): 	at xut.apply(Unknown Source:4)
+12-23 13:57:54.254 W/YouTubeMusic( 1788): 	at vws.p(PG:5)
+12-23 13:57:54.254 W/YouTubeMusic( 1788): 	at vws.b(PG:2)
+12-23 13:57:54.254 W/YouTubeMusic( 1788): 	at xuv.d(PG:4)
+12-23 13:57:54.254 W/YouTubeMusic( 1788): 	at acvk.c(PG:51)
+12-23 13:57:54.254 W/YouTubeMusic( 1788): 	at acvk.i(PG:4)
+12-23 13:57:54.254 W/YouTubeMusic( 1788): 	at acvk.c(PG:80)
+12-23 13:57:54.254 W/YouTubeMusic( 1788): 	at acvk.j(PG:38)
+12-23 13:57:54.254 W/YouTubeMusic( 1788): 	at acvk.d(PG:3)
+12-23 13:57:54.254 W/YouTubeMusic( 1788): 	at acvi.run(Unknown Source:2)
+12-23 13:57:54.254 W/YouTubeMusic( 1788): 	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:463)
+12-23 13:57:54.254 W/YouTubeMusic( 1788): 	at java.util.concurrent.FutureTask.run(FutureTask.java:264)
+12-23 13:57:54.254 W/YouTubeMusic( 1788): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1137)
+12-23 13:57:54.254 W/YouTubeMusic( 1788): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:637)
+12-23 13:57:54.254 W/YouTubeMusic( 1788): 	at qhq.run(PG:2)
+12-23 13:57:54.254 W/YouTubeMusic( 1788): 	at qic.run(PG:4)
+12-23 13:57:54.254 W/YouTubeMusic( 1788): 	at java.lang.Thread.run(Thread.java:1012)
+12-23 13:57:54.254 W/YouTubeMusic( 1788): Caused by: dla: bbjm: Exception in CronetUrlRequest: net::ERR_INTERNET_DISCONNECTED, ErrorCode=2, InternalErrorCode=-106, Retryable=false
+12-23 13:57:54.254 W/YouTubeMusic( 1788): 	at wdz.run(PG:9)
+12-23 13:57:54.254 W/YouTubeMusic( 1788): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1137)
+12-23 13:57:54.254 W/YouTubeMusic( 1788): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:637)
+12-23 13:57:54.254 W/YouTubeMusic( 1788): 	at vvz.run(PG:11)
+12-23 13:57:54.254 W/YouTubeMusic( 1788): 	... 1 more
+12-23 13:57:54.254 W/YouTubeMusic( 1788): Caused by: bbjm: Exception in CronetUrlRequest: net::ERR_INTERNET_DISCONNECTED, ErrorCode=2, InternalErrorCode=-106, Retryable=false
+12-23 13:57:54.254 W/YouTubeMusic( 1788): 	at org.chromium.net.impl.CronetUrlRequest.onError(PG:4)
+12-23 13:57:54.284 W/PackageParser( 1313): Unknown element under <manifest>: queries at /data/user_de/0/com.google.android.gms/app_chimera/m/00000004/DynamiteModulesC.apk Binary XML file line #15
+12-23 13:57:54.363 W/enyb    ( 1313): [{0}] Failed to resolve name. status={1}
+12-23 13:57:54.394 W/unduz.yazboz101( 6767): Accessing hidden method Landroid/media/AudioManager;->getOutputLatency(I)I (unsupported, reflection, allowed)
+12-23 13:57:54.407 W/cr_media( 6767): BLUETOOTH_CONNECT permission is missing.
+12-23 13:57:54.427 W/cr_media( 6767): registerBluetoothIntentsIfNeeded: Requires BLUETOOTH permission
+12-23 13:57:54.431 W/SystemServiceRegistry( 6840): No service published for: uimode
+12-23 13:57:54.492 W/Parcel  ( 6767): Expecting binder but got null!
+12-23 13:57:54.562 W/ecovery_process( 6910): Unexpected CPU variant for x86: x86_64.
+12-23 13:57:54.562 W/ecovery_process( 6910): Known variants: atom, sandybridge, silvermont, kabylake, default
+12-23 13:57:54.647 W/enyb    ( 1104): [{0}] Failed to resolve name. status={1}
+12-23 13:57:54.655 E/MobileVisionBase( 6767): Error preloading model resource
+12-23 13:57:54.655 E/MobileVisionBase( 6767): com.google.mlkit.common.MlKitException: Waiting for the text optional module to be downloaded. Please wait.
+12-23 13:57:54.655 E/MobileVisionBase( 6767): 	at com.google.mlkit.vision.text.internal.zzd.zzb(com.google.android.gms:play-services-mlkit-text-recognition-common@@19.1.0:45)
+12-23 13:57:54.655 E/MobileVisionBase( 6767): 	at com.google.mlkit.vision.text.internal.TextRecognizerTaskWithResource.load(com.google.android.gms:play-services-mlkit-text-recognition-common@@19.1.0:1)
+12-23 13:57:54.655 E/MobileVisionBase( 6767): 	at com.google.mlkit.common.sdkinternal.ModelResource.zza(com.google.mlkit:common@@18.11.0:4)
+12-23 13:57:54.655 E/MobileVisionBase( 6767): 	at com.google.mlkit.common.sdkinternal.zzn.run(com.google.mlkit:common@@18.11.0:0)
+12-23 13:57:54.655 E/MobileVisionBase( 6767): 	at com.google.mlkit.common.sdkinternal.zzt.run(com.google.mlkit:common@@18.11.0:2)
+12-23 13:57:54.655 E/MobileVisionBase( 6767): 	at com.google.mlkit.common.sdkinternal.MlKitThreadPool.zze(com.google.mlkit:common@@18.11.0:4)
+12-23 13:57:54.655 E/MobileVisionBase( 6767): 	at com.google.mlkit.common.sdkinternal.MlKitThreadPool.zzc(com.google.mlkit:common@@18.11.0:1)
+12-23 13:57:54.655 E/MobileVisionBase( 6767): 	at com.google.mlkit.common.sdkinternal.zzi.run(com.google.mlkit:common@@18.11.0:0)
+12-23 13:57:54.655 E/MobileVisionBase( 6767): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1137)
+12-23 13:57:54.655 E/MobileVisionBase( 6767): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:637)
+12-23 13:57:54.655 E/MobileVisionBase( 6767): 	at com.google.mlkit.common.sdkinternal.MlKitThreadPool.zzd(com.google.mlkit:common@@18.11.0:2)
+12-23 13:57:54.655 E/MobileVisionBase( 6767): 	at com.google.mlkit.common.sdkinternal.zzk.run(com.google.mlkit:common@@18.11.0:0)
+12-23 13:57:54.655 E/MobileVisionBase( 6767): 	at java.lang.Thread.run(Thread.java:1012)
+12-23 13:57:54.733 W/enyb    ( 1313): [{0}] Failed to resolve name. status={1}
+12-23 13:57:54.762 W/enyb    ( 1313): [{0}] Failed to resolve name. status={1}
+12-23 13:57:54.766 W/OpenGLRenderer( 6767): Failed to initialize 101010-2 format, error = EGL_SUCCESS
+12-23 13:57:54.779 W/enyb    ( 1104): [{0}] Failed to resolve name. status={1}
+12-23 13:57:54.827 E/DowngradeHelper( 1313): isModuleDowngradeRequired false
+12-23 13:57:54.839 W/Gralloc4( 6767): allocator 4.x is not supported
+12-23 13:57:54.898 W/ecovery_process( 6934): Unexpected CPU variant for x86: x86_64.
+12-23 13:57:54.898 W/ecovery_process( 6934): Known variants: atom, sandybridge, silvermont, kabylake, default
+12-23 13:57:54.951 W/enyb    ( 1313): [{0}] Failed to resolve name. status={1}
+12-23 13:57:54.952 W/ActivityManager(  488): Unable to start service Intent { act=com.google.android.finsky.BIND_PLAY_MODULE_SERVICE pkg=com.android.vending } U=0: not found
+12-23 13:57:54.954 E/ZappPhoneskyConn( 1313): Unable to bind to Phonesky
+12-23 13:57:54.964 W/ActivityManager(  488): Unable to start service Intent { act=com.google.android.finsky.BIND_PLAY_MODULE_SERVICE pkg=com.android.vending } U=0: not found
+12-23 13:57:54.964 E/ZappPhoneskyConn( 1313): Unable to bind to Phonesky
+12-23 13:57:54.964 E/DynamicModuleDownloader( 1313): Zapp module request failed: null
+12-23 13:57:55.005 W/ctxmgr  ( 1104): [PendingIntentCompat] Timed out delivering to pendingIntent=PendingIntent{4c0ecfa: android.os.BinderProxy@7cab737}, package=com.google.android.settings.intelligence, permission=null [CONTEXT service_id=47 ]
+12-23 13:57:55.009 W/ctxmgr  ( 1104): [WorkManager] Long workInfo: pkg=com.google.android.gms, lbl=DispatcherDeliver, start=2026-12-23 13:57:44.936+0000, stop=2026-12-23 13:57:55.009+0000, durtn=10073ms [CONTEXT service_id=47 ]
+12-23 13:57:55.015 W/ctxmgr  ( 1104): [NetworkStateProducer] No state change for network connection context [CONTEXT service_id=47 ]
+12-23 13:57:55.015 W/ctxmgr  ( 1104): [NetworkStateProducer] No state change for network connection context [CONTEXT service_id=47 ]
+12-23 13:57:55.016 W/gle.android.gms( 1313): Long monitor contention with owner [com.google.android.gms.chimera.container.intentoperation.GmsIntentOperationChimeraService-Executor] processing com.google.android.gms.chimera.container.InitConfigOperation for action com.google.android.chimera.container.REQUESTED_FEATURES_CHANGED (3401) at void hjm.run()(:com.google.android.gms@231818047@23.18.18 (190800-535401451):3) waiters=0 in void hjm.run() for 43.355s
+12-23 13:57:55.105 W/ziparchive(  488): Unable to open '/data/app/~~PZRwBgDl7hIqOexDKpF8bg==/com.aygunduz.yazboz101-3sr8NTf3AiDv691mCSiltw==/base.dm': No such file or directory
+12-23 13:57:55.115 W/ChimeraUtils( 1104): Module com.google.android.gms.nearby_en missing resource null(0)
+12-23 13:57:55.119 W/ChimeraUtils( 1104): Module com.google.android.gms.nearby_en missing resource null(0)
+12-23 13:57:55.163 W/enyb    ( 1313): [{0}] Failed to resolve name. status={1}
+12-23 13:57:55.182 W/InputManager-JNI(  488): Input channel object '8843d9 Splash Screen com.aygunduz.yazboz101 (client)' was disposed without first being removed with the input manager!
+12-23 13:57:55.196 W/enyb    ( 1104): [{0}] Failed to resolve name. status={1}
+12-23 13:57:55.216 W/Bugle   ( 3163): TextClassifierLibManagerImpl: Reclaiming memory at level: 40
+12-23 13:57:55.242 W/system_server(  488): Long monitor contention with owner binder:488_4 (724) at void com.android.server.am.ActivityManagerService$AppDeathRecipient.binderDied()(ActivityManagerService.java:1479) waiters=0 in void com.android.server.am.BroadcastQueue.processNextBroadcast(boolean) for 123ms
+12-23 13:57:55.246 W/TransactionTracing(  371): Could not find layer handle 0x78ee482771f0
+12-23 13:57:55.247 W/TransactionTracing(  371): Could not find layer handle 0x78ee48279290
+12-23 13:57:55.247 W/TransactionTracing(  371): Could not find layer handle 0x78ee482746d0
+12-23 13:57:55.331 W/ecovery_process( 6962): Unexpected CPU variant for x86: x86_64.
+12-23 13:57:55.331 W/ecovery_process( 6962): Known variants: atom, sandybridge, silvermont, kabylake, default
+12-23 13:57:55.357 W/ZappDownloader( 1313): No successful module downloads for requested features [vision.ocr].
+12-23 13:57:55.359 W/ChimeraConfigService( 1313): Retry attempt was throttled. [CONTEXT service_id=264 ]
+12-23 13:57:55.380 W/Vision  ( 1313): Request for optional module download of ocr failed. Request again.
+12-23 13:57:55.384 W/Vision  ( 1313): Would have logged:
+12-23 13:57:55.384 W/Vision  ( 1313): # dsae@44f943d5
+12-23 13:57:55.478 W/ZappDownloader( 1313): No successful module downloads for requested features [tflite_dynamite].
+12-23 13:57:55.519 W/ChimeraConfigService( 1313): Retry attempt was throttled. [CONTEXT service_id=264 ]
+12-23 13:57:55.536 W/ecovery_process( 6980): Unexpected CPU variant for x86: x86_64.
+12-23 13:57:55.536 W/ecovery_process( 6980): Known variants: atom, sandybridge, silvermont, kabylake, default
+12-23 13:57:55.571 W/ChimeraUtils( 1104): Module com.google.android.gms.nearby_en missing resource null(0)
+12-23 13:57:55.582 W/ZappDownloader( 1313): No successful module downloads for requested features [vision.ocr].
+12-23 13:57:55.589 W/ChimeraConfigService( 1313): Retry attempt was throttled. [CONTEXT service_id=264 ]
+12-23 13:57:55.659 W/ChimeraUtils( 1104): Module com.google.android.gms.nearby_en missing resource null(0)
+12-23 13:57:55.682 W/ZappDownloader( 1313): No successful module downloads for requested features [maps_core].
+12-23 13:57:55.682 W/ChimeraUtils( 1104): Module com.google.android.gms.nearby_en missing resource null(0)
+12-23 13:57:55.693 W/ChimeraConfigService( 1313): Retry attempt was throttled. [CONTEXT service_id=264 ]
+12-23 13:57:55.769 W/ChimeraUtils( 1104): Module com.google.android.gms.nearby_en missing resource null(0)
+12-23 13:57:55.782 W/ZappDownloader( 1313): No successful module downloads for requested features [mlkit.barcode.ui].
+12-23 13:57:55.796 W/ChimeraConfigService( 1313): Retry attempt was throttled. [CONTEXT service_id=264 ]
+12-23 13:57:55.842 W/ChimeraUtils( 1104): Module com.google.android.gms.nearby_en missing resource null(0)
+12-23 13:57:55.862 W/ZappDownloader( 1313): No successful module downloads for requested features [tflite_dynamite].
+12-23 13:57:55.870 W/ChimeraConfigService( 1313): Retry attempt was throttled. [CONTEXT service_id=264 ]
+12-23 13:57:55.903 W/ChimeraUtils( 1104): Module com.google.android.gms.nearby_en missing resource null(0)
+12-23 13:57:55.907 W/ZappDownloader( 1313): No successful module downloads for requested features [maps_core].
+12-23 13:57:55.913 W/ChimeraConfigService( 1313): Retry attempt was throttled. [CONTEXT service_id=264 ]
+12-23 13:57:55.972 W/ZappDownloader( 1313): No successful module downloads for requested features [vision.ocr].
+12-23 13:57:55.978 W/ChimeraConfigService( 1313): Retry attempt was throttled. [CONTEXT service_id=264 ]
+12-23 13:57:56.003 W/ChimeraUtils( 1104): Module com.google.android.gms.nearby_en missing resource null(0)
+12-23 13:57:56.025 W/ZappDownloader( 1313): No successful module downloads for requested features [mlkit.barcode.ui].
+12-23 13:57:56.031 W/ChimeraConfigService( 1313): Retry attempt was throttled. [CONTEXT service_id=264 ]
+12-23 13:57:56.037 W/ChimeraUtils( 1104): Module com.google.android.gms.nearby_en missing resource null(0)
+12-23 13:57:56.077 W/ChimeraUtils( 1104): Module com.google.android.gms.nearby_en missing resource null(0)
+12-23 13:57:56.082 W/ZappDownloader( 1313): No successful module downloads for requested features [tflite_dynamite].
+12-23 13:57:56.091 W/ChimeraConfigService( 1313): Retry attempt was throttled. [CONTEXT service_id=264 ]
+12-23 13:57:56.137 W/ZappDownloader( 1313): No successful module downloads for requested features [vision.ocr].
+12-23 13:57:56.148 W/ChimeraConfigService( 1313): Retry attempt was throttled. [CONTEXT service_id=264 ]
+12-23 13:57:56.206 W/ChimeraUtils( 1104): Module com.google.android.gms.nearby_en missing resource null(0)
+12-23 13:57:56.242 W/ZappDownloader( 1313): No successful module downloads for requested features [vision.ocr].
+12-23 13:57:56.248 W/ChimeraConfigService( 1313): Retry attempt was throttled. [CONTEXT service_id=264 ]
+12-23 13:57:56.384 W/TimedProcessReaper( 1820): Scheduling killing of process to refresh configuration
+12-23 13:57:56.432 W/SearchServiceCore( 1820): Abort, client detached.
+12-23 13:57:56.432 W/SearchServiceCore( 1820): Abort, client detached.
+12-23 13:57:56.432 W/SearchServiceCore( 1820): Abort, client detached.
+12-23 13:57:56.432 W/SearchServiceCore( 1820): Abort, client detached.
+12-23 13:57:56.432 W/SearchServiceCore( 1820): Abort, client detached.
+12-23 13:57:56.432 W/SearchServiceCore( 1820): Abort, client detached.
+12-23 13:57:56.472 W/SearchServiceCore( 1820): Abort, client detached.
+12-23 13:57:56.472 W/SearchServiceCore( 1820): Abort, client detached.
+12-23 13:57:56.472 W/SearchServiceCore( 1820): Abort, client detached.
+12-23 13:57:56.472 W/SearchServiceCore( 1820): Abort, client detached.
+12-23 13:57:56.472 W/SearchServiceCore( 1820): Abort, client detached.
+12-23 13:57:56.472 W/SearchServiceCore( 1820): Abort, client detached.
+12-23 13:57:56.472 W/SearchServiceCore( 1820): Abort, client detached.
+12-23 13:57:56.476 E/PCP.BackgroundTask( 1820): Missing PCP TNG entry point binding, or zero state response to PCP is not enabled.
+12-23 13:57:56.479 W/SearchServiceCore( 1820): Abort, client detached.
+12-23 13:57:56.479 W/SearchServiceCore( 1820): Abort, client detached.
+12-23 13:57:56.479 W/SearchServiceCore( 1820): Abort, client detached.
+12-23 13:57:56.479 W/SearchServiceCore( 1820): Abort, client detached.
+12-23 13:57:56.479 W/SearchServiceCore( 1820): Abort, client detached.
+12-23 13:57:56.479 W/SearchServiceCore( 1820): Abort, client detached.
+12-23 13:57:56.495 W/SearchServiceCore( 1820): Abort, client detached.
+12-23 13:57:56.495 W/SearchServiceCore( 1820): Abort, client detached.
+12-23 13:57:56.495 W/SearchServiceCore( 1820): Abort, client detached.
+12-23 13:57:56.495 W/SearchServiceCore( 1820): Abort, client detached.
+12-23 13:57:56.495 W/SearchServiceCore( 1820): Abort, client detached.
+12-23 13:57:56.598 W/SearchServiceCore( 1820): Abort, client detached.
+12-23 13:57:56.598 W/SearchServiceCore( 1820): Abort, client detached.
+12-23 13:57:56.598 W/SearchServiceCore( 1820): Abort, client detached.
+12-23 13:57:56.598 W/SearchServiceCore( 1820): Abort, client detached.
+12-23 13:57:56.621 W/BpBinder( 1104): Large outgoing transaction of 323576 bytes, interface descriptor <uncached descriptor>, code 4
+12-23 13:57:56.632 W/A       ( 1820): Can't format flag AndroidGsaVelourJars__velour_birthdaydoodle_jar__name to integer.
+12-23 13:57:56.632 W/A       ( 1820): Can't format flag AndroidGsaVelourJars__velour_call_jar__name to integer.
+12-23 13:57:56.632 W/A       ( 1820): Can't format flag AndroidGsaVelourJars__velour_canvas_jar__name to integer.
+12-23 13:57:56.632 W/A       ( 1820): Can't format flag AndroidGsaVelourJars__velour_chkpkg_jar__name to integer.
+12-23 13:57:56.632 W/A       ( 1820): Can't format flag AndroidGsaVelourJars__velour_crashtest_jar__name to integer.
+12-23 13:57:56.632 W/A       ( 1820): Can't format flag AndroidGsaVelourJars__velour_dining_jar__name to integer.
+12-23 13:57:56.632 W/A       ( 1820): Can't format flag AndroidGsaVelourJars__velour_doodle_notifications_jar__name to integer.
+12-23 13:57:56.632 W/A       ( 1820): Can't format flag AndroidGsaVelourJars__velour_imageviewer_jar__name to integer.
+12-23 13:57:56.632 W/A       ( 1820): Can't format flag AndroidGsaVelourJars__velour_ipa_jar__name to integer.
+12-23 13:57:56.632 W/A       ( 1820): Can't format flag AndroidGsaVelourJars__velour_jslocation_jar__name to integer.
+12-23 13:57:56.632 W/A       ( 1820): Can't format flag AndroidGsaVelourJars__velour_localintent_jar__name to integer.
+12-23 13:57:56.632 W/A       ( 1820): Can't format flag AndroidGsaVelourJars__velour_messaging_jar__name to integer.
+12-23 13:57:56.632 W/A       ( 1820): Can't format flag AndroidGsaVelourJars__velour_nativesrp_activity_jar__name to integer.
+12-23 13:57:56.632 W/A       ( 1820): Can't format flag AndroidGsaVelourJars__velour_nativesrp_presenter_jar__name to integer.
+12-23 13:57:56.632 W/A       ( 1820): Can't format flag AndroidGsaVelourJars__velour_nowcontent_jar__name to integer.
+12-23 13:57:56.632 W/A       ( 1820): Can't format flag AndroidGsaVelourJars__velour_recents_activity_jar__name to integer.
+12-23 13:57:56.632 W/A       ( 1820): Can't format flag AndroidGsaVelourJars__velour_save_jar__name to integer.
+12-23 13:57:56.632 W/A       ( 1820): Can't format flag AndroidGsaVelourJars__velour_searchresults_activity_jar__name to integer.
+12-23 13:57:56.632 W/A       ( 1820): Can't format flag AndroidGsaVelourJars__velour_test_jar__name to integer.
+12-23 13:57:56.632 W/A       ( 1820): Can't format flag AndroidGsaVelourJars__velour_weather_jar__name to integer.
+12-23 13:57:56.632 W/A       ( 1820): Can't format flag bindle_flags__bloblobber_blob to integer.
+12-23 13:57:56.632 W/A       ( 1820): Can't format flag bindle_flags__velour_jar to integer.
+12-23 13:57:56.658 W/CorpusConfigHelper( 1820): Invalid input from icing corpus JSON flag.
+12-23 13:57:56.658 W/CorpusConfigHelper( 1820): android.util.MalformedJsonException: Use JsonReader.setLenient(true) to accept malformed JSON at line 123 column 2
+12-23 13:57:56.658 W/CorpusConfigHelper( 1820): 	at android.util.JsonReader.syntaxError(JsonReader.java:1162)
+12-23 13:57:56.658 W/CorpusConfigHelper( 1820): 	at android.util.JsonReader.checkLenient(JsonReader.java:840)
+12-23 13:57:56.658 W/CorpusConfigHelper( 1820): 	at android.util.JsonReader.nextInArray(JsonReader.java:615)
+12-23 13:57:56.658 W/CorpusConfigHelper( 1820): 	at android.util.JsonReader.peek(JsonReader.java:345)
+12-23 13:57:56.658 W/CorpusConfigHelper( 1820): 	at android.util.JsonReader.hasNext(JsonReader.java:321)
+12-23 13:57:56.658 W/CorpusConfigHelper( 1820): 	at com.google.android.apps.gsa.searchbox.c.b.b.k.c(PG:7)
+12-23 13:57:56.658 W/CorpusConfigHelper( 1820): 	at com.google.android.apps.gsa.searchbox.c.b.b.j.a(Unknown Source:2)
+12-23 13:57:56.658 W/CorpusConfigHelper( 1820): 	at com.google.android.apps.gsa.search.core.i.r.run(PG:5)
+12-23 13:57:56.658 W/CorpusConfigHelper( 1820): 	at com.google.android.libraries.gsa.k.a.h.run(PG:2)
+12-23 13:57:56.658 W/CorpusConfigHelper( 1820): 	at com.google.android.apps.gsa.shared.util.c.a.cf.b(PG:1)
+12-23 13:57:56.658 W/CorpusConfigHelper( 1820): 	at com.google.android.apps.gsa.shared.util.c.a.ci.run(PG:1)
+12-23 13:57:56.658 W/CorpusConfigHelper( 1820): 	at com.google.android.libraries.i.ae.run(PG:1)
+12-23 13:57:56.658 W/CorpusConfigHelper( 1820): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1137)
+12-23 13:57:56.658 W/CorpusConfigHelper( 1820): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:637)
+12-23 13:57:56.658 W/CorpusConfigHelper( 1820): 	at com.google.android.libraries.i.k.run(PG:2)
+12-23 13:57:56.658 W/CorpusConfigHelper( 1820): 	at com.google.android.libraries.i.p.run(PG:4)
+12-23 13:57:56.658 W/CorpusConfigHelper( 1820): 	at java.lang.Thread.run(Thread.java:1012)
+12-23 13:57:56.693 W/Icing   ( 1313): No valid account for uploading user actions
+12-23 13:57:56.712 W/Icing   ( 1313): No valid account for uploading user actions
+12-23 13:57:56.715 W/SearchServiceCore( 1820): Abort, client detached.
+12-23 13:57:56.715 W/SearchServiceCore( 1820): Abort, client detached.
+12-23 13:57:56.716 W/SearchServiceCore( 1820): Abort, client detached.
+12-23 13:57:56.716 W/SearchServiceCore( 1820): Abort, client detached.
+12-23 13:57:56.716 W/SearchServiceCore( 1820): Abort, client detached.
+12-23 13:57:56.721 W/JobScheduler(  488): Job didn't exist in JobStore: efee9df #u0a119/-43 com.google.android.googlequicksearchbox/com.google.android.apps.gsa.tasks.BackgroundTasksJobService
+12-23 13:57:57.184 W/BroadcastQueue(  488): Association not allowed: broadcasting Intent { act=com.google.android.gms.phenotype.UPDATE flg=0x10 pkg=com.google.android.as (has extras) } from com.google.android.gms (pid=1104, uid=10120) to com.google.android.as/com.google.android.libraries.phenotype.client.stable.PhenotypeUpdateBackgroundBroadcastReceiver
+12-23 13:57:57.185 W/BroadcastQueue(  488): Association not allowed: broadcasting Intent { act=com.google.android.gms.phenotype.UPDATE flg=0x10 pkg=com.google.android.as (has extras) } from com.google.android.gms (pid=1104, uid=10120) to com.google.android.as/com.google.android.libraries.phenotype.client.stable.PhenotypeUpdateBackgroundBroadcastReceiver
+12-23 13:57:57.245 W/enyb    ( 1104): [{0}] Failed to resolve name. status={1}
+12-23 13:57:57.347 W/enyb    ( 1104): [{0}] Failed to resolve name. status={1}
+12-23 13:57:57.353 W/enyb    ( 1313): [{0}] Failed to resolve name. status={1}
+12-23 13:57:57.470 W/enyb    ( 1104): [{0}] Failed to resolve name. status={1}
+12-23 13:57:57.483 W/enyb    ( 1313): [{0}] Failed to resolve name. status={1}
+12-23 13:57:57.602 W/enyb    ( 1313): [{0}] Failed to resolve name. status={1}
+12-23 13:57:57.689 W/enyb    ( 1313): [{0}] Failed to resolve name. status={1}
+12-23 13:57:57.738 W/TimedProcessReaper( 1509): Scheduling killing of process to refresh configuration
+12-23 13:57:57.800 W/TimedProcessReaper( 1509): Scheduling killing of process to refresh configuration
+12-23 13:57:57.810 W/enyb    ( 1313): [{0}] Failed to resolve name. status={1}
+12-23 13:57:58.721 W/ModernMediaScanner( 1651): Failed to visit /data/data/com.android.providers.downloads/cache/08202014-metadata.txt: java.nio.file.NoSuchFileException: /data/data/com.android.providers.downloads/cache/08202014-metadata.txt
+12-23 13:57:58.730 W/ModernMediaScanner( 1651): Failed to visit /data/data/com.android.providers.downloads/cache/08202014-pins.txt: java.nio.file.NoSuchFileException: /data/data/com.android.providers.downloads/cache/08202014-pins.txt
+12-23 13:57:58.743 W/BroadcastQueue(  488): Background execution not allowed: receiving Intent { act=android.intent.action.DROPBOX_ENTRY_ADDED flg=0x10 (has extras) } to com.google.android.gms/.stats.service.DropBoxEntryAddedReceiver
+12-23 13:57:58.745 W/BroadcastQueue(  488): Background execution not allowed: receiving Intent { act=android.intent.action.DROPBOX_ENTRY_ADDED flg=0x10 (has extras) } to com.google.android.gms/.chimera.GmsIntentOperationService$PersistentTrustedReceiver
+12-23 13:57:58.756 W/ecovery_process( 7027): Unexpected CPU variant for x86: x86_64.
+12-23 13:57:58.756 W/ecovery_process( 7027): Known variants: atom, sandybridge, silvermont, kabylake, default
+12-23 13:57:58.826 W/Bugle   ( 3163): TextClassifierLibManagerImpl: Reclaiming memory at level: 60
+12-23 13:57:58.880 W/TimedProcessReaper( 1579): Scheduling killing of process to refresh configuration
+12-23 13:57:59.432 W/BugleRcsEngine( 3163): [61] bemz.x: Unable to send diagnostic log
+12-23 13:57:59.433 W/BugleRcsEngine( 3163): [88] bgdi.e: RcsProvisioningManager: ProvisioningEngineAdapter not found for SIM redacted-pii:sim_id[chars:20,last3:897]
+12-23 13:57:59.440 W/BugleAction( 3163): Null config in BugleSharedPrefs
+12-23 13:57:59.440 W/BugleAction( 3163): Failed to get msisdn from Bugle
+12-23 13:57:59.470 W/BugleRcsEngine( 3163): [107] RcsProfileService.g: Result is null when getting value for id:4
+12-23 13:57:59.470 W/Bugle   ( 3163): SubscriptionMetadataUtils get: invalid subId = -2
+12-23 13:57:59.472 W/Bugle   ( 3163): SubscriptionMetadataUtils get: invalid subId = -2
+12-23 13:57:59.472 W/Bugle   ( 3163): SubscriptionMetadataUtils get: invalid subId = -2
+12-23 13:57:59.475 W/Bugle   ( 3163): SubscriptionMetadataUtils get: invalid subId = -2
+12-23 13:57:59.475 W/Bugle   ( 3163): SubscriptionUtilsAsOfLMR1: getSelfRawNumber: subInfo is null for subscription{id:-1}
+12-23 13:57:59.484 W/BugleAction( 3163): No default number, returning empty msisdn
+12-23 13:57:59.486 W/BugleTachygram( 3163): Not using Tachygram because PEv3 is disabled
+12-23 13:57:59.537 W/ProcessState( 7052): Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-23 13:57:59.666 W/PhenotypeConfigurationU( 1104): Update for unknown DeviceConfig package com.google.lighter.android#com.google.android.gms [CONTEXT service_id=204 ]
+12-23 13:57:59.666 W/PhenotypeConfigurationU( 1104): bwix: No package exists for config package: com.google.lighter.android#com.google.android.gms
+12-23 13:57:59.666 W/PhenotypeConfigurationU( 1104): 	at com.google.android.gms.platformconfigurator.PhenotypeConfigurationUpdateListener.b(:com.google.android.gms@231818047@23.18.18 (190800-535401451):6)
+12-23 13:57:59.666 W/PhenotypeConfigurationU( 1104): 	at com.google.android.gms.platformconfigurator.PhenotypeConfigurationUpdateListener.a(:com.google.android.gms@231818047@23.18.18 (190800-535401451):4)
+12-23 13:57:59.666 W/PhenotypeConfigurationU( 1104): 	at com.google.android.gms.platformconfigurator.PhenotypeConfigurationUpdateListener.onHandleIntent(:com.google.android.gms@231818047@23.18.18 (190800-535401451):21)
+12-23 13:57:59.666 W/PhenotypeConfigurationU( 1104): 	at com.google.android.chimera.IntentOperation.onHandleIntent(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+12-23 13:57:59.666 W/PhenotypeConfigurationU( 1104): 	at zhv.onHandleIntent(:com.google.android.gms@231818047@23.18.18 (190800-535401451):4)
+12-23 13:57:59.666 W/PhenotypeConfigurationU( 1104): 	at hjm.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):3)
+12-23 13:57:59.666 W/PhenotypeConfigurationU( 1104): 	at hjl.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):11)
+12-23 13:57:59.666 W/PhenotypeConfigurationU( 1104): 	at dfhf.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+12-23 13:57:59.666 W/PhenotypeConfigurationU( 1104): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1137)
+12-23 13:57:59.666 W/PhenotypeConfigurationU( 1104): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:637)
+12-23 13:57:59.666 W/PhenotypeConfigurationU( 1104): 	at java.lang.Thread.run(Thread.java:1012)
+12-23 13:57:59.669 W/PhenotypeConfigurationU( 1104): Update for unknown DeviceConfig package com.google.android.gms.icing.mdd#com.google.android.gms [CONTEXT service_id=204 ]
+12-23 13:57:59.669 W/PhenotypeConfigurationU( 1104): bwix: No package exists for config package: com.google.android.gms.icing.mdd#com.google.android.gms
+12-23 13:57:59.669 W/PhenotypeConfigurationU( 1104): 	at com.google.android.gms.platformconfigurator.PhenotypeConfigurationUpdateListener.b(:com.google.android.gms@231818047@23.18.18 (190800-535401451):6)
+12-23 13:57:59.669 W/PhenotypeConfigurationU( 1104): 	at com.google.android.gms.platformconfigurator.PhenotypeConfigurationUpdateListener.a(:com.google.android.gms@231818047@23.18.18 (190800-535401451):4)
+12-23 13:57:59.669 W/PhenotypeConfigurationU( 1104): 	at com.google.android.gms.platformconfigurator.PhenotypeConfigurationUpdateListener.onHandleIntent(:com.google.android.gms@231818047@23.18.18 (190800-535401451):21)
+12-23 13:57:59.669 W/PhenotypeConfigurationU( 1104): 	at com.google.android.chimera.IntentOperation.onHandleIntent(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+12-23 13:57:59.669 W/PhenotypeConfigurationU( 1104): 	at zhv.onHandleIntent(:com.google.android.gms@231818047@23.18.18 (190800-535401451):4)
+12-23 13:57:59.669 W/PhenotypeConfigurationU( 1104): 	at hjm.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):3)
+12-23 13:57:59.669 W/PhenotypeConfigurationU( 1104): 	at hjl.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):11)
+12-23 13:57:59.669 W/PhenotypeConfigurationU( 1104): 	at dfhf.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+12-23 13:57:59.669 W/PhenotypeConfigurationU( 1104): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1137)
+12-23 13:57:59.669 W/PhenotypeConfigurationU( 1104): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:637)
+12-23 13:57:59.669 W/PhenotypeConfigurationU( 1104): 	at java.lang.Thread.run(Thread.java:1012)
+12-23 13:57:59.703 W/TimedProcessReaper( 3163): Scheduling killing of process to refresh configuration
+12-23 13:57:59.834 W/PhenotypeConfigurationU( 1104): Update for unknown DeviceConfig package com.google.android.gms [CONTEXT service_id=204 ]
+12-23 13:57:59.834 W/PhenotypeConfigurationU( 1104): bwix: No package exists for config package: com.google.android.gms
+12-23 13:57:59.834 W/PhenotypeConfigurationU( 1104): 	at com.google.android.gms.platformconfigurator.PhenotypeConfigurationUpdateListener.b(:com.google.android.gms@231818047@23.18.18 (190800-535401451):6)
+12-23 13:57:59.834 W/PhenotypeConfigurationU( 1104): 	at com.google.android.gms.platformconfigurator.PhenotypeConfigurationUpdateListener.a(:com.google.android.gms@231818047@23.18.18 (190800-535401451):4)
+12-23 13:57:59.834 W/PhenotypeConfigurationU( 1104): 	at com.google.android.gms.platformconfigurator.PhenotypeConfigurationUpdateListener.onHandleIntent(:com.google.android.gms@231818047@23.18.18 (190800-535401451):21)
+12-23 13:57:59.834 W/PhenotypeConfigurationU( 1104): 	at com.google.android.chimera.IntentOperation.onHandleIntent(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+12-23 13:57:59.834 W/PhenotypeConfigurationU( 1104): 	at zhv.onHandleIntent(:com.google.android.gms@231818047@23.18.18 (190800-535401451):4)
+12-23 13:57:59.834 W/PhenotypeConfigurationU( 1104): 	at hjm.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):3)
+12-23 13:57:59.834 W/PhenotypeConfigurationU( 1104): 	at hjl.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):11)
+12-23 13:57:59.834 W/PhenotypeConfigurationU( 1104): 	at dfhf.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+12-23 13:57:59.834 W/PhenotypeConfigurationU( 1104): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1137)
+12-23 13:57:59.834 W/PhenotypeConfigurationU( 1104): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:637)
+12-23 13:57:59.834 W/PhenotypeConfigurationU( 1104): 	at java.lang.Thread.run(Thread.java:1012)
+12-23 13:58:00.032 W/LocationOracle( 1820): getBestLocation(): no location is available
+12-23 13:58:00.097 W/ctxmgr  ( 1104): [PendingIntentCompat] Timed out delivering to pendingIntent=PendingIntent{4c0ecfa: android.os.BinderProxy@7cab737}, package=com.google.android.settings.intelligence, permission=null [CONTEXT service_id=47 ]
+12-23 13:58:00.098 W/LocationOracle( 1820): No location returned by GMS core getLastLocation()
+12-23 13:58:00.113 W/ctxmgr  ( 1104): [WorkManager] Long workInfo: pkg=com.google.android.gms, lbl=DispatcherDeliver, start=2026-12-23 13:57:55.089+0000, stop=2026-12-23 13:58:00.109+0000, durtn=5020ms [CONTEXT service_id=47 ]
+12-23 13:58:00.228 W/TimedProcessReaper( 1820): Scheduling killing of process to refresh configuration
+12-23 13:58:00.249 W/JobScheduler(  488): Job didn't exist in JobStore: 27ea553 #u0a119/-43 com.google.android.googlequicksearchbox/com.google.android.apps.gsa.tasks.BackgroundTasksJobService
+12-23 13:58:00.268 W/BpBinder( 1104): Large outgoing transaction of 323576 bytes, interface descriptor <uncached descriptor>, code 4
+12-23 13:58:00.273 W/A       ( 1820): Can't format flag AndroidGsaVelourJars__velour_birthdaydoodle_jar__name to integer.
+12-23 13:58:00.273 E/A       ( 1820): onError
+12-23 13:58:00.273 E/A       ( 1820): com.google.android.apps.gsa.shared.speech.a.m: errorCode: 65561, engine: 2
+12-23 13:58:00.273 E/A       ( 1820): 	at com.google.android.apps.gsa.staticplugins.dc.a.e.a(PG:3)
+12-23 13:58:00.273 E/A       ( 1820): 	at com.google.android.apps.gsa.s3.n.hh(PG:1)
+12-23 13:58:00.273 E/A       ( 1820): 	at com.google.cd.g.a.f.e(PG:2)
+12-23 13:58:00.273 E/A       ( 1820): 	at com.google.android.apps.gsa.speech.k.a.g.d(PG:22)
+12-23 13:58:00.273 E/A       ( 1820): 	at com.google.android.apps.gsa.speech.k.a.g.ks(PG:6)
+12-23 13:58:00.273 E/A       ( 1820): 	at com.google.android.apps.gsa.s3.o.e(PG:14)
+12-23 13:58:00.273 E/A       ( 1820): 	at com.google.android.apps.gsa.s3.p.run(PG:1)
+12-23 13:58:00.273 E/A       ( 1820): 	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:463)
+12-23 13:58:00.273 E/A       ( 1820): 	at java.util.concurrent.FutureTask.run(FutureTask.java:264)
+12-23 13:58:00.273 E/A       ( 1820): 	at com.google.android.apps.gsa.shared.util.c.a.e.run(PG:2)
+12-23 13:58:00.273 E/A       ( 1820): 	at com.google.android.apps.gsa.shared.util.c.a.bi.run(PG:1)
+12-23 13:58:00.273 E/A       ( 1820): 	at com.google.android.apps.gsa.shared.util.c.a.bi.run(PG:1)
+12-23 13:58:00.273 E/A       ( 1820): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1137)
+12-23 13:58:00.273 E/A       ( 1820): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:637)
+12-23 13:58:00.273 E/A       ( 1820): 	at java.lang.Thread.run(Thread.java:1012)
+12-23 13:58:00.273 E/A       ( 1820): 	at com.google.android.apps.gsa.shared.util.c.a.l.run(PG:5)
+12-23 13:58:00.273 E/A       ( 1820): Caused by: com.google.android.apps.gsa.shared.speech.a.o: errorCode: 65586, engine: 2
+12-23 13:58:00.273 E/A       ( 1820): 	... 15 more
+12-23 13:58:00.273 E/A       ( 1820): Caused by: com.google.android.apps.gsa.shared.speech.a.k: errorCode: 401, engine: 2
+12-23 13:58:00.273 E/A       ( 1820): 	at com.google.android.apps.gsa.assistant.shared.n.h.a(PG:5)
+12-23 13:58:00.273 E/A       ( 1820): 	at com.google.android.apps.gsa.s3.producers.j.hE(PG:2)
+12-23 13:58:00.273 E/A       ( 1820): 	at com.google.android.apps.gsa.speech.k.a.g.d(PG:16)
+12-23 13:58:00.273 E/A       ( 1820): 	... 12 more
+12-23 13:58:00.273 W/A       ( 1820): Failed to sync device settings.
+12-23 13:58:00.279 W/A       ( 1820): Can't format flag AndroidGsaVelourJars__velour_call_jar__name to integer.
+12-23 13:58:00.279 W/A       ( 1820): Can't format flag AndroidGsaVelourJars__velour_canvas_jar__name to integer.
+12-23 13:58:00.279 W/A       ( 1820): Can't format flag AndroidGsaVelourJars__velour_chkpkg_jar__name to integer.
+12-23 13:58:00.279 W/A       ( 1820): Can't format flag AndroidGsaVelourJars__velour_crashtest_jar__name to integer.
+12-23 13:58:00.279 W/A       ( 1820): Can't format flag AndroidGsaVelourJars__velour_dining_jar__name to integer.
+12-23 13:58:00.279 W/A       ( 1820): Can't format flag AndroidGsaVelourJars__velour_doodle_notifications_jar__name to integer.
+12-23 13:58:00.279 W/A       ( 1820): Can't format flag AndroidGsaVelourJars__velour_imageviewer_jar__name to integer.
+12-23 13:58:00.279 W/A       ( 1820): Can't format flag AndroidGsaVelourJars__velour_ipa_jar__name to integer.
+12-23 13:58:00.279 W/A       ( 1820): Can't format flag AndroidGsaVelourJars__velour_jslocation_jar__name to integer.
+12-23 13:58:00.279 W/A       ( 1820): Can't format flag AndroidGsaVelourJars__velour_localintent_jar__name to integer.
+12-23 13:58:00.279 W/A       ( 1820): Can't format flag AndroidGsaVelourJars__velour_messaging_jar__name to integer.
+12-23 13:58:00.279 W/A       ( 1820): Can't format flag AndroidGsaVelourJars__velour_nativesrp_activity_jar__name to integer.
+12-23 13:58:00.279 W/A       ( 1820): Can't format flag AndroidGsaVelourJars__velour_nativesrp_presenter_jar__name to integer.
+12-23 13:58:00.279 W/A       ( 1820): Can't format flag AndroidGsaVelourJars__velour_nowcontent_jar__name to integer.
+12-23 13:58:00.279 W/A       ( 1820): Can't format flag AndroidGsaVelourJars__velour_recents_activity_jar__name to integer.
+12-23 13:58:00.279 W/A       ( 1820): Can't format flag AndroidGsaVelourJars__velour_save_jar__name to integer.
+12-23 13:58:00.279 W/A       ( 1820): Can't format flag AndroidGsaVelourJars__velour_searchresults_activity_jar__name to integer.
+12-23 13:58:00.279 W/A       ( 1820): Can't format flag AndroidGsaVelourJars__velour_test_jar__name to integer.
+12-23 13:58:00.279 W/A       ( 1820): Can't format flag AndroidGsaVelourJars__velour_weather_jar__name to integer.
+12-23 13:58:00.279 W/A       ( 1820): Can't format flag bindle_flags__bloblobber_blob to integer.
+12-23 13:58:00.279 W/A       ( 1820): Can't format flag bindle_flags__velour_jar to integer.
+12-23 13:58:00.309 W/JobScheduler(  488): Job didn't exist in JobStore: c7f6249 #u0a119/-353 com.google.android.googlequicksearchbox/com.google.android.apps.gsa.tasks.BackgroundTasksJobService
+12-23 13:58:00.310 W/SearchServiceCore( 1820): Abort, client detached.
+12-23 13:58:00.310 W/SearchServiceCore( 1820): Abort, client detached.
+12-23 13:58:00.310 W/SearchServiceCore( 1820): Abort, client detached.
+12-23 13:58:00.310 W/SearchServiceCore( 1820): Abort, client detached.
+12-23 13:58:00.353 W/TimedProcessReaper( 1820): Scheduling killing of process to refresh configuration
+12-23 13:58:00.421 W/CorpusConfigHelper( 1820): Invalid input from icing corpus JSON flag.
+12-23 13:58:00.421 W/CorpusConfigHelper( 1820): android.util.MalformedJsonException: Use JsonReader.setLenient(true) to accept malformed JSON at line 123 column 2
+12-23 13:58:00.421 W/CorpusConfigHelper( 1820): 	at android.util.JsonReader.syntaxError(JsonReader.java:1162)
+12-23 13:58:00.421 W/CorpusConfigHelper( 1820): 	at android.util.JsonReader.checkLenient(JsonReader.java:840)
+12-23 13:58:00.421 W/CorpusConfigHelper( 1820): 	at android.util.JsonReader.nextInArray(JsonReader.java:615)
+12-23 13:58:00.421 W/CorpusConfigHelper( 1820): 	at android.util.JsonReader.peek(JsonReader.java:345)
+12-23 13:58:00.421 W/CorpusConfigHelper( 1820): 	at android.util.JsonReader.hasNext(JsonReader.java:321)
+12-23 13:58:00.421 W/CorpusConfigHelper( 1820): 	at com.google.android.apps.gsa.searchbox.c.b.b.k.c(PG:7)
+12-23 13:58:00.421 W/CorpusConfigHelper( 1820): 	at com.google.android.apps.gsa.searchbox.c.b.b.j.a(Unknown Source:2)
+12-23 13:58:00.421 W/CorpusConfigHelper( 1820): 	at com.google.android.apps.gsa.search.core.i.r.run(PG:5)
+12-23 13:58:00.421 W/CorpusConfigHelper( 1820): 	at com.google.android.libraries.gsa.k.a.h.run(PG:2)
+12-23 13:58:00.421 W/CorpusConfigHelper( 1820): 	at com.google.android.apps.gsa.shared.util.c.a.cf.b(PG:1)
+12-23 13:58:00.421 W/CorpusConfigHelper( 1820): 	at com.google.android.apps.gsa.shared.util.c.a.ci.run(PG:1)
+12-23 13:58:00.421 W/CorpusConfigHelper( 1820): 	at com.google.android.libraries.i.ae.run(PG:1)
+12-23 13:58:00.421 W/CorpusConfigHelper( 1820): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1137)
+12-23 13:58:00.421 W/CorpusConfigHelper( 1820): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:637)
+12-23 13:58:00.421 W/CorpusConfigHelper( 1820): 	at com.google.android.libraries.i.k.run(PG:2)
+12-23 13:58:00.421 W/CorpusConfigHelper( 1820): 	at com.google.android.libraries.i.p.run(PG:4)
+12-23 13:58:00.421 W/CorpusConfigHelper( 1820): 	at java.lang.Thread.run(Thread.java:1012)
+12-23 13:58:00.595 W/Icing   ( 1313): No valid account for uploading user actions
+12-23 13:58:00.669 W/ContextImpl(  488): Calling a method in the system process without a qualified user: android.app.ContextImpl.sendBroadcastMultiplePermissions:1272 android.content.Context.sendBroadcastMultiplePermissions:2281 com.android.server.TelephonyRegistry.broadcastDataConnectionStateChanged:3281 com.android.server.TelephonyRegistry.notifyDataConnectionForSubscriber:2036 com.android.internal.telephony.ITelephonyRegistry$Stub.onTransact:571 
+12-23 13:58:00.710 W/Icing   ( 1313): No valid account for uploading user actions
+12-23 13:58:00.748 W/SearchServiceCore( 1820): Abort, client detached.
+12-23 13:58:00.748 W/SearchServiceCore( 1820): Abort, client detached.
+12-23 13:58:00.748 W/SearchServiceCore( 1820): Abort, client detached.
+12-23 13:58:00.748 W/SearchServiceCore( 1820): Abort, client detached.
+12-23 13:58:00.748 W/SearchServiceCore( 1820): Abort, client detached.
+12-23 13:58:00.796 E/WifiVendorHal(  488): lambda$getUsableChannels$24(l.0) failed {.code = ERROR_NOT_SUPPORTED, .description = }
+12-23 13:58:00.816 W/enyb    ( 1313): [{0}] Failed to resolve name. status={1}
+12-23 13:58:00.817 W/ContextImpl(  488): Calling a method in the system process without a qualified user: android.app.ContextImpl.sendBroadcastMultiplePermissions:1272 android.content.Context.sendBroadcastMultiplePermissions:2281 com.android.server.TelephonyRegistry.broadcastDataConnectionStateChanged:3281 com.android.server.TelephonyRegistry.notifyDataConnectionForSubscriber:2036 com.android.internal.telephony.ITelephonyRegistry$Stub.onTransact:571 
+12-23 13:58:00.830 W/WificondScannerImpl(  488): stopBatchedScan() is not supported
+12-23 13:58:00.836 W/android.hardware.wifi@1.0-service(  346): setScanModeInternal(0) not supported
+12-23 13:58:00.837 E/WifiVendorHal(  488): setScanMode(l.14) failed {.code = ERROR_NOT_SUPPORTED, .description = }
+12-23 13:58:00.850 W/enyb    ( 1104): [{0}] Failed to resolve name. status={1}
+12-23 13:58:00.853 E/Netd    (  283): no such netId 102
+12-23 13:58:00.860 E/WifiScanningService(  488): wifi driver loaded received while already loaded
+12-23 13:58:00.864 E/WifiVendorHal(  488): setMultiStaUseCase(l.24) failed {.code = ERROR_NOT_SUPPORTED, .description = }
+12-23 13:58:00.872 W/ConnectivityService(  488): Exception adding interface: android.os.ServiceSpecificException: Machine is not on the network (code 64)
+12-23 13:58:00.873 E/WifiVendorHal(  488): setMultiStaPrimaryConnection(l.31) failed {.code = ERROR_NOT_SUPPORTED, .description = }
+12-23 13:58:00.874 E/Netd    (  283): no such netId 102
+12-23 13:58:00.876 E/ConnectivityService(  488): Exception in networkAddRouteParcel for non-gateway: android.os.ServiceSpecificException: Machine is not on the network (code 64)
+12-23 13:58:00.876 E/Netd    (  283): no such netId 102
+12-23 13:58:00.876 E/ConnectivityService(  488): Exception in networkAddRouteParcel for gateway: android.os.ServiceSpecificException: Machine is not on the network (code 64)
+12-23 13:58:00.905 W/WifiClientModeImpl(  488): No cached packet filter to apply

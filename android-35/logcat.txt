@@ -1,0 +1,599 @@
+12-23 13:56:35.598 W/UserManagerService(  559): Requested status bar icon for non-badged user 0
+12-23 13:56:35.602 E/MDD     ( 3348): DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1798034112656
+12-23 13:56:35.619 W/WindowOnBackDispatcher( 1233): sendCancelIfRunning: isInProgress=false callback=com.android.launcher3.uioverrides.QuickstepLauncher$2@c514350
+12-23 13:56:35.620 E/MDD     ( 3348): DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1798034112658
+12-23 13:56:35.626 W/Looper  (  911): Slow dispatch took 60ms wmshell.main h=android.os.Handler c=com.android.wm.shell.transition.Transitions$TransitionPlayerImpl$$ExternalSyntheticLambda0@5f8da07 m=0
+12-23 13:56:35.626 W/Looper  (  911): Slow delivery took 50ms wmshell.main h=android.os.Handler c=com.android.wm.shell.common.ExternalInterfaceBinder$$ExternalSyntheticLambda0@5cd2734 m=0
+12-23 13:56:35.633 W/Looper  (  911): Drained
+12-23 13:56:35.650 E/MDD     ( 3348): DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1798034112657
+12-23 13:56:35.686 E/MDD     ( 3348): DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1798034112659
+12-23 13:56:35.697 W/InputManager-JNI(  559): Input channel object '54310b1 com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity (client)' was disposed without first being removed with the input manager!
+12-23 13:56:35.699 W/Settings( 1190): Setting airplane_mode_on has moved from android.provider.Settings.System to android.provider.Settings.Global, returning read-only value.
+12-23 13:56:35.701 W/IPCThreadState(  559): Sending oneway calls to frozen process.
+12-23 13:56:35.708 W/Looper  (  911): Slow dispatch took 69ms wmshell.main h=android.os.Handler c=com.android.wm.shell.transition.DefaultTransitionHandler$$ExternalSyntheticLambda0@1bb1e1 m=0
+12-23 13:56:35.708 W/Looper  (  911): Slow delivery took 51ms wmshell.main h=android.os.Handler c=null m=19
+12-23 13:56:35.721 W/android.hardware.wifi-service(  398): No active wlan interfaces in use! Using default
+12-23 13:56:35.737 W/AlarmManager( 1190): alarm window unlikely to be respected [CONTEXT service_id=231 ]
+12-23 13:56:35.737 W/AlarmManager( 1190): java.lang.IllegalArgumentException: alarm "NetworkLocationLocator" has short window length
+12-23 13:56:35.737 W/AlarmManager( 1190): 	at boaw.b(:com.google.android.gms@242335041@24.23.35 (190800-646585959):52)
+12-23 13:56:35.737 W/AlarmManager( 1190): 	at ehbk.f(:com.google.android.gms@242335041@24.23.35 (190800-646585959):119)
+12-23 13:56:35.737 W/AlarmManager( 1190): 	at egxu.q(:com.google.android.gms@242335041@24.23.35 (190800-646585959):107)
+12-23 13:56:35.737 W/AlarmManager( 1190): 	at egxu.j(:com.google.android.gms@242335041@24.23.35 (190800-646585959):1231)
+12-23 13:56:35.737 W/AlarmManager( 1190): 	at egxu.h(:com.google.android.gms@242335041@24.23.35 (190800-646585959):70)
+12-23 13:56:35.737 W/AlarmManager( 1190): 	at ehje.C(:com.google.android.gms@242335041@24.23.35 (190800-646585959):11)
+12-23 13:56:35.737 W/AlarmManager( 1190): 	at ehit.C(:com.google.android.gms@242335041@24.23.35 (190800-646585959):22)
+12-23 13:56:35.737 W/AlarmManager( 1190): 	at ehal.c(:com.google.android.gms@242335041@24.23.35 (190800-646585959):29)
+12-23 13:56:35.737 W/AlarmManager( 1190): 	at ehad.run(:com.google.android.gms@242335041@24.23.35 (190800-646585959):782)
+12-23 13:56:35.737 W/AlarmManager( 1190): 	at android.os.Handler.handleCallback(Handler.java:959)
+12-23 13:56:35.737 W/AlarmManager( 1190): 	at android.os.Handler.dispatchMessage(Handler.java:100)
+12-23 13:56:35.737 W/AlarmManager( 1190): 	at bphk.nR(:com.google.android.gms@242335041@24.23.35 (190800-646585959):1)
+12-23 13:56:35.737 W/AlarmManager( 1190): 	at bphk.dispatchMessage(:com.google.android.gms@242335041@24.23.35 (190800-646585959):138)
+12-23 13:56:35.737 W/AlarmManager( 1190): 	at android.os.Looper.loopOnce(Looper.java:232)
+12-23 13:56:35.737 W/AlarmManager( 1190): 	at android.os.Looper.loop(Looper.java:317)
+12-23 13:56:35.737 W/AlarmManager( 1190): 	at android.os.HandlerThread.run(HandlerThread.java:85)
+12-23 13:56:35.747 W/Looper  (  911): Slow dispatch took 39ms wmshell.main h=android.os.Handler c=com.android.wm.shell.transition.Transitions$TransitionPlayerImpl$$ExternalSyntheticLambda1@c1727f4 m=0
+12-23 13:56:35.752 W/AlarmManager( 1085): Unrecognized alarm listener com.android.internal.telephony.data.AutoDataSwitchController$$ExternalSyntheticLambda0@3557ae7
+12-23 13:56:35.778 W/IPCThreadState(  559): Sending oneway calls to frozen process.
+12-23 13:56:35.778 W/IPCThreadState(  559): Sending oneway calls to frozen process.
+12-23 13:56:35.790 E/MDD     ( 3348): DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1798034112660
+12-23 13:56:35.822 W/ActivityTaskManager(  559): Force removing ActivityRecord{aa573dc u0 com.aygunduz.yazboz101/com.yazboz101.app.MainActivity t11 f}}: app died, no saved state
+12-23 13:56:35.837 W/Looper  (  911): Drained
+12-23 13:56:35.850 W/InputManager-JNI(  559): Input channel object '9f4ec2d com.aygunduz.yazboz101/com.yazboz101.app.MainActivity (client)' was disposed without first being removed with the input manager!
+12-23 13:56:35.854 W/ActivityManager(  559): pid 559 system sent binder code 41 with flags 1 to frozen apps and got error -32
+12-23 13:56:35.868 W/ActivityManager(  559): setHasOverlayUi called on unknown pid: 4997
+12-23 13:56:35.882 W/PageIndicator( 1233): Total number of pages invalid: 0. Assuming 1 page.
+12-23 13:56:35.884 W/BcSmartspaceView( 1233): Current card is not present in the Adapter; cannot log.
+12-23 13:56:35.905 E/ApfFilter( 1002): Read error
+12-23 13:56:35.905 E/ApfFilter( 1002): android.system.ErrnoException: read failed: ENETDOWN (Network is down)
+12-23 13:56:35.905 E/ApfFilter( 1002): 	at libcore.io.Linux.readBytes(Native Method)
+12-23 13:56:35.905 E/ApfFilter( 1002): 	at libcore.io.Linux.read(Linux.java:190)
+12-23 13:56:35.905 E/ApfFilter( 1002): 	at libcore.io.ForwardingOs.read(ForwardingOs.java:613)
+12-23 13:56:35.905 E/ApfFilter( 1002): 	at libcore.io.BlockGuardOs.read(BlockGuardOs.java:325)
+12-23 13:56:35.905 E/ApfFilter( 1002): 	at libcore.io.ForwardingOs.read(ForwardingOs.java:613)
+12-23 13:56:35.905 E/ApfFilter( 1002): 	at android.system.Os.read(Os.java:571)
+12-23 13:56:35.905 E/ApfFilter( 1002): 	at com.android.networkstack.android.net.apf.ApfFilter$ReceiveThread.run(ApfFilter.java:229)
+12-23 13:56:35.905 W/ContextImpl(  559): Calling a method in the system process without a qualified user: android.app.ContextImpl.sendBroadcastMultiplePermissions:1332 android.content.Context.sendBroadcastMultiplePermissions:2468 android.content.Context.sendBroadcastMultiplePermissions:2456 com.android.server.TelephonyRegistry.broadcastDataConnectionStateChanged:3916 com.android.server.TelephonyRegistry.notifyDataConnectionForSubscriber:2228 
+12-23 13:56:35.910 E/ConnectivityPacketTracker.wlan0( 1002): readPacket error: 
+12-23 13:56:35.910 E/ConnectivityPacketTracker.wlan0( 1002): android.system.ErrnoException: read failed: ENETDOWN (Network is down)
+12-23 13:56:35.910 E/ConnectivityPacketTracker.wlan0( 1002): 	at libcore.io.Linux.readBytes(Native Method)
+12-23 13:56:35.910 E/ConnectivityPacketTracker.wlan0( 1002): 	at libcore.io.Linux.read(Linux.java:190)
+12-23 13:56:35.910 E/ConnectivityPacketTracker.wlan0( 1002): 	at libcore.io.ForwardingOs.read(ForwardingOs.java:613)
+12-23 13:56:35.910 E/ConnectivityPacketTracker.wlan0( 1002): 	at libcore.io.BlockGuardOs.read(BlockGuardOs.java:325)
+12-23 13:56:35.910 E/ConnectivityPacketTracker.wlan0( 1002): 	at libcore.io.ForwardingOs.read(ForwardingOs.java:613)
+12-23 13:56:35.910 E/ConnectivityPacketTracker.wlan0( 1002): 	at android.system.Os.read(Os.java:571)
+12-23 13:56:35.910 E/ConnectivityPacketTracker.wlan0( 1002): 	at com.android.networkstack.com.android.net.module.util.PacketReader.readPacket(PacketReader.java:57)
+12-23 13:56:35.910 E/ConnectivityPacketTracker.wlan0( 1002): 	at com.android.networkstack.com.android.net.module.util.PacketReader.readPacket(PacketReader.java:32)
+12-23 13:56:35.910 E/ConnectivityPacketTracker.wlan0( 1002): 	at com.android.networkstack.com.android.net.module.util.FdEventsReader.handleInput(FdEventsReader.java:248)
+12-23 13:56:35.910 E/ConnectivityPacketTracker.wlan0( 1002): 	at com.android.networkstack.com.android.net.module.util.FdEventsReader.lambda$createAndRegisterFd$0(FdEventsReader.java:228)
+12-23 13:56:35.910 E/ConnectivityPacketTracker.wlan0( 1002): 	at com.android.networkstack.com.android.net.module.util.FdEventsReader.$r8$lambda$jjSC4hVD2AlVH3T-DbWnF2T3fK8(FdEventsReader.java:0)
+12-23 13:56:35.910 E/ConnectivityPacketTracker.wlan0( 1002): 	at com.android.networkstack.com.android.net.module.util.FdEventsReader$$ExternalSyntheticLambda0.onFileDescriptorEvents(R8$$SyntheticClass:0)
+12-23 13:56:35.910 E/ConnectivityPacketTracker.wlan0( 1002): 	at android.os.MessageQueue.dispatchEvents(MessageQueue.java:304)
+12-23 13:56:35.910 E/ConnectivityPacketTracker.wlan0( 1002): 	at android.os.MessageQueue.nativePollOnce(Native Method)
+12-23 13:56:35.910 E/ConnectivityPacketTracker.wlan0( 1002): 	at android.os.MessageQueue.next(MessageQueue.java:346)
+12-23 13:56:35.910 E/ConnectivityPacketTracker.wlan0( 1002): 	at android.os.Looper.loopOnce(Looper.java:189)
+12-23 13:56:35.910 E/ConnectivityPacketTracker.wlan0( 1002): 	at android.os.Looper.loop(Looper.java:317)
+12-23 13:56:35.910 E/ConnectivityPacketTracker.wlan0( 1002): 	at android.os.HandlerThread.run(HandlerThread.java:85)
+12-23 13:56:35.918 W/SupplicantStaIfaceHalAidlImpl(  559): ISupplicant binder died. who=android.os.BinderProxy@c4d1584, service=android.os.BinderProxy@c4d1584
+12-23 13:56:35.918 W/SupplicantStaIfaceHalAidlImpl(  559): Handle supplicant death
+12-23 13:56:35.918 W/ContextImpl(  559): Calling a method in the system process without a qualified user: android.app.ContextImpl.sendBroadcastMultiplePermissions:1332 android.content.Context.sendBroadcastMultiplePermissions:2468 android.content.Context.sendBroadcastMultiplePermissions:2456 com.android.server.TelephonyRegistry.broadcastDataConnectionStateChanged:3916 com.android.server.TelephonyRegistry.notifyDataConnectionForSubscriber:2228 
+12-23 13:56:35.920 W/ActivityTaskManager(  559): callingPackage for (uid=2000, pid=5129) has no WPC
+12-23 13:56:35.920 E/DhcpClient( 1002): readPacket error: 
+12-23 13:56:35.920 E/DhcpClient( 1002): android.system.ErrnoException: read failed: ENETDOWN (Network is down)
+12-23 13:56:35.920 E/DhcpClient( 1002): 	at libcore.io.Linux.readBytes(Native Method)
+12-23 13:56:35.920 E/DhcpClient( 1002): 	at libcore.io.Linux.read(Linux.java:190)
+12-23 13:56:35.920 E/DhcpClient( 1002): 	at libcore.io.ForwardingOs.read(ForwardingOs.java:613)
+12-23 13:56:35.920 E/DhcpClient( 1002): 	at libcore.io.BlockGuardOs.read(BlockGuardOs.java:325)
+12-23 13:56:35.920 E/DhcpClient( 1002): 	at libcore.io.ForwardingOs.read(ForwardingOs.java:613)
+12-23 13:56:35.920 E/DhcpClient( 1002): 	at android.system.Os.read(Os.java:571)
+12-23 13:56:35.920 E/DhcpClient( 1002): 	at com.android.networkstack.android.net.dhcp.DhcpClient$DhcpPacketHandler.readPacket(DhcpClient.java:721)
+12-23 13:56:35.920 E/DhcpClient( 1002): 	at com.android.networkstack.android.net.dhcp.DhcpClient$DhcpPacketHandler.readPacket(DhcpClient.java:667)
+12-23 13:56:35.920 E/DhcpClient( 1002): 	at com.android.networkstack.com.android.net.module.util.FdEventsReader.handleInput(FdEventsReader.java:248)
+12-23 13:56:35.920 E/DhcpClient( 1002): 	at com.android.networkstack.com.android.net.module.util.FdEventsReader.lambda$createAndRegisterFd$0(FdEventsReader.java:228)
+12-23 13:56:35.920 E/DhcpClient( 1002): 	at com.android.networkstack.com.android.net.module.util.FdEventsReader.$r8$lambda$jjSC4hVD2AlVH3T-DbWnF2T3fK8(FdEventsReader.java:0)
+12-23 13:56:35.920 E/DhcpClient( 1002): 	at com.android.networkstack.com.android.net.module.util.FdEventsReader$$ExternalSyntheticLambda0.onFileDescriptorEvents(R8$$SyntheticClass:0)
+12-23 13:56:35.920 E/DhcpClient( 1002): 	at android.os.MessageQueue.dispatchEvents(MessageQueue.java:304)
+12-23 13:56:35.920 E/DhcpClient( 1002): 	at android.os.MessageQueue.nativePollOnce(Native Method)
+12-23 13:56:35.920 E/DhcpClient( 1002): 	at android.os.MessageQueue.next(MessageQueue.java:346)
+12-23 13:56:35.920 E/DhcpClient( 1002): 	at android.os.Looper.loopOnce(Looper.java:189)
+12-23 13:56:35.920 E/DhcpClient( 1002): 	at android.os.Looper.loop(Looper.java:317)
+12-23 13:56:35.920 E/DhcpClient( 1002): 	at android.os.HandlerThread.run(HandlerThread.java:85)
+12-23 13:56:35.922 W/OptProp (  559): Cannot read opt property android.window.PROPERTY_COMPAT_ALLOW_USER_ASPECT_RATIO_OVERRIDE
+12-23 13:56:35.923 W/OptProp (  559): Cannot read opt property android.window.PROPERTY_COMPAT_ALLOW_USER_ASPECT_RATIO_FULLSCREEN_OVERRIDE
+12-23 13:56:35.924 W/OptProp (  559): Cannot read opt property android.window.PROPERTY_COMPAT_ALLOW_ORIENTATION_OVERRIDE
+12-23 13:56:35.924 W/OptProp (  559): Cannot read opt property android.window.PROPERTY_COMPAT_ALLOW_RESIZEABLE_ACTIVITY_OVERRIDES
+12-23 13:56:35.924 W/OptProp (  559): Cannot read opt property android.window.PROPERTY_COMPAT_ALLOW_MIN_ASPECT_RATIO_OVERRIDE
+12-23 13:56:35.983 W/IPCThreadState(  559): Sending oneway calls to frozen process.
+12-23 13:56:35.983 W/IPCThreadState(  559): Sending oneway calls to frozen process.
+12-23 13:56:35.983 W/IPCThreadState(  559): Sending oneway calls to frozen process.
+12-23 13:56:35.986 E/SupplicantStaIfaceHalAidlImpl(  559): Can't call disableCurrentNetwork, SupplicantStaNetwork for iface=wlan0 is null.
+12-23 13:56:35.988 E/SupplicantStaIfaceHalAidlImpl(  559): Can't call listNetworks, ISupplicantStaIface is null for iface=wlan0
+12-23 13:56:35.988 E/SupplicantStaIfaceHalAidlImpl(  559): removeAllNetworks failed, got null networks
+12-23 13:56:35.988 E/WifiClientModeImpl[41059:wlan0](  559): Failed to remove networks on exiting connect mode
+12-23 13:56:35.990 E/SupplicantStaIfaceHalAidlImpl(  559): Can't call setPowerSave, ISupplicantStaIface is null for iface=wlan0
+12-23 13:56:36.004 E/SupplicantStaIfaceHalAidlImpl(  559): Can't call setBtCoexistenceMode, ISupplicantStaIface is null for iface=wlan0
+12-23 13:56:36.004 W/ContextImpl(  559): Calling a method in the system process without a qualified user: android.app.ContextImpl.sendStickyBroadcast:1655 com.android.server.wifi.ClientModeImpl.sendNetworkChangeBroadcast:3121 com.android.server.wifi.ClientModeImpl.lambda$sendNetworkChangeBroadcastWithCurrentState$14:3098 com.android.server.wifi.ClientModeImpl.$r8$lambda$mtuS9ulugUkTxNA_sDDnAioo66w:0 com.android.server.wifi.ClientModeImpl$$ExternalSyntheticLambda13.send:0 
+12-23 13:56:36.005 W/SplitSelectStateCtor( 1233): Missing session instanceIds
+12-23 13:56:36.009 W/WifiDiags(  559): Fail to reset log handler
+12-23 13:56:36.041 W/IPCThreadState(  559): Sending oneway calls to frozen process.
+12-23 13:56:36.092 W/dasx    ( 3348): Request failed for unknown reason, see exception: 
+12-23 13:56:36.093 W/dasx    ( 3348): Request failed for unknown reason, see exception: 
+12-23 13:56:36.093 W/unduz.yazboz101( 5133): Unexpected CPU variant for x86: x86_64.
+12-23 13:56:36.093 W/unduz.yazboz101( 5133): Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, kabylake, default
+12-23 13:56:36.119 W/gclk    ( 1323): [{0}] Failed to resolve name. status={1}
+12-23 13:56:36.122 W/gclk    ( 1323): [{0}] Failed to resolve name. status={1}
+12-23 13:56:36.124 W/resolv  (  362): resolv_stats_set_addrs: Network 101 not found for PROTO_DOT
+12-23 13:56:36.135 W/resolv  (  362): resolv_stats_set_addrs: Network 101 not found for PROTO_DOH
+12-23 13:56:36.168 W/ziparchive( 5133): Unable to open '/data/app/~~UR9ClGzNgPlUx5MIiXJYQw==/com.aygunduz.yazboz101-plEA7FhOSWmXAX8-Cl1m2A==/base.dm': No such file or directory
+12-23 13:56:36.168 W/ziparchive( 5133): Unable to open '/data/app/~~UR9ClGzNgPlUx5MIiXJYQw==/com.aygunduz.yazboz101-plEA7FhOSWmXAX8-Cl1m2A==/base.dm': No such file or directory
+12-23 13:56:36.169 W/gclk    ( 1323): [{0}] Failed to resolve name. status={1}
+12-23 13:56:36.182 W/gclk    ( 1190): [{0}] Failed to resolve name. status={1}
+12-23 13:56:36.185 W/gclk    ( 1323): [{0}] Failed to resolve name. status={1}
+12-23 13:56:36.189 W/ActivityTaskManager(  559): Unable to send transaction to client proc com.aygunduz.yazboz101: no app thread
+12-23 13:56:36.200 W/IPCThreadState(  559): Sending oneway calls to frozen process.
+12-23 13:56:36.201 W/IPCThreadState(  559): Sending oneway calls to frozen process.
+12-23 13:56:36.201 W/IPCThreadState(  559): Sending oneway calls to frozen process.
+12-23 13:56:36.208 W/AlarmManager(  559): Unrecognized alarm listener com.android.server.wifi.hotspot2.ANQPRequestManager$1@ff614e1
+12-23 13:56:36.222 W/m.android.phone( 1085): Missing inline cache for void android.net.NetworkAgent$NetworkAgentHandler.handleMessage(android.os.Message)
+12-23 13:56:36.225 W/gclk    ( 1190): [{0}] Failed to resolve name. status={1}
+12-23 13:56:36.243 W/AlarmManager( 1085): Unrecognized alarm listener com.android.internal.telephony.data.AutoDataSwitchController$$ExternalSyntheticLambda0@3557ae7
+12-23 13:56:36.282 E/WifiNl80211Manager(  559): No valid wificond scanner interface handler for iface=wlan0
+12-23 13:56:36.293 W/InputManager-JNI(  559): Input channel object '[Gesture Monitor] minus-one (client)' was disposed without first being removed with the input manager!
+12-23 13:56:36.303 W/gclk    ( 1323): [{0}] Failed to resolve name. status={1}
+12-23 13:56:36.318 E/WifiDataStall(  559): onDataConnectionStateChanged unexpected State: 4
+12-23 13:56:36.319 W/ContextImpl(  559): Calling a method in the system process without a qualified user: android.app.ContextImpl.sendStickyBroadcast:1655 android.net.connectivity.com.android.server.ConnectivityService.sendStickyBroadcast:3944 android.net.connectivity.com.android.server.ConnectivityService.sendLegacyNetworkBroadcast:11525 android.net.connectivity.com.android.server.ConnectivityService$LegacyTypeTracker.remove:1296 android.net.connectivity.com.android.server.ConnectivityService$LegacyTypeTracker.remove:1313 
+12-23 13:56:36.343 W/resolv  (  362): resolv_stats_set_addrs: Network 100 not found for PROTO_DOT
+12-23 13:56:36.343 W/resolv  (  362): resolv_stats_set_addrs: Network 100 not found for PROTO_DOH
+12-23 13:56:36.376 W/SplitSelectStateCtor( 1233): Missing session instanceIds
+12-23 13:56:36.389 W/ScanResultUtil(  559): Empty or null ScanResult list
+12-23 13:56:36.389 W/WifiService(  559): Attempt to retrieve WifiConfiguration with invalid scanResult List
+12-23 13:56:36.398 W/OptProp (  559): Cannot read opt property android.window.PROPERTY_COMPAT_ENABLE_FAKE_FOCUS
+12-23 13:56:36.400 W/ScanResultUtil(  559): Empty or null ScanResult list
+12-23 13:56:36.402 W/WifiService(  559): Attempt to retrieve WifiConfiguration with invalid scanResult List
+12-23 13:56:36.405 W/ScanResultUtil(  559): Empty or null ScanResult list
+12-23 13:56:36.405 E/WifiService(  559): Attempt to retrieve passpoint with invalid scanResult List
+12-23 13:56:36.408 W/ScanResultUtil(  559): Empty or null ScanResult list
+12-23 13:56:36.408 W/WifiService(  559): Attempt to retrieve OsuProviders with invalid scanResult List
+12-23 13:56:36.473 W/Looper  (  911): Slow dispatch took 33ms wmshell.main h=android.os.Handler c=com.android.wm.shell.transition.Transitions$TransitionPlayerImpl$$ExternalSyntheticLambda0@2f38343 m=0
+12-23 13:56:36.521 W/ActivityTaskManager(  559): Unable to send transaction to client proc com.aygunduz.yazboz101: no app thread
+12-23 13:56:36.521 W/gclk    ( 1323): [{0}] Failed to resolve name. status={1}
+12-23 13:56:36.526 W/UserManagerService(  559): Requested status bar icon for non-badged user 0
+12-23 13:56:36.530 E/WakeLock( 1190): GCM_HB_ALARM release without a matched acquire!
+12-23 13:56:36.579 W/DynamiteModule( 5133): Local module descriptor class for com.google.mlkit.dynamite.text.latin not found.
+12-23 13:56:36.588 W/WakeLock( 1190): GCM_HB_ALARM counter does not exist
+12-23 13:56:36.656 E/IPCThreadState(  559): Binder transaction failure. id: 394704, BR_*: 29189, error: -22 (Invalid argument)
+12-23 13:56:36.678 W/ActivityManager(  559): pid 559 system sent binder code 7 with flags 1 to frozen apps and got error -32
+12-23 13:56:36.690 W/WindowManager(  559): Exception thrown during dispatchAppVisibility Window{9f4ec2d u0 com.aygunduz.yazboz101/com.yazboz101.app.MainActivity EXITING}
+12-23 13:56:36.690 W/WindowManager(  559): android.os.DeadObjectException
+12-23 13:56:36.690 W/WindowManager(  559): 	at android.os.BinderProxy.transactNative(Native Method)
+12-23 13:56:36.690 W/WindowManager(  559): 	at android.os.BinderProxy.transact(BinderProxy.java:586)
+12-23 13:56:36.690 W/WindowManager(  559): 	at android.view.IWindow$Stub$Proxy.dispatchAppVisibility(IWindow.java:553)
+12-23 13:56:36.690 W/WindowManager(  559): 	at com.android.server.wm.WindowState.sendAppVisibilityToClients(WindowState.java:3253)
+12-23 13:56:36.690 W/WindowManager(  559): 	at com.android.server.wm.WindowContainer.sendAppVisibilityToClients(WindowContainer.java:1289)
+12-23 13:56:36.690 W/WindowManager(  559): 	at com.android.server.wm.WindowToken.setClientVisible(WindowToken.java:403)
+12-23 13:56:36.690 W/WindowManager(  559): 	at com.android.server.wm.ActivityRecord.setClientVisible(ActivityRecord.java:7166)
+12-23 13:56:36.690 W/WindowManager(  559): 	at com.android.server.wm.ActivityRecord.postApplyAnimation(ActivityRecord.java:5881)
+12-23 13:56:36.690 W/WindowManager(  559): 	at com.android.server.wm.ActivityRecord.commitVisibility(ActivityRecord.java:5823)
+12-23 13:56:36.690 W/WindowManager(  559): 	at com.android.server.wm.Transition.finishTransition(Transition.java:1286)
+12-23 13:56:36.690 W/WindowManager(  559): 	at com.android.server.wm.TransitionController.finishTransition(TransitionController.java:937)
+12-23 13:56:36.690 W/WindowManager(  559): 	at com.android.server.wm.WindowOrganizerController.finishTransition(WindowOrganizerController.java:494)
+12-23 13:56:36.690 W/WindowManager(  559): 	at android.window.IWindowOrganizerController$Stub.onTransact(IWindowOrganizerController.java:289)
+12-23 13:56:36.690 W/WindowManager(  559): 	at com.android.server.wm.WindowOrganizerController.onTransact(WindowOrganizerController.java:204)
+12-23 13:56:36.690 W/WindowManager(  559): 	at android.os.Binder.execTransactInternal(Binder.java:1500)
+12-23 13:56:36.690 W/WindowManager(  559): 	at android.os.Binder.execTransact(Binder.java:1444)
+12-23 13:56:36.690 W/Process (  559): Unable to open /proc/4997/status
+12-23 13:56:36.736 W/Looper  (  911): Slow dispatch took 147ms wmshell.main h=android.os.Handler c=com.android.wm.shell.transition.RemoteTransitionHandler$1$$ExternalSyntheticLambda0@edcac4a m=0
+12-23 13:56:36.736 W/Looper  (  911): Slow delivery took 31ms wmshell.main h=android.os.Handler c=com.android.wm.shell.pip.PinnedStackListenerForwarder$PinnedTaskListenerImpl$$ExternalSyntheticLambda1@bb017bb m=0
+12-23 13:56:36.738 W/UserManagerService(  559): Requested status bar icon for non-badged user 0
+12-23 13:56:36.746 W/UserManagerService(  559): Requested status bar icon for non-badged user 0
+12-23 13:56:36.757 W/Looper  (  911): Drained
+12-23 13:56:36.778 W/UserManagerService(  559): Requested status bar icon for non-badged user 0
+12-23 13:56:36.791 E/WakeLock( 1190): GCM_CONN_ALARM release without a matched acquire!
+12-23 13:56:36.791 W/WakeLock( 1190): GCM_CONN_ALARM counter does not exist
+12-23 13:56:36.854 W/UserManagerService(  559): Requested status bar icon for non-badged user 0
+12-23 13:56:36.855 E/BpTransactionCompletedListener(  433): Failed to transact (-32)
+12-23 13:56:36.862 W/UserManagerService(  559): Requested status bar icon for non-badged user 0
+12-23 13:56:36.902 W/UserManagerService(  559): Requested status bar icon for non-badged user 0
+12-23 13:56:36.944 W/ProviderHelper( 1190): Ignoring optional dynamite feature vision.ocr
+12-23 13:56:36.955 W/gclk    ( 1323): [{0}] Failed to resolve name. status={1}
+12-23 13:56:36.959 W/unduz.yazboz101( 5133): Verification of void com.google.android.gms.common.internal.zzs.<init>(android.content.Context, android.os.Looper, java.util.concurrent.Executor) took 130.767ms (390.00 bytecodes/s) (3464B approximate peak alloc)
+12-23 13:56:37.034 W/DynamiteModule( 5133): Local module descriptor class for com.google.android.gms.vision.ocr not found.
+12-23 13:56:37.036 W/gclk    ( 1190): [{0}] Failed to resolve name. status={1}
+12-23 13:56:37.056 W/JobInfo (  559): Job 'com.google.android.settings.intelligence/.modules.routines.impl.RoutinesJobIntentService#1728' has a deadline with no functional constraints. The deadline won't improve job execution latency. Consider removing the deadline.
+12-23 13:56:37.073 W/gclk    ( 1323): [{0}] Failed to resolve name. status={1}
+12-23 13:56:37.090 W/gclk    ( 1323): [{0}] Failed to resolve name. status={1}
+12-23 13:56:37.133 W/ziparchive( 5133): Unable to open '/data/app/~~mdqORuXwmcuDZxwU77d7Ng==/com.google.android.trichromelibrary_636771938-fJA6ILfB8QzDnmxdBY4vVA==/TrichromeLibrary.dm': No such file or directory
+12-23 13:56:37.133 W/ziparchive( 5133): Unable to open '/data/app/~~mdqORuXwmcuDZxwU77d7Ng==/com.google.android.trichromelibrary_636771938-fJA6ILfB8QzDnmxdBY4vVA==/TrichromeLibrary.dm': No such file or directory
+12-23 13:56:37.133 W/unduz.yazboz101( 5133): Entry not found
+12-23 13:56:37.176 W/system_server(  559): ApkAssets: Deleting an ApkAssets object '<empty> and /system/priv-app/IntentResolver/IntentResolver.apk' with 1 weak references
+12-23 13:56:37.177 W/system_server(  559): ApkAssets: Deleting an ApkAssets object '<empty> and /product/app/LatinIMEGooglePrebuilt/LatinIMEGooglePrebuilt.apk' with 1 weak references
+12-23 13:56:37.178 W/system_server(  559): ApkAssets: Deleting an ApkAssets object '<empty> and /product/app/GoogleTTS/GoogleTTS.apk' with 1 weak references
+12-23 13:56:37.205 W/gclk    ( 1190): [{0}] Failed to resolve name. status={1}
+12-23 13:56:37.230 W/ocessService0:0( 5174): Unexpected CPU variant for x86: x86_64.
+12-23 13:56:37.230 W/ocessService0:0( 5174): Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, kabylake, default
+12-23 13:56:37.235 E/ocessService0:0( 5174): Not starting debugger since process cannot load the jdwp agent.
+12-23 13:56:37.243 W/gclk    ( 1323): [{0}] Failed to resolve name. status={1}
+12-23 13:56:37.260 W/gclk    ( 1323): [{0}] Failed to resolve name. status={1}
+12-23 13:56:37.427 W/servicemanager(    0): Isolated app with UID 99005 requested 'network_management', but the service is not allowed for isolated apps.
+12-23 13:56:37.264 W/chromium( 5133): [WARNING:dns_config_service_android.cc(81)] Failed to read DnsConfig.
+12-23 13:56:37.437 W/servicemanager(    0): Isolated app with UID 99005 requested 'connectivity', but the service is not allowed for isolated apps.
+12-23 13:56:37.453 W/servicemanager(    0): Isolated app with UID 99005 requested 'content_capture', but the service is not allowed for isolated apps.
+12-23 13:56:37.290 W/IPCThreadState(  559): Sending oneway calls to frozen process.
+12-23 13:56:37.328 W/gclk    ( 1323): [{0}] Failed to resolve name. status={1}
+12-23 13:56:37.393 W/cr_media( 5133): BLUETOOTH_CONNECT permission is missing.
+12-23 13:56:37.394 W/cr_media( 5133): registerBluetoothIntentsIfNeeded: Requires BLUETOOTH permission
+12-23 13:56:37.408 W/SystemServiceRegistry( 5174): No service published for: uimode
+12-23 13:56:37.579 W/servicemanager(    0): Isolated app with UID 99005 requested 'uimode', but the service is not allowed for isolated apps.
+12-23 13:56:37.418 W/chromium( 5174): [WARNING:runtime_features.cc(694)] SharedStorage for M118+ cannot be enabled in this configuration. Use --enable-features=SharedStorageAPI,SharedStorageAPIM118 in addition.
+12-23 13:56:37.419 W/HWUI    ( 5133): Unknown dataspace 0
+12-23 13:56:37.452 E/MobileVisionBase( 5133): Error preloading model resource
+12-23 13:56:37.452 E/MobileVisionBase( 5133): com.google.mlkit.common.MlKitException: Waiting for the text optional module to be downloaded. Please wait.
+12-23 13:56:37.452 E/MobileVisionBase( 5133): 	at com.google.mlkit.vision.text.internal.zzd.zzb(com.google.android.gms:play-services-mlkit-text-recognition-common@@19.1.0:45)
+12-23 13:56:37.452 E/MobileVisionBase( 5133): 	at com.google.mlkit.vision.text.internal.TextRecognizerTaskWithResource.load(com.google.android.gms:play-services-mlkit-text-recognition-common@@19.1.0:1)
+12-23 13:56:37.452 E/MobileVisionBase( 5133): 	at com.google.mlkit.common.sdkinternal.ModelResource.zza(com.google.mlkit:common@@18.11.0:4)
+12-23 13:56:37.452 E/MobileVisionBase( 5133): 	at com.google.mlkit.common.sdkinternal.zzn.run(com.google.mlkit:common@@18.11.0:0)
+12-23 13:56:37.452 E/MobileVisionBase( 5133): 	at com.google.mlkit.common.sdkinternal.zzt.run(com.google.mlkit:common@@18.11.0:2)
+12-23 13:56:37.452 E/MobileVisionBase( 5133): 	at com.google.mlkit.common.sdkinternal.MlKitThreadPool.zze(com.google.mlkit:common@@18.11.0:4)
+12-23 13:56:37.452 E/MobileVisionBase( 5133): 	at com.google.mlkit.common.sdkinternal.MlKitThreadPool.zzc(com.google.mlkit:common@@18.11.0:1)
+12-23 13:56:37.452 E/MobileVisionBase( 5133): 	at com.google.mlkit.common.sdkinternal.zzi.run(com.google.mlkit:common@@18.11.0:0)
+12-23 13:56:37.452 E/MobileVisionBase( 5133): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-23 13:56:37.452 E/MobileVisionBase( 5133): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-23 13:56:37.452 E/MobileVisionBase( 5133): 	at com.google.mlkit.common.sdkinternal.MlKitThreadPool.zzd(com.google.mlkit:common@@18.11.0:2)
+12-23 13:56:37.452 E/MobileVisionBase( 5133): 	at com.google.mlkit.common.sdkinternal.zzk.run(com.google.mlkit:common@@18.11.0:0)
+12-23 13:56:37.452 E/MobileVisionBase( 5133): 	at java.lang.Thread.run(Thread.java:1012)
+12-23 13:56:37.510 W/HWUI    ( 5133): Failed to initialize 101010-2 format, error = EGL_SUCCESS
+12-23 13:56:37.658 W/ActivityManager(  559): Unable to start service Intent { act=com.google.android.finsky.BIND_PLAY_MODULE_SERVICE pkg=com.android.vending } U=0: not found
+12-23 13:56:37.658 E/ZappPhoneskyConn( 1323): Unable to bind to Phonesky
+12-23 13:56:37.667 W/ActivityManager(  559): Unable to start service Intent { act=com.google.android.finsky.BIND_PLAY_MODULE_SERVICE pkg=com.android.vending } U=0: not found
+12-23 13:56:37.667 E/ZappPhoneskyConn( 1323): Unable to bind to Phonesky
+12-23 13:56:37.667 E/DynamicModuleDownloader( 1323): Zapp module request failed: null
+12-23 13:56:37.674 W/.apps.messaging( 3348): Long monitor contention with owner Blocking Thread #15 (4931) at boolean dasx.k(dasl)(PG:185) waiters=0 in void dasx.f(dasm) for 207ms
+12-23 13:56:37.832 W/ziparchive(  559): Unable to open '/data/app/~~UR9ClGzNgPlUx5MIiXJYQw==/com.aygunduz.yazboz101-plEA7FhOSWmXAX8-Cl1m2A==/base.dm': No such file or directory
+12-23 13:56:37.904 W/InputManager-JNI(  559): Input channel object 'ab250ab Splash Screen com.aygunduz.yazboz101 (client)' was disposed without first being removed with the input manager!
+12-23 13:56:37.942 W/IPCThreadState(  559): Sending oneway calls to frozen process.
+12-23 13:56:38.006 W/IPCThreadState(  559): Sending oneway calls to frozen process.
+12-23 13:56:38.014 W/PackageConfigPersister(  559): App-specific configuration not found for packageName: com.aygunduz.yazboz101 and userId: 0
+12-23 13:56:38.103 W/ZappDownloader( 1323): No successful Zapp module downloads for requested modules [VisionOcr.optional:242335100000:permitMetered, MlkitOcrCommon.optional:242335100800:permitMetered, TfliteDynamiteDynamite.integ:264010405100800:permitMetered].
+12-23 13:56:38.116 W/ChimeraConfigService( 1323): Retry attempt was throttled. [CONTEXT service_id=264 ]
+12-23 13:56:38.369 W/gclk    ( 1323): [{0}] Failed to resolve name. status={1}
+12-23 13:56:38.440 W/gclk    ( 1323): [{0}] Failed to resolve name. status={1}
+12-23 13:56:38.453 W/IPCThreadState(  559): Sending oneway calls to frozen process.
+12-23 13:56:38.454 W/IPCThreadState(  559): Sending oneway calls to frozen process.
+12-23 13:56:38.454 W/IPCThreadState(  559): Sending oneway calls to frozen process.
+12-23 13:56:38.471 W/gclk    ( 1190): [{0}] Failed to resolve name. status={1}
+12-23 13:56:38.626 W/gclk    ( 1323): [{0}] Failed to resolve name. status={1}
+12-23 13:56:38.687 W/gclk    ( 1190): [{0}] Failed to resolve name. status={1}
+12-23 13:56:38.714 W/IPCThreadState(  559): Sending oneway calls to frozen process.
+12-23 13:56:38.757 W/IPCThreadState(  559): Sending oneway calls to frozen process.
+12-23 13:56:38.771 W/IPCThreadState(  559): Sending oneway calls to frozen process.
+12-23 13:56:38.772 W/IPCThreadState(  559): Sending oneway calls to frozen process.
+12-23 13:56:38.842 W/TikTokListenableWorker( 1409): TikTokListenableWorker was cancelled while running client worker: com.google.android.apps.wellbeing.winddown.impl.DarkThemeConfigurationObserverWorker
+12-23 13:56:39.139 W/gclk    ( 1323): [{0}] Failed to resolve name. status={1}
+12-23 13:56:39.139 W/gclk    ( 1323): [{0}] Failed to resolve name. status={1}
+12-23 13:56:39.162 W/gclk    ( 1323): [{0}] Failed to resolve name. status={1}
+12-23 13:56:40.018 E/TaskPersister(  559): File error accessing recents directory (directory doesn't exist?).
+12-23 13:56:40.338 W/IPCThreadState(  559): Sending oneway calls to frozen process.
+12-23 13:56:40.560 W/gclk    ( 1323): [{0}] Failed to resolve name. status={1}
+12-23 13:56:41.243 W/gclk    ( 1323): [{0}] Failed to resolve name. status={1}
+12-23 13:56:41.254 W/gclk    ( 1190): [{0}] Failed to resolve name. status={1}
+12-23 13:56:41.341 W/gclk    ( 1323): [{0}] Failed to resolve name. status={1}
+12-23 13:56:41.405 W/gclk    ( 1190): [{0}] Failed to resolve name. status={1}
+12-23 13:56:41.563 W/IPCThreadState(  559): Sending oneway calls to frozen process.
+12-23 13:56:41.608 W/gclk    ( 1323): [{0}] Failed to resolve name. status={1}
+12-23 13:56:41.639 W/gclk    ( 1323): [{0}] Failed to resolve name. status={1}
+12-23 13:56:41.817 W/ZappDownloader( 1323): No successful Zapp module downloads for requested modules [VisionOcr.optional:242335100000:permitMetered, MlkitOcrCommon.optional:242335100800:permitMetered, TfliteDynamiteDynamite.integ:264010405100800:permitMetered].
+12-23 13:56:41.819 W/ChimeraConfigService( 1323): Retry attempt was throttled. [CONTEXT service_id=264 ]
+12-23 13:56:41.820 W/Vision  ( 1323): Request for optional module download of ocr failed. Request again.
+12-23 13:56:41.820 W/Vision  ( 1323): Would have logged:
+12-23 13:56:41.820 W/Vision  ( 1323): # fbxl@37884fe7
+12-23 13:56:41.940 W/BpBinder( 5238): Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-23 13:56:41.940 W/ProcessState( 5238): Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-23 13:56:41.978 W/rules.WifiRx( 4349): FenceState currentState is not true
+12-23 13:56:42.103 W/IPCThreadState(  559): Sending oneway calls to frozen process.
+12-23 13:56:42.103 W/IPCThreadState(  559): Sending oneway calls to frozen process.
+12-23 13:56:42.103 W/IPCThreadState(  559): Sending oneway calls to frozen process.
+12-23 13:56:42.183 W/gclk    ( 1323): [{0}] Failed to resolve name. status={1}
+12-23 13:56:42.339 W/android.hardware.wifi-service(  398): AIBinder_linkToDeath is being called with a non-null cookie and no onUnlink callback set. This might not be intended. AIBinder_DeathRecipient_setOnUnlinked should be called first.
+12-23 13:56:42.352 E/WifiChipAidlImpl(  559): getMode failed with service-specific exception: android.os.ServiceSpecificException:  (code 5)
+12-23 13:56:42.352 W/android.hardware.wifi-service(  398): No active wlan interfaces in use! Using default
+12-23 13:56:42.352 E/android.hardware.wifi-service(  398): Unknown iface name: wlan0
+12-23 13:56:42.352 E/android.hardware.wifi-service(  398): Unknown iface name: wlan0
+12-23 13:56:42.358 E/WifiChipAidlImpl(  559): getMode failed with service-specific exception: android.os.ServiceSpecificException:  (code 5)
+12-23 13:56:42.358 W/android.hardware.wifi-service(  398): No active wlan interfaces in use! Using default
+12-23 13:56:42.358 E/android.hardware.wifi-service(  398): Unknown iface name: wlan0
+12-23 13:56:42.358 E/android.hardware.wifi-service(  398): Unknown iface name: wlan0
+12-23 13:56:42.359 W/android.hardware.wifi-service(  398): No active wlan interfaces in use! Using default
+12-23 13:56:42.359 E/android.hardware.wifi-service(  398): Failed to register radio mode change callback
+12-23 13:56:42.359 W/android.hardware.wifi-service(  398): No active wlan interfaces in use! Using default
+12-23 13:56:42.360 E/android.hardware.wifi-service(  398): Failed to get SupportedIfaceCombinations matrix from legacy HAL: NOT_SUPPORTED
+12-23 13:56:42.360 W/android.hardware.wifi-service(  398): No active wlan interfaces in use! Using default
+12-23 13:56:42.362 E/android.hardware.wifi-service(  398): Failed to set DFS flag; DFS channels may be unavailable.
+12-23 13:56:42.369 W/android.hardware.wifi-service(  398): AIBinder_linkToDeath is being called with a non-null cookie and no onUnlink callback set. This might not be intended. AIBinder_DeathRecipient_setOnUnlinked should be called first.
+12-23 13:56:42.369 E/android.hardware.wifi-service(  398): twtRegisterEvents failed - %d-4
+12-23 13:56:42.369 W/android.hardware.wifi-service(  398): AIBinder_linkToDeath is being called with a non-null cookie and no onUnlink callback set. This might not be intended. AIBinder_DeathRecipient_setOnUnlinked should be called first.
+12-23 13:56:42.376 E/SupplicantStaIfaceHalAidlImpl(  559): Can't call getKeyMgmtCapabilities, ISupplicantStaIface is null for iface=wlan0
+12-23 13:56:42.380 E/SupplicantStaIfaceHalAidlImpl(  559): Can't call getWpaDriverCapabilities, ISupplicantStaIface is null for iface=wlan0
+12-23 13:56:42.383 E/WifiStaIfaceAidlImpl(  559): getTwtCapabilities failed with service-specific exception: android.os.ServiceSpecificException:  (code 4)
+12-23 13:56:42.384 E/WifiChipAidlImpl(  559): getUsableChannels failed with service-specific exception: android.os.ServiceSpecificException:  (code 4)
+12-23 13:56:42.386 E/WifiChipAidlImpl(  559): enableStaChannelForPeerNetwork failed with service-specific exception: android.os.ServiceSpecificException:  (code 4)
+12-23 13:56:42.408 W/AlarmManager( 1085): Unrecognized alarm listener com.android.internal.telephony.data.AutoDataSwitchController$$ExternalSyntheticLambda0@3557ae7
+12-23 13:56:42.465 W/ContextImpl(  559): Calling a method in the system process without a qualified user: android.app.ContextImpl.sendBroadcastMultiplePermissions:1332 android.content.Context.sendBroadcastMultiplePermissions:2468 android.content.Context.sendBroadcastMultiplePermissions:2456 com.android.server.TelephonyRegistry.broadcastDataConnectionStateChanged:3916 com.android.server.TelephonyRegistry.notifyDataConnectionForSubscriber:2228 
+12-23 13:56:42.478 E/wpa_supplicant( 5258): nl80211: kernel reports: Registration to specific type not supported
+12-23 13:56:42.493 E/Netd    (  362): no such netId 102
+12-23 13:56:42.499 W/ContextImpl(  559): Calling a method in the system process without a qualified user: android.app.ContextImpl.sendBroadcastMultiplePermissions:1332 android.content.Context.sendBroadcastMultiplePermissions:2468 android.content.Context.sendBroadcastMultiplePermissions:2456 com.android.server.TelephonyRegistry.broadcastDataConnectionStateChanged:3916 com.android.server.TelephonyRegistry.notifyDataConnectionForSubscriber:2228 
+12-23 13:56:42.501 W/ConnectivityService(  559): Exception adding interface: android.os.ServiceSpecificException: Machine is not on the network (code 64)
+12-23 13:56:42.502 E/Netd    (  362): no such netId 102
+12-23 13:56:42.502 E/ConnectivityService(  559): Exception in addRoute for non-gateway: android.os.ServiceSpecificException: Machine is not on the network (code 64)
+12-23 13:56:42.502 E/Netd    (  362): no such netId 102
+12-23 13:56:42.502 E/ConnectivityService(  559): Exception in addRoute for gateway: android.os.ServiceSpecificException: Machine is not on the network (code 64)
+12-23 13:56:42.503 E/WifiStaIfaceAidlImpl(  559): getTwtCapabilities failed with service-specific exception: android.os.ServiceSpecificException:  (code 4)
+12-23 13:56:42.503 E/WifiChipAidlImpl(  559): getUsableChannels failed with service-specific exception: android.os.ServiceSpecificException:  (code 4)
+12-23 13:56:42.504 W/IPCThreadState(  559): Sending oneway calls to frozen process.
+12-23 13:56:42.504 W/IPCThreadState(  559): Sending oneway calls to frozen process.
+12-23 13:56:42.504 W/IPCThreadState(  559): Sending oneway calls to frozen process.
+12-23 13:56:42.504 W/IPCThreadState(  559): Sending oneway calls to frozen process.
+12-23 13:56:42.504 W/IPCThreadState(  559): Sending oneway calls to frozen process.
+12-23 13:56:42.504 W/IPCThreadState(  559): Sending oneway calls to frozen process.
+12-23 13:56:42.504 W/IPCThreadState(  559): Sending oneway calls to frozen process.
+12-23 13:56:42.504 W/IPCThreadState(  559): Sending oneway calls to frozen process.
+12-23 13:56:42.504 W/IPCThreadState(  559): Sending oneway calls to frozen process.
+12-23 13:56:42.504 W/IPCThreadState(  559): Sending oneway calls to frozen process.
+12-23 13:56:42.504 W/IPCThreadState(  559): Sending oneway calls to frozen process.
+12-23 13:56:42.504 W/IPCThreadState(  559): Sending oneway calls to frozen process.
+12-23 13:56:42.504 W/IPCThreadState(  559): Sending oneway calls to frozen process.
+12-23 13:56:42.504 W/IPCThreadState(  559): Sending oneway calls to frozen process.
+12-23 13:56:42.505 W/IPCThreadState(  559): Sending oneway calls to frozen process.
+12-23 13:56:42.505 W/IPCThreadState(  559): Sending oneway calls to frozen process.
+12-23 13:56:42.505 W/IPCThreadState(  559): Sending oneway calls to frozen process.
+12-23 13:56:42.505 W/IPCThreadState(  559): Sending oneway calls to frozen process.
+12-23 13:56:42.505 W/IPCThreadState(  559): Sending oneway calls to frozen process.
+12-23 13:56:42.505 W/IPCThreadState(  559): Sending oneway calls to frozen process.
+12-23 13:56:42.505 W/IPCThreadState(  559): Sending oneway calls to frozen process.
+12-23 13:56:42.505 W/IPCThreadState(  559): Sending oneway calls to frozen process.
+12-23 13:56:42.505 W/IPCThreadState(  559): Sending oneway calls to frozen process.
+12-23 13:56:42.505 W/IPCThreadState(  559): Sending oneway calls to frozen process.
+12-23 13:56:42.505 W/IPCThreadState(  559): Sending oneway calls to frozen process.
+12-23 13:56:42.505 W/IPCThreadState(  559): Sending oneway calls to frozen process.
+12-23 13:56:42.505 W/IPCThreadState(  559): Sending oneway calls to frozen process.
+12-23 13:56:42.505 W/IPCThreadState(  559): Sending oneway calls to frozen process.
+12-23 13:56:42.505 W/IPCThreadState(  559): Sending oneway calls to frozen process.
+12-23 13:56:42.505 W/IPCThreadState(  559): Sending oneway calls to frozen process.
+12-23 13:56:42.517 E/WifiStaIfaceAidlImpl(  559): getBackgroundScanCapabilities failed with service-specific exception: android.os.ServiceSpecificException:  (code 4)
+12-23 13:56:42.518 E/WifiChipAidlImpl(  559): setMultiStaUseCase failed with service-specific exception: android.os.ServiceSpecificException:  (code 4)
+12-23 13:56:42.520 E/WifiChipAidlImpl(  559): setMultiStaPrimaryConnection failed with service-specific exception: android.os.ServiceSpecificException:  (code 4)
+12-23 13:56:42.531 E/WifiScanningService(  559): wifi driver loaded received while already loaded
+12-23 13:56:42.532 W/DnsManager(  559): updatePrivateDns(102, PrivateDnsConfig{opportunistic:/[], dohName=, dohIps=[], dohPath=, dohPort=-1})
+12-23 13:56:42.533 W/IPCThreadState(  559): Sending oneway calls to frozen process.
+12-23 13:56:42.533 W/IPCThreadState(  559): Sending oneway calls to frozen process.
+12-23 13:56:42.533 W/IPCThreadState(  559): Sending oneway calls to frozen process.
+12-23 13:56:42.533 W/IPCThreadState(  559): Sending oneway calls to frozen process.
+12-23 13:56:42.533 W/IPCThreadState(  559): Sending oneway calls to frozen process.
+12-23 13:56:42.533 W/IPCThreadState(  559): Sending oneway calls to frozen process.
+12-23 13:56:42.533 W/IPCThreadState(  559): Sending oneway calls to frozen process.
+12-23 13:56:42.533 W/IPCThreadState(  559): Sending oneway calls to frozen process.
+12-23 13:56:42.533 W/IPCThreadState(  559): Sending oneway calls to frozen process.
+12-23 13:56:42.533 W/IPCThreadState(  559): Sending oneway calls to frozen process.
+12-23 13:56:42.533 W/IPCThreadState(  559): Sending oneway calls to frozen process.
+12-23 13:56:42.533 W/IPCThreadState(  559): Sending oneway calls to frozen process.
+12-23 13:56:42.533 W/IPCThreadState(  559): Sending oneway calls to frozen process.
+12-23 13:56:42.533 W/IPCThreadState(  559): Sending oneway calls to frozen process.
+12-23 13:56:42.533 W/IPCThreadState(  559): Sending oneway calls to frozen process.
+12-23 13:56:42.533 W/IPCThreadState(  559): Sending oneway calls to frozen process.
+12-23 13:56:42.533 W/IPCThreadState(  559): Sending oneway calls to frozen process.
+12-23 13:56:42.533 W/IPCThreadState(  559): Sending oneway calls to frozen process.
+12-23 13:56:42.533 W/IPCThreadState(  559): Sending oneway calls to frozen process.
+12-23 13:56:42.533 W/IPCThreadState(  559): Sending oneway calls to frozen process.
+12-23 13:56:42.533 W/IPCThreadState(  559): Sending oneway calls to frozen process.
+12-23 13:56:42.533 W/IPCThreadState(  559): Sending oneway calls to frozen process.
+12-23 13:56:42.533 W/IPCThreadState(  559): Sending oneway calls to frozen process.
+12-23 13:56:42.533 W/IPCThreadState(  559): Sending oneway calls to frozen process.
+12-23 13:56:42.533 W/IPCThreadState(  559): Sending oneway calls to frozen process.
+12-23 13:56:42.533 W/IPCThreadState(  559): Sending oneway calls to frozen process.
+12-23 13:56:42.533 W/IPCThreadState(  559): Sending oneway calls to frozen process.
+12-23 13:56:42.533 W/IPCThreadState(  559): Sending oneway calls to frozen process.
+12-23 13:56:42.533 W/IPCThreadState(  559): Sending oneway calls to frozen process.
+12-23 13:56:42.533 W/IPCThreadState(  559): Sending oneway calls to frozen process.
+12-23 13:56:42.533 W/resolv  (  362): Validating DnsTlsServer {10.0.2.3/} with mark 0xf0066
+12-23 13:56:42.536 W/IPCThreadState(  559): Sending oneway calls to frozen process.
+12-23 13:56:42.536 W/IPCThreadState(  559): Sending oneway calls to frozen process.
+12-23 13:56:42.537 W/IPCThreadState(  559): Sending oneway calls to frozen process.
+12-23 13:56:42.537 W/IPCThreadState(  559): Sending oneway calls to frozen process.
+12-23 13:56:42.537 W/IPCThreadState(  559): Sending oneway calls to frozen process.
+12-23 13:56:42.537 W/IPCThreadState(  559): Sending oneway calls to frozen process.
+12-23 13:56:42.537 W/IPCThreadState(  559): Sending oneway calls to frozen process.
+12-23 13:56:42.537 W/IPCThreadState(  559): Sending oneway calls to frozen process.
+12-23 13:56:42.537 W/IPCThreadState(  559): Sending oneway calls to frozen process.
+12-23 13:56:42.537 W/IPCThreadState(  559): Sending oneway calls to frozen process.
+12-23 13:56:42.537 W/IPCThreadState(  559): Sending oneway calls to frozen process.
+12-23 13:56:42.537 W/IPCThreadState(  559): Sending oneway calls to frozen process.
+12-23 13:56:42.537 W/IPCThreadState(  559): Sending oneway calls to frozen process.
+12-23 13:56:42.537 W/IPCThreadState(  559): Sending oneway calls to frozen process.
+12-23 13:56:42.537 W/IPCThreadState(  559): Sending oneway calls to frozen process.
+12-23 13:56:42.537 W/IPCThreadState(  559): Sending oneway calls to frozen process.
+12-23 13:56:42.537 W/IPCThreadState(  559): Sending oneway calls to frozen process.
+12-23 13:56:42.537 W/IPCThreadState(  559): Sending oneway calls to frozen process.
+12-23 13:56:42.537 W/IPCThreadState(  559): Sending oneway calls to frozen process.
+12-23 13:56:42.537 W/IPCThreadState(  559): Sending oneway calls to frozen process.
+12-23 13:56:42.537 W/IPCThreadState(  559): Sending oneway calls to frozen process.
+12-23 13:56:42.537 W/IPCThreadState(  559): Sending oneway calls to frozen process.
+12-23 13:56:42.537 W/IPCThreadState(  559): Sending oneway calls to frozen process.
+12-23 13:56:42.537 W/IPCThreadState(  559): Sending oneway calls to frozen process.
+12-23 13:56:42.537 W/IPCThreadState(  559): Sending oneway calls to frozen process.
+12-23 13:56:42.537 W/IPCThreadState(  559): Sending oneway calls to frozen process.
+12-23 13:56:42.537 W/IPCThreadState(  559): Sending oneway calls to frozen process.
+12-23 13:56:42.538 W/IPCThreadState(  559): Sending oneway calls to frozen process.
+12-23 13:56:42.538 W/IPCThreadState(  559): Sending oneway calls to frozen process.
+12-23 13:56:42.538 W/IPCThreadState(  559): Sending oneway calls to frozen process.
+12-23 13:56:42.542 W/resolv  (  362): SSL_connect ssl error =5, mark 0xf0066: Connection refused
+12-23 13:56:42.542 W/resolv  (  362): TLS Handshake failed
+12-23 13:56:42.542 W/resolv  (  362): query failed
+12-23 13:56:42.542 W/resolv  (  362): validateDnsTlsServer returned 0 for {10.0.2.3/}
+12-23 13:56:42.542 W/resolv  (  362): Validation failed
+12-23 13:56:42.554 E/WifiScoringParams(  559): Invalid frequency(-1), using 5G as default rssi array
+12-23 13:56:42.564 E/NetlinkEvent(  362): NetlinkEvent::FindParam(): Parameter 'INTERFACE' not found
+12-23 13:56:42.564 E/NetlinkEvent(  362): NetlinkEvent::FindParam(): Parameter 'STATE' not found
+12-23 13:56:42.564 E/NetlinkEvent(  362): NetlinkEvent::FindParam(): Parameter 'TIME_NS' not found
+12-23 13:56:42.564 E/NetlinkEvent(  362): NetlinkEvent::FindParam(): Parameter 'UID' not found
+12-23 13:56:42.591 E/WifiChipAidlImpl(  559): getUsableChannels failed with service-specific exception: android.os.ServiceSpecificException:  (code 4)
+12-23 13:56:42.595 W/IPCThreadState(  559): Sending oneway calls to frozen process.
+12-23 13:56:42.604 W/IPCThreadState(  559): Sending oneway calls to frozen process.
+12-23 13:56:42.610 W/IPCThreadState(  559): Sending oneway calls to frozen process.
+12-23 13:56:42.616 W/ContextImpl(  559): Calling a method in the system process without a qualified user: android.app.ContextImpl.sendStickyBroadcast:1655 android.net.connectivity.com.android.server.ConnectivityService.sendStickyBroadcast:3944 android.net.connectivity.com.android.server.ConnectivityService.sendGeneralBroadcast:3914 android.net.connectivity.com.android.server.ConnectivityService.sendConnectedBroadcast:3887 android.net.connectivity.com.android.server.ConnectivityService.sendLegacyNetworkBroadcast:11497 
+12-23 13:56:42.619 W/IPCThreadState(  559): Sending oneway calls to frozen process.
+12-23 13:56:42.619 W/IPCThreadState(  559): Sending oneway calls to frozen process.
+12-23 13:56:42.619 W/IPCThreadState(  559): Sending oneway calls to frozen process.
+12-23 13:56:42.751 E/GmsTaskScheduler( 1190): sendWakeUpEvent called on SchedulerClientBroadcastStrategy
+12-23 13:56:42.758 W/IPCThreadState(  559): Sending oneway calls to frozen process.
+12-23 13:56:42.759 W/IPCThreadState(  559): Sending oneway calls to frozen process.
+12-23 13:56:42.759 W/IPCThreadState(  559): Sending oneway calls to frozen process.
+12-23 13:56:42.768 W/resolv  (  362): Validating DnsTlsServer {10.0.2.3/} with mark 0xf0066
+12-23 13:56:42.768 W/resolv  (  362): SSL_connect ssl error =5, mark 0xf0066: Connection refused
+12-23 13:56:42.768 W/resolv  (  362): TLS Handshake failed
+12-23 13:56:42.768 W/resolv  (  362): query failed
+12-23 13:56:42.768 W/resolv  (  362): validateDnsTlsServer returned 0 for {10.0.2.3/}
+12-23 13:56:42.768 W/resolv  (  362): Validation failed
+12-23 13:56:42.768 W/ContextImpl(  559): Calling a method in the system process without a qualified user: android.app.ContextImpl.sendStickyBroadcast:1655 android.net.connectivity.com.android.server.ConnectivityService.sendStickyBroadcast:3944 android.net.connectivity.com.android.server.ConnectivityService.sendGeneralBroadcast:3914 android.net.connectivity.com.android.server.ConnectivityService.sendInetConditionBroadcast:3891 android.net.connectivity.com.android.server.ConnectivityService.updateInetCondition:11152 
+12-23 13:56:42.785 W/IPCThreadState(  559): Sending oneway calls to frozen process.
+12-23 13:56:42.785 W/IPCThreadState(  559): Sending oneway calls to frozen process.
+12-23 13:56:42.785 W/IPCThreadState(  559): Sending oneway calls to frozen process.
+12-23 13:56:42.785 W/IPCThreadState(  559): Sending oneway calls to frozen process.
+12-23 13:56:42.785 W/IPCThreadState(  559): Sending oneway calls to frozen process.
+12-23 13:56:42.786 W/IPCThreadState(  559): Sending oneway calls to frozen process.
+12-23 13:56:42.786 W/IPCThreadState(  559): Sending oneway calls to frozen process.
+12-23 13:56:42.786 W/IPCThreadState(  559): Sending oneway calls to frozen process.
+12-23 13:56:42.786 W/IPCThreadState(  559): Sending oneway calls to frozen process.
+12-23 13:56:42.787 W/IPCThreadState(  559): Sending oneway calls to frozen process.
+12-23 13:56:42.787 W/IPCThreadState(  559): Sending oneway calls to frozen process.
+12-23 13:56:42.787 W/IPCThreadState(  559): Sending oneway calls to frozen process.
+12-23 13:56:42.787 W/IPCThreadState(  559): Sending oneway calls to frozen process.
+12-23 13:56:42.787 W/IPCThreadState(  559): Sending oneway calls to frozen process.
+12-23 13:56:42.787 W/IPCThreadState(  559): Sending oneway calls to frozen process.
+12-23 13:56:42.787 W/IPCThreadState(  559): Sending oneway calls to frozen process.
+12-23 13:56:42.787 W/IPCThreadState(  559): Sending oneway calls to frozen process.
+12-23 13:56:42.787 W/IPCThreadState(  559): Sending oneway calls to frozen process.
+12-23 13:56:42.787 W/IPCThreadState(  559): Sending oneway calls to frozen process.
+12-23 13:56:42.787 W/IPCThreadState(  559): Sending oneway calls to frozen process.
+12-23 13:56:42.787 W/IPCThreadState(  559): Sending oneway calls to frozen process.
+12-23 13:56:42.787 W/IPCThreadState(  559): Sending oneway calls to frozen process.
+12-23 13:56:42.787 W/IPCThreadState(  559): Sending oneway calls to frozen process.
+12-23 13:56:42.787 W/IPCThreadState(  559): Sending oneway calls to frozen process.
+12-23 13:56:42.787 W/IPCThreadState(  559): Sending oneway calls to frozen process.
+12-23 13:56:42.787 W/IPCThreadState(  559): Sending oneway calls to frozen process.
+12-23 13:56:42.787 W/IPCThreadState(  559): Sending oneway calls to frozen process.
+12-23 13:56:42.787 W/IPCThreadState(  559): Sending oneway calls to frozen process.
+12-23 13:56:42.787 W/IPCThreadState(  559): Sending oneway calls to frozen process.
+12-23 13:56:42.787 W/IPCThreadState(  559): Sending oneway calls to frozen process.
+12-23 13:56:42.808 E/PhFileGroupPop( 3348): Failed to add file group 
+12-23 13:56:42.809 E/PhFileGroupPop( 3348): Failed to add file group 
+12-23 13:56:42.809 E/PhFileGroupPop( 3348): Failed to add file group 
+12-23 13:56:42.812 E/MDD     ( 3348): FileGroupManager: Trying to add expired group webref-model-local-index.
+12-23 13:56:42.812 W/MDD     ( 3348): MDDManager class cxev
+12-23 13:56:42.812 E/PhFileGroupPop( 3348): Failed to add file group
+12-23 13:56:42.812 E/PhFileGroupPop( 3348): cxev
+12-23 13:56:42.812 E/PhFileGroupPop( 3348): 	at cxns.a(PG:941)
+12-23 13:56:42.812 E/PhFileGroupPop( 3348): 	at dkqe.a(PG:13)
+12-23 13:56:42.812 E/PhFileGroupPop( 3348): 	at dqoh.d(PG:3)
+12-23 13:56:42.812 E/PhFileGroupPop( 3348): 	at dqoj.run(PG:42)
+12-23 13:56:42.812 E/PhFileGroupPop( 3348): 	at dqso.run(PG:76)
+12-23 13:56:42.812 E/PhFileGroupPop( 3348): 	at crzm.run(PG:3)
+12-23 13:56:42.812 E/PhFileGroupPop( 3348): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-23 13:56:42.812 E/PhFileGroupPop( 3348): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-23 13:56:42.812 E/PhFileGroupPop( 3348): 	at cryq.run(PG:6)
+12-23 13:56:42.812 E/PhFileGroupPop( 3348): 	at java.lang.Thread.run(Thread.java:1012)
+12-23 13:56:42.812 E/PhFileGroupPop( 3348): 	at csaw.run(PG:64)
+12-23 13:56:42.815 E/WakeLock( 1190): GCM_CONN_ALARM release without a matched acquire!
+12-23 13:56:42.819 E/PhFileGroupPop( 3348): Failed to add file group 
+12-23 13:56:42.819 E/PhFileGroupPop( 3348): Failed to add file group 
+12-23 13:56:42.819 E/PhFileGroupPop( 3348): Failed to add file group 
+12-23 13:56:42.819 E/PhFileGroupPop( 3348): Failed to add file group 
+12-23 13:56:42.819 E/PhFileGroupPop( 3348): Failed to add file group 
+12-23 13:56:42.819 E/PhFileGroupPop( 3348): Failed to add file group 
+12-23 13:56:42.819 E/PhFileGroupPop( 3348): Failed to add file group 
+12-23 13:56:42.819 E/PhFileGroupPop( 3348): Failed to add file group 
+12-23 13:56:42.819 E/PhFileGroupPop( 3348): Failed to add file group 
+12-23 13:56:42.819 E/PhFileGroupPop( 3348): Failed to add file group 
+12-23 13:56:42.819 E/PhFileGroupPop( 3348): Failed to add file group 
+12-23 13:56:42.820 E/PhFileGroupPop( 3348): Failed to add file group 
+12-23 13:56:42.821 E/PhFileGroupPop( 3348): Failed to add file group 
+12-23 13:56:42.822 E/PhFileGroupPop( 3348): Failed to add file group 
+12-23 13:56:42.822 E/dqod    ( 3348): RuntimeException while executing runnable dqra{dkqj@f051cdd} with executor MoreExecutors.directExecutor()
+12-23 13:56:42.822 E/dqod    ( 3348): java.lang.NullPointerException: Attempt to read from field 'java.lang.String cwru.b' on a null object reference in method 'void cyar.b(java.lang.Object)'
+12-23 13:56:42.822 E/dqod    ( 3348): 	at cyar.b(PG:11)
+12-23 13:56:42.822 E/dqod    ( 3348): 	at dkqj.b(PG:13)
+12-23 13:56:42.822 E/dqod    ( 3348): 	at dqra.run(PG:30)
+12-23 13:56:42.822 E/dqod    ( 3348): 	at dqqd.execute(PG:1)
+12-23 13:56:42.822 E/dqod    ( 3348): 	at dqod.o(PG:1)
+12-23 13:56:42.822 E/dqod    ( 3348): 	at dqod.b(PG:41)
+12-23 13:56:42.822 E/dqod    ( 3348): 	at dqrh.s(PG:9)
+12-23 13:56:42.822 E/dqod    ( 3348): 	at dksz.l(PG:5)
+12-23 13:56:42.822 E/dqod    ( 3348): 	at cyat.a(PG:138)
+12-23 13:56:42.822 E/dqod    ( 3348): 	at bilp.a(PG:29)
+12-23 13:56:42.822 E/dqod    ( 3348): 	at cwzc.r(PG:24)
+12-23 13:56:42.822 E/dqod    ( 3348): 	at cwzc.v(PG:1)
+12-23 13:56:42.822 E/dqod    ( 3348): 	at cwzc.g(PG:90)
+12-23 13:56:42.822 E/dqod    ( 3348): 	at cyeb.a(PG:7)
+12-23 13:56:42.822 E/dqod    ( 3348): 	at dkqd.a(PG:13)
+12-23 13:56:42.822 E/dqod    ( 3348): 	at dqsx.a(PG:3)
+12-23 13:56:42.822 E/dqod    ( 3348): 	at dqrv.run(PG:21)
+12-23 13:56:42.822 E/dqod    ( 3348): 	at dqsz.run(PG:5)
+12-23 13:56:42.822 E/dqod    ( 3348): 	at crzm.run(PG:3)
+12-23 13:56:42.822 E/dqod    ( 3348): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-23 13:56:42.822 E/dqod    ( 3348): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-23 13:56:42.822 E/dqod    ( 3348): 	at cryq.run(PG:6)
+12-23 13:56:42.822 E/dqod    ( 3348): 	at java.lang.Thread.run(Thread.java:1012)
+12-23 13:56:42.822 E/dqod    ( 3348): 	at csaw.run(PG:64)
+12-23 13:56:42.822 E/dqod    ( 3348): RuntimeException while executing runnable dqra{dkqj@e2bdf23} with executor MoreExecutors.directExecutor()
+12-23 13:56:42.822 E/dqod    ( 3348): java.lang.NullPointerException: Attempt to read from field 'java.lang.String cwru.b' on a null object reference in method 'void cyar.b(java.lang.Object)'
+12-23 13:56:42.822 E/dqod    ( 3348): 	at cyar.b(PG:11)
+12-23 13:56:42.822 E/dqod    ( 3348): 	at dkqj.b(PG:13)
+12-23 13:56:42.822 E/dqod    ( 3348): 	at dqra.run(PG:30)
+12-23 13:56:42.822 E/dqod    ( 3348): 	at dqqd.execute(PG:1)
+12-23 13:56:42.822 E/dqod    ( 3348): 	at dqod.o(PG:1)
+12-23 13:56:42.822 E/dqod    ( 3348): 	at dqod.b(PG:41)
+12-23 13:56:42.822 E/dqod    ( 3348): 	at dqrh.s(PG:9)
+12-23 13:56:42.822 E/dqod    ( 3348): 	at dksz.l(PG:5)
+12-23 13:56:42.822 E/dqod    ( 3348): 	at cyat.a(PG:138)
+12-23 13:56:42.822 E/dqod    ( 3348): 	at bilp.a(PG:29)
+12-23 13:56:42.822 E/dqod    ( 3348): 	at cwzc.r(PG:24)
+12-23 13:56:42.822 E/dqod    ( 3348): 	at cwzc.v(PG:1)
+12-23 13:56:42.822 E/dqod    ( 3348): 	at cwzc.g(PG:90)
+12-23 13:56:42.822 E/dqod    ( 3348): 	at cyeb.a(PG:7)
+12-23 13:56:42.822 E/dqod    ( 3348): 	at dkqd.a(PG:13)
+12-23 13:56:42.822 E/dqod    ( 3348): 	at dqsx.a(PG:3)
+12-23 13:56:42.822 E/dqod    ( 3348): 	at dqrv.run(PG:21)
+12-23 13:56:42.822 E/dqod    ( 3348): 	at dqsz.run(PG:5)
+12-23 13:56:42.822 E/dqod    ( 3348): 	at crzm.run(PG:3)
+12-23 13:56:42.822 E/dqod    ( 3348): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-23 13:56:42.822 E/dqod    ( 3348): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-23 13:56:42.822 E/dqod    ( 3348): 	at cryq.run(PG:6)
+12-23 13:56:42.822 E/dqod    ( 3348): 	at java.lang.Thread.run(Thread.java:1012)
+12-23 13:56:42.822 E/dqod    ( 3348): 	at csaw.run(PG:64)
+12-23 13:56:42.826 E/dqod    ( 3348): RuntimeException while executing runnable dqra{dkqj@23ba9d9} with executor MoreExecutors.directExecutor()
+12-23 13:56:42.826 E/dqod    ( 3348): java.lang.NullPointerException: Attempt to read from field 'java.lang.String cwru.b' on a null object reference in method 'void cyar.b(java.lang.Object)'
+12-23 13:56:42.826 E/dqod    ( 3348): 	at cyar.b(PG:11)
+12-23 13:56:42.826 E/dqod    ( 3348): 	at dkqj.b(PG:13)
+12-23 13:56:42.826 E/dqod    ( 3348): 	at dqra.run(PG:30)
+12-23 13:56:42.826 E/dqod    ( 3348): 	at dqqd.execute(PG:1)
+12-23 13:56:42.826 E/dqod    ( 3348): 	at dqod.o(PG:1)
+12-23 13:56:42.826 E/dqod    ( 3348): 	at dqod.b(PG:41)
+12-23 13:56:42.826 E/dqod    ( 3348): 	at dqrh.s(PG:9)
+12-23 13:56:42.826 E/dqod    ( 3348): 	at dksz.l(PG:5)
+12-23 13:56:42.826 E/dqod    ( 3348): 	at cyat.a(PG:138)
+12-23 13:56:42.826 E/dqod    ( 3348): 	at bilp.a(PG:29)
+12-23 13:56:42.826 E/dqod    ( 3348): 	at cwzc.r(PG:24)
+12-23 13:56:42.826 E/dqod    ( 3348): 	at cwzc.v(PG:1)
+12-23 13:56:42.826 E/dqod    ( 3348): 	at cwzc.g(PG:90)
+12-23 13:56:42.826 E/dqod    ( 3348): 	at cyeb.a(PG:7)
+12-23 13:56:42.826 E/dqod    ( 3348): 	at dkqd.a(PG:13)
+12-23 13:56:42.826 E/dqod    ( 3348): 	at dqsx.a(PG:3)
+12-23 13:56:42.826 E/dqod    ( 3348): 	at dqrv.run(PG:21)
+12-23 13:56:42.826 E/dqod    ( 3348): 	at dqsz.run(PG:5)
+12-23 13:56:42.826 E/dqod    ( 3348): 	at crzm.run(PG:3)
+12-23 13:56:42.826 E/dqod    ( 3348): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-23 13:56:42.826 E/dqod    ( 3348): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-23 13:56:42.826 E/dqod    ( 3348): 	at cryq.run(PG:6)
+12-23 13:56:42.826 E/dqod    ( 3348): 	at java.lang.Thread.run(Thread.java:1012)
+12-23 13:56:42.826 E/dqod    ( 3348): 	at csaw.run(PG:64)
+12-23 13:56:42.826 E/PhFileGroupPop( 3348): Failed to add file group 
+12-23 13:56:42.830 E/GmsTaskScheduler( 1190): sendWakeUpEvent called on SchedulerClientBroadcastStrategy
+12-23 13:56:42.841 W/MDD     ( 3348): GddFileGroupPopulator: Account was not provided, skipping private sync for corpus: GDD_BUGLE_EMOJIFY, configuration: GddBugleEmojify
+12-23 13:56:42.841 W/GellerSyncSchedulerImpl( 3348): Corpus: GDD_BUGLE_EMOJIFY is disabled

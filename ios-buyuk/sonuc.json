@@ -1,0 +1,124 @@
+{
+  "platform": "ios",
+  "cihaz": "iPhone 17 · iOS 26.5",
+  "senaryo": {
+    "platform": "ios",
+    "ok": true,
+    "adimlar": [
+      {
+        "ad": "ilk ekran geldi",
+        "ms": 6
+      },
+      {
+        "ad": "tanıtım",
+        "ms": 3462
+      },
+      {
+        "ad": "ana sayfa",
+        "ms": 3463
+      },
+      {
+        "ad": "eşli kurulum",
+        "ms": 4612
+      },
+      {
+        "ad": "yeni oyun kurulumu",
+        "ms": 4820
+      },
+      {
+        "ad": "dolu masa",
+        "ms": 4824
+      },
+      {
+        "ad": "oyunu başlat",
+        "ms": 5833
+      },
+      {
+        "ad": "1. el girişi",
+        "ms": 10196
+      },
+      {
+        "ad": "2. el girişi",
+        "ms": 13356
+      },
+      {
+        "ad": "3. el girişi",
+        "ms": 16952
+      },
+      {
+        "ad": "dağıtan sırası",
+        "ms": 17050
+      },
+      {
+        "ad": "ceza penceresi",
+        "ms": 19462
+      },
+      {
+        "ad": "paylaş penceresi",
+        "ms": 20086
+      },
+      {
+        "ad": "ayarlar",
+        "ms": 20883
+      },
+      {
+        "ad": "biten oyuna devam et",
+        "ms": 22709
+      },
+      {
+        "ad": "oyunu erken bitir",
+        "ms": 25081
+      },
+      {
+        "ad": "sonuç resmi",
+        "ms": 25400
+      },
+      {
+        "ad": "aynı oyuncularla yeni oyun",
+        "ms": 25925
+      },
+      {
+        "ad": "oyun geçmişi",
+        "ms": 27593
+      },
+      {
+        "ad": "kodla masaya katılma",
+        "ms": 31908
+      },
+      {
+        "ad": "telefonun pencereleri",
+        "ms": 35622
+      }
+    ],
+    "hatalar": [],
+    "bilgi": {
+      "tarayici": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148",
+      "ekran": "402x874 @3x",
+      "ilkEkranMs": 955,
+      "canli": {
+        "ayar": true,
+        "sunucu": true,
+        "kimlik": true,
+        "gonderildi": true,
+        "hata": null,
+        "kod": "8RQ9",
+        "rol": "admin",
+        "izleyici": "idle",
+        "katilim": null,
+        "gorunum": "game",
+        "ekranAcik": true
+      },
+      "canliPaylasim": "açık",
+      "canliPaylasimMs": 5,
+      "sonucResmi": "1373 KB",
+      "kodlaKatilma": {
+        "rol": "viewer",
+        "katilim": "ZQ9X",
+        "izleyici": "missing"
+      },
+      "toplamMs": 35622
+    }
+  },
+  "konsol": [],
+  "sorunlar": []
+}

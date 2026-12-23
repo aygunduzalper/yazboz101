@@ -1,0 +1,304 @@
+getpwuid_r did not find a match for uid 501
+Timestamp               Ty Process[PID:TID]
+2026-12-23 14:01:28.610 Df CoreSimulatorBridge[2316:b5e9] Requesting launch of com.aygunduz.yazboz101 with options: {
+    environment =     {
+        "YAZBOZ_TEST" = "// Yazboz 101 otomatik deneme senaryosu.\134n// Uygulaman\134U0131n i\134U00e7inde (Android WebView / iPhone WKWebView) \134U00e7al\134U0131\134U015f\134U0131r; ilk a\134U00e7\134U0131l\134U0131\134U015ftan bir oyunun birka\134U00e7 eline kadar\134n// ger\134U00e7ek kullan\134U0131c\134U0131 gibi d\134U00fc\134U011fmelere basar, her ad\134U0131mda ekran g\134U00f6r\134U00fcnt\134U00fcs\134U00fc ister ve sonucu JSON metni olarak d\134U00f6nd\134U00fcr\134U00fcr.\134n// S\134U00fcr\134U00fcc\134U00fcler: test/android.mjs (em\134U00fclat\134U00f6r) ve WebViewController.swift'teki DEBUG b\134U00f6l\134U00fcm\134U00fc (sim\134U00fclat\134U00f6r).\134n(function () {\134n  const sleep = ms => new Promise(r => setTimeout(r, ms));\134n  const $ = q => document.querySelector(q);\134n  const vis = el => !!el && !el.hidden && el.getClientRects().length > 0 && getComputedStyle(el).visibility !== 'hidden';\134n  const S = '#sheetRoot .ov:not([hidden]) ';\134n\134n  async function waitFor(fn, ms, label) {\134n    const t = Date.now();\134n    while (Date.now() - t < ms) {
+2026-12-23 14:01:28.886 Df runningboardd[2289:b0f5] [com.apple.runningboard:job_oversize] 'app<com.aygunduz.yazboz101((null))>' Constructed job description:
+<dictionary: 0x108c582a0> { count = 20, transaction: 0, voucher = 0x0, contents =
+	"ProcessType" => <string: 0x108ca3060> { string cache = 0x0, length = 3, contents = "App" }
+	"EnableTransactions" => <bool: 0x1e6e64560>: false
+	"_ManagedBy" => <string: 0x108ca3a20> { string cache = 0x0, length = 22, contents = "com.apple.runningboard" }
+	"RootedSimulatorPath" => <bool: 0x1e6e64540>: true
+	"CFBundleIdentifier" => <string: 0x108ca1170> { string cache = 0x0, length = 22, contents = "com.aygunduz.yazboz101" }
+	"_ResourceCoalition" => <string: 0x108ca0390> { string cache = 0x0, length = 35, contents = "app<com.aygunduz.yazboz101((null))>" }
+	"_POSIXSpawnTelemetryPageIn" => <bool: 0x1e6e64540>: true
+	"ThrottleInterval" => <int64: 0x95998511b441f677>: 2147483647
+	"MachServices" => <dictionary: 0x108c5a3a0> { count = 0, transaction: 0, voucher = 0x0, contents =
+	}
+	"EnablePressuredExit" => <bool: 0x1e6e64560>: false
+	"InitialTaskRole" => <int64: 0x959985124bbe0987>: 1
+	"UserName" => <string: 0x108ca1590> { string cache = 0x0, length = 6, contents = "mobile" }
+	"EnvironmentVariables" => <dictionary: 0x108c58240> { count = 4, transaction: 0, voucher = 0x0, contents =
+		"TMPDIR" => <string: 0x108ca3d20> { string cache = 0x0, length = 164, contents = "/Users/runner/Library/Developer/CoreSimulator/Devices/2842ADE0-EA39-4B18-B79F-3874B9EB5ECE/data/Containers/Data/Application/CC015FFD-3D78-4767-BF73-DA51F729400F/tmp" }
+		"HOME" => <string: 0x108ca0ea0> { string cache = 0x0, length = 160, contents = "/Users/runner/Library/Developer/CoreSimulator/Devices/2842ADE0-EA39-4B18-B79F-3874B9EB5ECE/data/Containers/Data/Application/CC015FFD-3D78-4767-BF73-DA51F729400F" }
+		"CFFIXED_USER_HOME" => <string: 0x108ca26d0> { string cache = 0x0, length = 160, contents = "/Users/runner/Library/Developer/CoreSimulator/Devices/2842ADE0-EA39-4B18-B79F-3874B9EB5ECE/data/Containers/Data/Application/CC015FFD-3D78-4767-BF73-DA51F729400F" }
+		"YAZBOZ_TEST" => <string: 0x108ca39c0> { string cache = 0x0, length = 10980, contents = "// Yazboz 101 otomatik deneme senaryosu.
+// Uygulamanın içinde (Android WebView / iPhone WKWebView) çalışır; ilk açılıştan bir oyunun birkaç eline kadar
+// gerçek kullanıcı gibi düğmelere basar, her adımda ekran görüntüsü ister ve sonucu JSON metni olarak döndürür.
+// Sürücüler: test/android.mjs (emülatör) ve WebViewController.swift'teki DEBUG bölümü (simülatör).
+(function () {
+  const sleep = ms => new Promise(r => setTimeout(r, ms));
+  const $ = q => document.querySelector(q);
+  const vis = el => !!el && !el.hidden && el.getClientRects().length > 0 && getComputedStyle(el).visibility !== 'hidden';
+  const S = '#sheetRoot .ov:not([hidden]) ';
+
+  async function waitFor(fn, ms, label) {
+    const t = Date.now();
+    while (Date.now() - t < ms) {
+      try { const v = fn(); if (v) return v; } catch (e) { /* tekrar dene */ }
+      await sleep(100);
+    }
+    throw new Error('bekleme süresi doldu: ' + label);
+  }
+  async function tap(q, label) {
+    const el = await waitFor(() => { const e = $(q); return vis(e) && e; }, 6000, label || q);
+    el.click();
+    await sleep(200);
+    return el;
+  }
+
+  window.__ybShotWait = {};
+  window.__ybShotDone = n => { const r = window.__ybShotWait[n]; delete window.__ybShotWait[n]; if (r) r(); };
+
+  window.__ybRun = async function (platform, shotFn) {
+    const R = { platform, ok: true, adimlar: [], hatalar: [], bilgi: {} };
+    const t0 = performance.now();
+    const ce = console.error;
+    console.error = function () { R.hatalar.push(Array.prototype.map.call(arguments, String).join(' ')); return ce.apply(console, arguments); };
+    window.addEventListener('error', e => R.hatalar.push('hata: ' + e.message + ' @' + e.filename + ':' + e.lineno));
+
+    const adim = (ad, ek) => R.adimlar.push(Object.assign({ ad, ms: Math.round(performance.now() - t0) }, ek || {}));
+    const shot = name => new Promise(res => {
+      window.__ybShotWait[name] = res;
+      try { shotFn(name); } catch (e) { res(); }
+      setTimeout(res, 8000);
+    });
+    const run = async (ad, fn) => {
+      try { await fn(); adim(ad); }
+      catch (e) { R.ok = false; adim(ad, { hata: String((e && e.message) || e) }); }
+    };
+
+    R.bilgi.tarayici = navigator.userAgent;
+    R.bilgi.ekran = innerWidth + 'x' + innerHeight + ' @' + devicePixelRatio + 'x';
+
+    await run('ilk ekran geldi', () => waitFor(() => vis($('#onb')) || $('[data-act=newgame]') || $('[data-act=resume]'), 15000, 'ilk ekran'));
+    R.bilgi.ilkEkranMs = Math.round(performance.now()); // sayfanın yüklenmeye başlamasından beri
+    await shot('01-acilis');
+
+    if (vis($('#onb'))) {
+      await run('tanıtım', async () => {
+        for (let i = 0; i < 8 && vis($('#onb')); i++) {
+          const nx = $('#onb [data-o=next]');
+          if (!nx) break;
+          nx.click();
+          await sleep(350);
+          if (i === 0) await shot('02-tanitim');
+        }
+      });
+    }
+
+    await run('ana sayfa', () => waitFor(() => $('[data-act=newgame]'), 6000, 'yeni oyun düğmesi'));
+    await shot('03-ana-sayfa');
+
+    // Eşli masa: karşılıklı oturanlar eş, takım adı iki isimden kendiliğinden çıkar
+    await run('eşli kurulum', async () => {
+      await tap('[data-act=newgame]');
+      await tap('[data-act=mode][data-v=esli]');
+      ['Ali', 'Ayşe', 'Mehmet', 'Zeynep'].forEach((n, i) => {
+        const f = $('#nm-' + i);
+        f.value = n; f.dispatchEvent(new Event('input', { bubbles: true }));
+      });
+      const ad = [0, 1].map(t => $('#tk-' + t).textContent).join(' / ');
+      if (ad !== 'Ali – Mehmet / Ayşe – Zeynep') throw new Error('takım adları: ' + ad);
+      await shot('17-esli-kurulum');
+      await tap('[data-act=mode][data-v=tekli]');
+      await tap('[data-act=home]');
+    });
+    await run('yeni oyun kurulumu', async () => {
+      await tap('[data-act=newgame]');
+      if ($('[data-act=mode].on').dataset.v !== 'tekli') await tap('[data-act=mode][data-v=tekli]');
+      ['Ali', 'Ayşe', 'Mehmet', 'Zeynep'].forEach((n, i) => {
+        const f = $('#nm-' + i);
+        if (f) { f.value = n; f.dispatchEvent(new Event('input', { bubbles: true })); }
+      });
+    });
+    const dagitan = () => [...document.querySelectorAll('.trow .tt')].findIndex(t => t.querySelector('.dgt'));
+    await run('dolu masa', () => {
+      if (document.querySelectorAll('.masa .seat input').length !== 4) throw new Error('masada dört oyuncu yok');
+      if ($('.masa [data-act=addp]')) throw new Error('masa doluyken oyuncu ekle görünüyor');
+    });
+    await shot('04-kurulum');
+
+    await run('oyunu başlat', async () => {
+      await tap('[data-act=start]');
+      await waitFor(() => vis($(S + '.sec .seat')), 4000, 'ilk kim dağıtıyor sorusu');
+      await sleep(300);
+      await shot('18-ilk-dagitan');
+      await tap(S + '.sec [data-i="0"]');
+    });
+    await sleep(500);
+    if (vis($('#coach'))) {
+      await shot('05-ipucu');
+      await run('ipucunu geç', () => tap('#coach [data-c=skip]'));
+    }
+
+    const eller = [[-101, 87, 202, 54], [63, 0, 41, 118], [-202, 72, 95, 38]];
+    for (let h = 0; h < eller.length; h++) {
+      await run((h + 1) + '. el girişi', async () => {
+        await tap('[data-act=el]');
+        for (const v of eller[h]) {
+          if (v < 0) await tap(S + '.kp [data-k=minus]');
+          for (const ch of String(Math.abs(v))) await tap(S + `.kp [data-k="${ch}"]`);
+          await tap(S + '.kp [data-k=go]');
+        }
+        if (h === 0) await shot('06-el-gir');
+        await tap(S + '[data-a=save]');
+        await sleep(300);
+      });
+    }
+    await shot('07-oyun');
+    await run('dağıtan sırası', async () => { // ilk dağıtan Ali, 3 el yazıldı: 4. eli Zeynep dağıtır
+      if (dagitan() !== 3) throw new Error('dağıtan 4. sırada olmalıydı, bulunan: ' + (dagitan() + 1));
+    });
+    await sleep(1500);
+    try { R.bilgi.canli = window.ybDurum ? window.ybDurum() : { hata: 'ybDurum yok (eski sürüm)' }; }
+    catch (e) { R.bilgi.canli = { hata: 'okunamadı: ' + e.message }; }
+
+    await run('ceza penceresi', async () => {
+      await tap('[data-act=ceza]');
+      await sleep(300);
+      await shot('08-ceza');
+      closeAll();
+      await sleep(300);
+    });
+
+    await run('paylaş penceresi', async () => {
+      await tap('[data-act=share]');
+      const t = Date.now();
+      R.bilgi.canliPaylasim = await waitFor(() => $(S + '.qrbox svg') ? 'açık' : null, 10000, 'QR kodu').catch(() => 'yok');
+      R.bilgi.canliPaylasimMs = Date.now() - t;
+      await shot('09-paylas');
+      closeAll();
+      await sleep(300);
+    });
+
+    await run('ayarlar', async () => {
+      await tap('[data-act=menu]');
+      await tap(S + '[data-a=settings]');
+      await sleep(300);
+      await shot('10-ayarlar');
+      closeAll();
+    });
+
+    const bitir = async () => {
+      await tap('[data-act=menu]');
+      await tap(S + '[data-a=end]');
+      await tap(S + '[data-a=yes]');
+      await waitFor(() => vis($('#win')), 4000, 'kazanan ekranı');
+    };
+    await run('biten oyuna devam et', async () => {
+      await bitir();
+      await tap('#win [data-w=ok]');
+      await sleep(400);
+      if ($(S + '[data-a=extra]')) throw new Error('erken biten oyunda uzatma düğmesi görünüyor');
+      closeAll();
+      await sleep(400);
+      if ($('.yz .addc')) throw new Error('biten oyunda el girilebiliyor');
+      await tap('.extr [data-act=unend]');
+      await waitFor(() => $('.yz .addc'), 3000, 'devam eden oyunda el girme');
+      if (dagitan() !== 3) throw new Error('devam edince dağıtan değişti');
+    });
+
+    await run('oyunu erken bitir', async () => {
+      await bitir();
+      await sleep(900);
+      await shot('11-kazanan');
+      await tap('#win [data-w=ok]');
+      await sleep(400);
+      await shot('15-sonuclar');
+    });
+
+    let resim = null;
+    await run('sonuç resmi', async () => {
+      if (!vis($(S + '[data-a=resim]'))) throw new Error('Paylaş düğmesi yok');
+      resim = await window.ybSonucResmi();
+      R.bilgi.sonucResmi = resim ? Math.round(resim.length / 1024) + ' KB' : 'yok';
+      if (!resim || resim.length < 40000) throw new Error('resim çizilemedi');
+    });
+
+    await run('aynı oyuncularla yeni oyun', async () => {
+      const once = window.ybDurum().kod;
+      await tap(S + '[data-a=again]');
+      await waitFor(() => $('.yz .addc') || $('[data-act=el]'), 4000, 'yeni oyun tablosu');
+      const d = window.ybDurum();
+      if (d.kod !== once || d.gorunum !== 'game') throw new Error('masa kodu değişti ya da oyun açılmadı');
+      if (dagitan() !== 3) throw new Error('yeni oyunda dağıtma sırası kaldığı yerden sürmedi');
+      if (!d.ekranAcik) throw new Error('oyun ekranında ekranı açık tutma çalışmıyor');
+      await sleep(300);
+      closeAll();
+    });
+
+    await run('oyun geçmişi', async () => {
+      await tap('[data-act=home]');
+      await tap('[data-act=hist]');
+      await sleep(300);
+      await shot('12-gecmis');
+      await tap('[data-act=htab][data-v=stats]');
+      await sleep(300);
+      await shot('13-istatistik');
+      await tap('[data-act=home]');
+    });
+
+    // Kodu elle yazarak masaya katılma (iPhone'da eskiden ana menüye atıyordu). Olmayan bir kod: izleyici ekranında kalmalı.
+    await run('kodla masaya katılma', async () => {
+      await sleep(300);
+      if (!$('[data-act=join]')) { R.bilgi.kodlaKatilma = 'atlandı: canlı paylaşım ayarı yok'; return; }
+      await tap('[data-act=join]');
+      const inp = await waitFor(() => $(S + '#joincode'), 4000, 'kod kutusu');
+      inp.value = 'ZQ9X'; inp.dispatchEvent(new Event('input', { bubbles: true }));
+      await tap(S + '[data-a=go]');
+      await sleep(2500);
+      const d = window.ybDurum ? window.ybDurum() : {};
+      R.bilgi.kodlaKatilma = { rol: d.rol, katilim: d.katilim, izleyici: d.izleyici };
+      await shot('14-kodla-katil');
+      if (d.rol !== 'viewer' || d.katilim !== 'ZQ9X') throw new Error('kod girilince izleyici ekranında kalmadı (rol: ' + d.rol + ')');
+      await tap('[data-act=home]');
+      await sleep(400);
+    });
+
+    // En son, telefonun kendi pencereleri (uygulamanın üstünde açılır, ekran görüntüsünde görünür):
+    // Android'de puan penceresi (emülatörde Play olmadığı için açılmaz, uygulama kapanmamalı) ve paylaş menüsü;
+    // iPhone'da puan penceresi (simülatörde her zaman açılır). iPhone paylaş menüsü 1.4.0'da denendi.
+    if (resim && platform !== 'web') {
+      await run('telefonun pencereleri', async () => {
+        if (window.YazbozAndroid) {
+          window.YazbozAndroid.review();
+          await sleep(3000);
+          window.YazbozAndroid.shareImage(resim);
+        } else window.webkit.messageHandlers.yazboz.postMessage({ cmd: 'review' });
+        await sleep(3500);
+        await shot('16-paylas-menusu');
+      });
+    }
+
+    R.bilgi.toplamMs = Math.round(performance.now() - t0);
+    console.error = ce;
+    return JSON.stringify(R);
+  };
+})();" }
+	}
+	"_AdditionalProperties" => <dictionary: 0x108c5ba20> { count = 1, transaction: 0, voucher = 0x0, contents =
+		"RunningBoard" => <dictionary: 0x108c5a340> { count = 3, transaction: 0, voucher = 0x0, contents =
+			"Managed" => <bool: 0x1e6e64540>: true
+			"RunningBoardLaunchedIdentity" => <dictionary: 0x108c5a0a0> { count = 2, transaction: 0, voucher = 0x0, contents =
+				"TYPE" => <int64: 0x959985124bbe099f>: 2
+				"EAI" => <string: 0x108ca01e0> { string cache = 0x0, length = 22, contents = "com.aygunduz.yazboz101" }
+			}
+			"RunningBoardLaunched" => <bool: 0x1e6e64540>: true
+		}
+	}
+	"ExitTimeOut" => <int64: 0x959985124bbe0987>: 1
+	"Label" => <string: 0x108ca0f00> { string cache = 0x0, length = 56, contents = "UIKitApplication:com.aygunduz.yazboz101[6338][rb-legacy]" }
+	"MaterializeDatalessFiles" => <bool: 0x1e6e64540>: true
+	"_LaunchType" => <int64: 0x959985124bbe0997>: 3
+	"ProgramArguments" => <array: 0x108ca2f10> { count = 1, capacity = 8, contents =
+		0: <string: 0x108ca04e0> { string cache = 0x0, length = 186, contents = "/Users/runner/Library/Developer/CoreSimulator/Devices/2842ADE0-EA39-4B18-B79F-3874B9EB5ECE/data/Containers/Bundle/Application/7D24ECF0-2B37-4BF6-A2C3-FAFE7386CF9F/Yazboz101.app/Yazboz101" }
+	}
+	"Program" => <string: 0x108ca2550> { string cache = 0x0, length = 186, contents = "/Users/runner/Library/Developer/CoreSimulator/Devices/2842ADE0-EA39-4B18-B79F-3874B9EB5ECE/data/Containers/Bundle/Application/7D24ECF0-2B37-4BF6-A2C3-FAFE7386CF9F/Yazboz101.app/Yazboz101" }
+}
+2026-12-23 14:01:29.916 F  Yazboz101[15332:bab0] [com.apple.runtime-issues:UIKit App Config] `UIScene` lifecycle will soon be required. Failure to adopt will result in an assert in the future.
+2026-12-23 14:01:31.968 F  Yazboz101[15332:bab0] [com.apple.WebKit:Process] WebContent process (0x10d0b00c0) took 1.357434 seconds to launch
+2026-12-23 14:02:41.899 F  Yazboz101[16959:cc3f] [com.apple.runtime-issues:UIKit App Config] `UIScene` lifecycle will soon be required. Failure to adopt will result in an assert in the future.
+2026-12-23 14:03:15.948 F  Yazboz101[17687:d832] [com.apple.runtime-issues:UIKit App Config] `UIScene` lifecycle will soon be required. Failure to adopt will result in an assert in the future.
+2026-12-23 14:03:49.916 F  Yazboz101[19519:e4ec] [com.apple.runtime-issues:UIKit App Config] `UIScene` lifecycle will soon be required. Failure to adopt will result in an assert in the future.
+2026-12-23 14:03:58.246 Df log[19965:0] [com.apple.log:] log run noninteractively, parent: 2281 (launchd_sim), args: 'log' 'show' '--last' '15m' '--style' 'compact' '--predicate' 'eventMessage CONTAINS "YAZBOZ" OR (process == "Yazboz101" AND messageType == fault)'
