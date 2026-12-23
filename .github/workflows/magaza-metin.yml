@@ -1,0 +1,38 @@
+# magaza/ klasöründeki metinler değişince uzunluklarını ve Google Play iznini dener; mağazada hiçbir şeyi değiştirmez.
+# Metinleri mağazaya "Yayınla" gönderir (Google Play: Android işi, App Store: iPhone işi).
+name: Mağaza metni denemesi
+
+on:
+  push:
+    branches: [main]
+    paths: ['magaza/**', '.github/play_metin.py', '.github/workflows/magaza-metin.yml']
+  workflow_dispatch:
+
+jobs:
+  dene:
+    name: Metinleri dene
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Uzunluklar
+        run: |
+          python - <<'PY'
+          import sys
+          kotu = 0
+          for yol, sinir in (('yenilikler.txt', 500), ('magaza/ios-aciklama.txt', 4000), ('magaza/ios-tanitim.txt', 170),
+                             ('magaza/ios-anahtar-kelimeler.txt', 100), ('magaza/play-aciklama.txt', 4000), ('magaza/play-kisa.txt', 80)):
+              n = len(open(yol, encoding='utf-8').read().strip())
+              print(f'{yol}: {n}/{sinir}')
+              kotu += n > sinir
+          sys.exit(1 if kotu else 0)
+          PY
+      - name: Google Play izni
+        env:
+          PLAY_SA: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON || secrets.FIREBASE_SERVICE_ACCOUNT_YAZBOZ101_359A3 }}
+        run: |
+          pip install --quiet google-auth requests
+          python .github/play_metin.py

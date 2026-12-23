@@ -1,0 +1,31 @@
+Yazboz 101 ile 101 Okey'de kâğıt kalemle skor tutmaya son. Tekli ya da eşli oyunu kur, her eli birkaç dokunuşla yaz; toplamları, cezaları ve rekorları uygulama hesaplasın. Reklam yok, ücretsiz, hesap açman gerekmez.
+
+FOTOĞRAFLA ISTAKA SAYMA
+• Istakanın fotoğrafını çek, elinde kalan okey taşlarını uygulama saysın ve toplasın.
+• Yanlış okunan taşı tek dokunuşla düzelt.
+• Fotoğraf telefonunda işlenir, hiçbir yere gönderilmez.
+
+101 OKEY SKOR TABLOSU
+• Tekli (2-6 oyuncu) ve eşli 101
+• Hazır düğmeler: açmadı (202, 404, 808), biter, kafa, okeyle kafa. Eşlide "biri açmadı" ve "ikisi açmadı" (202, 404, 808, 1616)
+• Ceza ve rekor tek dokunuşla; rekorlar ismin yanında artı olarak görünür.
+• Yanlış yazdığın puanı hücresine dokunarak düzelt ya da sil.
+• Toplamları gizle: kimin önde olduğu son ele kadar sır kalsın.
+• Uzatma eli ekle, biten oyuna istersen devam et.
+• Teklide kimin dağıttığını gör, sıra her elde kendiliğinden geçer.
+• Hesap makinesi: elde kalan taşları hızlıca topla, ×2 ile katla.
+
+QR İLE CANLI SKOR
+• Masadakiler QR'ı okutsun, skoru kendi telefonlarından canlı izlesin. Uygulaması olmayan tarayıcıdan izler.
+
+OYUN BİTİNCE
+• Kazananı konfetiyle kutla, sonucu resim olarak paylaş.
+• Aynı oyuncularla tek dokunuşla yeni oyuna başla.
+• Eski oyunların ve istatistiklerin geçmişte dursun.
+
+Okey masasında çetele tutmak, puan hesaplamak ve tabelayı yazmak artık tek uygulamada. Değerleri kendi masana göre ayarla, kural kitapçığına göz at. Koyu tema var.
+
+GİZLİLİK
+Oyunların telefonunda saklanır. Sunucuya yalnızca canlı paylaşımı açtığında masanın skoru gider.
+
+Soru ve önerilerin için: destek@yazboz101.com

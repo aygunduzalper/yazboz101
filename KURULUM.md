@@ -35,6 +35,7 @@ Klasörde oluşan `.github` alt klasörünü önemseme; depoya gitmiyor.
      - Uygulama bilgilerini görüntüle (salt okunur)
      - Uygulamaları test kanallarına yayınla
      - Üretim kanalına yayınla, cihazları hariç tut ve Play Uygulama İmzalama'yı kullan
+     - Mağaza varlığını yönetme (açıklama metinlerinin de kendiliğinden güncellenmesi için)
    - **Kullanıcıyı davet et**.
 
 Google'da bu iznin çalışmaya başlaması birkaç saat sürebilir. O zamana kadar **Yayınla** Android paketini yine derler;

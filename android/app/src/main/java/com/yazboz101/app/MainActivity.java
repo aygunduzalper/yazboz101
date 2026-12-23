@@ -55,6 +55,9 @@ import org.json.JSONObject;
 
 import java.io.ByteArrayOutputStream;
 import java.io.File;
+import com.google.android.play.core.review.ReviewManager;
+import com.google.android.play.core.review.ReviewManagerFactory;
+
 import java.io.FileOutputStream;
 import java.io.InputStream;
 
@@ -324,6 +327,17 @@ public class MainActivity extends Activity {
             runOnUiThread(() -> {
                 if (on) getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
                 else getWindow().clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
+            });
+        }
+        /** Google Play'in puan penceresi. Gösterip göstermeyeceğine Google karar verir; açılmazsa hiçbir şey olmaz. */
+        @JavascriptInterface public void review() {
+            runOnUiThread(() -> {
+                try {
+                    ReviewManager m = ReviewManagerFactory.create(MainActivity.this);
+                    m.requestReviewFlow().addOnCompleteListener(t -> {
+                        if (t.isSuccessful() && !isFinishing()) m.launchReviewFlow(MainActivity.this, t.getResult());
+                    });
+                } catch (Exception e) { Log.w("Yazboz101", "puan penceresi açılamadı", e); }
             });
         }
         /** Sonuç resmini telefonun paylaş menüsüyle gönder */

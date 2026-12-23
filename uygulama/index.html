@@ -149,6 +149,22 @@ table.yz{width:100%;border-collapse:collapse;table-layout:fixed}
 .tog>div{flex:1}
 .tog b{display:block;font-weight:600}
 .tog small{display:block;color:var(--mute);font-size:14px}
+.dgt{--dgc:var(--blue);display:grid;place-items:center;width:25px;height:25px;border-radius:8px;background:#1d4f9c;--dgc:#1d4f9c;box-shadow:0 2px 0 rgba(0,0,0,.25);flex:none}
+.dgt svg{width:19px;height:19px}
+.tt .dgb,.tt>.dgt{position:absolute;top:-10px;left:-8px;z-index:3}
+.tt .dgb{padding:0;line-height:0}
+.tt .dgb::after{content:"";position:absolute;inset:-9px}
+.tt>.dgb+.onde,.tt>.dgt+.onde{left:calc(50% + 11px)}
+.mi.puan{height:auto;min-height:58px;padding-top:10px;padding-bottom:10px}.mi.puan small{display:block;margin-top:2px;font-size:13px;font-weight:400;line-height:1.35;color:var(--mute)}
+.tog.dg{flex-wrap:wrap}
+.tog.dg>.dgt{width:32px;height:32px;border-radius:10px}.tog.dg>.dgt svg{width:24px;height:24px}
+.tog .dgx{flex:1 0 100%;border-top:1px solid var(--line);padding-top:12px}
+.dgx p{margin:0 0 12px;font-size:14px;line-height:1.45;color:var(--mute)}
+.dgx .mini{background:var(--bg)}.dgx .mini.on{background:var(--pri);color:var(--priInk,#fff);font-weight:600}
+.grip{display:grid;align-content:center;gap:4px;width:44px;height:100%;padding:0 12px;margin-right:-14px;flex:none;cursor:grab;touch-action:none}
+.fld.drag{position:relative;z-index:5;border-color:var(--pri);box-shadow:0 8px 20px rgba(0,0,0,.22)}
+.names.drg .fld:not(.drag){transition:transform .15s}.grip i{height:2px;border-radius:2px;background:var(--mute);opacity:.7}
+.whob.on{box-shadow:inset 0 0 0 2px var(--pri)}
 .sw{width:50px;height:30px;border-radius:15px;background:var(--s2);position:relative;flex:none;transition:background .15s}
 .sw::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:transform .15s}
 .sw.on{background:var(--pri)}
@@ -1867,6 +1883,8 @@ const ICONS = {
   user: '<circle cx="12" cy="8" r="3.5"/><path d="M5 20c1.2-3.6 4-5 7-5s5.8 1.4 7 5"/>',
   back: '<path d="M9 6h10a1.5 1.5 0 0 1 1.5 1.5v9A1.5 1.5 0 0 1 19 18H9l-5.5-6Z"/><path d="M12.5 9.5l5 5M17.5 9.5l-5 5"/>',
   chev: 'M9 6l6 6-6 6',
+  deste: 'M12 5h6a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-6a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2ZM7 8l-2.5.7a1.8 1.8 0 0 0-1.3 2.2l2.2 8a1.8 1.8 0 0 0 2.2 1.3l2.4-.7',
+  star: 'M12 4l2.5 5.1 5.5.8-4 3.9.95 5.6L12 16.7l-4.95 2.7L8 13.8 4 9.9l5.5-.8Z',
   share: 'M12 15V4M8 8l4-4 4 4M5 13v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5',
   check: 'M5 12.5l4.5 4.5L19 7.5',
   link: 'M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1',
@@ -2108,6 +2126,16 @@ function trAbl(name) {
   const v = vs && 'aıouâû'.includes(vs[vs.length - 1]) ? 'a' : 'e', c = 'çfhkpsşt'.includes(last) ? 't' : 'd';
   return (/^(biz|siz|onlar)$/i.test(n) ? n : n + "'") + c + v + 'n';
 }
+/* Dağıtan: g.dag = {h, s} → h. eli s dağıtır; sonraki ellerde sıra (sütun sırası = oturma sırası) bir sonrakine geçer */
+const dealer = (g, h) => { const n = g.sides.length; return g.dag ? (((g.dag.s + h - g.dag.h) % n) + n) % n : -1; };
+const DESTE = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.4" y="6.4" width="10" height="14" rx="2.2" transform="rotate(-14 8.4 13.4)" fill="#fff" opacity=".62"/><rect x="10" y="3.6" width="10.6" height="15" rx="2.2" fill="#fff"/><circle cx="15.3" cy="11" r="2.1" fill="var(--dgc)"/></svg>';
+const dgBadge = '<span class="dgt" title="Bu eli dağıtan">' + DESTE + '</span>';
+function openDealer() {
+  if (!game || !game.dag || isOver(game)) return;
+  const h = curHand(game), d = dealer(game, h), s = openSheet({title: 'Dağıtan'});
+  s.body.innerHTML = `<p class="lead">${handTitle(game, h)} kim dağıtıyor?</p><div class="whog">${game.sides.map((x, i) => `<button class="whob ${i === d ? 'on' : ''}" data-i="${i}">${tb(game, i, 'lg')}<span>${esc(sideName(game, i))}</span></button>`).join('')}</div><p class="fine">Sonraki ellerde sıra buradan devam eder.</p>`;
+  s.body.addEventListener('click', e => { const b = e.target.closest('[data-i]'); if (!b) return; closeSheet(s); mutate(g => { g.dag = {h: curHand(g), s: +b.dataset.i}; }); });
+}
 function tilesRow(g) {
   const t = totals(g), vis = showTotals(g), n = g.sides.length, any = g.entries.length > 0, min = Math.min(...t);
   const prev = lastTot && lastTot.code === g.code && lastTot.vis === vis ? lastTot.t : null;
@@ -2127,12 +2155,13 @@ function tilesRow(g) {
   const fkKey = g.code + ':' + (g.created || 0), fkPrev = lastFk && lastFk.key === fkKey ? lastFk.txt : null, fkNow = g.sides.map((x, i) => fk(i));
   lastFk = {key: fkKey, txt: fkNow};
   const fkOut = i => fkPrev && fkNow[i] && fkPrev[i] !== fkNow[i] ? fkNow[i].replace('class="fk', 'class="fk flash') : fkNow[i];
+  const dl = g.dag && !isOver(g) ? dealer(g, curHand(g)) : -1;
   const soloLead = n > 1 && t.filter(x => x === min).length === 1; // berabere liderlikte "Önde" yazmaz, fark satırı "berabere" der
   return `<div class="trow ${n <= 4 ? 'al' : ''}" data-n="${n}" style="--n:${n}">${g.sides.map((s, i) => {
     const lead = vis && any && t[i] === min;
     const bump = vis && prev && prev[i] !== t[i];
     const rk = g.mode !== 'esli' && vis && any && n > 2 ? `<span class="rkn">${rank[i] + 1 - [...order].slice(0, rank[i]).filter(j => t[j] === t[i]).length}.</span>` : '';
-    return `<div class="ttw"><span class="nm"><span class="t">${esc(sideName(g, i))}</span>${rk}</span><div class="tt ${lead ? 'top1' : ''} ${vis ? '' : 'hid'} ${bump ? 'bump' : ''}" style="--c:${sideColor(g, i)}">${lead && soloLead ? '<span class="onde">Önde</span>' : ''}<span class="v num">${vis ? fmt(t[i]) : '•••'}</span><span class="dt"></span></div>${fkOut(i)}</div>`;
+    return `<div class="ttw"><span class="nm"><span class="t">${esc(sideName(g, i))}</span>${rk}</span><div class="tt ${lead ? 'top1' : ''} ${vis ? '' : 'hid'} ${bump ? 'bump' : ''}" style="--c:${sideColor(g, i)}">${i === dl ? (role === 'admin' ? `<button class="dgb" data-act="dealer" aria-label="Bu eli ${esc(sideName(g, i))} dağıtıyor">${dgBadge}</button>` : dgBadge) : ''}${lead && soloLead ? '<span class="onde">Önde</span>' : ''}<span class="v num">${vis ? fmt(t[i]) : '•••'}</span><span class="dt"></span></div>${fkOut(i)}</div>`;
   }).join('')}</div>${hid}`;
 }
 function renderTop() {
@@ -2231,7 +2260,7 @@ function gameView(g, admin, head) {
       return `<td ${admin && (el.length || h <= g.done) ? `data-act="cell" data-h="${h}" data-s="${i}" data-k="el"` : ''}>${main}</td>`;
     }).join('')}</tr>`;
   }
-  if (admin) rows += `<tr class="ext"><td colspan="${n + 1}"><div class="extr"><button class="extb" data-act="extra">${ic('plus')}Uzatma eli ekle</button>${!over && g.done >= 1 ? `<button class="extb endb" data-act="endgame">${ic('trophy')}Oyunu bitir</button>` : ''}</div></td></tr>`;
+  if (admin) rows += `<tr class="ext"><td colspan="${n + 1}"><div class="extr">${g.ended ? `<button class="extb" data-act="unend">${ic('play')}Oyuna devam et</button>` : `<button class="extb" data-act="extra">${ic('plus')}${over ? 'Oyunu uzat' : 'Uzatma eli ekle'}</button>`}${!over && g.done >= 1 ? `<button class="extb endb" data-act="endgame">${ic('trophy')}Oyunu bitir</button>` : ''}</div></td></tr>`;
   rows += `<tr class="sum cz first-sum"><td class="hn"><span class="pl2">Ceza<br><i>Rekor</i></span></td>${g.sides.map((s, i) => {
     const es = g.entries.filter(e => (e.k === 'ceza' || e.k === 'odul') && e.s === i);
     return `<td ${admin ? es.length ? `data-act="cell" data-s="${i}" data-k="pen"` : `data-act="ceza" data-s="${i}"` : ''}>${es.map(e => `<span class="bd ${e.k === 'ceza' ? 'c' : 'r'}">${e.k === 'ceza' ? fmtS(e.v) : fmt(-Math.abs(e.v))}</span>`).join('')}${admin ? `<button class="addp" data-act="ceza" data-s="${i}" aria-label="${esc(sideName(g, i))}: ceza ya da rekor yaz">+</button>` : ''}</td>`;
@@ -2244,7 +2273,7 @@ function setupView() {
   const s = setup, esli = s.mode === 'esli';
   const list = esli ? s.teams : s.names;
   const colors = esli ? TEAM_COLORS : SIDE_COLORS;
-  const inputs = list.map((v, i) => `<label class="fld"><span class="tb" style="--c:${colors[i % colors.length]}">${esc(ini(v || String(i + 1)))}</span><input id="${esli ? 'tm' : 'nm'}-${i}" value="${esc(v)}" placeholder="${esli ? `${i + 1}. takımın adı` : `${i + 1}. oyuncu`}" autocomplete="off" maxlength="18" enterkeyhint="next"></label>`).join('');
+  const inputs = list.map((v, i) => `<label class="fld"><span class="tb" style="--c:${colors[i % colors.length]}">${esc(ini(v || String(i + 1)))}</span><input id="${esli ? 'tm' : 'nm'}-${i}" value="${esc(v)}" placeholder="${esli ? `${i + 1}. takımın adı` : `${i + 1}. oyuncu`}" autocomplete="off" maxlength="18" enterkeyhint="next">${!esli && s.dag ? '<span class="grip" role="button" aria-label="Sürükleyerek yer değiştir"><i></i><i></i><i></i></span>' : ''}</label>`).join('');
   const used = new Set(list.map(x => x.trim()).filter(Boolean));
   const rec = (prefs.recent || []).filter(n => !used.has(n)).slice(0, 8);
   return `<div class="setup">
@@ -2260,6 +2289,8 @@ function setupView() {
     ${s.mode === 'esli' ? `<div class="lbl">Kaç galibiyet alan kazanır?</div><div class="seg" style="--n:3">${[[1, 'Tek oyun'], [2, '2 galibiyet'], [3, '3 galibiyet']].map(([v, l]) => `<button class="${(s.seri || 1) === v ? 'on' : ''}" data-act="seri" data-v="${v}">${l}</button>`).join('')}</div>
     <p class="hint">${(s.seri || 1) > 1 ? `Bir takım ${s.seri} oyun kazanınca seri biter. Her oyun ${s.base + 1} el; sonraki oyun aynı masa koduyla başlar.` : 'Tek oyun oynanır.'}</p>` : ''}
     <div class="tog"><div><b>Toplamları gizle</b><small>${s.hide ? `Toplamlar ${s.base}. elden sonra görünür.` : 'Toplamlar her an görünür.'}</small></div><button class="sw ${s.hide ? 'on' : ''}" data-act="hide" role="switch" aria-checked="${s.hide}" aria-label="Toplamları gizle"></button></div>
+    ${esli ? '' : `<div class="tog dg"><span class="dgt">${DESTE}</span><div><b>Dağıtanı göster</b><small>Her elde sıra bir sonraki oyuncuya geçer.</small></div><button class="sw ${s.dag ? 'on' : ''}" data-act="dag" role="switch" aria-checked="${!!s.dag}" aria-label="Dağıtanı göster"></button>
+      ${s.dag ? `<div class="dgx"><p>İsimleri oturma sırasına göre diz, sürükleyerek yer değiştirebilirsin. Oyun başlayınca sıra değişmez.</p><b>İlk kim dağıtıyor?</b><div class="minis">${s.names.map((v, i) => `<button class="mini ${i === s.dagIlk ? 'on' : ''}" data-act="dagilk" data-i="${i}">${esc(v.trim() || `${i + 1}. oyuncu`)}</button>`).join('')}</div></div>` : ''}</div>`}
     <button class="btn pri wide go-start big-btn" data-act="start">${ic('play')}Oyunu başlat</button>
   </div>`;
 }
@@ -2292,7 +2323,7 @@ $('#app').addEventListener('click', e => {
     case 'newgame': setup = freshSetup(); view = 'setup'; render(); break;
     case 'mode': setup.mode = b.dataset.v; renderMain(); break;
     case 'addp': if (setup.names.length < 6) { setup.names.push(''); renderMain(); $('#nm-' + (setup.names.length - 1))?.focus(); } break;
-    case 'remp': if (setup.names.length > 2) { setup.names.pop(); renderMain(); } break;
+    case 'remp': if (setup.names.length > 2) { setup.names.pop(); setup.dagIlk = Math.min(setup.dagIlk || 0, setup.names.length - 1); renderMain(); } break;
     case 'recent': { const list = setup.mode === 'esli' ? setup.teams : setup.names; const i = list.findIndex(x => !x.trim()); if (i >= 0) { list[i] = b.dataset.v; renderMain(); } else toast('Boş yer yok'); break; }
     case 'base-': setup.base = Math.max(1, setup.base - 1); renderMain(); break;
     case 'base+': setup.base = Math.min(40, setup.base + 1); renderMain(); break;
@@ -2312,6 +2343,10 @@ $('#app').addEventListener('click', e => {
     case 'el': openEl(b.dataset.s != null ? +b.dataset.s : 0); break;
     case 'share': openShare(); break;
     case 'extra': addExtra(); break;
+    case 'dealer': openDealer(); break;
+    case 'unend': resumeEnded(); break;
+    case 'dag': setup.dag = !setup.dag; renderMain(); break;
+    case 'dagilk': setup.dagIlk = +b.dataset.i; renderMain(); break;
     case 'cell': openRecords({h: b.dataset.h ? +b.dataset.h : null, s: +b.dataset.s, k: b.dataset.k}); break;
     case 'results': openResults(); break;
     case 'me': openMe(); break;
@@ -2329,12 +2364,40 @@ $('#app').addEventListener('click', e => {
     case 'endgame': endGame(); break;
   }
 });
+/* Kurulumda isimleri sürükleyerek dizme: sütun sırası = oturma sırası = dağıtma sırası */
+$('#main').addEventListener('pointerdown', e => {
+  const gr = e.target.closest('.grip'); if (!gr || view !== 'setup') return;
+  e.preventDefault();
+  if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
+  const row = gr.closest('.fld'), box = row.parentElement, rows = [...box.children], from = rows.indexOf(row), y0 = e.clientY, step = rows.length > 1 ? rows[1].offsetTop - rows[0].offsetTop : 60;
+  let to = from;
+  row.classList.add('drag'); box.classList.add('drg');
+  try { gr.setPointerCapture(e.pointerId); } catch (x) {}
+  const move = ev => {
+    const dy = Math.max(-from * step, Math.min((rows.length - 1 - from) * step, ev.clientY - y0));
+    row.style.transform = `translateY(${dy}px)`;
+    to = from + Math.round(dy / step);
+    rows.forEach((r, i) => { if (r !== row) r.style.transform = i > from && i <= to ? `translateY(${-step}px)` : i < from && i >= to ? `translateY(${step}px)` : ''; });
+  };
+  const end = ev => {
+    gr.removeEventListener('pointermove', move); gr.removeEventListener('pointerup', end); gr.removeEventListener('pointercancel', end);
+    if (ev.type === 'pointerup' && to !== from) {
+      const ilk = setup.dagIlk || 0, sira = setup.names.map((x, i) => i);
+      sira.splice(to, 0, sira.splice(from, 1)[0]);
+      setup.names = sira.map(i => setup.names[i]); setup.dagIlk = Math.max(0, sira.indexOf(ilk)); // ilk dağıtan kişi aynı kalır
+    }
+    renderMain();
+  };
+  gr.addEventListener('pointermove', move); gr.addEventListener('pointerup', end); gr.addEventListener('pointercancel', end);
+});
+$('#main').addEventListener('click', e => { if (e.target.closest('.grip')) e.preventDefault(); }, true);
 $('#main').addEventListener('input', e => {
   const m = /^(nm|tm)-(\d+)$/.exec(e.target.id || '');
   if (!m) return;
   (m[1] === 'tm' ? setup.teams : setup.names)[+m[2]] = e.target.value;
   const badge = e.target.parentElement.querySelector('.tb');
   if (badge) badge.textContent = ini(e.target.value || String(+m[2] + 1));
+  const dg = m[1] === 'nm' && $(`#main [data-act=dagilk][data-i="${m[2]}"]`); if (dg) dg.textContent = e.target.value.trim() || `${+m[2] + 1}. oyuncu`;
 });
 $('#main').addEventListener('keydown', e => {
   if (e.key !== 'Enter') return;
@@ -2355,10 +2418,11 @@ async function startGame() {
   leaveRoom();
   game = {v: 2, code: newCode(), mode: setup.mode, sides: names.map(n => ({n})), base: setup.base, extra: 0, hide: setup.hide,
     entries: [], done: 0, created: Date.now(), at: Date.now(), vals: clone(prefs.vals), adminId: cap.uid || null, fmt: setup.hide ? 'plus' : 'plain'};
+  if (!esli && setup.dag) game.dag = {h: 1, s: Math.min(setup.dagIlk || 0, names.length - 1)};
   if (esli && setup.seri > 1) game.seri = {id: uid(), hedef: setup.seri, no: 1, kaz: [0, 0], base: game.base};
   role = 'admin'; view = 'game'; undoStack = []; lastTot = null;
   prefs.recent = [...new Set([...raw.map(n => n.trim()).filter(Boolean), ...(prefs.recent || [])])].slice(0, 12);
-  prefs.lastSetup = {mode: setup.mode, base: setup.base, hide: setup.hide, seri: setup.seri || 1};
+  prefs.lastSetup = {mode: setup.mode, base: setup.base, hide: setup.hide, seri: setup.seri || 1, dag: !!setup.dag};
   savePrefs(); saveGame(); render();
   joinRoomFor(game.code, true);
   toast(`${handTitle(game, 1)} başladı. İyi oyunlar!`);
@@ -2370,6 +2434,7 @@ function rematch() {
   const base = old.seri && old.seri.base != null ? old.seri.base : prefs.lastSetup && prefs.lastSetup.base || old.base;
   game = {v: 2, code: old.code, mode: old.mode, sides: clone(old.sides), base, extra: 0, hide: old.fmt !== 'plain',
     entries: [], done: 0, created: Date.now(), at: Date.now(), vals: clone(prefs.vals), adminId: old.adminId || cap.uid || null, fmt: old.fmt};
+  if (old.dag) game.dag = {h: 1, s: dealer(old, old.done + 1)};
   if (old.seri) game.seri = {id: uid(), hedef: old.seri.hedef, no: 1, kaz: [0, 0], base};
   role = 'admin'; view = 'game'; undoStack = []; lastTot = null; winSeen = null;
   closeAll(); saveGame(); render();
@@ -2377,7 +2442,7 @@ function rematch() {
 }
 function freshSetup() {
   const l = prefs.lastSetup || {};
-  return {mode: l.mode || 'tekli', names: ['', '', '', ''], teams: ['', ''], base: l.base || 10, hide: l.hide ?? true, seri: l.seri || 1};
+  return {mode: l.mode || 'tekli', names: ['', '', '', ''], teams: ['', ''], base: l.base || 10, hide: l.hide ?? true, seri: l.seri || 1, dag: !!l.dag, dagIlk: 0};
 }
 function toggleEye() {
   if (!game) return;
@@ -2440,6 +2505,11 @@ async function dropHand() {
   mutate(x => { x.base -= 1; });
   toast(`Bir el kaldırıldı · ${planText(game)}`, undo);
   if (isOver(game)) celebrate(game, () => openResults());
+}
+/* Erken bitirilen oyunu kaldığı elden sürdür; yeniden bitince kazanan yine ilan edilir */
+function resumeEnded() {
+  if (!game || !game.ended) return;
+  winSeen = null; mutate(x => { delete x.ended; }); toast('Oyun devam ediyor', undo);
 }
 /* Oyunu erken bitir: kalan eller oynanmaz, şu anki toplamlara göre kazanan ilan edilir */
 async function endGame() {
@@ -2746,16 +2816,30 @@ function openRecords(filter = null) {
   draw();
 }
 
+/* Üçüncü biten oyundan sonra bir kez, telefonun kendi puan penceresi istenir (göstermek mağazanın kararı) */
+const PUAN_URL = window.YazbozAndroid ? 'https://play.google.com/store/apps/details?id=com.aygunduz.yazboz101' : window.YAZBOZ_SURUM ? 'https://apps.apple.com/app/id6838446382?action=write-review' : '';
+function askReview(id) {
+  if (!PUAN_URL || prefs.puan || role === 'viewer') return;
+  if (histGames().filter(x => !x.izlendi && isOver(x)).length < 3) return;
+  setTimeout(() => {
+    if (prefs.puan || sheets.length || !$('#win').hidden || (game && histId(game) === id && !isOver(game))) return;
+    prefs.puan = Date.now(); savePrefs();
+    try {
+      if (window.YazbozAndroid) { if (YazbozAndroid.review) YazbozAndroid.review(); }
+      else window.webkit.messageHandlers.yazboz.postMessage({cmd: 'review'});
+    } catch (e) {}
+  }, 900);
+}
 /* ---------- Sonuçlar ---------- */
 function openResults() {
   const g = G(); if (!g) return;
-  const s = openSheet({title: isOver(g) ? 'Oyun bitti' : 'Sıralama'});
+  const s = openSheet({title: isOver(g) ? 'Oyun bitti' : 'Sıralama', onClose: isOver(g) && !g.sample ? () => askReview(histId(g)) : null});
   function draw() {
     const g2 = G(); if (!g2) return;
     const t = totals(g2), vis = showTotals(g2) || isOver(g2);
     const order = g2.sides.map((x, i) => i).sort((a, b) => t[a] - t[b]);
     s.body.innerHTML = `${g2.seri ? `<p class="rseri">Seri: <b>${seriLine(g2)}</b>${seriBitti(g2) ? ' · seri bitti' : ` · ${g2.seri.hedef} galibiyet alan kazanır`}</p>` : ''}${vis ? `<div class="rank">${order.map((i, r) => `<div class="rk ${r === 0 ? 'first' : ''}"><span class="n num">${r + 1}</span>${tb(g2, i, 'lg')}<b>${esc(sideName(g2, i))}${r === 0 ? `<small>${isOver(g2) ? (winMargin(g2) > 0 ? `${fmt(winMargin(g2))} farkla kazandı` : 'Kazanan') : 'Önde'}</small>` : ''}</b><span class="v num">${fmt(t[i])}</span></div>`).join('')}</div>` : '<p class="empty">Toplamlar şimdilik gizli.</p>'}
-      ${isAdmin() ? `<div class="row2">${g2.ended ? `<button class="btn" data-a="unend">${ic('play')}Oyuna devam et</button>` : canDropExtra(g2) ? `<button class="btn" data-a="dropx">${ic('minus')}Uzatmayı kaldır</button>` : `<button class="btn" data-a="extra">${ic('plus')}Uzatma eli</button>`}${isOver(g2) ? `<button class="btn" data-a="resim">${ic('share')}Paylaş</button>` : `<button class="btn" data-a="copy">${ic('copy')}Kopyala</button>`}</div>
+      ${isAdmin() ? `<div class="row2">${g2.ended ? `<button class="btn" data-a="unend">${ic('play')}Devam et</button>` : canDropExtra(g2) ? `<button class="btn" data-a="dropx">${ic('minus')}Uzatmayı kaldır</button>` : `<button class="btn" data-a="extra">${ic('plus')}${isOver(g2) ? 'Oyunu uzat' : 'Uzatma eli'}</button>`}${isOver(g2) ? `<button class="btn" data-a="resim">${ic('share')}Paylaş</button>` : `<button class="btn" data-a="copy">${ic('copy')}Kopyala</button>`}</div>
       ${seriDevam(g2) ? `<button class="btn pri wide" style="margin-top:8px" data-a="nextseri">${ic('play')}Sonraki oyuna geç</button>` : `${isOver(g2) ? `<button class="btn pri wide" style="margin-top:8px" data-a="again">${ic('play')}Aynı oyuncularla yeni oyun</button><button class="btn wide" style="margin-top:8px" data-a="new">Oyuncuları değiştir</button>` : `<button class="btn pri wide" style="margin-top:8px" data-a="new">Yeni oyun</button>`}`}` : ''}`;
   }
   s.redraw = draw;
@@ -2763,7 +2847,7 @@ function openResults() {
     const a = e.target.closest('[data-a]')?.dataset.a;
     if (a === 'extra') { closeSheet(s); addExtra(); }
     if (a === 'dropx') { closeSheet(s); dropExtra(); }
-    if (a === 'unend') { closeSheet(s); mutate(x => { delete x.ended; }); toast('Oyun devam ediyor', undo); }
+    if (a === 'unend') { closeSheet(s); resumeEnded(); }
     if (a === 'copy') copyText(scoreText(), s.body);
     if (a === 'new') { closeAll(); setup = freshSetup(); view = 'setup'; render(); }
     if (a === 'nextseri') { closeSheet(s); nextSeriGame(); }
@@ -2793,13 +2877,13 @@ function gameFacts(g) {
   if (C) out.push({b: 'Ceza kralı', d: `${C.m} ceza`, ad: C.ad, i: C.i, c: '#8a5a00'});
   if (O) out.push({b: 'En uzun önde', d: `${O.m} el`, ad: O.ad, i: O.i, c: '#1d4f9c'});
   /* önce tek kişiye ait olanlar ("3 kişi" yazan kutu en son çare) */
-  return {bit, ceza, kos, enler: [...out.filter(q => q.i >= 0), ...out.filter(q => q.i < 0)].slice(0, 3)};
+  return {bit, ceza, enler: [...out.filter(q => q.i >= 0), ...out.filter(q => q.i < 0)].slice(0, 3)};
 }
-function resultImage(g, tip) {
+function resultImage(g) {
   const W = 1080, M = 60, ROW = 112, t = totals(g), n = g.sides.length, w = winners(g), tie = w.idx.length > 1, f = gameFacts(g);
   const order = g.sides.map((q, i) => i).sort((a, b) => t[a] - t[b]);
   const F = (wt, px) => `${wt} ${px}px Outfit,Inter,system-ui,sans-serif`;
-  const headH = 716, altH = tip === 'grafik' ? 430 : 248, paperH = 20 + n * ROW + altH, H = headH + 16 + paperH + 100;
+  const headH = 716, altH = 248, paperH = 20 + n * ROW + altH, H = headH + 16 + paperH + 100;
   const c = document.createElement('canvas'); c.width = W; c.height = H;
   const x = c.getContext('2d');
   const box = (X, Y, w2, h2, r, col) => { x.fillStyle = col; x.beginPath(); x.moveTo(X + r, Y); x.arcTo(X + w2, Y, X + w2, Y + h2, r); x.arcTo(X + w2, Y + h2, X, Y + h2, r); x.arcTo(X, Y + h2, X, Y, r); x.arcTo(X, Y, X + w2, Y, r); x.closePath(); x.fill(); };
@@ -2840,24 +2924,16 @@ function resultImage(g, tip) {
     const fk = t[i] - w.score; tx(fmt(t[i]), W - M - 16, y + (fk ? 58 : 72), F(700, 52), fk ? '#2a241b' : '#1e6b47', 'right'); if (fk) tx(`${fmt(fk)} geride`, W - M - 16, y + 91, F(500, 26), '#a3322a', 'right');
     y += ROW;
   });
-  if (tip === 'grafik') {
-    const gx = M + 26, gw = W - 2 * M - 110, gy = y + 84, gh = altH - 160, all = f.kos.flat(), lo = Math.min(...all), hi = Math.max(...all), px = h => gx + gw * h / g.done, py = v => gy + gh * (v - lo) / Math.max(1, hi - lo);
-    x.fillStyle = '#d9ccb0'; x.fillRect(M + 10, y, W - 2 * M - 20, 2); tx('Oyun nasıl geçti', gx - 16, y + 50, F(700, 30), '#2a241b'); tx('üstteki önde', W - M - 16, y + 50, F(500, 26), '#7a6f59', 'right');
-    for (let h = 1; h <= g.done; h++) { x.fillStyle = 'rgba(143,122,85,.22)'; x.fillRect(px(h), gy - 8, 2, gh + 16); tx(handLabel(g, h), px(h), gy + gh + 48, F(600, 23), '#7a6f59', 'center'); }
-    [...order].reverse().forEach(i => { x.strokeStyle = sideColor(g, i); x.lineWidth = w.idx.includes(i) ? 9 : 5; x.lineJoin = x.lineCap = 'round'; x.beginPath(); f.kos.forEach((k, h) => h ? x.lineTo(px(h), py(k[i])) : x.moveTo(px(0), py(k[i]))); x.stroke(); });
-    let son = -99; order.forEach(i => { let Y = py(t[i]); if (Y - son < 46) Y = son + 46; son = Y; tile(px(g.done) + 22, Y - 24, 40, i, false); });
-  } else {
-    const k = f.enler.length || 1, bw = (W - 2 * M - 20 - 18 * (k - 1)) / k;
-    f.enler.forEach((q, j) => { const X = M + 10 + j * (bw + 18), o = X + bw / 2; box(X, y + 20, bw, altH - 46, 22, '#fbf6ea'); x.fillStyle = q.c; x.fillRect(X + 30, y + 20, bw - 60, 6); tx(q.b, o, y + 72, F(600, 27), '#7a6f59', 'center'); tx(q.d, o, y + 134, F(700, 54), q.c, 'center'); tx(q.ad, o, y + 180, F(600, 32), '#2a241b', 'center', bw - 24); });
-  }
+  const k = f.enler.length || 1, bw = (W - 2 * M - 20 - 18 * (k - 1)) / k;
+  f.enler.forEach((q, j) => { const X = M + 10 + j * (bw + 18), o = X + bw / 2; box(X, y + 20, bw, altH - 46, 22, '#fbf6ea'); x.fillStyle = q.c; x.fillRect(X + 30, y + 20, bw - 60, 6); tx(q.b, o, y + 72, F(600, 27), '#7a6f59', 'center'); tx(q.d, o, y + 134, F(700, 54), q.c, 'center'); tx(q.ad, o, y + 180, F(600, 32), '#2a241b', 'center', bw - 24); });
   tx('yazboz101.com', W / 2, H - 34, F(600, 34), 'rgba(255,255,255,.85)', 'center');
   return c;
 }
 /* yazı tipleri hazır olmadan çizilmesin; internet yoksa bekletmesin */
-async function resultPNG(g, tip) {
+async function resultPNG(g) {
   const ad = g.sides.map((q, i) => sideName(g, i)).join('') + 'Yazboz 101 farkla kazandıBerabere';
   try { await Promise.race([Promise.all([...[500, 600, 700].map(k => document.fonts.load(`${k} 40px Outfit`, ad)), document.fonts.load('700 40px Kalam', '0123456789−+')]), new Promise(r => setTimeout(r, 1200))]); } catch (e) {}
-  return resultImage(g, tip).toDataURL('image/png');
+  return resultImage(g).toDataURL('image/png');
 }
 async function shareResult(btn) {
   const g = G(); if (!g || !isOver(g) || (btn && btn.disabled)) return;
@@ -2874,7 +2950,7 @@ async function shareResult(btn) {
   } catch (e) { if (!e || e.name !== 'AbortError') toast('Resim paylaşılamadı'); }
   if (btn) setTimeout(() => { btn.disabled = false; }, 800);
 }
-window.ybSonucResmi = tip => { const g = G(); return g && isOver(g) ? resultPNG(g, tip) : Promise.resolve(null); };
+window.ybSonucResmi = () => { const g = G(); return g && isOver(g) ? resultPNG(g) : Promise.resolve(null); };
 function copyText(text, where) {
   const done = () => toast('Kopyalandı');
   const fail = () => { if (!where.querySelector('textarea.cp')) { const ta = document.createElement('textarea'); ta.className = 'cp'; ta.readOnly = true; ta.value = text; where.append(ta); ta.select(); } toast('Metni seçip kopyalayabilirsin'); };
@@ -4193,11 +4269,13 @@ function openMenu() {
   const items = viewer
     ? [['home', 'home', 'Ana menü'], ['book', 'book', 'El ve ceza puanları'], ['user', 'me', myIdx() == null ? 'Kim olduğunu seç' : 'Kim olduğunu değiştir'], ['sliders', 'settings', 'Ayarlar'], ['exit', 'leave', 'Masadan ayrıl']]
     : [['home', 'home', 'Ana menü'], ['book', 'book', 'El ve ceza puanları'], ['sliders', 'settings', 'Ayarlar'], ['plus', 'new', 'Yeni oyun']];
+  if (!viewer && game && game.mode !== 'esli' && !isOver(game)) items.splice(items.length - 2, 0, ['deste', 'dag', game.dag ? 'Dağıtanı gizle' : 'Dağıtanı göster']);
   if (!viewer && game && canDropExtra(game)) items.splice(items.length - 2, 0, ['minus', 'dropx', 'Uzatma elini kaldır']);
   if (!viewer && game && !isOver(game) && game.done >= 1) items.splice(items.length - 1, 0, ['trophy', 'end', 'Oyunu bitir']);
   s.body.innerHTML = `<div class="menu">${items.map(([i, a, l]) => `<button class="mi ${a === 'leave' ? 'dg' : ''}" data-a="${a}"><span class="mic" style="--k:${a === 'leave' ? 'var(--red)' : a === 'vals' ? 'var(--gold)' : 'var(--pri)'}">${ic(i)}</span><span class="t">${l}</span>${ic('chev')}</button>`).join('')}</div>`;
   s.body.addEventListener('click', e => {
     const a = e.target.closest('[data-a]')?.dataset.a; if (!a) return;
+    if (a === 'dag') { closeSheet(s); if (game.dag) { mutate(g => { delete g.dag; }); toast('Dağıtan gizlendi', undo); } else { mutate(g => { g.dag = {h: curHand(g), s: 0}; }); openDealer(); } return; }
     closeSheet(s);
     ({home: () => { if (viewer) leaveViewer(); else { view = 'home'; render(); } }, book: () => openBook(), vals: () => openValues(), me: () => openMe(), count: () => openCount({}), edit: () => openRecords(), results: () => openResults(), settings: () => openSettings(), leave: () => leaveViewer(),
       new: () => { setup = freshSetup(); view = 'setup'; render(); }, end: () => endGame(), dropx: () => dropExtra()})[a]();
@@ -4213,7 +4291,7 @@ function openSettings() {
       <div class="lbl">Uygulama</div>
       <div class="menu"><button class="mi" data-a="onb"><span class="mic" style="--k:var(--blue)">${ic('info')}</span><span class="t">Tanıtımı tekrar göster</span>${ic('chev')}</button></div>
       <div class="lbl">Hakkında</div>
-      <div class="menu"><a class="mi" href="${siteLink('/destek')}" target="_blank" rel="noopener"><span class="mic" style="--k:var(--pri)">${ic('info')}</span><span class="t">Yardım ve destek</span>${ic('chev')}</a>
+      <div class="menu">${PUAN_URL ? `<a class="mi puan" href="${PUAN_URL}" target="_blank" rel="noopener"><span class="mic" style="--k:var(--gold)">${ic('star')}</span><span class="t">Uygulamayı puanla<small>Beğendiysen bir yorum yaz, başkalarının da bizi bulmasını kolaylaştırır.</small></span>${ic('chev')}</a>` : ''}<a class="mi" href="${siteLink('/destek')}" target="_blank" rel="noopener"><span class="mic" style="--k:var(--pri)">${ic('info')}</span><span class="t">Yardım ve destek</span>${ic('chev')}</a>
         <a class="mi" href="${siteLink('/gizlilik')}" target="_blank" rel="noopener"><span class="mic" style="--k:var(--mute)">${ic('info')}</span><span class="t">Gizlilik politikası</span>${ic('chev')}</a>
         <a class="mi" href="${siteLink('/veri-silme')}" target="_blank" rel="noopener"><span class="mic" style="--k:var(--mute)">${ic('info')}</span><span class="t">Veri silme isteği</span>${ic('chev')}</a></div>
       <p class="fine">${NATIVE ? `Yazboz 101 · telefon sürümü ${APP_VER}. Skorlar bu telefonda saklanır.` : cap.fb ? 'Yazboz 101 · Skor bu cihazda saklanır, masa site üzerinden canlı paylaşılır.' : 'Yazboz 101 · deneme sürümü. Skor bu cihazda saklanır; Claude’da açıkken masa canlı paylaşılabilir.'}</p>`;

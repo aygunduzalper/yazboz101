@@ -52,5 +52,7 @@ dependencies {
     // Play'den bir kez iner, sonra internetsiz ve ücretsiz çalışır (AndroidManifest'teki "ocr" satırı).
     implementation 'com.google.android.gms:play-services-mlkit-text-recognition:19.0.1'
     implementation 'androidx.core:core:1.13.1'
+    // Google Play'in uygulama içi puan penceresi
+    implementation 'com.google.android.play:review:2.0.2'
     implementation 'androidx.exifinterface:exifinterface:1.3.7'
 }

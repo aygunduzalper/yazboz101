@@ -2,6 +2,7 @@ import UIKit
 import WebKit
 import Vision
 import PhotosUI
+import StoreKit
 
 /// WKWebView'i açar ve sayfaya "yazboz" adıyla şu yetenekleri verir:
 ///   {cmd: 'scan', source: 'camera'|'gallery'} → fotoğraf alır, Apple Vision ile yazıları okur, ybNative.scanDone({w,h,img,items})
@@ -114,6 +115,10 @@ final class WebViewController: UIViewController, WKScriptMessageHandler, WKNavig
         else if cmd == "ocr", let s = b["img"] as? String { ocr(dataURL: s) }
         else if cmd == "awake" { UIApplication.shared.isIdleTimerDisabled = b["on"] as? Bool ?? false }
         else if cmd == "share", let s = b["img"] as? String { share(dataURL: s) }
+        else if cmd == "review", let sc = view.window?.windowScene {
+            // Apple'ın puan penceresi; gösterip göstermeyeceğine Apple karar verir
+            if #available(iOS 16.0, *) { AppStore.requestReview(in: sc) } else { SKStoreReviewController.requestReview(in: sc) }
+        }
     }
 
     // MARK: sonuç resmini paylaşma

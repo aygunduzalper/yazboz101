@@ -92,6 +92,16 @@ jobs:
             echo "yukle=evet" >> "$GITHUB_OUTPUT"
           fi
 
+      # Açıklama metinleri (magaza/play-*.txt). İzin yoksa ya da hata olursa paketin yüklenmesini durdurmaz.
+      - name: Google Play açıklaması
+        if: steps.n.outputs.yukle == 'evet' && inputs.incele && inputs.play_kanal == 'production'
+        continue-on-error: true
+        env:
+          PLAY_SA: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON || secrets.FIREBASE_SERVICE_ACCOUNT_YAZBOZ101_359A3 }}
+        run: |
+          python3 -m venv "$RUNNER_TEMP/pv" && "$RUNNER_TEMP/pv/bin/pip" install --quiet google-auth requests
+          "$RUNNER_TEMP/pv/bin/python" .github/play_metin.py gonder
+
       - name: Google Play'e yükle
         if: steps.n.outputs.yukle == 'evet'
         uses: r0adkll/upload-google-play@v1
@@ -162,6 +172,8 @@ jobs:
           if [ "$INCELE" = "true" ]; then
             app-store-connect publish --path build/ios/ipa/*.ipa \
               --app-store --whats-new "$(cat yenilikler.txt)" --release-type AFTER_APPROVAL \
+              --description "$(cat magaza/ios-aciklama.txt)" --promotional-text "$(cat magaza/ios-tanitim.txt)" \
+              --keywords "$(cat magaza/ios-anahtar-kelimeler.txt)" \
               --max-build-processing-wait 60
             echo "App Store: incelemeye gönderildi" >> "$GITHUB_STEP_SUMMARY"
           else

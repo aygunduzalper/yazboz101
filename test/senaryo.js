@@ -73,6 +73,16 @@
         if (f) { f.value = n; f.dispatchEvent(new Event('input', { bubbles: true })); }
       });
     });
+    const dagitan = () => [...document.querySelectorAll('.trow .tt')].findIndex(t => t.querySelector('.dgt'));
+    await run('dağıtanı göster', async () => {
+      const sw = $('[data-act=dag]');
+      if (!sw) throw new Error('Dağıtanı göster seçeneği yok');
+      if (sw.getAttribute('aria-checked') !== 'true') await tap('[data-act=dag]');
+      await tap('[data-act=dagilk][data-i="0"]');
+      if (document.querySelectorAll('.names .grip').length !== 4) throw new Error('sürükleme tutamakları yok');
+      $('[data-act=dagilk]').scrollIntoView({ block: 'center' });
+      await sleep(200);
+    });
     await shot('04-kurulum');
 
     await run('oyunu başlat', () => tap('[data-act=start]'));
@@ -97,6 +107,9 @@
       });
     }
     await shot('07-oyun');
+    await run('dağıtan sırası', async () => { // ilk dağıtan Ali, 3 el yazıldı: 4. eli Zeynep dağıtır
+      if (dagitan() !== 3) throw new Error('dağıtan 4. sırada olmalıydı, bulunan: ' + (dagitan() + 1));
+    });
     await sleep(1500);
     try { R.bilgi.canli = window.ybDurum ? window.ybDurum() : { hata: 'ybDurum yok (eski sürüm)' }; }
     catch (e) { R.bilgi.canli = { hata: 'okunamadı: ' + e.message }; }
@@ -127,11 +140,27 @@
       closeAll();
     });
 
-    await run('oyunu erken bitir', async () => {
+    const bitir = async () => {
       await tap('[data-act=menu]');
       await tap(S + '[data-a=end]');
       await tap(S + '[data-a=yes]');
       await waitFor(() => vis($('#win')), 4000, 'kazanan ekranı');
+    };
+    await run('biten oyuna devam et', async () => {
+      await bitir();
+      await tap('#win [data-w=ok]');
+      await sleep(400);
+      if ($(S + '[data-a=extra]')) throw new Error('erken biten oyunda uzatma düğmesi görünüyor');
+      closeAll();
+      await sleep(400);
+      if ($('.yz .addc')) throw new Error('biten oyunda el girilebiliyor');
+      await tap('.extr [data-act=unend]');
+      await waitFor(() => $('.yz .addc'), 3000, 'devam eden oyunda el girme');
+      if (dagitan() !== 3) throw new Error('devam edince dağıtan değişti');
+    });
+
+    await run('oyunu erken bitir', async () => {
+      await bitir();
       await sleep(900);
       await shot('11-kazanan');
       await tap('#win [data-w=ok]');
@@ -153,6 +182,7 @@
       await waitFor(() => $('.yz .addc') || $('[data-act=el]'), 4000, 'yeni oyun tablosu');
       const d = window.ybDurum();
       if (d.kod !== once || d.gorunum !== 'game') throw new Error('masa kodu değişti ya da oyun açılmadı');
+      if (dagitan() !== 3) throw new Error('yeni oyunda dağıtma sırası kaldığı yerden sürmedi');
       if (!d.ekranAcik) throw new Error('oyun ekranında ekranı açık tutma çalışmıyor');
       await sleep(300);
       closeAll();
@@ -186,11 +216,16 @@
       await sleep(400);
     });
 
-    // En son: telefonun kendi paylaş menüsü (uygulamanın üstünde açılır, ekran görüntüsünde görünür)
+    // En son, telefonun kendi pencereleri (uygulamanın üstünde açılır, ekran görüntüsünde görünür):
+    // Android'de puan penceresi (emülatörde Play olmadığı için açılmaz, uygulama kapanmamalı) ve paylaş menüsü;
+    // iPhone'da puan penceresi (simülatörde her zaman açılır). iPhone paylaş menüsü 1.4.0'da denendi.
     if (resim && platform !== 'web') {
-      await run('telefonun paylaş menüsü', async () => {
-        if (window.YazbozAndroid) window.YazbozAndroid.shareImage(resim);
-        else window.webkit.messageHandlers.yazboz.postMessage({ cmd: 'share', img: resim });
+      await run('telefonun pencereleri', async () => {
+        if (window.YazbozAndroid) {
+          window.YazbozAndroid.review();
+          await sleep(3000);
+          window.YazbozAndroid.shareImage(resim);
+        } else window.webkit.messageHandlers.yazboz.postMessage({ cmd: 'review' });
         await sleep(3500);
         await shot('16-paylas-menusu');
       });
