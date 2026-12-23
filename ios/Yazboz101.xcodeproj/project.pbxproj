@@ -8,6 +8,7 @@
 
 /* Begin PBXBuildFile section */
 		75832E875FEA36683B41E20A /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 242F701073F2887D0DC80D47 /* AppDelegate.swift */; };
+		C1A0E8277E5791AC7EFC5E01 /* CameraViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = C1A0B6D27E28A637BCE965CD /* CameraViewController.swift */; };
 		ABE8277E5791AC7EFC5E0154 /* WebViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = B77B6D27E28A637BCE965CDC /* WebViewController.swift */; };
 		73EC906678F06B0611143396 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = D40126822D0756BB2C22C0E3 /* Assets.xcassets */; };
 		52413F5A4588BB849BF246A1 /* Web in Resources */ = {isa = PBXBuildFile; fileRef = 1B0FD304C27D8840F5CC77C0 /* Web */; };
@@ -17,6 +18,7 @@
 /* Begin PBXFileReference section */
 		F2AAA8631D38FAF699B78BA9 /* Yazboz101.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Yazboz101.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		242F701073F2887D0DC80D47 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
+		C1A0B6D27E28A637BCE965CD /* CameraViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CameraViewController.swift; sourceTree = "<group>"; };
 		B77B6D27E28A637BCE965CDC /* WebViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WebViewController.swift; sourceTree = "<group>"; };
 		E34671B84360ABBFBBB0C5D2 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		D40126822D0756BB2C22C0E3 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
@@ -56,6 +58,7 @@
 			isa = PBXGroup;
 			children = (
 				242F701073F2887D0DC80D47 /* AppDelegate.swift */,
+				C1A0B6D27E28A637BCE965CD /* CameraViewController.swift */,
 				B77B6D27E28A637BCE965CDC /* WebViewController.swift */,
 				1B0FD304C27D8840F5CC77C0 /* Web */,
 				D40126822D0756BB2C22C0E3 /* Assets.xcassets */,
@@ -138,6 +141,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				75832E875FEA36683B41E20A /* AppDelegate.swift in Sources */,
+				C1A0E8277E5791AC7EFC5E01 /* CameraViewController.swift in Sources */,
 				ABE8277E5791AC7EFC5E0154 /* WebViewController.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;

@@ -36,7 +36,7 @@
 
 - **Android** (`android/`, paket `com.aygunduz.yazboz101`): yazı tanıma Google ML Kit, kamera ekranı `CameraActivity`
   (hep arka kamera, yalnızca çerçevenin içi okunur). Paket R8 ile küçültülür.
-- **iPhone** (`ios/`): yazı tanıma Apple Vision, telefonun kendi kamera ekranı.
+- **iPhone** (`ios/`): yazı tanıma Apple Vision, kamera ekranı `CameraViewController` (açılamazsa telefonun kamerası).
 - İkisi de `uygulama/index.html`'i GitHub'da derlenirken içine alır. Bilgisayarda elle derlenecekse önce bu dosya
   `android/app/src/main/assets/` ya da `ios/Yazboz101/Web/` içine kopyalanır.
 - QR bağlantıları (`https://yazboz101.com/m/KOD`) uygulama yüklüyse doğrudan uygulamada açılır

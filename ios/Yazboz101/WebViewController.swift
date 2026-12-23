@@ -2,14 +2,15 @@ import UIKit
 import WebKit
 import Vision
 import PhotosUI
+import AVFoundation
 import StoreKit
 
 /// WKWebView'i açar ve sayfaya "yazboz" adıyla şu yetenekleri verir:
-///   {cmd: 'scan', source: 'camera'|'gallery'} → fotoğraf alır, Apple Vision ile yazıları okur, ybNative.scanDone({w,h,img,items})
+///   {cmd: 'scan', source: 'camera'|'gallery'} → fotoğraf alır (CameraViewController ya da galeri), Apple Vision ile yazıları okur, ybNative.scanDone({w,h,img,items})
 ///   {cmd: 'ocr', img: dataURL}                → sayfanın hazırladığı siyah-beyaz taş sayfasını okur, ybNative.ocrDone({items})
 /// Gece modu adres satırıyla (#t=dark) ve değişince ybNative.theme() ile, derin bağlantılar (&yz=) ve ybNative.deepLink() ile iletilir.
 final class WebViewController: UIViewController, WKScriptMessageHandler, WKNavigationDelegate,
-                               UIImagePickerControllerDelegate, UINavigationControllerDelegate, PHPickerViewControllerDelegate {
+                               PHPickerViewControllerDelegate, UIImagePickerControllerDelegate, UINavigationControllerDelegate {
     private var webView: WKWebView!
     private var loaded = false
     private var queued: [String] = []
@@ -137,20 +138,36 @@ final class WebViewController: UIViewController, WKScriptMessageHandler, WKNavig
     // MARK: fotoğraf
 
     private func scan(source: String) {
-        if source == "camera" {
-            guard UIImagePickerController.isSourceTypeAvailable(.camera) else { run("ybNative.scanFail('no_camera')"); return }
-            let p = UIImagePickerController()
-            p.sourceType = .camera
-            p.delegate = self
-            present(p, animated: true)
-        } else {
-            var cfg = PHPickerConfiguration()
-            cfg.filter = .images
-            cfg.selectionLimit = 1
-            let p = PHPickerViewController(configuration: cfg)
-            p.delegate = self
-            present(p, animated: true)
+        guard source == "camera" else { openGallery(); return }
+        guard CameraViewController.available else { run("ybNative.scanFail('no_camera')"); return }
+        // İzin ilk kez "Fotoğraf çek"e basınca istenir
+        AVCaptureDevice.requestAccess(for: .video) { ok in
+            DispatchQueue.main.async { if ok { self.openCamera() } else { self.run("ybNative.scanFail('no_permission')") } }
         }
+    }
+
+    private func openCamera() {
+        let c = CameraViewController()
+        c.modalPresentationStyle = .fullScreen
+        c.onDone = { [weak self] r in
+            guard let self = self else { return }
+            switch r {
+            case .photo(let img): self.process(img)
+            case .gallery: self.openGallery()
+            case .cancelled: self.run("ybNative.scanFail('cancelled')")
+            case .failed: self.openSystemCamera()
+            }
+        }
+        present(c, animated: true)
+    }
+
+    /// Uygulamanın kendi kamera ekranı açılamazsa telefonun kamera ekranı
+    private func openSystemCamera() {
+        guard UIImagePickerController.isSourceTypeAvailable(.camera) else { run("ybNative.scanFail('no_camera')"); return }
+        let p = UIImagePickerController()
+        p.sourceType = .camera
+        p.delegate = self
+        present(p, animated: true)
     }
 
     func imagePickerController(_ picker: UIImagePickerController, didFinishPickingMediaWithInfo info: [UIImagePickerController.InfoKey: Any]) {
@@ -162,6 +179,15 @@ final class WebViewController: UIViewController, WKScriptMessageHandler, WKNavig
     func imagePickerControllerDidCancel(_ picker: UIImagePickerController) {
         picker.dismiss(animated: true)
         run("ybNative.scanFail('cancelled')")
+    }
+
+    private func openGallery() {
+        var cfg = PHPickerConfiguration()
+        cfg.filter = .images
+        cfg.selectionLimit = 1
+        let p = PHPickerViewController(configuration: cfg)
+        p.delegate = self
+        present(p, animated: true)
     }
 
     func picker(_ picker: PHPickerViewController, didFinishPicking results: [PHPickerResult]) {

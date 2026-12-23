@@ -1,5 +1,5 @@
 • Yeni oyun ekranı okey masası gibi: herkes adını oturduğu yere yazar. Eşlide karşılıklı oturanlar eş olur.
 • Oyun başlarken ilk kim dağıtıyor diye sorulur, sıra her elde sağdakine geçer. İstemezsen kapatabilirsin.
 • Eşlide ceza kişiye yazılır, oyun sonunda kimin kaç ceza yedirdiği görünür.
-• Bitirdiğin oyuna devam edebilir ya da oyunu uzatabilirsin.
-• Yazı tipleri internetsiz de aynı görünür.
+• Fotoğrafla saymada kamera uygulamanın içinde: ıstakayı çerçeveye al ve çek.
+• Bitirdiğin oyuna devam edebilir ya da uzatabilirsin.
