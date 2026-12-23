@@ -93,8 +93,8 @@ jobs:
             echo "yukle=evet" >> "$GITHUB_OUTPUT"
           fi
 
-      # Açıklama metinleri (magaza/play-*.txt). İzin yoksa ya da hata olursa paketin yüklenmesini durdurmaz.
-      - name: Google Play açıklaması
+      # Açıklama metinleri ve görseller (magaza/). İzin yoksa ya da hata olursa paketin yüklenmesini durdurmaz.
+      - name: Google Play sayfası
         if: steps.n.outputs.yukle == 'evet' && inputs.incele && inputs.play_kanal == 'production'
         continue-on-error: true
         env:
@@ -163,6 +163,12 @@ jobs:
           name: Yazboz101-iphone
           path: build/ios/ipa/*.ipa
           retention-days: 30
+
+      # Sayfadaki görseller ve tanıtım videosu (magaza/gorseller/app-store). Hata olursa incelemeye göndermeyi durdurmaz.
+      - name: App Store görselleri ve video
+        if: inputs.incele
+        continue-on-error: true
+        run: python .github/apple_magaza.py
 
       # İncelemeye gönderilecekse: Apple paketi işlerken bekler (genelde 10-30 dk), sonra App Store'da sürümü
       # açar (surum.txt'deki numara), Yenilikler'i yazar, bu derlemeyi seçer ve incelemeye gönderir.

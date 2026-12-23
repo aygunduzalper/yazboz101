@@ -9,7 +9,7 @@
 | `uygulama/index.html` | Uygulamanın kendisi. Site, Android ve iPhone aynı dosyayı kullanır (tek kopya). |
 | `surum.txt` | Sürüm numarası (ör. `1.3.1`). Android ve iPhone paketleri bu numarayı alır. |
 | `yenilikler.txt` | Mağazadaki "Yenilikler" metni (en fazla 500 karakter). |
-| `magaza/` | Mağaza açıklamaları. **Yayınla** bunları App Store'a ve (izin varsa) Google Play'e gönderir. |
+| `magaza/` | Mağaza açıklamaları, görselleri ve tanıtım videosu. Değişen varsa **Yayınla** iki mağazaya da gönderir. |
 | `site/` | yazboz101.com'un geri kalanı: destek, gizlilik sayfaları, simgeler, `surum.json`. |
 | `android/`, `ios/` | Telefon uygulamalarının kabukları (kamera, yazı tanıma, paylaşma, puan penceresi). |
 | `test/` | Otomatik deneme (Android emülatörü ve iPhone simülatörü). |
