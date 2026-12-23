@@ -1,5 +1,6 @@
-# magaza/ klasöründeki metinler değişince uzunluklarını ve Google Play iznini dener; mağazada hiçbir şeyi değiştirmez.
+# magaza/ klasöründeki metinler değişince uzunluklarını dener; mağazada hiçbir şeyi değiştirmez.
 # Metinleri mağazaya "Yayınla" gönderir (Google Play: Android işi, App Store: iPhone işi).
+# Yalnızca Google Play açıklamasını göndermek için: Run workflow > "Google Play'e gönder" kutusunu işaretle.
 name: Mağaza metni denemesi
 
 on:
@@ -7,6 +8,11 @@ on:
     branches: [main]
     paths: ['magaza/**', '.github/play_metin.py', '.github/workflows/magaza-metin.yml']
   workflow_dispatch:
+    inputs:
+      gonder:
+        description: Google Play'e gönder (işaretlenmezse yalnızca dener)
+        type: boolean
+        default: false
 
 jobs:
   dene:
@@ -30,9 +36,9 @@ jobs:
               kotu += n > sinir
           sys.exit(1 if kotu else 0)
           PY
-      - name: Google Play izni
+      - name: Google Play açıklaması
         env:
           PLAY_SA: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON || secrets.FIREBASE_SERVICE_ACCOUNT_YAZBOZ101_359A3 }}
         run: |
           pip install --quiet google-auth requests
-          python .github/play_metin.py
+          python .github/play_metin.py ${{ inputs.gonder && 'gonder' || '' }}

@@ -46,10 +46,11 @@ def main():
             return
         p.raise_for_status()
         if not gonder:
-            print('Google Play: izin var, metin farklı. Yayınla çalışınca güncellenecek (şimdi değişmedi)')
+            print('Google Play: metin farklı. Yayınla çalışınca güncellenecek (şimdi değişmedi; kaydetme izni ancak gönderirken belli olur)')
             return
         c = s.post(f'{ed}:commit', timeout=60)
-        c.raise_for_status()
+        if not c.ok:
+            sys.exit(f'::error::Google Play açıklaması kaydedilemedi ({c.status_code}): ' + ' '.join(c.text.split())[:600])
         bitti = True
         print('Google Play açıklaması güncellendi, incelemeye gönderildi')
     finally:
