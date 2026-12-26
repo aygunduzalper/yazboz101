@@ -97,7 +97,11 @@ table.yz{width:100%;border-collapse:collapse;table-layout:fixed}
 .yz td.addc:active .plus{background:var(--green);color:var(--bg);border-style:solid}
 .yz td .addp{width:34px;height:34px;margin-top:5px;font-size:21px;color:var(--red);border-color:color-mix(in srgb,var(--red) 55%,transparent);background:color-mix(in srgb,var(--red) 6%,transparent)}
 .yz td .addp:active{background:var(--red);color:var(--bg);border-style:solid}
-.yz tr.sum td .bd+.addp{margin-top:6px}
+.yz tr.cz .pw{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px 6px;padding:3px 0}
+.yz tr.cz .pw .addp{margin:0}.yz tr.cz .pw .bd{margin:0}
+.yz td.hn .pl2 small{font-size:10px;font-weight:600;color:var(--mute)}
+.yz tr.onc td{height:auto;padding:4px 2px 5px}
+.yz tr.onc .pw{gap:3px;padding:0;opacity:.6}
 .qrb{position:relative}
 .qrb .cnt{position:absolute;top:4px;right:1px;min-width:17px;height:17px;border-radius:9px;background:var(--gold,#f2b62c);color:#1b1b1a;font-size:11px;font-weight:700;line-height:17px;padding:0 4px}
 .bd{display:inline-block;font:600 13px/1 Outfit,Inter,sans-serif;padding:4px 5px;border-radius:6px;margin:2px 1px;white-space:nowrap}
@@ -144,7 +148,6 @@ table.yz{width:100%;border-collapse:collapse;table-layout:fixed}
 .tt .dgb::after{content:"";position:absolute;inset:-9px}
 .tt>.dgb+.onde,.tt>.dgt+.onde{left:calc(50% + 11px)}
 .dgn{display:flex;align-items:center;justify-content:center;gap:6px;width:max-content;max-width:100%;margin:12px auto 0;padding:5px 12px;border-radius:14px;background:rgba(0,0,0,.28);color:#f3e9cf;font-size:13.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.dgn b{color:#fff}
-.mi.puan{height:auto;min-height:58px;padding-top:10px;padding-bottom:10px}.mi.puan small{display:block;margin-top:2px;font-size:13px;font-weight:400;line-height:1.35;color:var(--mute)}
 .masa{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr) minmax(0,1fr);grid-template-rows:54px auto 54px;gap:10px;align-items:center;justify-items:center}
 .masa>.ust{grid-area:2/2;width:100%;max-width:150px;aspect-ratio:1;border:7px solid #8a5a33;border-radius:16px;background:linear-gradient(#226b4c,#174f38);box-shadow:0 4px 0 #6b4425,inset 0 2px 8px rgba(0,0,0,.3);display:grid;place-items:center;color:rgba(247,241,225,.55);font:700 30px/1 Kalam,Outfit,sans-serif}
 .ust .dgt{width:44px;height:44px;border-radius:13px}.ust .dgt svg{width:34px;height:34px}
@@ -204,7 +207,6 @@ table.yz{width:100%;border-collapse:collapse;table-layout:fixed}
 .disp .big.odul{color:var(--gold)}
 .chips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:10px}
 .chips.two{grid-template-columns:repeat(2,minmax(0,1fr))}
-.chips.ad{grid-auto-rows:54px}.chips.ad .chip{min-height:0}
 .chips.four{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
 .chips.four .chip{padding:4px 2px}
 .chips.four .l{font-size:11px;white-space:nowrap}
@@ -336,6 +338,9 @@ table.yz{width:100%;border-collapse:collapse;table-layout:fixed}
 .menu{display:grid;gap:8px}
 .mi{display:flex;align-items:center;gap:12px;min-height:58px;padding:0 12px;border-radius:16px;background:var(--s1);font-weight:600;text-align:left;width:100%}
 a.mi{color:inherit;text-decoration:none}
+.puanl{display:flex;align-items:center;justify-content:center;gap:6px;width:max-content;margin:12px auto 0;padding:10px 14px;color:var(--mute);font-size:14.5px;font-weight:500;text-decoration:none}
+.puanl .ic{width:17px;height:17px;color:var(--gold)}.puanl b{color:var(--gold);font-weight:600}
+.mi .sw{margin-right:2px}
 .homefoot{display:flex;justify-content:center;gap:18px;margin:22px 0 4px;font-size:13px}
 .homefoot a{color:var(--mute);text-decoration:none}
 .homefoot a:hover{text-decoration:underline}
@@ -343,6 +348,7 @@ a.mi{color:inherit;text-decoration:none}
 .mi>.ic:last-child{color:var(--mute)}
 .mi.dg{color:var(--red)}
 #toast{position:fixed;left:50%;bottom:calc(94px + env(safe-area-inset-bottom,0px));transform:translate(-50%,20px);opacity:0;pointer-events:none;background:var(--ink);color:var(--bg);border-radius:14px;padding:12px 14px;display:flex;align-items:center;gap:14px;font-size:15px;max-width:calc(100vw - 32px);width:max-content;z-index:40;transition:opacity .18s,transform .18s}
+#toast.ust{z-index:60;bottom:auto;top:calc(60px + env(safe-area-inset-top,0px))}
 #toast.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}
 body.has-sheet #toast{bottom:auto;top:calc(14px + env(safe-area-inset-top,0px));transform:translate(-50%,-20px)}
 body.has-sheet #toast.on{transform:translate(-50%,0)}
@@ -351,14 +357,63 @@ body.has-sheet #toast.on{transform:translate(-50%,0)}
 #win[hidden]{display:none}
 #win canvas{position:absolute;inset:0;width:100%;height:100%}
 #win .wc{position:relative;width:100%;max-width:340px;background:linear-gradient(180deg,#178a63,#0b5a40);color:#fff;border-radius:26px;padding:26px 22px 20px;text-align:center;box-shadow:0 24px 60px rgba(0,0,0,.45);animation:wpop .5s cubic-bezier(.2,1.4,.4,1)}
-#win .wt{width:64px;height:64px;margin:-58px auto 8px;border-radius:50%;background:#f2c14e;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 20px rgba(0,0,0,.3)}
-#win .wt .ic{width:34px;height:34px;color:#6b4a00}
-#win small{display:block;font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:12px;color:#f2c14e}
-#win .wtiles{display:flex;justify-content:center;gap:8px;margin:12px 0 8px}
-#win b{display:block;font:600 26px/1.2 Outfit,Inter,sans-serif}
-#win .num{display:block;font:600 40px/1.1 Outfit,Inter,sans-serif;margin:4px 0 18px;color:#fbf6ea}
-#win .wfark{margin:-12px 0 16px;font-size:16px;font-weight:600;color:#f2c14e}
-#win .btn.pri{background:#fbf6ea;color:#0b5a40}
+#win .wc .wt{width:64px;height:64px;margin:-58px auto 8px;border-radius:50%;background:#f2c14e;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 20px rgba(0,0,0,.3)}
+#win .wc .wt .ic{width:34px;height:34px;color:#6b4a00}
+#win .wc small{display:block;font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:12px;color:#f2c14e}
+#win .wc .wtiles{display:flex;justify-content:center;gap:8px;margin:12px 0 8px}
+#win .wc b{display:block;font:600 26px/1.2 Outfit,Inter,sans-serif}
+#win .wc .num{display:block;font:600 40px/1.1 Outfit,Inter,sans-serif;margin:4px 0 18px;color:#fbf6ea}
+#win .wc .wfark{margin:-12px 0 16px;font-size:16px;font-weight:600;color:#f2c14e}
+#win .wc .btn.pri{background:#fbf6ea;color:#0b5a40}
+/* oyun ya da seri bitince: paylaşılan resmin ekrandaki hali, altında düğmeler */
+#win.tam{display:block;padding:0;background:radial-gradient(140% 120% at 50% -20%,var(--felt1),var(--felt2))}
+#win.tam[hidden]{display:none}
+#win.tam canvas{z-index:3;pointer-events:none}
+.fin{position:absolute;inset:0;overflow:hidden;display:flex;flex-direction:column;max-width:520px;margin:0 auto;color:#fbf6ea;font-family:Outfit,Inter,sans-serif}
+.fin-h{position:relative;z-index:2;flex:none;display:flex;align-items:center;justify-content:space-between;padding:calc(8px + env(safe-area-inset-top,0px)) 10px 0 20px}
+.fin-h b{font:700 21px/1.2 Outfit,sans-serif}.fin-h .ib{color:#fbf6ea}
+.fin-b{position:relative;flex:1;min-height:0;overflow:auto;padding:0 16px 14px}
+.fin::before{content:"";position:absolute;left:50%;top:calc(168px + env(safe-area-inset-top,0px));width:640px;height:640px;margin:-320px 0 0 -320px;background:repeating-conic-gradient(from 6deg,rgba(255,226,140,.2) 0 11.25deg,transparent 0 22.5deg);-webkit-mask-image:radial-gradient(circle,#000 5%,transparent 58%);mask-image:radial-gradient(circle,#000 5%,transparent 58%);pointer-events:none}
+.fin-o{position:relative;text-align:center;padding:26px 0 18px}
+.fin-o p{margin:0;font-size:15.5px;font-weight:600;color:#f6d27a}
+.fin-o h1{margin:10px 0 0;font:700 34px/1.15 Outfit,sans-serif;letter-spacing:-.01em;overflow:hidden;text-overflow:ellipsis}
+.fin-o h1.uz{font-size:27px}
+.fin-t{display:flex;justify-content:center;align-items:center;gap:14px}
+.fin-t>span:not([class]){position:relative;display:inline-block}
+.fin-t .crown{top:-22px;width:38px;height:28px}
+.fin .tb{background:#fbf6ea;box-shadow:0 2px 0 #cfc3a4}
+.fin-t .tb{width:62px;height:74px;border-radius:10px;font-size:38px;box-shadow:0 5px 0 #cfc3a4,0 9px 14px rgba(0,0,0,.3)}
+.fin-o.seri{padding:22px 0 24px}.fin-o.seri h1{margin:2px 0 14px}.fin-o.seri .tb{width:46px;height:55px;border-radius:7px;font-size:28px;box-shadow:0 4px 0 #cfc3a4,0 6px 10px rgba(0,0,0,.3)}
+.fin-s{display:inline-flex;align-items:baseline;gap:9px;margin-top:10px;padding:6px 20px 8px;border-radius:30px;background:#f2c14e;color:#2a241b;font:700 27px/1.15 Outfit,sans-serif;box-shadow:0 4px 8px rgba(0,0,0,.3);white-space:nowrap}
+.fin-s small{font-size:16px;font-weight:600;color:#5a3d05}
+.fin-o.seri .fin-s{margin:0;font-size:33px}
+.fin-k{position:relative;border-radius:18px;border-top:7px solid #8a5a33;background:#efe7d4;color:#2a241b;padding:4px 13px 13px}
+.fin-r{display:grid;grid-template-columns:26px 30px minmax(0,1fr) auto;gap:0 10px;align-items:center;min-height:55px}
+.fin-r+.fin-r{border-top:1px solid #d9ccb0}
+.fin-r>i{width:25px;height:25px;border-radius:50%;display:grid;place-items:center;font:700 14px/1 Outfit,sans-serif;color:#fff;background:var(--m)}
+.fin-r .tb{width:29px;height:35px;font-size:18px}
+.fin-r b{display:block;font:700 18.5px/1.2 Outfit,sans-serif;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fin-r small{display:block;font-size:12.5px;font-weight:500;color:#7a6f59}
+.fin-r .p{text-align:right}.fin-r .p b{font-size:22px}.fin-r .p small{color:#a3322a}.fin-r.ilk .p b{color:#1e6b47}
+.fin-g{display:grid;grid-template-columns:26px 46px minmax(0,1fr) minmax(0,1fr);align-items:center;min-height:52px;text-align:center;font:600 20px/1 Outfit,sans-serif;color:#7a6f59;border-top:1px solid #d9ccb0}
+.fin-g.bas{min-height:0;border:0;padding:8px 0 9px;font-size:13px}.fin-g.bas span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;line-height:1.2;padding:0 3px}
+.fin-g i{width:23px;height:23px;border-radius:50%;display:grid;place-items:center;background:#e0d5bd;font:700 13px/1 Outfit,sans-serif}.fin-g small{font-size:13px;font-weight:500}
+.fin-g .en{color:#1e6b47;font-weight:700}
+.fin-g.top{min-height:42px;border:0;border-radius:10px;background:#e4d9bf}.fin-g.top small{grid-column:1/3;text-align:left;padding-left:9px;font-weight:600}
+.fin-e{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:8px;margin-top:8px}
+.fin-g+.fin-e{margin-top:12px}
+.fin-e div{border-radius:11px;border-top:3px solid var(--c);background:#fbf6ea;text-align:center;padding:8px 4px 10px;min-width:0}
+.fin-e span,.fin-e small{display:block;font-size:12px;font-weight:600;color:#7a6f59}
+.fin-e b{display:block;font:700 22px/1.25 Outfit,sans-serif;color:var(--c)}
+.fin-e small{color:#2a241b;font-size:12.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fin-d{position:relative;z-index:4;flex:none;display:grid;gap:9px;padding:10px 16px calc(12px + env(safe-area-inset-bottom,0px))}
+.fin-d .btn{width:100%;font-size:17px}
+.fin-d .alt{background:#f2c14e;color:#2a241b}.fin-d .yen{background:#fbf6ea;color:#1e6b47}
+.fin-d .iki{display:flex;gap:9px}.fin-d .iki .btn{height:42px;padding:0 4px;white-space:nowrap;background:none;color:rgba(255,255,255,.9);font-size:15px}
+/* kısa ekranlarda her şey kaydırmadan sığsın diye sıkışır */
+@media(max-height:800px){.fin-h{padding-top:calc(4px + env(safe-area-inset-top,0px))}.fin::before{top:calc(142px + env(safe-area-inset-top,0px))}.fin-o{padding:20px 0 12px}.fin-o.seri{padding:10px 0 16px}.fin-t .tb{width:52px;height:62px;font-size:32px}.fin-o h1{font-size:30px;margin-top:9px}.fin-s{margin-top:7px;font-size:25px;padding:5px 18px 7px}.fin-b{padding-bottom:8px}
+.fin-r{min-height:47px}.fin-r .tb{width:26px;height:31px;font-size:16px}.fin-r b{font-size:17px}.fin-r .p b{font-size:20px}.fin-g{min-height:44px}.fin-g.top{min-height:38px}.fin-e div{padding:6px 4px 8px}.fin-g+.fin-e{margin-top:10px}
+.fin-d{gap:7px;padding-top:8px;padding-bottom:calc(8px + env(safe-area-inset-bottom,0px))}.fin-d .btn{height:48px}.fin-d .iki .btn{height:34px}}
 @keyframes wpop{from{transform:scale(.6);opacity:0}to{transform:none;opacity:1}}
 @keyframes cin{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 #onb{position:fixed;inset:0;z-index:50;background:var(--bg);color:var(--ink);display:flex;flex-direction:column}
@@ -395,7 +450,8 @@ textarea.cp{width:100%;height:120px;border-radius:12px;border:1.5px solid var(--
   repeating-linear-gradient(45deg,rgba(255,255,255,.025) 0 2px,transparent 2px 5px),
   radial-gradient(140% 120% at 50% -20%,var(--felt1),var(--felt2))}
 .trow{gap:10px;padding:12px 6px 2px}
-.ttw{display:flex;flex-direction:column;align-items:center;gap:7px;min-width:0}
+.ttw{display:flex;flex-direction:column;align-items:center;gap:12px;min-width:0}
+.ttw>.fk{margin-top:0}
 .ttw>.nm{display:block;max-width:100%;font:600 14px/1.2 Outfit,Inter,sans-serif;color:#f3e9cf;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .tt{width:100%;max-width:86px;border-radius:9px;padding:13px 4px 10px;box-shadow:0 6px 0 var(--tileEdge),0 9px 12px rgba(0,0,0,.38)}
 .tt .v{margin-top:0;font:700 clamp(21px,6.4vw,30px)/1.05 Outfit,sans-serif}
@@ -499,6 +555,7 @@ a.btn{text-decoration:none}
 .bd.r{color:var(--green);background:color-mix(in srgb,var(--green) 13%,transparent)}
 .yz td.hn .pl2{display:block;font-size:10.5px;line-height:1.15;font-weight:700;color:var(--red)}
 .yz td.hn .pl2 i{font-style:normal;color:var(--green)}
+.yz tr.onc .bd{font-size:13.5px;padding:3px 4px 1px}
 .chip.rek .v{color:var(--green)}
 .chip.rek{border-color:color-mix(in srgb,var(--green) 40%,transparent)}
 .big.cz{color:var(--red)}
@@ -512,16 +569,18 @@ a.btn{text-decoration:none}
 .ttw>.nm .rkn{position:absolute;left:100%;top:50%;transform:translateY(-50%);margin-left:4px;font:600 11px Inter,sans-serif;color:rgba(243,233,207,.7)}
 /* önde olanın taşı: altın çerçevenin anlamı yazıyla da belli olsun */
 .tt .onde{position:absolute;top:-10px;left:50%;transform:translateX(-50%);background:#f2c14e;color:#3b2a00;font:800 10.5px/1 Outfit,Inter,sans-serif;letter-spacing:.7px;text-transform:uppercase;padding:4px 7px 3px;border-radius:7px;box-shadow:0 2px 0 rgba(0,0,0,.25);white-space:nowrap;z-index:2;pointer-events:none}
-/* seri etiketi (başlık altında): dokununca serinin oyunları */
-.schip{display:inline-flex;align-items:center;vertical-align:1px;background:rgba(242,193,78,.18);border:1px solid rgba(242,193,78,.7);color:#f6d27a;font:700 12px/1 Inter,sans-serif;padding:3px 8px;border-radius:10px;margin-right:6px}
+/* seri skoru iki takımın ortasında; dokununca serinin oyunları. Yükseklik: üst boşluk + isim + ara + taşın yarısı */
+.trow{position:relative}
+.sskor{position:absolute;z-index:2;left:calc(max(16px,env(safe-area-inset-left,0px)) + 38.5px);right:calc(max(16px,env(safe-area-inset-right,0px)) - 8px);top:calc(58px + clamp(21px,6.4vw,30px)*.52);margin:0 auto;width:max-content;transform:translateY(-50%);padding:9px 8px;color:#f6d27a;font:700 23px/1 Outfit,Inter,sans-serif;white-space:nowrap;text-align:center}
+.sskor small{display:block;margin-bottom:5px;font:600 11.5px/1 Inter,sans-serif;color:rgba(255,255,255,.75)}
+.t2 .ic{width:12px;height:12px;vertical-align:-1.5px;margin-right:3px;stroke-width:2.4}
 @media(max-width:430px){#top .hr .ib{width:38px}}
 @media(max-width:360px){#top .hr .ib{width:35px}}
-.wseri{margin:10px 0 14px;font-size:14px;line-height:1.5;color:var(--mute)}
-.wseri strong{color:var(--gold);font-size:16px}
-#win .wseri{color:rgba(255,255,255,.86)}
-#win .wseri strong{color:#f2c14e}
+#win .wseri{margin:10px 0 14px;font-size:14px;line-height:1.5;color:rgba(255,255,255,.86)}
 .rseri{margin:0 0 12px;font-size:14px;color:var(--mute)}
 .rseri b{color:var(--ink)}
+/* oturma düzeni: seçilen isim çerçeveli, eşlide yer değiştiremeyecek olanlar soluk */
+.masa.otur .seat.sol{opacity:.35}
 
 /* geçmiş başlığı */
 .htabs{display:flex;gap:4px;margin:12px 6px 0;padding:4px;border-radius:11px;background:rgba(0,0,0,.22)}
@@ -1875,6 +1934,8 @@ const ICONS = {
   back: '<path d="M9 6h10a1.5 1.5 0 0 1 1.5 1.5v9A1.5 1.5 0 0 1 19 18H9l-5.5-6Z"/><path d="M12.5 9.5l5 5M17.5 9.5l-5 5"/>',
   chev: 'M9 6l6 6-6 6',
   deste: 'M12 5h6a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-6a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2ZM7 8l-2.5.7a1.8 1.8 0 0 0-1.3 2.2l2.2 8a1.8 1.8 0 0 0 2.2 1.3l2.4-.7',
+  clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/>',
+  koltuk: '<rect x="8" y="8" width="8" height="8" rx="2"/><path d="M9 4.5h6M9 19.5h6M4.5 9v6M19.5 9v6"/>',
   star: 'M12 4l2.5 5.1 5.5.8-4 3.9.95 5.6L12 16.7l-4.95 2.7L8 13.8 4 9.9l5.5-.8Z',
   share: 'M12 15V4M8 8l4-4 4 4M5 13v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5',
   check: 'M5 12.5l4.5 4.5L19 7.5',
@@ -2063,7 +2124,7 @@ function viewAnim() {
 let lastNav = '';
 function syncNavColor() {
   if (!window.YazbozAndroid || !YazbozAndroid.navColor) return;
-  const p = PAL[curTheme || effTheme()] || PAL.light, c = $('#bar').innerHTML.trim() ? p.bar : p.bg;
+  const p = PAL[curTheme || effTheme()] || PAL.light, c = !$('#win').hidden && $('#win').className === 'tam' ? p.felt2 : $('#bar').innerHTML.trim() ? p.bar : p.bg;
   if (c === lastNav) return;
   lastNav = c;
   try { YazbozAndroid.navColor(c); } catch (e) {}
@@ -2109,12 +2170,10 @@ function trAbl(name) {
   return (/^(biz|siz|onlar)$/i.test(n) ? n : n + "'") + c + v + 'n';
 }
 /* Dağıtan: g.dag = {h, s} → h. eli s dağıtır; her elde sıra sağdakine geçer. s oturma yeridir: teklide sütunla aynı,
-   eşlide 0-3 (karşılıklı oturanlar eş, yani takım s % 2; eşlerin adları sides[i].p içinde, oturma sırasıyla). */
+   eşlide 0-3 (karşılıklı oturanlar eş, yani takım s % 2; eşlerin adları sides[i].p içinde, oturma sırasıyla).
+   Ceza ve rekor takıma yazılır (1.5.0'da kişiye de yazılıyordu; o kayıtlardaki p alanı artık okunmaz). */
 const dealer = (g, h) => { const n = g.mode === 'esli' ? 4 : g.sides.length; return g.dag ? (((g.dag.s + h - g.dag.h) % n) + n) % n : -1; };
 const seatSide = (g, k) => g.mode === 'esli' ? k % 2 : k;
-/* İki eşin de adı yazılmışsa [ad, ad]; ceza ve rekor o zaman kişiye yazılır (kayıtta p: 0/1), puan yine takımındır */
-const mates = (g, i) => { const p = g.mode === 'esli' && g.sides[i] && g.sides[i].p; return p && p[0] && p[1] ? p : null; };
-const mateCeza = (g, i) => { const m = mates(g, i), c = m && [0, 1].map(k => g.entries.filter(e => e.s === i && e.k === 'ceza' && e.v > 0 && e.p === k).length); return c && c[0] + c[1] ? m.map((n, k) => ({n, c: c[k]})) : null; };
 const mateName = (g, k) => { const x = g.sides[k % 2]; return (x && x.p && x.p[k >> 1]) || ''; };
 const DESTE = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.4" y="6.4" width="10" height="14" rx="2.2" transform="rotate(-14 8.4 13.4)" fill="currentColor" opacity=".62"/><rect x="10" y="3.6" width="10.6" height="15" rx="2.2" fill="currentColor"/><circle cx="15.3" cy="11" r="2.1" fill="#1e5e43"/></svg>';
 const dgBadge = '<span class="dgt" title="Bu eli dağıtan">' + DESTE + '</span>';
@@ -2125,11 +2184,45 @@ function dealerHTML(list, on) {
 }
 function openDealer() {
   if (!game || !game.dag || isOver(game)) return;
-  const h = curHand(game), d = dealer(game, h), s = openSheet({title: 'Kim dağıtıyor'}), n = game.sides.length, esli = game.mode === 'esli', kisi = esli && [0, 1, 2, 3].some(k => mateName(game, k));
-  const list = kisi ? [0, 1, 2, 3].map(k => ({k, yer: k, c: sideColor(game, k % 2), n: mateName(game, k) || `${k + 1}. oyuncu`}))
-    : game.sides.map((x, i) => ({k: i, yer: esli || n > 4 ? null : n === 2 ? i * 2 : i, c: sideColor(game, i), n: sideName(game, i)}));
+  const h = curHand(game), d = dealer(game, h), s = openSheet({title: 'Kim dağıtıyor'}), esli = game.mode === 'esli', kisi = esli && [0, 1, 2, 3].some(k => mateName(game, k));
+  const list = kisi || !esli ? masaListe(game) : game.sides.map((x, i) => ({k: i, yer: null, c: sideColor(game, i), n: sideName(game, i)}));
   s.body.innerHTML = `<p class="lead">${handTitle(game, h)} kim dağıtıyor?</p>${dealerHTML(list, kisi || !esli ? d : d % 2)}<p class="fine">Sonraki ellerde sıra sağdakine geçer.</p>`;
   s.body.addEventListener('click', e => { const b = e.target.closest('[data-i]'); if (!b) return; closeSheet(s); mutate(g => { g.dag = {h: curHand(g), s: +b.dataset.i}; }); });
+}
+/* Oturma düzeni oyun sürerken değişir: iki isme dokununca yerleri değişir. Teklide sütunlar da yer değiştirir, puan kişiyle gider;
+   eşlide yalnız eşler kendi arasında değişir (takımların puanı aynı kalır, dağıtma sırası düzelir).
+   sides[i].k: oyuncunun ilk yeri; izleyenler "ben kimim" seçimini bununla bulur. */
+const yerDegisir = () => role !== 'viewer' && !!game && !isOver(game) && (game.mode === 'esli' ? !!game.dag && [0, 1].some(i => (game.sides[i].p || []).some(Boolean)) : game.sides.length > 1);
+function yerDegis(g, a, b) {
+  const h = curHand(g), d = dealer(g, h), yeni = k => k === a ? b : k === b ? a : k;
+  if (g.mode === 'esli') (g.sides[a % 2].p || []).reverse();
+  else {
+    g.sides.forEach((x, i) => { if (x.k == null) x.k = i; });
+    [g.sides[a], g.sides[b]] = [g.sides[b], g.sides[a]];
+    g.entries.forEach(e => { e.s = yeni(e.s); });
+  }
+  if (d >= 0) g.dag = {h, s: yeni(d)}; // bu eli dağıtan aynı kişi kalır, sıra yeni yerlere göre döner
+}
+const masaListe = g => { const n = g.sides.length;
+  return g.mode === 'esli' ? [0, 1, 2, 3].map(k => ({k, yer: k, c: sideColor(g, k % 2), n: mateName(g, k) || `${k + 1}. oyuncu`}))
+    : g.sides.map((x, i) => ({k: i, yer: n > 4 ? null : n === 2 ? i * 2 : i, c: sideColor(g, i), n: sideName(g, i)})); };
+function openSeats() {
+  if (!yerDegisir()) return;
+  const s = openSheet({title: 'Oturma düzeni'}), esli = game.mode === 'esli'; let sec = -1;
+  function draw() {
+    s.body.innerHTML = `<p class="lead">${sec < 0 ? 'Yeri değişecek ismi seç' : esli ? 'Şimdi eşine dokun' : 'Şimdi kiminle yer değiştirecekse ona dokun'}</p>${dealerHTML(masaListe(game), sec)}<p class="fine">${esli ? 'Eşler karşılıklı oturur, yalnız kendi aralarında yer değiştirir. Puanlar değişmez, dağıtma sırası düzelir.' : 'Puanlar kişiyle birlikte gider, dağıtma sırası yeni yerlere göre döner.'}</p><button class="btn wide" style="margin-top:12px" data-a="ok">Tamam</button>`;
+    const m = s.body.querySelector('.masa'); if (m) m.classList.add('otur');
+    if (esli && sec >= 0) s.body.querySelectorAll('.seat').forEach(b => { if (+b.dataset.i % 2 !== sec % 2) b.classList.add('sol'); });
+  }
+  s.redraw = draw;
+  s.body.addEventListener('click', e => {
+    const b = e.target.closest('[data-i],[data-a]'); if (!b) return;
+    if (b.dataset.a) { closeSheet(s); return; }
+    const i = +b.dataset.i;
+    if (sec < 0 || sec === i || (esli && i % 2 !== sec % 2)) { sec = sec === i ? -1 : i; draw(); return; }
+    const a = sec; sec = -1; mutate(g => yerDegis(g, a, i));
+  });
+  draw();
 }
 /* Oyun başlarken sorulur: oturma yeri döner; -1 = takip etme, null = vazgeçildi */
 function askDealer(list) {
@@ -2168,22 +2261,34 @@ function tilesRow(g) {
     const bump = vis && prev && prev[i] !== t[i];
     const rk = g.mode !== 'esli' && vis && any && n > 2 ? `<span class="rkn">${rank[i] + 1 - [...order].slice(0, rank[i]).filter(j => t[j] === t[i]).length}.</span>` : '';
     return `<div class="ttw"><span class="nm"><span class="t">${esc(sideName(g, i))}</span>${rk}</span><div class="tt ${lead ? 'top1' : ''} ${vis ? '' : 'hid'} ${bump ? 'bump' : ''}" style="--c:${sideColor(g, i)}">${i === dl ? (role === 'admin' ? `<button class="dgb" data-act="dealer" aria-label="Bu eli ${esc(dn || sideName(g, i))} dağıtıyor">${dgBadge}</button>` : dgBadge) : ''}${lead && soloLead ? '<span class="onde">Önde</span>' : ''}<span class="v num">${vis ? fmt(t[i]) : '•••'}</span><span class="dt"></span></div>${fkOut(i)}</div>`;
-  }).join('')}</div>${dn ? `<${role === 'admin' ? 'button data-act="dealer"' : 'div'} class="dgn">Bu eli <b>${esc(dn)}</b> dağıtıyor</${role === 'admin' ? 'button' : 'div'}>` : ''}${hid}`;
+  }).join('')}${seriSkorBtn(g)}</div>${dn ? `<${role === 'admin' ? 'button data-act="dealer"' : 'div'} class="dgn">Bu eli <b>${esc(dn)}</b> dağıtıyor</${role === 'admin' ? 'button' : 'div'}>` : ''}${hid}`;
 }
-function renderTop() {
+/* başlığın altı: kaç el oynanacağı ve oyunun başlama saati (seride her oyunun kendi saati) */
+const oyunBilgi = g => esc(planText(g)) + (g.created ? ` · ${ic('clock')}${saat(g.created)}` : '');
+/* dar telefonda ya da uzatmalı oyunda saat kesilmesin: önce boşluklar atılır (10+1 el), yetmezse yazı biraz küçülür */
+function fitSub() {
+  const q = $('#top .t2 span:last-child'); if (!q) return;
+  const r = document.createRange(); r.selectNodeContents(q); q.style.minWidth = 0;
+  const sigar = () => r.getBoundingClientRect().width <= q.getBoundingClientRect().width + .05;
+  if (sigar()) return;
+  for (const n of q.childNodes) if (n.nodeType === 3) n.data = n.data.replace(/ \+ /g, '+');
+  for (let px = 13; px >= 11 && !sigar(); px -= .5) q.style.fontSize = px + 'px';
+  if (!sigar()) q.querySelector('.ic')?.remove();
+}
+function renderTop() { drawTop(); fitSub(); }
+function drawTop() {
   const t = $('#top');
   t.className = 'band';
   if (role === 'viewer') {
     const g = G();
     if (g && viewerStatus === 'ok') {
-      t.innerHTML = headRow({left: homeBtn, title: isOver(g) ? 'Oyun bitti' : esc(handTitle(g, curHand(g))), sub: `<span class="dot on"></span><span>İzliyorsun · ${seriSub(g)}${esc(planText(g))} · Masa ${esc(joinCode)}</span>`,
+      t.innerHTML = headRow({left: homeBtn, title: isOver(g) ? 'Oyun bitti' : esc(handTitle(g, curHand(g))), sub: `<span class="dot on"></span><span>İzliyorsun · ${oyunBilgi(g)}</span>`,
         right: `<button class="ib" data-act="book" aria-label="Kurallar" title="Kurallar">${ic('book')}</button>${menuBtn}`}) + tilesRow(g);
     } else t.innerHTML = headRow({left: homeBtn, title: 'Yazboz 101', right: menuBtn});
     return;
   }
   if (view === 'game' && game) {
-    const st = NATIVE && !cap.fb ? `<span>${seriSub(game)}${esc(planText(game))}</span>`
-      : `<span class="dot ${cap.db && live.ok ? 'on' : ''}"></span><span>${seriSub(game)}${esc(planText(game))} · Masa ${esc(game.code)}${cap.db ? (live.ok ? ' · canlı' : live.err ? ' · bağlanıyor…' : '') : ''}</span>`;
+    const st = `${NATIVE && !cap.fb ? '' : `<span class="dot ${cap.db && live.ok ? 'on' : ''}"></span>`}<span>${oyunBilgi(game)}</span>`;
     const vis = showTotals(game);
     t.innerHTML = headRow({left: homeBtn, title: isOver(game) ? 'Oyun bitti' : esc(handTitle(game, curHand(game))), sub: st,
       right: `<button class="ib qrb" data-act="share" aria-label="Masayı paylaş" title="Masayı paylaş">${ic('qr')}${peers.length ? `<span class="cnt num">${peers.length}</span>` : ''}</button>
@@ -2244,7 +2349,7 @@ function homeView() {
   return `<div class="home">${updCard}${resume}
     <button class="btn ${g ? '' : 'pri'} wide big-btn" data-act="newgame" style="margin-bottom:12px">${ic('plus')}Yeni oyun</button>
     <div class="menu">${!NATIVE || cap.fb ? mi('join', 'qr', 'var(--blue)', 'Masaya katıl') : ''}${mi('hist', 'trophy', 'var(--gold)', 'Oyun geçmişi ve istatistik')}${mi('book', 'odul', 'var(--gold)', 'El ve ceza puanları')}${mi('settings', 'sliders', 'var(--mute)', 'Ayarlar')}${!NATIVE && storeURL() ? mi('getapp', 'phone', 'var(--pri)', 'Uygulamayı indir') : ''}</div>
-    ${NATIVE ? '' : `<p class="homefoot"><a href="${siteLink('/destek')}" target="_blank" rel="noopener">Yardım</a><a href="${siteLink('/gizlilik')}" target="_blank" rel="noopener">Gizlilik</a><a href="${siteLink('/veri-silme')}" target="_blank" rel="noopener">Veri silme</a></p>`}</div>`;
+    ${NATIVE ? '' : `<p class="homefoot"><a href="${siteLink('/destek')}" target="_blank" rel="noopener">Yardım</a><a href="${siteLink('/gizlilik')}" target="_blank" rel="noopener">Gizlilik</a><a href="${siteLink('/veri-silme')}" target="_blank" rel="noopener">Veri silme</a></p>`}${PUAN_URL ? `<a class="puanl" href="${PUAN_URL}" target="_blank" rel="noopener">${ic('star')}Beğendin mi? <b>Uygulamayı puanla</b></a>` : ''}</div>`;
 }
 
 /* head: tablo başlığı (isimler). Oyun ekranında 4 kişiye kadar gerek yok, çünkü üstteki taşlar sütunlarla hizalı. */
@@ -2267,10 +2372,14 @@ function gameView(g, admin, head) {
     }).join('')}</tr>`;
   }
   if (admin) rows += `<tr class="ext"><td colspan="${n + 1}"><div class="extr">${g.ended ? `<button class="extb" data-act="unend">${ic('play')}Oyuna devam et</button>` : `<button class="extb" data-act="extra">${ic('plus')}${over ? 'Oyunu uzat' : 'Uzatma eli ekle'}</button>`}${!over && g.done >= 1 ? `<button class="extb endb" data-act="endgame">${ic('trophy')}Oyunu bitir</button>` : ''}</div></td></tr>`;
-  rows += `<tr class="sum cz first-sum"><td class="hn"><span class="pl2">Ceza<br><i>Rekor</i></span></td>${g.sides.map((s, i) => {
-    const es = g.entries.filter(e => (e.k === 'ceza' || e.k === 'odul') && e.s === i);
-    return `<td ${admin ? es.length ? `data-act="cell" data-s="${i}" data-k="pen"` : `data-act="ceza" data-s="${i}"` : ''}>${es.map(e => `<span class="bd ${e.k === 'ceza' ? 'c' : 'r'}">${e.k === 'ceza' ? fmtS(e.v) : fmt(-Math.abs(e.v))}</span>`).join('')}${admin ? `<button class="addp" data-act="ceza" data-s="${i}" aria-label="${esc(sideName(g, i))}: ceza ya da rekor yaz">+</button>` : ''}</td>`;
+  /* Ceza / Rekor: oynanan elde yazılanlar üstte, önceki ellerinkiler altta küçük ve soluk (oyun bitince ayrım kalkar) */
+  const pens = g.entries.filter(e => e.k === 'ceza' || e.k === 'odul'), ph = penHand(g), onc = over ? [] : pens.filter(e => (e.h || 0) < ph), bu = pens.filter(e => !onc.includes(e));
+  const bd = l => l.map(e => `<span class="bd ${e.k === 'ceza' ? 'c' : 'r'}">${e.k === 'ceza' ? fmtS(e.v) : fmt(-Math.abs(e.v))}</span>`).join('');
+  rows += `<tr class="sum cz first-sum"><td class="hn"><span class="pl2">Ceza<br><i>Rekor</i>${onc.length ? '<br><small>bu el</small>' : ''}</span></td>${g.sides.map((s, i) => {
+    const es = bu.filter(e => e.s === i);
+    return `<td ${admin ? es.length ? `data-act="cell" data-s="${i}" data-k="pen"` : `data-act="ceza" data-s="${i}"` : ''}><div class="pw">${bd(es)}${admin ? `<button class="addp" data-act="ceza" data-s="${i}" aria-label="${esc(sideName(g, i))}: ceza ya da rekor yaz">+</button>` : ''}</div></td>`;
   }).join('')}</tr>`;
+  if (onc.length) rows += `<tr class="sum cz onc"><td class="hn"><span class="pl2"><small>önceki</small></span></td>${g.sides.map((s, i) => { const es = onc.filter(e => e.s === i); return `<td ${admin && es.length ? `data-act="cell" data-s="${i}" data-k="pen"` : ''}><div class="pw">${bd(es)}</div></td>`; }).join('')}</tr>`;
   const thead = head || n > 4 ? `<thead><tr><th class="hn">El</th>${g.sides.map((s, i) => `<th><span><span class="nm">${esc(sideName(g, i))}</span></span></th>`).join('')}</tr></thead>` : '';
   return `${note}<div class="tw"><table class="yz">${thead}<tbody>${rows}</tbody></table></div>`;
 }
@@ -2461,8 +2570,8 @@ function addExtra() {
 function seriSkor(g) { if (!g || !g.seri) return null; const k = [...(g.seri.kaz || [0, 0])]; if (isOver(g)) { const w = winners(g); if (w.idx.length === 1) k[w.idx[0]]++; } return k; }
 const seriBitti = g => { const k = seriSkor(g); return !!k && Math.max(...k) >= g.seri.hedef; };
 const seriDevam = g => !!(g && g.seri && isOver(g) && !seriBitti(g));
-/* başlıktaki seri etiketi: dokununca serinin oyunları (önceki oyunların tabloları) açılır */
-const seriSub = g => { const k = seriSkor(g); return k ? `<button class="schip" data-act="serig" data-id="${esc(g.seri.id)}" aria-label="Seri ${k[0]}–${k[1]}, serinin oyunlarını göster">Seri ${k[0]}–${k[1]} ›</button>` : ''; };
+/* seri skoru: dokununca serinin oyunları (önceki oyunların tabloları) açılır */
+const seriSkorBtn = g => { const k = seriSkor(g); return k ? `<button class="sskor num" data-act="serig" data-id="${esc(g.seri.id)}" aria-label="Seri ${k[0]}–${k[1]}, serinin oyunlarını göster"><small>Seri</small>${k[0]} – ${k[1]}</button>` : ''; };
 const seriLine = g => { const k = seriSkor(g); return k ? `${esc(sideName(g, 0))} ${k[0]} – ${k[1]} ${esc(sideName(g, 1))}` : ''; };
 function nextSeriGame() {
   const old = game; if (!seriDevam(old)) return;
@@ -2485,7 +2594,7 @@ function dropExtra() {
   if (!canDropExtra(game)) { toast('Oynanmış uzatma eli kaldırılamaz'); return; }
   mutate(g => { g.extra -= 1; if (g.done >= totalHands(g)) g.reHide = false; });
   toast('Uzatma eli kaldırıldı', undo);
-  if (isOver(game)) celebrate(game, () => openResults());
+  if (isOver(game)) celebrate(game);
 }
 /* El sayısını azalt: uzatma yokken planlanan son el, uzatma eli gibi kaldırılır (henüz oynanmamışsa).
    Toplamlar gizliyse açılacakları el de kendiliğinden bir öne gelir (açılış g.base'e bağlı). */
@@ -2498,7 +2607,7 @@ async function dropHand() {
   }
   mutate(x => { x.base -= 1; });
   toast(`Bir el kaldırıldı · ${planText(game)}`, undo);
-  if (isOver(game)) celebrate(game, () => openResults());
+  if (isOver(game)) celebrate(game);
 }
 /* Erken bitirilen oyunu kaldığı elden sürdür; yeniden bitince kazanan yine ilan edilir */
 function resumeEnded() {
@@ -2511,7 +2620,7 @@ async function endGame() {
   const ok = await ask('Oyunu bitir', `Oyun ${g.done}. elden sonra, şu anki toplamlarla bitecek ve kazanan ilan edilecek. Kalan eller oynanmayacak.`, 'Oyunu bitir');
   if (!ok || !game || isOver(game)) return;
   mutate(x => { x.ended = true; });
-  celebrate(game, () => openResults());
+  celebrate(game);
 }
 
 /* ---------- paneller ---------- */
@@ -2544,7 +2653,7 @@ function closeSheet(s = sheets[sheets.length - 1]) {
 function closeAll() { while (sheets.length) closeSheet(); }
 const REDUCED_MOTION = () => { try { return matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { return false; } };
 function refreshSheets() { sheets.forEach(s => { if (s.redraw) s.redraw(); }); }
-document.addEventListener('keydown', e => { if (e.key === 'Escape' && sheets.length) closeSheet(); });
+document.addEventListener('keydown', e => { if (e.key !== 'Escape') return; if (sheets.length) closeSheet(); else if (!$('#win').hidden && $('#win')._close) $('#win')._close(); });
 
 function ask(title, text, okLabel = 'Tamam', danger = false) {
   return new Promise(res => {
@@ -2559,7 +2668,7 @@ function ask(title, text, okLabel = 'Tamam', danger = false) {
 }
 let toastT = null;
 function toast(msg, undoFn) {
-  const t = $('#toast');
+  const t = $('#toast'); t.classList.toggle('ust', $('#win').className === 'tam' && !$('#win').hidden);
   t.innerHTML = `<span>${esc(msg)}</span>${undoFn ? '<button type="button">Geri al</button>' : ''}`;
   t.classList.add('on');
   clearTimeout(toastT);
@@ -2667,7 +2776,7 @@ function openEl(side = 0) {
       const vals = st.vals.slice(), labs = st.labs.slice();
       closeSheet(s);
       mutate(gg => { gg.sides.forEach((x, i) => gg.entries.push({id: uid(), k: 'el', s: i, h, v: vals[i] ?? 0, l: labs[i] || ''})); gg.done = Math.max(gg.done, h); });
-      if (isOver(game)) celebrate(game, () => openResults());
+      if (isOver(game)) celebrate(game);
       else if (game.hide && !game.reHide && game.done === game.base) toast('Toplamlar açıldı. Sıra son elde!', undo);
       else toast(`${handTitle(game, h)} kaydedildi`, undo);
     }
@@ -2688,18 +2797,18 @@ function openPen(side = null) {
       s.body.innerHTML = `<p class="lead">Kime?</p><div class="whog">${g.sides.map((x, i) => `<button class="whob" data-a="side" data-i="${i}">${tb(g, i, 'lg')}<span>${esc(sideName(g, i))}</span></button>`).join('')}</div><p class="fine">Ceza ve rekorlar tablonun en altındaki Ceza / Rekor satırında görünür.</p>`;
       return;
     }
-    const v = fixVals(g.vals), kv = kpVal(st), m = mates(g, st.side), cz = Math.abs(v.ceza), rk = -Math.abs(v.rekor.v);
+    const v = fixVals(g.vals), kv = kpVal(st), cz = Math.abs(v.ceza), rk = -Math.abs(v.rekor.v);
     s.body.innerHTML = `<button class="back" data-a="reside">${tb(g, st.side)}<b>${esc(sideName(g, st.side))}</b><small>değiştir</small></button>
-      ${m ? `<div class="chips two ad">${(kv ? [kv] : [cz, rk]).map(d => m.map((ad, k) => `<button class="chip ${d < 0 ? 'rek' : 'cz'}" data-a="pre" data-v="${d}" data-p="${k}"><span class="v num">${fmtS(d)}</span><span class="l">${esc(ad)} · ${d < 0 ? 'rekor' : 'ceza'}</span></button>`).join('')).join('')}</div>` : `<div class="chips two"><button class="chip cz" data-a="pre" data-v="${cz}"><span class="v num">${fmtS(cz)}</span><span class="l">Ceza</span></button><button class="chip rek" data-a="pre" data-v="${rk}"><span class="v num">${fmt(rk)}</span><span class="l">Rekor</span></button></div>`}
+      <div class="chips two"><button class="chip cz" data-a="pre" data-v="${cz}"><span class="v num">${fmtS(cz)}</span><span class="l">Ceza</span></button><button class="chip rek" data-a="pre" data-v="${rk}"><span class="v num">${fmt(rk)}</span><span class="l">Rekor</span></button></div>
       <div class="disp"><span class="lab">${kv == null ? 'Başka değer' : kv < 0 ? 'Rekor' : 'Ceza'}</span><span class="big num ${kv == null ? '' : kv < 0 ? 'neg' : 'cz'}" ${kv == null && !st.neg ? 'style="color:var(--mute)"' : ''}>${kv != null && kv > 0 && !/\d[+-]/.test(st.ex || '') ? fmtS(kv) : kpShowFull(st)}</span></div>
       ${kpHTML({go: 'Ekle'})}
-      <p class="fine">Artı değer ceza, eksi değer (− tuşu) rekor olarak yazılır.${m ? ' Puan takıma yazılır, oyun sonunda kimin kaç ceza yedirdiği görünür.' : ''}</p>`;
+      <p class="fine">Artı değer ceza, eksi değer (− tuşu) rekor olarak yazılır.</p>`;
   }
-  function add(v, p) {
-    const side = st.side, m = mates(g, side), kind = v < 0 ? 'odul' : 'ceza', label = v < 0 ? 'Rekor' : 'Ceza';
+  function add(v) {
+    const side = st.side, kind = v < 0 ? 'odul' : 'ceza', label = v < 0 ? 'Rekor' : 'Ceza';
     closeSheet(s);
-    mutate(gg => gg.entries.push(Object.assign({id: uid(), k: kind, s: side, h: penHand(gg), v, l: label}, m && p != null ? {p} : {})));
-    toast(`${m && p != null ? m[p] : sideName(game, side)}: ${fmtS(v)} ${label.toLocaleLowerCase('tr')}`, undo);
+    mutate(gg => gg.entries.push({id: uid(), k: kind, s: side, h: penHand(gg), v, l: label}));
+    toast(`${sideName(game, side)}: ${fmtS(v)} ${label.toLocaleLowerCase('tr')}`, undo);
   }
   s.body.addEventListener('click', e => {
     const b = e.target.closest('[data-a],[data-k]');
@@ -2707,7 +2816,7 @@ function openPen(side = null) {
     const a = b.dataset.a, k = b.dataset.k;
     if (a === 'side') { st.side = +b.dataset.i; s.title(`${sideName(g, st.side)} · ceza / rekor`); draw(); return; }
     if (a === 'reside') { st.side = null; s.title(T); draw(); return; }
-    if (a === 'pre') { add(Number(b.dataset.v), b.dataset.p != null ? +b.dataset.p : null); return; }
+    if (a === 'pre') { add(Number(b.dataset.v)); return; }
     if (k) { const r = kpApply(st, k); if (r === 'go') { const v = kpVal(st); if (v) add(v); else toast('Önce bir değer yaz'); return; } draw(); }
   });
   if (n === 1) st.side = 0;
@@ -2825,31 +2934,7 @@ function askReview(id) {
   }, 900);
 }
 /* ---------- Sonuçlar ---------- */
-function openResults() {
-  const g = G(); if (!g) return;
-  const s = openSheet({title: isOver(g) ? 'Oyun bitti' : 'Sıralama', onClose: isOver(g) && !g.sample ? () => askReview(histId(g)) : null});
-  function draw() {
-    const g2 = G(); if (!g2) return;
-    const t = totals(g2), vis = showTotals(g2) || isOver(g2);
-    const order = g2.sides.map((x, i) => i).sort((a, b) => t[a] - t[b]);
-    s.body.innerHTML = `${g2.seri ? `<p class="rseri">Seri: <b>${seriLine(g2)}</b>${seriBitti(g2) ? ' · seri bitti' : ` · ${g2.seri.hedef} galibiyet alan kazanır`}</p>` : ''}${vis ? `<div class="rank">${order.map((i, r) => `<div class="rk ${r === 0 ? 'first' : ''}"><span class="n num">${r + 1}</span>${tb(g2, i, 'lg')}<b>${esc(sideName(g2, i))}${r === 0 ? `<small>${isOver(g2) ? (winMargin(g2) > 0 ? `${fmt(winMargin(g2))} farkla kazandı` : 'Kazanan') : 'Önde'}</small>` : ''}${mateCeza(g2, i) ? `<small>Ceza: ${mateCeza(g2, i).map(x => `${esc(x.n)} ${x.c}`).join(' · ')}</small>` : ''}</b><span class="v num">${fmt(t[i])}</span></div>`).join('')}</div>` : '<p class="empty">Toplamlar şimdilik gizli.</p>'}
-      ${isAdmin() ? `<div class="row2">${g2.ended ? `<button class="btn" data-a="unend">${ic('play')}Devam et</button>` : canDropExtra(g2) ? `<button class="btn" data-a="dropx">${ic('minus')}Uzatmayı kaldır</button>` : `<button class="btn" data-a="extra">${ic('plus')}${isOver(g2) ? 'Oyunu uzat' : 'Uzatma eli'}</button>`}${isOver(g2) ? `<button class="btn" data-a="resim">${ic('share')}Paylaş</button>` : `<button class="btn" data-a="copy">${ic('copy')}Kopyala</button>`}</div>
-      ${seriDevam(g2) ? `<button class="btn pri wide" style="margin-top:8px" data-a="nextseri">${ic('play')}Sonraki oyuna geç</button>` : `${isOver(g2) ? `<button class="btn pri wide" style="margin-top:8px" data-a="again">${ic('play')}Aynı oyuncularla yeni oyun</button><button class="btn wide" style="margin-top:8px" data-a="new">Oyuncuları değiştir</button>` : `<button class="btn pri wide" style="margin-top:8px" data-a="new">Yeni oyun</button>`}`}` : ''}`;
-  }
-  s.redraw = draw;
-  s.body.addEventListener('click', e => {
-    const a = e.target.closest('[data-a]')?.dataset.a;
-    if (a === 'extra') { closeSheet(s); addExtra(); }
-    if (a === 'dropx') { closeSheet(s); dropExtra(); }
-    if (a === 'unend') { closeSheet(s); resumeEnded(); }
-    if (a === 'copy') copyText(scoreText(), s.body);
-    if (a === 'new') { closeAll(); setup = freshSetup(); view = 'setup'; render(); }
-    if (a === 'nextseri') { closeSheet(s); nextSeriGame(); }
-    if (a === 'again') rematch();
-    if (a === 'resim') shareResult(e.target.closest('button'));
-  });
-  draw();
-}
+function openResults() { const g = G(); if (g && isOver(g)) showFinal(g); }
 function scoreText() {
   const g = G(); if (!g) return '';
   const t = totals(g), vis = showTotals(g);
@@ -2864,25 +2949,23 @@ function gameFacts(g) {
   /* her elden sonraki toplamlar */
   const kos = Array.from({length: g.done + 1}, (q, h) => g.sides.map((r, i) => g.entries.filter(e => e.s === i && (e.h || 1) <= h).reduce((a, e) => a + e.v, 0)));
   const onde = g.sides.map(() => 0); kos.slice(1).forEach(k => { const m = Math.min(...k); k.forEach((v, i) => { if (v === m) onde[i]++; }); });
-  const en = l => { const m = Math.max(...l), w = l.map((v, i) => v === m ? i : -1).filter(i => i >= 0); return m > 0 ? {m, ad: w.length > 2 ? `${w.length} kişi` : w.map(i => sideName(g, i)).join(', '), i: w.length === 1 ? w[0] : -1} : null; };
+  const en = l => { const m = Math.max(...l), w = l.map((v, i) => v === m ? i : -1).filter(i => i >= 0); return m > 0 ? {m, ad: w.length > 2 ? `${w.length} kişi` : w.length > 1 && g.mode === 'esli' ? 'Berabere' : w.map(i => sideName(g, i)).join(', '), i: w.length === 1 ? w[0] : -1} : null; };
   const A = en(g.sides.map((q, i) => Math.max(0, ...els.filter(e => e.s === i).map(e => e.v)))), out = [], B = en(bit), O = en(onde);
-  let C = en(ceza);
-  /* eşlide cezalar kişiye yazıldıysa ceza kralı takım değil kişidir ve öne geçer */
-  const kisi = g.sides.flatMap((q, i) => (mateCeza(g, i) || []).map(x => ({...x, i}))).sort((a, b) => b.c - a.c);
-  if (kisi.length) { const w = kisi.filter(x => x.c === kisi[0].c); C = {m: w[0].c, ad: w.length > 2 ? `${w.length} kişi` : w.map(x => x.n).join(', '), i: w.length === 1 ? w[0].i : -1}; }
+  const C = en(ceza);
   if (B) out.push({b: 'En çok biten', d: `${B.m} el`, ad: B.ad, i: B.i, c: '#1e6b47'});
   if (A) out.push({b: 'En ağır el', d: fmt(A.m), ad: A.ad, i: A.i, c: '#a3322a'});
   if (C) out.push({b: 'Ceza kralı', d: `${C.m} ceza`, ad: C.ad, i: C.i, c: '#8a5a00'});
   if (O) out.push({b: 'En uzun önde', d: `${O.m} el`, ad: O.ad, i: O.i, c: '#1d4f9c'});
-  if (kisi.length) out.sort((a, b) => (b.b === 'Ceza kralı') - (a.b === 'Ceza kralı'));
   /* önce tek kişiye ait olanlar ("3 kişi" yazan kutu en son çare) */
   return {bit, ceza, enler: [...out.filter(q => q.i >= 0), ...out.filter(q => q.i < 0)].slice(0, 3)};
 }
-function resultImage(g) {
-  const W = 1080, M = 60, ROW = 112, t = totals(g), n = g.sides.length, w = winners(g), tie = w.idx.length > 1, f = gameFacts(g);
-  const order = g.sides.map((q, i) => i).sort((a, b) => t[a] - t[b]);
+const MADALYA = ['#e9b53a', '#b9bcc0', '#c58a55'];
+/* satırın altındaki açıklama: kaç el bitirdi, kaç ceza yedi */
+const oyunOzet = (f, i) => [f.bit[i] ? `${f.bit[i]} el bitirdi` : 'hiç bitemedi', f.ceza[i] ? `${f.ceza[i]} ceza` : ''].filter(Boolean).join(' · ');
+/* resimlerin ortak zemini ve çizim araçları */
+function resimZemin(g, headH, kagitH, sag, isikY) {
+  const W = 1080, M = 60, H = headH + 16 + kagitH + 100;
   const F = (wt, px) => `${wt} ${px}px Outfit,Inter,system-ui,sans-serif`;
-  const headH = 716, altH = 248, paperH = 20 + n * ROW + altH, H = headH + 16 + paperH + 100;
   const c = document.createElement('canvas'); c.width = W; c.height = H;
   const x = c.getContext('2d');
   const box = (X, Y, w2, h2, r, col) => { x.fillStyle = col; x.beginPath(); x.moveTo(X + r, Y); x.arcTo(X + w2, Y, X + w2, Y + h2, r); x.arcTo(X + w2, Y + h2, X, Y + h2, r); x.arcTo(X, Y + h2, X, Y, r); x.arcTo(X, Y, X + w2, Y, r); x.closePath(); x.fill(); };
@@ -2892,47 +2975,89 @@ function resultImage(g) {
   const gr = x.createLinearGradient(0, 0, 0, H); gr.addColorStop(0, '#226b4c'); gr.addColorStop(1, '#174f38'); x.fillStyle = gr; x.fillRect(0, 0, W, H);
   x.strokeStyle = 'rgba(0,0,0,.05)'; x.lineWidth = 3; x.beginPath(); for (let k = -H; k < W; k += 14) { x.moveTo(k, 0); x.lineTo(k + H, H); } x.stroke();
   /* ışık huzmeleri ve konfeti */
-  const ox = W / 2, oy = 300; x.save(); x.beginPath(); x.rect(0, 0, W, headH + 30); x.clip();
+  const ox = W / 2, oy = isikY; x.save(); x.beginPath(); x.rect(0, 0, W, headH + 30); x.clip();
   const isik = x.createRadialGradient(ox, oy, 40, ox, oy, 640); isik.addColorStop(0, 'rgba(255,226,140,.34)'); isik.addColorStop(1, 'rgba(255,226,140,0)');
   x.fillStyle = isik; for (let k = 0; k < 16; k++) { const a = k * Math.PI / 8 + .1; x.beginPath(); x.moveTo(ox, oy); x.arc(ox, oy, 760, a, a + Math.PI / 16); x.closePath(); x.fill(); } x.restore();
   let r0 = 7; const rnd = () => (r0 = r0 * 16807 % 2147483647) / 2147483647, kon = ['#d23a2b', '#2a63da', '#d98f00', '#f2c14e', '#fbf6ea', '#3ddc84'];
   for (let k = 0; k < 74; k++) { const sol = k % 2, X = sol ? 24 + rnd() * 270 : W - 24 - rnd() * 270, Y = 150 + rnd() * (headH - 200), b = 9 + rnd() * 13; x.save(); x.translate(X, Y); x.rotate(rnd() * 6); x.globalAlpha = .55 + rnd() * .45; x.fillStyle = kon[k % 6]; if (k % 5) x.fillRect(-b / 2, -b / 4, b, b / 2); else { x.beginPath(); x.arc(0, 0, b / 3, 0, 7); x.fill(); } x.restore(); }
   const d = new Date(g.created || Date.now());
   tx('Yazboz 101', M, 104, F(700, 46), '#fbf6ea');
-  tx(`${d.getDate()} ${TR_AY_UZUN[d.getMonth()]} ${d.getFullYear()} · ${g.done} el`, W - M, 102, F(500, 32), 'rgba(255,255,255,.8)', 'right');
+  tx(`${d.getDate()} ${TR_AY_UZUN[d.getMonth()]} ${d.getFullYear()} · ${sag}`, W - M, 102, F(500, 32), 'rgba(255,255,255,.8)', 'right');
+  box(M - 20, headH, W - 2 * M + 40, kagitH + 16, 34, '#8a5a33'); box(M - 20, headH + 16, W - 2 * M + 40, kagitH, 30, '#efe7d4');
+  tx('yazboz101.com', W / 2, H - 34, F(600, 34), 'rgba(255,255,255,.85)', 'center');
+  /* alttaki üç kutu */
+  const kutular = (enler, y, h) => { const k = enler.length || 1, bw = (W - 2 * M - 20 - 18 * (k - 1)) / k;
+    enler.forEach((q, j) => { const X = M + 10 + j * (bw + 18), o = X + bw / 2; box(X, y + 20, bw, h - 46, 22, '#fbf6ea'); x.fillStyle = q.c; x.fillRect(X + 30, y + 20, bw - 60, 6); tx(q.b, o, y + 72, F(600, 27), '#7a6f59', 'center'); tx(q.d, o, y + 134, F(700, 54), q.c, 'center'); tx(q.ad, o, y + 180, F(600, 32), '#2a241b', 'center', bw - 24); }); };
+  /* altın şerit */
+  const serit = (sk, al, y) => { x.font = F(700, 64); const s1 = x.measureText(sk).width; x.font = F(600, 38); const s2 = al ? x.measureText(al).width + 24 : 0, sw = s1 + s2 + 88;
+    x.save(); x.shadowColor = 'rgba(0,0,0,.3)'; x.shadowBlur = 18; x.shadowOffsetY = 8; box(W / 2 - sw / 2, y, sw, 96, 48, '#f2c14e'); x.restore();
+    tx(sk, W / 2 - sw / 2 + 44, y + 70, F(700, 64), '#2a241b'); if (al) tx(al, W / 2 - sw / 2 + 44 + s1 + 24, y + 64, F(600, 38), '#5a3d05'); return sw; };
+  return {c, x, W, M, F, box, tx, tile, kutular, serit};
+}
+function resultImage(g) {
+  const ROW = 112, t = totals(g), n = g.sides.length, w = winners(g), tie = w.idx.length > 1, f = gameFacts(g);
+  const order = g.sides.map((q, i) => i).sort((a, b) => t[a] - t[b]), headH = 716, altH = 248;
+  const {c, x, W, M, F, tx, tile, kutular, serit} = resimZemin(g, headH, 20 + n * ROW + altH, `${g.done} el`, 300);
   const ts = w.idx.slice(0, 3), tw = ts.length > 1 ? 140 : 176, x0 = W / 2 - (ts.length * (tw + 18) - 18) / 2;
   ts.forEach((i, k) => {
     const X = x0 + k * (tw + 18), K = tw / 46; tile(X, 226, tw, i);
     x.save(); x.translate(X + tw / 2 - 13 * K, 226 - 17 * K); x.scale(K, K); x.shadowColor = 'rgba(0,0,0,.3)'; x.shadowBlur = 10; x.shadowOffsetY = 4; x.fillStyle = '#f2c14e'; x.beginPath(); [[2, 6], [8, 11], [13, 2], [18, 11], [24, 6], [21.5, 18], [4.5, 18]].forEach((p, j) => j ? x.lineTo(p[0], p[1]) : x.moveTo(p[0], p[1])); x.closePath(); x.fill(); x.restore();
   });
   tx(w.idx.map(i => sideName(g, i)).join(' ve '), W / 2, 526, F(700, 78), '#fbf6ea', 'center', W - 2 * M);
-  /* altın şerit: skor ve fark */
-  const sk = fmt(w.score), al = tie ? 'berabere' : winWord(g); x.font = F(700, 64); const s1 = x.measureText(sk).width; x.font = F(600, 38); const s2 = x.measureText(al).width, sw = s1 + s2 + 24 + 88;
-  x.save(); x.shadowColor = 'rgba(0,0,0,.3)'; x.shadowBlur = 18; x.shadowOffsetY = 8; box(W / 2 - sw / 2, 568, sw, 96, 48, '#f2c14e'); x.restore();
-  tx(sk, W / 2 - sw / 2 + 44, 638, F(700, 64), '#2a241b'); tx(al, W / 2 - sw / 2 + 44 + s1 + 24, 632, F(600, 38), '#5a3d05');
-  box(M - 20, headH, W - 2 * M + 40, paperH + 16, 34, '#8a5a33'); box(M - 20, headH + 16, W - 2 * M + 40, paperH, 30, '#efe7d4');
+  serit(fmt(w.score), tie ? 'berabere' : winWord(g), 568);
   let y = headH + 26;
-  const madalya = ['#e9b53a', '#b9bcc0', '#c58a55'];
   order.forEach((i, r) => {
     if (r) { x.fillStyle = '#d9ccb0'; x.fillRect(M + 10, y, W - 2 * M - 20, 2); }
     const sira = order.findIndex(q => t[q] === t[i]);
-    x.fillStyle = madalya[sira] || '#e0d5bd'; x.beginPath(); x.arc(M + 40, y + 56, 26, 0, 7); x.fill(); tx(String(sira + 1), M + 40, y + 68, F(700, 32), sira < 3 ? '#fff' : '#7a6f59', 'center');
+    x.fillStyle = MADALYA[sira] || '#e0d5bd'; x.beginPath(); x.arc(M + 40, y + 56, 26, 0, 7); x.fill(); tx(String(sira + 1), M + 40, y + 68, F(700, 32), sira < 3 ? '#fff' : '#7a6f59', 'center');
     tile(M + 92, y + 23, 54, i, false);
-    const alt = [f.bit[i] ? `${f.bit[i]} el bitirdi` : 'hiç bitemedi', mateCeza(g, i) ? 'ceza: ' + mateCeza(g, i).map(q => `${q.n} ${q.c}`).join(', ') : f.ceza[i] ? `${f.ceza[i]} ceza` : ''].filter(Boolean).join(' · ');
-    tx(sideName(g, i), M + 170, y + 54, F(700, 42), '#2a241b', 'left', 470); tx(alt, M + 170, y + 90, F(500, 27), '#7a6f59');
+    tx(sideName(g, i), M + 170, y + 54, F(700, 42), '#2a241b', 'left', 470); tx(oyunOzet(f, i), M + 170, y + 90, F(500, 27), '#7a6f59');
     const fk = t[i] - w.score; tx(fmt(t[i]), W - M - 16, y + (fk ? 58 : 72), F(700, 52), fk ? '#2a241b' : '#1e6b47', 'right'); if (fk) tx(`${fmt(fk)} geride`, W - M - 16, y + 91, F(500, 26), '#a3322a', 'right');
     y += ROW;
   });
-  const k = f.enler.length || 1, bw = (W - 2 * M - 20 - 18 * (k - 1)) / k;
-  f.enler.forEach((q, j) => { const X = M + 10 + j * (bw + 18), o = X + bw / 2; box(X, y + 20, bw, altH - 46, 22, '#fbf6ea'); x.fillStyle = q.c; x.fillRect(X + 30, y + 20, bw - 60, 6); tx(q.b, o, y + 72, F(600, 27), '#7a6f59', 'center'); tx(q.d, o, y + 134, F(700, 54), q.c, 'center'); tx(q.ad, o, y + 180, F(600, 32), '#2a241b', 'center', bw - 24); });
-  tx('yazboz101.com', W / 2, H - 34, F(600, 34), 'rgba(255,255,255,.85)', 'center');
+  kutular(f.enler, y, altH);
+  return c;
+}
+/* 2 galibiyetli seri bitince: serinin bütün oyunları tek özet. Bu telefonda kayıtlı olmayan oyun varsa (sonradan
+   katılan izleyen) yalnız bilinenler listelenir ve toplam sayılar yazılmaz. */
+function seriOzet(g) {
+  const k = seriSkor(g), wi = k[0] >= g.seri.hedef ? 0 : 1, id = histId(g);
+  const gs = [...histGames().filter(q => q.seri && q.seri.id === g.seri.id && histId(q) !== id && isOver(q)), g].sort((a, b) => a.seri.no - b.seri.no);
+  const enler = [], fs = gs.map(gameFacts), top = l => l.reduce((a, q) => q.map((v, i) => v + (a[i] || 0)), []);
+  const en = (l, b, d, c) => { const m = Math.max(...l); if (m > 0) enler.push({b, d: d(m), ad: l[0] === l[1] ? 'Berabere' : sideName(g, l[0] === m ? 0 : 1), c}); };
+  if (gs.length === g.seri.no) {
+    en(top(fs.map(f => f.ceza)), 'En çok ceza', m => `${m} ceza`, '#8a5a00');
+    en(top(fs.map(f => f.bit)), 'En çok biten', m => `${m} el`, '#1e6b47');
+    en([0, 1].map(i => Math.max(0, ...gs.flatMap(q => q.entries.filter(e => e.k === 'el' && e.s === i && e.h <= q.done).map(e => e.v)))), 'En ağır el', m => fmt(m), '#a3322a');
+  }
+  return {k, wi, enler, gs: gs.map(q => ({no: q.seri.no, at: q.created, t: totals(q)}))};
+}
+function seriImage(g) {
+  const o = seriOzet(g), ROW = 96, headH = 600, altH = o.enler.length ? 248 : 26, basH = 74, topH = 92;
+  const {c, x, W, M, F, box, tx, tile, kutular, serit} = resimZemin(g, headH, 14 + basH + o.gs.length * ROW + topH + altH, `${g.seri.no} oyun`, 330);
+  tx('Seriyi kazandı', W / 2, 210, F(600, 38), '#f6d27a', 'center');
+  tx(sideName(g, o.wi), W / 2, 300, F(700, 78), '#fbf6ea', 'center', W - 2 * M);
+  const sw = serit(`${o.k[0]} – ${o.k[1]}`, '', 385);
+  tile(W / 2 - sw / 2 - 34 - 116, 362, 116, 0); tile(W / 2 + sw / 2 + 34, 362, 116, 1);
+  const X = [M + 420, M + 760]; let y = headH + 30;
+  [0, 1].forEach(i => tx(sideName(g, i), X[i], y + 44, F(600, 30), '#7a6f59', 'center', 320)); y += basH;
+  o.gs.forEach(q => {
+    x.fillStyle = '#d9ccb0'; x.fillRect(M + 10, y, W - 2 * M - 20, 2);
+    x.fillStyle = '#e0d5bd'; x.beginPath(); x.arc(M + 40, y + 49, 25, 0, 7); x.fill(); tx(String(q.no), M + 40, y + 60, F(700, 30), '#7a6f59', 'center');
+    tx(saat(q.at), M + 84, y + 60, F(500, 31), '#7a6f59');
+    [0, 1].forEach(i => { const en = q.t[i] <= q.t[1 - i]; tx(fmt(q.t[i]), X[i], y + 65, F(en ? 700 : 600, 48), en ? '#1e6b47' : '#7a6f59', 'center'); });
+    y += ROW;
+  });
+  box(M + 10, y + 4, W - 2 * M - 20, topH - 12, 18, '#e4d9bf'); tx('Kazandığı', M + 32, y + 55, F(600, 31), '#7a6f59');
+  [0, 1].forEach(i => tx(String(o.k[i]), X[i], y + 59, F(700, 44), i === o.wi ? '#1e6b47' : '#7a6f59', 'center'));
+  if (o.enler.length) kutular(o.enler, y + topH - 14, altH);
   return c;
 }
 /* yazı tipleri hazır olmadan çizilmesin; internet yoksa bekletmesin */
 async function resultPNG(g) {
   const ad = g.sides.map((q, i) => sideName(g, i)).join('') + 'Yazboz 101 farkla kazandıBerabere';
   try { await Promise.race([Promise.all([...[500, 600, 700].map(k => document.fonts.load(`${k} 40px Outfit`, ad)), document.fonts.load('700 40px Kalam', '0123456789−+')]), new Promise(r => setTimeout(r, 1200))]); } catch (e) {}
-  return resultImage(g).toDataURL('image/png');
+  return (g.seri && seriBitti(g) ? seriImage(g) : resultImage(g)).toDataURL('image/png');
 }
 async function shareResult(btn) {
   const g = G(); if (!g || !isOver(g) || (btn && btn.disabled)) return;
@@ -3215,9 +3340,16 @@ function claimsFor(side) {
   const h = curHand(game);
   return peers.map(p => p.presence && p.presence.claim).filter(c => c && c.code === game.code && c.h === h && c.s === side && Number.isFinite(c.v)).map(c => Math.round(c.v)).slice(0, 4);
 }
-function myIdx() { const m = LS.get('yb.me', {}) || {}; const v = joinCode ? m[joinCode] : null; return Number.isInteger(v) && v >= 0 ? v : null; }
+/* seçim oyuncunun ilk yeriyle saklanır (sides[i].k), oturma düzeni değişse de aynı kişiyi gösterir */
+const ilkYer = (g, i) => g && g.sides[i] && g.sides[i].k != null ? g.sides[i].k : i;
+function myIdx() {
+  const m = LS.get('yb.me', {}) || {}, v = joinCode ? m[joinCode] : null, g = G();
+  if (!Number.isInteger(v) || v < 0) return null;
+  const j = g ? g.sides.findIndex((x, i) => ilkYer(g, i) === v) : -1;
+  return j >= 0 ? j : v;
+}
 const meAsked = () => { const m = LS.get('yb.me', {}) || {}; return !!joinCode && m[joinCode] != null; };
-function setMyIdx(i) { const m = LS.get('yb.me', {}) || {}; m[joinCode] = i; LS.set('yb.me', m); if (roomRef) roomRef.presence({me: i}).catch(() => {}); }
+function setMyIdx(i) { const m = LS.get('yb.me', {}) || {}; m[joinCode] = i < 0 ? i : ilkYer(G(), i); LS.set('yb.me', m); if (roomRef) roomRef.presence({me: i}).catch(() => {}); }
 function sendClaim(v) {
   const g = G(); const me = myIdx();
   if (!roomRef || !g || me == null) return false;
@@ -3259,11 +3391,13 @@ function watch() {
     unsubV = cap.db.doc('tables/' + joinCode).onSnapshot(snap => {
       clearTimeout(timer);
       if (!snap.exists) { if (!snap.metadata || !snap.metadata.fromCache) { viewerStatus = 'missing'; pollMissing(); } }
-      else { const d = snap.data(); if (d && d.game) { const was = remote && remote.game && isOver(remote.game);
+      else { const d = snap.data(); if (d && d.game) { const was = remote && remote.game && isOver(remote.game), ben = myIdx();
         remote = {game: migrate(clone(d.game)), adminId: d.adminId || null}; viewerStatus = 'ok';
+        if (!isOver(remote.game) && !$('#win').hidden && $('#win')._close) $('#win')._close(); // yeni oyuna geçildi
+        if (myIdx() !== ben && roomRef) roomRef.presence({me: myIdx()}).catch(() => {});
         archiveSeen(remote.game);
         if (!meAsked()) setTimeout(() => { if (role === 'viewer' && viewerStatus === 'ok' && !meAsked() && !document.querySelector('#sheetRoot .ov:not([hidden])')) openMe(); }, 500);
-        if (remote.game && isOver(remote.game) && remote.game.entries.length && was === false) setTimeout(() => { if (role === 'viewer' && remote && isOver(remote.game)) celebrate(remote.game, null); }, 50);
+        if (remote.game && isOver(remote.game) && remote.game.entries.length && was === false) setTimeout(() => { if (role === 'viewer' && remote && isOver(remote.game)) celebrate(remote.game); }, 50);
         if (myClaim && myClaim.h !== curHand(remote.game) && roomRef) { myClaim = null; roomRef.presence({claim: null}).catch(() => {}); } } }
       render(); refreshSheets();
     }, () => { clearTimeout(timer); viewerStatus = 'error'; render(); });
@@ -4230,29 +4364,39 @@ function openMenu() {
   const items = viewer
     ? [['home', 'home', 'Ana menü'], ['book', 'book', 'El ve ceza puanları'], ['user', 'me', myIdx() == null ? 'Kim olduğunu seç' : 'Kim olduğunu değiştir'], ['sliders', 'settings', 'Ayarlar'], ['exit', 'leave', 'Masadan ayrıl']]
     : [['home', 'home', 'Ana menü'], ['book', 'book', 'El ve ceza puanları'], ['sliders', 'settings', 'Ayarlar'], ['plus', 'new', 'Yeni oyun']];
-  if (!viewer && game && !isOver(game)) items.splice(items.length - 2, 0, ['deste', 'dag', game.dag ? 'Dağıtanı gizle' : 'Kim dağıtıyor']);
+  if (!viewer && game && !isOver(game)) items.splice(items.length - 2, 0, ['deste', 'dag', 'Kim dağıtıyor']);
   if (!viewer && game && canDropExtra(game)) items.splice(items.length - 2, 0, ['minus', 'dropx', 'Uzatma elini kaldır']);
   if (!viewer && game && !isOver(game) && game.done >= 1) items.splice(items.length - 1, 0, ['trophy', 'end', 'Oyunu bitir']);
-  s.body.innerHTML = `<div class="menu">${items.map(([i, a, l]) => `<button class="mi ${a === 'leave' ? 'dg' : ''}" data-a="${a}"><span class="mic" style="--k:${a === 'leave' ? 'var(--red)' : a === 'vals' ? 'var(--gold)' : 'var(--pri)'}">${ic(i)}</span><span class="t">${l}</span>${ic('chev')}</button>`).join('')}</div>`;
+  s.body.innerHTML = `<div class="menu">${items.map(([i, a, l]) => `<button class="mi ${a === 'leave' ? 'dg' : ''}" data-a="${a}"><span class="mic" style="--k:${a === 'leave' ? 'var(--red)' : a === 'vals' ? 'var(--gold)' : 'var(--pri)'}">${ic(i)}</span><span class="t">${l}</span>${a === 'dag' ? `<span class="sw ${game.dag ? 'on' : ''}"></span>` : ic('chev')}</button>`).join('')}</div>`;
   s.body.addEventListener('click', e => {
     const a = e.target.closest('[data-a]')?.dataset.a; if (!a) return;
-    if (a === 'dag') { closeSheet(s); prefs.dagGizle = !!game.dag; savePrefs(); if (game.dag) { mutate(g => { delete g.dag; }); toast('Dağıtan gizlendi, yeni oyunlarda da sorulmaz', () => { prefs.dagGizle = false; savePrefs(); undo(); }); } else { mutate(g => { g.dag = {h: curHand(g), s: 0}; }); openDealer(); } return; }
+    /* aç/kapa: kapanınca yeni oyunlarda da sorulmaz; açılınca bu eli kimin dağıttığı seçilir */
+    if (a === 'dag') {
+      const ac = !game.dag; prefs.dagGizle = !ac; savePrefs();
+      s.body.querySelector('[data-a=dag] .sw').classList.toggle('on', ac);
+      if (ac) { mutate(g => { g.dag = {h: curHand(g), s: 0}; }); closeSheet(s); openDealer(); }
+      else { mutate(g => { delete g.dag; }); toast('Dağıtan gizlendi, yeni oyunlarda da sorulmaz'); }
+      return;
+    }
     closeSheet(s);
     ({home: () => { if (viewer) leaveViewer(); else { view = 'home'; render(); } }, book: () => openBook(), vals: () => openValues(), me: () => openMe(), count: () => openCount({}), edit: () => openRecords(), results: () => openResults(), settings: () => openSettings(), leave: () => leaveViewer(),
       new: () => { setup = freshSetup(); view = 'setup'; render(); }, end: () => endGame(), dropx: () => dropExtra()})[a]();
   });
 }
 function openSettings() {
-  const s = openSheet({title: 'Ayarlar'});
+  const s = openSheet({title: 'Ayarlar'}), oyunda = role === 'viewer' || (view === 'game' && !!game);
   function draw() {
-    s.body.innerHTML = `<div class="lbl">Tema</div>
-      <div class="seg" style="--n:3">${[['auto', 'Otomatik'], ['light', 'Açık'], ['dark', 'Koyu']].map(([v, l]) => `<button class="${prefs.theme === v ? 'on' : ''}" data-a="theme" data-v="${v}">${l}</button>`).join('')}</div>
+    const tema = `<div class="lbl">Tema</div>
+      <div class="seg" style="--n:3">${[['auto', 'Otomatik'], ['light', 'Açık'], ['dark', 'Koyu']].map(([v, l]) => `<button class="${prefs.theme === v ? 'on' : ''}" data-a="theme" data-v="${v}">${l}</button>`).join('')}</div>`;
+    s.body.innerHTML = oyunda ? `${yerDegisir() ? `<div class="lbl">Masa</div>
+      <div class="menu"><button class="mi" data-a="otur"><span class="mic" style="--k:var(--pri)">${ic('koltuk')}</span><span class="t">Oturma düzeni</span>${ic('chev')}</button></div>` : ''}
       <div class="lbl">Skor tablosu</div>
-      <div class="tog"><div><b>Farkı göster</b><small>Herkesin bir üstündekine farkı, liderin ne kadar önde olduğu</small></div><button class="sw ${prefs.fark !== false ? 'on' : ''}" data-a="fark" role="switch" aria-checked="${prefs.fark !== false}" aria-label="Farkı göster"></button></div>
+      <div class="tog" style="margin-top:0"><div><b>Farkı göster</b><small>Herkesin bir üstündekine farkı, liderin ne kadar önde olduğu</small></div><button class="sw ${prefs.fark !== false ? 'on' : ''}" data-a="fark" role="switch" aria-checked="${prefs.fark !== false}" aria-label="Farkı göster"></button></div>
+      ${tema}` : `${tema}
       <div class="lbl">Uygulama</div>
       <div class="menu"><button class="mi" data-a="onb"><span class="mic" style="--k:var(--blue)">${ic('info')}</span><span class="t">Tanıtımı tekrar göster</span>${ic('chev')}</button></div>
       <div class="lbl">Hakkında</div>
-      <div class="menu">${PUAN_URL ? `<a class="mi puan" href="${PUAN_URL}" target="_blank" rel="noopener"><span class="mic" style="--k:var(--gold)">${ic('star')}</span><span class="t">Uygulamayı puanla<small>Beğendiysen bir yorum yaz, başkalarının da bizi bulmasını kolaylaştırır.</small></span>${ic('chev')}</a>` : ''}<a class="mi" href="${siteLink('/destek')}" target="_blank" rel="noopener"><span class="mic" style="--k:var(--pri)">${ic('info')}</span><span class="t">Yardım ve destek</span>${ic('chev')}</a>
+      <div class="menu"><a class="mi" href="${siteLink('/destek')}" target="_blank" rel="noopener"><span class="mic" style="--k:var(--pri)">${ic('info')}</span><span class="t">Yardım ve destek</span>${ic('chev')}</a>
         <a class="mi" href="${siteLink('/gizlilik')}" target="_blank" rel="noopener"><span class="mic" style="--k:var(--mute)">${ic('info')}</span><span class="t">Gizlilik politikası</span>${ic('chev')}</a>
         <a class="mi" href="${siteLink('/veri-silme')}" target="_blank" rel="noopener"><span class="mic" style="--k:var(--mute)">${ic('info')}</span><span class="t">Veri silme isteği</span>${ic('chev')}</a></div>
       <p class="fine">${NATIVE ? `Yazboz 101 · telefon sürümü ${APP_VER}. Skorlar bu telefonda saklanır.` : 'Yazboz 101 · Skor bu cihazda saklanır, masa site üzerinden canlı paylaşılır.'}</p>`;
@@ -4263,6 +4407,7 @@ function openSettings() {
     if (a === 'theme') { prefs.theme = b.dataset.v; savePrefs(); curTheme = ''; applyTheme(); draw(); toast(b.dataset.v === 'auto' ? 'Tema cihaza göre' : b.dataset.v === 'dark' ? 'Koyu tema' : 'Açık tema'); }
     if (a === 'fark') { prefs.fark = prefs.fark === false; savePrefs(); draw(); render(); }
     if (a === 'onb') { closeAll(); showOnb(); }
+    if (a === 'otur') { closeSheet(s); openSeats(); }
   });
   draw();
 }
@@ -4326,25 +4471,68 @@ function winners(g) { const t = totals(g), m = Math.min(...t); return {idx: t.ma
 /* kazananla ikinci arasındaki fark (101'de düşük puan kazanır); berabere ise 0 */
 const winMargin = g => { const t = totals(g).slice().sort((a, b) => a - b); return t.length > 1 ? t[1] - t[0] : 0; };
 const winWord = g => { const m = winMargin(g); return m > 0 ? `${fmt(m)} farkla kazandı` : 'kazandı'; };
-function celebrate(g, then) {
+/* Oyun bitince: serinin ara oyunlarında küçük kutu (sonraki oyuna geç), diğerlerinde oyun sonu ekranı */
+function celebrate(g) {
   const key = g.code + ':' + (g.created || 0) + ':' + totalHands(g) + ':' + g.done;
-  if (winSeen === key) { if (then) then(); return; }
+  if (winSeen === key) { if (role !== 'viewer') openResults(); return; }
   winSeen = key;
-  closeAll();
-  const w = winners(g), names = w.idx.map(i => sideName(g, i));
-  const el = $('#win');
-  el.innerHTML = `<canvas></canvas><div class="wc" role="dialog" aria-label="Kazanan">
+  if (!seriDevam(g)) { showFinal(g, true); return; }
+  const w = winners(g), ben = isAdmin() && g === game;
+  const el = openWin('', `<canvas></canvas><div class="wc" role="dialog" aria-label="Kazanan">
       <div class="wt">${ic('trophy')}</div><small>${w.idx.length > 1 ? 'Berabere' : 'Kazanan'}</small>
       <div class="wtiles">${w.idx.map(i => tb(g, i, 'lg')).join('')}</div>
-      <b>${esc(names.join(' ve '))}</b><span class="num">${fmt(w.score)}</span>
+      <b>${esc(w.idx.map(i => sideName(g, i)).join(' ve '))}</b><span class="num">${fmt(w.score)}</span>
       ${w.idx.length === 1 && winMargin(g) > 0 ? `<p class="wfark">${fmt(winMargin(g))} farkla kazandı</p>` : ''}
-      ${g.seri ? `<p class="wseri">${seriBitti(g) ? `<strong>${esc(sideName(g, seriSkor(g)[0] >= g.seri.hedef ? 0 : 1))} seriyi kazandı!</strong>` : `${g.seri.no}. oyun bitti`}<br>Seri: ${seriLine(g)}</p>` : ''}
-      ${seriDevam(g) && isAdmin() && g === game ? `<button class="btn pri wide" data-w="next">${ic('play')}Sonraki oyuna geç</button><button class="btn ghost wide" data-w="ok" style="margin-top:8px">Sonuçlar</button>` : `<button class="btn pri wide" data-w="ok">${then ? 'Sonuçlar' : 'Tamam'}</button>`}</div>`;
-  el.hidden = false; navSync();
-  const done = () => { if (el.hidden) return; stop(); el.hidden = true; el.innerHTML = ''; navSync(); if (then) then(); };
-  el.onclick = e => { const wb = e.target.closest('[data-w]'); if (wb && wb.dataset.w === 'next') { then = null; done(); nextSeriGame(); return; } if (wb || e.target === el.querySelector('canvas')) done(); };
-  el._close = done;
-  const stop = confetti(el.querySelector('canvas'));
+      <p class="wseri">${g.seri.no}. oyun bitti<br>Seri: ${seriLine(g)}</p>
+      ${ben ? `<button class="btn pri wide" data-w="next">${ic('play')}Sonraki oyuna geç</button><button class="btn ghost wide" data-w="ok" style="margin-top:8px">Sonuçlar</button>` : '<button class="btn pri wide" data-w="kapat">Tamam</button>'}</div>`, true);
+  el.onclick = e => {
+    const a = e.target.closest('[data-w]')?.dataset.w;
+    if (!a) { if (!e.target.closest('.wc')) el._close(); return; }
+    el._close(); if (a === 'next') nextSeriGame(); else if (a === 'ok') openResults();
+  };
+}
+/* tam ekran ya da kutu: içi yazılır, istenirse konfeti atılır */
+function openWin(cls, html, konfeti, kapaninca) {
+  const el = $('#win'); if (!el.hidden && el._close) el._close();
+  closeAll();
+  el.className = cls; el.innerHTML = html; el.hidden = false; navSync(); syncNavColor();
+  const cv = el.querySelector('canvas'), stop = konfeti && cv ? confetti(cv) : () => {};
+  el._close = () => { if (el.hidden) return; stop(); el._close = null; el.hidden = true; el.innerHTML = ''; navSync(); syncNavColor(); if (kapaninca) kapaninca(); };
+  return el;
+}
+/* Oyun sonu ekranı: paylaşılan resimde ne varsa burada da o var. Seri bitmişse serinin özeti. */
+function showFinal(g, yeni = false) {
+  const seri = !!g.seri && seriBitti(g), ben = isAdmin() && g === game, devam = seriDevam(g);
+  const enler = l => l.length ? `<div class="fin-e">${l.map(q => `<div style="--c:${q.c}"><span>${q.b}</span><b class="num">${q.d}</b><small>${esc(q.ad)}</small></div>`).join('')}</div>` : '';
+  const adi = n => `<h1 class="${n.length > 17 ? 'uz' : ''}">${esc(n)}</h1>`;
+  let ust, kagit;
+  if (seri) {
+    const o = seriOzet(g);
+    ust = `<div class="fin-o seri"><p>Seriyi kazandı</p>${adi(sideName(g, o.wi))}<div class="fin-t">${tb(g, 0)}<span class="fin-s num">${o.k[0]} – ${o.k[1]}</span>${tb(g, 1)}</div></div>`;
+    kagit = `<div class="fin-g bas"><span></span><span></span>${[0, 1].map(i => `<span>${esc(sideName(g, i))}</span>`).join('')}</div>${o.gs.map(q => `<div class="fin-g num"><i>${q.no}</i><small>${saat(q.at)}</small>${[0, 1].map(i => `<span class="${q.t[i] <= q.t[1 - i] ? 'en' : ''}">${fmt(q.t[i])}</span>`).join('')}</div>`).join('')}
+      <div class="fin-g top num"><small>Kazandığı</small>${[0, 1].map(i => `<span class="${i === o.wi ? 'en' : ''}">${o.k[i]}</span>`).join('')}</div>${enler(o.enler)}`;
+  } else {
+    const t = totals(g), w = winners(g), f = gameFacts(g), order = g.sides.map((x, i) => i).sort((a, b) => t[a] - t[b]);
+    ust = `<div class="fin-o"><div class="fin-t">${w.idx.slice(0, 3).map(i => `<span>${CROWN}${tb(g, i)}</span>`).join('')}</div>${adi(w.idx.map(i => sideName(g, i)).join(' ve '))}<span class="fin-s num">${fmt(w.score)} <small>${w.idx.length > 1 ? 'berabere' : winWord(g)}</small></span></div>`;
+    kagit = order.map(i => { const sira = order.findIndex(q => t[q] === t[i]), fk = t[i] - w.score;
+      return `<div class="fin-r ${fk ? '' : 'ilk'}"><i style="--m:${MADALYA[sira] || '#b9ab8c'}">${sira + 1}</i>${tb(g, i)}<div style="min-width:0"><b>${esc(sideName(g, i))}</b><small>${oyunOzet(f, i)}</small></div><div class="p num"><b>${fmt(t[i])}</b>${fk ? `<small>${fmt(fk)} geride</small>` : ''}</div></div>`; }).join('') + enler(f.enler);
+  }
+  const el = openWin('tam', `${yeni ? '<canvas></canvas>' : ''}<div class="fin" role="dialog" aria-label="${seri ? 'Seri bitti' : 'Oyun bitti'}">
+      <div class="fin-h"><b>${seri ? 'Seri bitti' : 'Oyun bitti'}</b><button class="ib" data-w="kapat" aria-label="Kapat">${ic('x')}</button></div>
+      <div class="fin-b">${ust}<div class="fin-k">${kagit}</div></div>
+      <div class="fin-d"><button class="btn alt" data-w="resim">${ic('share')}Paylaş</button>
+        ${ben ? `<button class="btn yen" data-w="${devam ? 'next' : 'again'}">${ic('play')}${devam ? 'Sonraki oyuna geç' : `Aynı oyuncularla yeni ${seri ? 'seri' : 'oyun'}`}</button>
+        <div class="iki"><button class="btn" data-w="uzat">${g.ended ? 'Oyuna devam et' : 'Oyunu uzat'}</button>${devam ? '' : '<button class="btn" data-w="new">Oyuncuları değiştir</button>'}</div>` : ''}</div></div>`,
+    yeni, ben && !g.sample ? () => askReview(histId(g)) : null);
+  el.onclick = e => {
+    const b = e.target.closest('[data-w]'), a = b && b.dataset.w; if (!a) return;
+    if (a === 'resim') { shareResult(b); return; }
+    el._close();
+    if (a === 'next') nextSeriGame();
+    if (a === 'again') rematch();
+    if (a === 'uzat') { if (g.ended) resumeEnded(); else addExtra(); }
+    if (a === 'new') { setup = freshSetup(); view = 'setup'; render(); }
+  };
 }
 function confetti(cv) {
   if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return () => {};
@@ -4425,8 +4613,9 @@ function histGames() {
 const TR_AY = ['Oca', 'Şub', 'Mar', 'Nis', 'May', 'Haz', 'Tem', 'Ağu', 'Eyl', 'Eki', 'Kas', 'Ara'];
 const TR_AY_UZUN = ['Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran', 'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık'];
 const TR_GUN = ['Paz', 'Pzt', 'Sal', 'Çar', 'Per', 'Cum', 'Cmt'];
+const saat = ts => { const d = new Date(ts || 0); return String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0'); };
 function histDate(ts) {
-  const d = new Date(ts || 0), now = new Date(), hm = String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
+  const d = new Date(ts || 0), now = new Date(), hm = saat(ts);
   const day = x => new Date(x.getFullYear(), x.getMonth(), x.getDate()).getTime(), diff = Math.round((day(now) - day(d)) / 864e5);
   if (diff === 0) return 'Bugün ' + hm;
   if (diff === 1) return 'Dün ' + hm;
@@ -4441,13 +4630,11 @@ function histGroup(ts) {
   return TR_AY_UZUN[d.getMonth()] + (d.getFullYear() !== now.getFullYear() ? ' ' + d.getFullYear() : '');
 }
 function histStats(gs) {
-  const P = new Map(), streak = new Map(), CZ = new Map(); let fark = null;
+  const P = new Map(), streak = new Map(); let fark = null;
   const get = n => { const k = nkey(n); if (!P.has(k)) P.set(k, {n: String(n).trim(), oyun: 0, kaz: 0, bitti: 0, ceza: 0, cezaP: 0}); return P.get(k); };
   for (const g of [...gs].sort((a, b) => (a.created || 0) - (b.created || 0))) {
     const t = totals(g), w = winners(g);
     const named = g.sides.map((x, i) => ({i, n: sideName(g, i)})).filter(x => !DEF_NAME.test(x.n.trim()));
-    /* ceza kralı: teklide oyuncu, eşlide yazıldıysa kişi */
-    for (const {i, n} of named) for (const e of g.entries) if (e.s === i && e.k === 'ceza') { const m = mates(g, i), ad = m && e.p != null ? m[e.p] : n, k = nkey(ad), c = CZ.get(k) || {n: ad, ceza: 0, cezaP: 0}; c.ceza++; c.cezaP += e.v; CZ.set(k, c); }
     const winK = new Set(w.idx.map(i => nkey(sideName(g, i))));
     for (const {i, n} of named) {
       const p = get(n); p.oyun++;
@@ -4465,7 +4652,7 @@ function histStats(gs) {
   const rows = [...P.values()].sort((a, b) => b.kaz - a.kaz || b.oyun - a.oyun || a.n.localeCompare(b.n, 'tr'));
   const top = f => rows.reduce((m, r) => f(r) > (m ? f(m) : 0) ? r : m, null);
   const seri = [...streak.values()].reduce((m, x) => x.best >= 2 && x.best > (m ? m.best : 0) ? x : m, null);
-  return {rows, bitti: top(r => r.bitti), ceza: [...CZ.values()].sort((a, b) => b.ceza - a.ceza)[0] || null, az: rows.length > 1 ? [...rows].filter(r => r.oyun >= 2).sort((a, b) => a.ceza / a.oyun - b.ceza / b.oyun)[0] : null, fark, seri};
+  return {rows, bitti: top(r => r.bitti), ceza: top(r => r.ceza), az: rows.length > 1 ? [...rows].filter(r => r.oyun >= 2).sort((a, b) => a.ceza / a.oyun - b.ceza / b.oyun)[0] : null, fark, seri};
 }
 const HPER = [['week', 'Bu hafta'], ['month', 'Bu ay'], ['all', 'Tümü']];
 function inPer(g) {
