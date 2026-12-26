@@ -7,19 +7,20 @@ FOTOĞRAFLA ISTAKA SAYMA
 
 101 OKEY SKOR TABLOSU
 • Tekli (2-4 oyuncu) ve eşli 101
-• Hazır düğmeler: açmadı (202, 404, 808), biter, kafa, okeyle kafa. Eşlide "biri açmadı" ve "ikisi açmadı" (202, 404, 808, 1616)
-• Ceza ve rekor tek dokunuşla; rekorlar ismin yanında artı olarak görünür.
+• Hazır düğmeler: açmadı (202, 404), biter, kafa/elden. Eşlide "biri açmadı" ve "ikisi açmadı" ayrı.
+• Eşlide 2 ya da 3 galibiyet alanın kazandığı seri oyna; seri bitince bütün oyunların özeti çıkar.
+• Ceza ve rekor tek dokunuşla. Bu elin cezaları ayrı durur, karışmaz.
 • Yanlış yazdığın puanı hücresine dokunarak düzelt ya da sil.
 • Toplamları gizle: kimin önde olduğu son ele kadar sır kalsın.
 • Uzatma eli ekle, biten oyuna istersen devam et.
-• Teklide kimin dağıttığını gör, sıra her elde kendiliğinden geçer.
-• Hesap makinesi: elde kalan taşları hızlıca topla, ×2 ile katla.
+• Kimin dağıttığını gör, sıra her elde kendiliğinden geçer. Yer değiştiren olursa oturma düzenini düzelt.
+• Tuş takımında toplama ve ×2: elde kalan taşları hızlıca hesapla.
 
 QR İLE CANLI SKOR
 • Masadakiler QR'ı okutsun, skoru kendi telefonlarından canlı izlesin. Uygulaması olmayan tarayıcıdan izler.
 
 OYUN BİTİNCE
-• Kazananı konfetiyle kutla, sonucu resim olarak paylaş.
+• Kazanan, sıralama ve ceza kralı tek ekranda; sonucu resim olarak paylaş.
 • Aynı oyuncularla tek dokunuşla yeni oyuna başla.
 • Eski oyunların ve istatistiklerin geçmişte dursun.
 

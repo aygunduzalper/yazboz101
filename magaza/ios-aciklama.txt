@@ -5,7 +5,7 @@ Yazboz 101, 101 okey oynarken skoru kâğıt kalem olmadan tutmanı sağlar. El 
 EL GİRMEK ÇOK KOLAY
 • Her oyuncunun elini tuşlarla yaz; açmadı, biter ve kafa/elden için hazır düğmeler var.
 • Tuş takımında ayrı − ve + tuşları: ortağının elini eklemek için 45 + 62 yazman yeter.
-• Ceza ve rekor tek düğmede: +101 ceza, −101 rekor hazır gelir.
+• Ceza ve rekor tek düğmede: +101 ceza, −101 rekor hazır gelir. Bu elin cezaları ayrı durur, karışmaz.
 • Yanlış yazdığın değeri tablodaki hücresine dokunarak düzelt ya da sil.
 
 ISTAKANI FOTOĞRAFLA SAYDIR
@@ -20,13 +20,15 @@ MASA BİRLİKTE İZLER
 
 TEKLİ, EŞLİ VE SERİ
 • Tekli ya da eşli oyna, el sayısını sen seç.
-• Teklide sıranın kimde olduğunu gör: dağıtan her elde kendiliğinden değişir.
+• Kimin dağıttığını gör: sıra her elde kendiliğinden değişir.
+• Yer değiştiren olursa oturma düzenini oyun sürerken düzelt.
 • Eşlide 2 ya da 3 galibiyet alanın kazandığı seri oyna.
 • Gerekirse uzatma eli ekle ya da el sayısını azalt.
 • İstersen toplamları son ele kadar gizle.
 
 OYUN BİTİNCE
-• Sonucu resim olarak paylaş: kazanan, sıralama ve oyunun enleri tek resimde.
+• Kazanan, sıralama ve ceza kralı tek ekranda; Paylaş'a bas, resim olarak gitsin.
+• Seri bitince bütün oyunların skorunu tek özette gör.
 • Aynı oyuncularla tek dokunuşla yeni oyuna başla.
 
 OYUN GEÇMİŞİ VE İSTATİSTİK

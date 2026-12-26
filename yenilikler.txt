@@ -1,5 +1,6 @@
-• Yeni oyun ekranı okey masası gibi: herkes adını oturduğu yere yazar. Eşlide karşılıklı oturanlar eş olur.
-• Oyun başlarken ilk kim dağıtıyor diye sorulur, sıra her elde sağdakine geçer. İstemezsen kapatabilirsin.
-• Eşlide ceza kişiye yazılır, oyun sonunda kimin kaç ceza yedirdiği görünür.
-• Fotoğrafla saymada kamera uygulamanın içinde: ıstakayı çerçeveye al ve çek.
-• Bitirdiğin oyuna devam edebilir ya da uzatabilirsin.
+• Oyun bitince sıralama, ceza kralı ve Paylaş düğmesi tek ekranda.
+• 2 galibiyetli seri bitince bütün oyunların özeti çıkar.
+• Bu elin cezaları ayrı görünür. Eşlide ceza yine takıma yazılır.
+• Yer değiştiren olursa oyun sürerken düzelt: ⋯ › Ayarlar › Oturma düzeni.
+• Oyunun kaçta başladığı sol üstte, seri skoru iki takımın ortasında.
+• Uzun skorlar taşa sığıyor, küçük telefonlarda yazılar kesilmiyor.
