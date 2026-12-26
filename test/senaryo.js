@@ -156,6 +156,27 @@
       closeAll();
     });
 
+    // Ayarlar > Oturma düzeni: iki kişi yer değişir, puan kişiyle gider, bu eli dağıtan aynı kişi kalır
+    await run('oturma düzeni', async () => {
+      const oku = () => [...document.querySelectorAll('.trow .ttw')].map(t => [t.querySelector('.t').textContent, t.querySelector('.v').textContent, !!t.querySelector('.dgt')].join(':'));
+      const once = oku();
+      const degis = async (a, b) => {
+        await tap('[data-act=menu]');
+        await tap(S + '[data-a=settings]');
+        await tap(S + '[data-a=otur]');
+        await tap(S + `.masa [data-i="${a}"]`);
+        await tap(S + `.masa [data-i="${b}"]`);
+        if (a === 0) await shot('19-oturma');
+        await tap(S + '[data-a=ok]');
+        await sleep(300);
+      };
+      await degis(0, 3);
+      const ara = oku();
+      if (ara[0] !== once[3] || ara[3] !== once[0] || ara[1] !== once[1]) throw new Error('yerler: ' + ara.join(' / '));
+      await degis(3, 0);
+      if (oku().join() !== once.join()) throw new Error('eski yerlerine dönmediler');
+    });
+
     const bitir = async () => {
       await tap('[data-act=menu]');
       await tap(S + '[data-a=end]');
@@ -164,11 +185,10 @@
     };
     await run('biten oyuna devam et', async () => {
       await bitir();
-      await tap('#win [data-w=ok]');
+      if ($('#win [data-w=uzat]').textContent !== 'Oyuna devam et') throw new Error('erken biten oyunda "Oyuna devam et" yok');
+      await tap('#win [data-w=kapat]');
       await sleep(400);
-      if ($(S + '[data-a=extra]')) throw new Error('erken biten oyunda uzatma düğmesi görünüyor');
-      closeAll();
-      await sleep(400);
+      if (vis($('#win'))) throw new Error('oyun sonu ekranı kapanmadı');
       if ($('.yz .addc')) throw new Error('biten oyunda el girilebiliyor');
       await tap('.extr [data-act=unend]');
       await waitFor(() => $('.yz .addc'), 3000, 'devam eden oyunda el girme');
@@ -179,14 +199,17 @@
       await bitir();
       await sleep(900);
       await shot('11-kazanan');
-      await tap('#win [data-w=ok]');
+      if (document.querySelectorAll('#win .fin-r').length !== 4) throw new Error('sıralamada dört oyuncu yok');
+      await tap('#win [data-w=kapat]');
       await sleep(400);
       await shot('15-sonuclar');
+      await tap('.over [data-act=results]');
+      await sleep(300);
     });
 
     let resim = null;
     await run('sonuç resmi', async () => {
-      if (!vis($(S + '[data-a=resim]'))) throw new Error('Paylaş düğmesi yok');
+      if (!vis($('#win [data-w=resim]'))) throw new Error('Paylaş düğmesi yok');
       resim = await window.ybSonucResmi();
       R.bilgi.sonucResmi = resim ? Math.round(resim.length / 1024) + ' KB' : 'yok';
       if (!resim || resim.length < 40000) throw new Error('resim çizilemedi');
@@ -194,7 +217,7 @@
 
     await run('aynı oyuncularla yeni oyun', async () => {
       const once = window.ybDurum().kod;
-      await tap(S + '[data-a=again]');
+      await tap('#win [data-w=again]');
       await waitFor(() => $('.yz .addc') || $('[data-act=el]'), 4000, 'yeni oyun tablosu');
       const d = window.ybDurum();
       if (d.kod !== once || d.gorunum !== 'game') throw new Error('masa kodu değişti ya da oyun açılmadı');
@@ -202,6 +225,49 @@
       if (!d.ekranAcik) throw new Error('oyun ekranında ekranı açık tutma çalışmıyor');
       await sleep(300);
       closeAll();
+    });
+
+    // 2 galibiyetli eşli seri: ara oyunda küçük kutu, seri bitince özet ekranı
+    await run('eşli seri', async () => {
+      await tap('[data-act=home]');
+      await tap('[data-act=newgame]');
+      await tap('[data-act=mode][data-v=esli]');
+      ['Ali', 'Ayşe', 'Mehmet', 'Zeynep'].forEach((n, i) => { const f = $('#nm-' + i); f.value = n; f.dispatchEvent(new Event('input', { bubbles: true })); });
+      await tap('[data-act=seri][data-v="2"]');
+      for (let i = 0; i < 12; i++) $('[data-act="base-"]').click(); // 1 + 1 el
+      await tap('[data-act=start]');
+      await tap(S + '.sec [data-i="0"]');
+      const el = async () => {
+        await tap('.yz .addc');
+        await tap(S + '.kp [data-k=minus]');
+        for (const ch of '101') await tap(S + `.kp [data-k="${ch}"]`);
+        await tap(S + '.kp [data-k=go]');
+        for (const ch of '202') await tap(S + `.kp [data-k="${ch}"]`);
+        await tap(S + '.kp [data-k=go]');
+        await tap(S + '[data-a=save]');
+        await sleep(300);
+      };
+      await el(); await el();
+      await waitFor(() => vis($('#win .wc')), 4000, 'ara oyun kutusu');
+      await sleep(600);
+      await shot('20-seri-ara');
+      await tap('#win [data-w=next]');
+      await waitFor(() => vis($('.sskor')) && /1 – 0/.test($('.sskor').textContent), 4000, 'seri skoru 1 – 0');
+      await el(); await el();
+      await waitFor(() => vis($('#win .fin-o.seri')) && /2 – 0/.test($('#win .fin-s').textContent), 4000, 'seri özeti 2 – 0');
+      if (document.querySelectorAll('#win .fin-g i').length !== 2) throw new Error('özette iki oyun yok');
+      const r = await window.ybSonucResmi();
+      if (!r || r.length < 40000) throw new Error('seri resmi çizilemedi');
+      await sleep(1200);
+      await shot('21-seri-sonu');
+      // sonraki denemeler için yarım bir tekli oyun
+      await tap('#win [data-w=new]');
+      await tap('[data-act=mode][data-v=tekli]');
+      ['Ali', 'Ayşe', 'Mehmet', 'Zeynep'].forEach((n, i) => { const f = $('#nm-' + i); f.value = n; f.dispatchEvent(new Event('input', { bubbles: true })); });
+      for (let i = 0; i < 9; i++) $('[data-act="base+"]').click();
+      await tap('[data-act=start]');
+      await tap(S + '.sec [data-i="0"]');
+      await waitFor(() => $('.yz .addc'), 3000, 'yeni tekli oyun');
     });
 
     await run('oyun geçmişi', async () => {

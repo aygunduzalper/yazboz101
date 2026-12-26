@@ -54,8 +54,8 @@ input{font:inherit;color:inherit}
 .trow[data-n="5"],.trow[data-n="6"]{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:16px}
 .tt{position:relative;background:var(--tile);color:var(--c);border-radius:12px;padding:8px 6px 9px;text-align:center;box-shadow:inset 0 -4px 0 var(--tileEdge),0 8px 18px rgba(0,0,0,.24)}
 .tt .nm{display:block;font:600 13px/1.25 Inter,sans-serif;color:#5d5546;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.tt .v{display:block;font:700 clamp(22px,6.6vw,32px)/1.08 Outfit,sans-serif;letter-spacing:-.02em;margin-top:3px;white-space:nowrap}
-.trow[data-n="2"] .v{font-size:clamp(34px,10vw,50px)}
+.tt .v{display:block;letter-spacing:-.02em;white-space:nowrap}
+.trow{--v:clamp(21px,6.4vw,30px)}.trow[data-n="2"]{--v:clamp(34px,10vw,50px)}
 .tt .dt{display:block;width:7px;height:7px;border-radius:50%;background:var(--c);margin:4px auto 2px}
 .tt.hid .v{opacity:.32;letter-spacing:.1em}
 .tt.top1{box-shadow:inset 0 -4px 0 var(--tileEdge),0 0 0 3px #f2c14e,0 8px 22px rgba(0,0,0,.3)}
@@ -227,7 +227,6 @@ table.yz{width:100%;border-collapse:collapse;table-layout:fixed}
 .kp .go{background:var(--pri);color:#fff;font:600 17px/1 Inter,sans-serif}
 .kp .op{color:var(--pri)}
 .kp .w2{grid-column:span 2}
-.kp .w3{grid-column:span 3}
 .kp .op{font:600 26px/1 Inter,sans-serif;color:var(--pri)}
 .kpx{font:600 .5em/1 Outfit,sans-serif;color:var(--mute);margin-right:4px;vertical-align:middle}
 .save{margin-top:12px;height:56px}
@@ -274,9 +273,6 @@ table.yz{width:100%;border-collapse:collapse;table-layout:fixed}
 .peers b{display:block;margin-bottom:4px}
 .peer{display:flex;align-items:center;gap:8px;font-size:14px;padding:3px 0}
 .fine{font-size:13px;color:var(--mute);margin:14px 0 0}
-.calc-d{padding:6px 4px 12px;text-align:right}
-.calc-d .ex{font-size:16px;color:var(--mute);min-height:22px;overflow-wrap:anywhere}
-.calc-d .re{font:600 46px/1.1 Outfit,sans-serif;letter-spacing:-.02em;overflow-wrap:anywhere}
 .ctot{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;padding:6px 2px 12px}
 .ctot .big{font:600 52px/1 Outfit,sans-serif;letter-spacing:-.02em}
 .ctot small{display:block;color:var(--mute);font-size:14px}
@@ -454,7 +450,9 @@ textarea.cp{width:100%;height:120px;border-radius:12px;border:1.5px solid var(--
 .ttw>.fk{margin-top:0}
 .ttw>.nm{display:block;max-width:100%;font:600 14px/1.2 Outfit,Inter,sans-serif;color:#f3e9cf;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .tt{width:100%;max-width:86px;border-radius:9px;padding:13px 4px 10px;box-shadow:0 6px 0 var(--tileEdge),0 9px 12px rgba(0,0,0,.38)}
-.tt .v{margin-top:0;font:700 clamp(21px,6.4vw,30px)/1.05 Outfit,sans-serif}
+/* uzun toplamlar (1056, −1111) taşa sığsın diye küçülür, taşın boyu değişmez */
+.tt .v{margin-top:0;font:700 var(--v) Outfit,sans-serif;line-height:calc(var(--v)*1.05)}
+.trow[data-n="2"] .v.u4{font-size:calc(var(--v)*.8)}.trow[data-n="2"] .v.u5{font-size:calc(var(--v)*.66)}.trow:not([data-n="2"]) .v.u5{font-size:calc(var(--v)*.84)}
 .tt .dt{margin:6px auto 0}
 .tt.top1{box-shadow:0 6px 0 var(--tileEdge),0 0 0 3px #f2c14e,0 9px 14px rgba(0,0,0,.4)}
 .ttw>.nm .crown{position:static;transform:none;display:inline-block;width:18px;height:14px;vertical-align:-1px;margin-right:4px}
@@ -571,11 +569,12 @@ a.btn{text-decoration:none}
 .tt .onde{position:absolute;top:-10px;left:50%;transform:translateX(-50%);background:#f2c14e;color:#3b2a00;font:800 10.5px/1 Outfit,Inter,sans-serif;letter-spacing:.7px;text-transform:uppercase;padding:4px 7px 3px;border-radius:7px;box-shadow:0 2px 0 rgba(0,0,0,.25);white-space:nowrap;z-index:2;pointer-events:none}
 /* seri skoru iki takımın ortasında; dokununca serinin oyunları. Yükseklik: üst boşluk + isim + ara + taşın yarısı */
 .trow{position:relative}
-.sskor{position:absolute;z-index:2;left:calc(max(16px,env(safe-area-inset-left,0px)) + 38.5px);right:calc(max(16px,env(safe-area-inset-right,0px)) - 8px);top:calc(58px + clamp(21px,6.4vw,30px)*.52);margin:0 auto;width:max-content;transform:translateY(-50%);padding:9px 8px;color:#f6d27a;font:700 23px/1 Outfit,Inter,sans-serif;white-space:nowrap;text-align:center}
+.sskor{position:absolute;z-index:2;left:calc(max(16px,env(safe-area-inset-left,0px)) + 38.5px);right:calc(max(16px,env(safe-area-inset-right,0px)) - 8px);top:calc(61px + var(--v)*.525);margin:0 auto;width:max-content;transform:translateY(-50%);padding:9px 8px;color:#f6d27a;font:700 23px/1 Outfit,Inter,sans-serif;white-space:nowrap;text-align:center}
 .sskor small{display:block;margin-bottom:5px;font:600 11.5px/1 Inter,sans-serif;color:rgba(255,255,255,.75)}
 .t2 .ic{width:12px;height:12px;vertical-align:-1.5px;margin-right:3px;stroke-width:2.4}
 @media(max-width:430px){#top .hr .ib{width:38px}}
 @media(max-width:360px){#top .hr .ib{width:35px}}
+@media(max-width:380px){.sskor{font-size:20px;padding:9px 4px}}
 #win .wseri{margin:10px 0 14px;font-size:14px;line-height:1.5;color:rgba(255,255,255,.86)}
 .rseri{margin:0 0 12px;font-size:14px;color:var(--mute)}
 .rseri b{color:var(--ink)}
@@ -2013,7 +2012,7 @@ let roomRef = null, peers = [];
 const live = {ok: false, err: null, tries: 0, retry: 0};
 // Otomatik testlerin ve hata ayıklamanın okuyabildiği kısa durum özeti (kişisel veri içermez)
 window.ybDurum = () => ({ayar: !!cap.fb, sunucu: !!cap.db, kimlik: !!cap.uid, gonderildi: !!live.ok, hata: live.err || null,
-  kod: game && !game.sample ? game.code : null, rol: role, izleyici: viewerStatus, katilim: joinCode, gorunum: view, ekranAcik: awakeOn});
+  kod: game ? game.code : null, rol: role, izleyici: viewerStatus, katilim: joinCode, gorunum: view, ekranAcik: awakeOn});
 let myClaim = null;
 let lastTot = null;
 let lastFk = null;
@@ -2043,9 +2042,9 @@ const valsNow = () => { const g = G(); return g && g.vals ? g.vals : prefs.vals;
 let pushT = null, writing = false, dirty = false;
 function saveGame() { if (game) { LS.set('yb.game', game); if (isOver(game)) archive(game); } else LS.del('yb.game'); schedulePush(); }
 function savePrefs() { LS.set('yb.prefs', prefs); }
-function schedulePush() { if (!cap.db || !game || game.sample) return; clearTimeout(pushT); pushT = setTimeout(pushNow, 300); }
+function schedulePush() { if (!cap.db || !game) return; clearTimeout(pushT); pushT = setTimeout(pushNow, 300); }
 async function pushNow() {
-  if (!cap.db || !game || game.sample) return;
+  if (!cap.db || !game) return;
   if (writing) { dirty = true; return; }
   writing = true;
   const snap = clone(game);
@@ -2057,7 +2056,7 @@ async function pushNow() {
     console.warn('Canlı skor gönderilemedi:', live.err, e && e.status ? 'HTTP ' + e.status : '', e && e.message ? e.message : '');
     // bağlantı gelince masa kendiliğinden açılsın: 3, 6, 12, 24, 30, 30… sn sonra yeniden dene
     live.tries = (live.tries || 0) + 1; clearTimeout(live.retry);
-    live.retry = setTimeout(() => { if (game && !game.sample && role !== 'viewer') pushNow(); }, Math.min(30000, 3000 * 2 ** (live.tries - 1)));
+    live.retry = setTimeout(() => { if (game && role !== 'viewer') pushNow(); }, Math.min(30000, 3000 * 2 ** (live.tries - 1)));
   }
   writing = false;
   if (view === 'game' && role !== 'viewer') renderTop();
@@ -2260,7 +2259,7 @@ function tilesRow(g) {
     const lead = vis && any && t[i] === min;
     const bump = vis && prev && prev[i] !== t[i];
     const rk = g.mode !== 'esli' && vis && any && n > 2 ? `<span class="rkn">${rank[i] + 1 - [...order].slice(0, rank[i]).filter(j => t[j] === t[i]).length}.</span>` : '';
-    return `<div class="ttw"><span class="nm"><span class="t">${esc(sideName(g, i))}</span>${rk}</span><div class="tt ${lead ? 'top1' : ''} ${vis ? '' : 'hid'} ${bump ? 'bump' : ''}" style="--c:${sideColor(g, i)}">${i === dl ? (role === 'admin' ? `<button class="dgb" data-act="dealer" aria-label="Bu eli ${esc(dn || sideName(g, i))} dağıtıyor">${dgBadge}</button>` : dgBadge) : ''}${lead && soloLead ? '<span class="onde">Önde</span>' : ''}<span class="v num">${vis ? fmt(t[i]) : '•••'}</span><span class="dt"></span></div>${fkOut(i)}</div>`;
+    return `<div class="ttw"><span class="nm"><span class="t">${esc(sideName(g, i))}</span>${rk}</span><div class="tt ${lead ? 'top1' : ''} ${vis ? '' : 'hid'} ${bump ? 'bump' : ''}" style="--c:${sideColor(g, i)}">${i === dl ? (role === 'admin' ? `<button class="dgb" data-act="dealer" aria-label="Bu eli ${esc(dn || sideName(g, i))} dağıtıyor">${dgBadge}</button>` : dgBadge) : ''}${lead && soloLead ? '<span class="onde">Önde</span>' : ''}<span class="v num ${vis && fmt(t[i]).length > 3 ? 'u' + Math.min(5, fmt(t[i]).length) : ''}">${vis ? fmt(t[i]) : '•••'}</span><span class="dt"></span></div>${fkOut(i)}</div>`;
   }).join('')}${seriSkorBtn(g)}</div>${dn ? `<${role === 'admin' ? 'button data-act="dealer"' : 'div'} class="dgn">Bu eli <b>${esc(dn)}</b> dağıtıyor</${role === 'admin' ? 'button' : 'div'}>` : ''}${hid}`;
 }
 /* başlığın altı: kaç el oynanacağı ve oyunun başlama saati (seride her oyunun kendi saati) */
@@ -2341,7 +2340,7 @@ function renderMain() {
 
 function homeView() {
   const g = game;
-  const resume = g ? `<section class="resume"><b>${g.sample ? 'Örnek oyun' : 'Devam eden oyun'}</b><small>${isOver(g) ? 'Oyun bitti' : esc(handTitle(g, curHand(g)))} · ${esc(planText(g))}${g.sample ? '' : ' · Masa ' + esc(g.code)}</small>
+  const resume = g ? `<section class="resume"><b>Devam eden oyun</b><small>${isOver(g) ? 'Oyun bitti' : esc(handTitle(g, curHand(g)))} · ${esc(planText(g))} · Masa ${esc(g.code)}</small>
       <div class="rs-names">${g.sides.map((s, i) => `<span>${tb(g, i)}${esc(sideName(g, i))}</span>`).join('')}</div>
       <button class="btn pri wide" data-act="resume">${ic('play')}Devam et</button></section>` : '';
   const mi = (act, icon, color, text) => `<button class="mi" data-act="${act}"><span class="mic" style="--k:${color}">${ic(icon)}</span><span class="t">${text}</span>${ic('chev')}</button>`;
@@ -2452,17 +2451,15 @@ $('#app').addEventListener('click', e => {
     case 'base+': setup.base = Math.min(40, setup.base + 1); renderMain(); break;
     case 'hide': setup.hide = !setup.hide; renderMain(); break;
     case 'seri': setup.seri = +b.dataset.v || 1; renderMain(); break;
-    case 'nextseri': nextSeriGame(); break;
     case 'hseri': case 'serig': openSeri(b.dataset.id); break;
     case 'start': startGame(); break;
     case 'join': openJoin(); break;
-    case 'vals': openValues(); break;
     case 'settings': openSettings(); break;
     case 'undo': undo(); break;
     case 'edit': openRecords(); break;
     case 'eye': toggleEye(); break;
     case 'menu': openMenu(); break;
-    case 'ceza': case 'odul': openPen(b.dataset.s != null ? +b.dataset.s : null); break;
+    case 'ceza': openPen(b.dataset.s != null ? +b.dataset.s : null); break;
     case 'el': openEl(b.dataset.s != null ? +b.dataset.s : 0); break;
     case 'share': openShare(); break;
     case 'extra': addExtra(); break;
@@ -2472,12 +2469,10 @@ $('#app').addEventListener('click', e => {
     case 'results': openResults(); break;
     case 'me': openMe(); break;
     case 'myhand': openMyHand(); break;
-    case 'calc': openCalc(); break;
     case 'count': openCount({}); break;
     case 'book': openBook(); break;
     case 'adopt': adopt(); break;
     case 'nobanner': prefs.noAppBanner = true; savePrefs(); renderMain(); break;
-    case 'live': openLive(); break;
     case 'getapp': { const u = storeURL(); if (u) window.open(u, '_blank', 'noopener'); break; }
     case 'dropx': dropExtra(); break;
     case 'droph': dropHand(); break;
@@ -2503,7 +2498,7 @@ $('#main').addEventListener('keydown', e => {
   if (nx) nx.focus(); else e.target.blur();
 });
 
-const unfinished = () => game && !game.sample && !isOver(game) && game.entries.length > 0;
+const unfinished = () => game && !isOver(game) && game.entries.length > 0;
 async function startGame() {
   if (unfinished() && !(await ask('Devam eden oyun var', 'Yeni oyun başlarsa devam eden oyun yarım kalır; oyun geçmişinde görünmeye devam eder. Başlatılsın mı?', 'Yeni oyunu başlat', true))) return;
   const esli = setup.mode === 'esli', yer = [0, 1, 2, 3].filter(i => setup.names[i] != null);
@@ -2513,7 +2508,7 @@ async function startGame() {
     if (ilk == null) return;
     if (ilk < 0) { prefs.dagGizle = true; savePrefs(); }
   }
-  if (game && !game.sample) archive(game);
+  if (game) archive(game);
   const raw = yer.map(i => setup.names[i].trim());
   const sides = esli ? [0, 1].map(t => { const p = [raw[t], raw[t + 2]]; return p[0] || p[1] ? {n: teamOf(setup.names, t), p} : {n: teamOf(setup.names, t)}; })
     : raw.map((n, i) => ({n: n || `Oyuncu ${i + 1}`}));
@@ -2531,7 +2526,7 @@ async function startGame() {
 }
 /* Aynı oyuncular, aynı el sayısı ve ayarlarla hemen yeni oyun. Masa kodu değişmez: QR ile izleyenler bağlı kalır. */
 function rematch() {
-  const old = game; if (!old || old.sample || !isOver(old) || seriDevam(old)) return;
+  const old = game; if (!old || !isOver(old) || seriDevam(old)) return;
   archive(old);
   const base = old.seri && old.seri.base != null ? old.seri.base : prefs.lastSetup && prefs.lastSetup.base || old.base;
   game = {v: 2, code: old.code, mode: old.mode, sides: clone(old.sides), base, extra: 0, hide: old.fmt !== 'plain',
@@ -2760,7 +2755,6 @@ function openEl(side = 0) {
     if (a === 'pick') { commit(); st.act = +b.dataset.i; const v = st.vals[st.act]; if (v != null) { setVal(v); st.fresh = true; } draw(); return; }
     if (a === 'sc') { if (st.act < 0) return; const r = elShortcuts(fixVals(g.vals), g.mode === 'esli')[+b.dataset.i]; st.vals[st.act] = r.v; st.labs[st.act] = r.n; st.buf = ''; st.neg = false; advance(); draw(); return; }
     if (a === 'claim') { setVal(Number(b.dataset.v)); st.fresh = true; draw(); return; }
-    if (a === 'calc') { openCalc({start: cur(), onUse: v => { setVal(v); st.fresh = false; draw(); }}); return; }
     if (a === 'count') { openCount({onUse: v => { setVal(v); st.fresh = false; draw(); }}); return; }
     if (k) {
       if (st.act < 0) return;
@@ -3302,7 +3296,7 @@ function openLive() {
     if (a === 'go') {
       const v = s.body.querySelector('#siteurl').value;
       const b = s.body.querySelector('[data-a="go"]'); b.disabled = true; b.textContent = 'Bağlanıyor…';
-      try { await useFB(await fetchSiteConfig(v)); toast('Canlı paylaşım açıldı'); if (game && !game.sample) { if (cap.uid) game.adminId = cap.uid; pushNow(); joinRoomFor(game.code, true); } render(); refreshSheets(); draw(); }
+      try { await useFB(await fetchSiteConfig(v)); toast('Canlı paylaşım açıldı'); if (game) { if (cap.uid) game.adminId = cap.uid; pushNow(); joinRoomFor(game.code, true); } render(); refreshSheets(); draw(); }
       catch (err) { b.disabled = false; b.textContent = 'Bağlan'; toast(err && err.code === 'cfg' ? 'Sitenin ayarları eksik (config.js)' : 'Siteye ulaşılamadı. Adresi kontrol et.'); }
     }
     if (a === 'off') { LS.del('yb.cfg'); LS.del('yb.fbauth'); toast('Bağlantı kaldırıldı. Uygulama yeniden açılınca geçerli olur.'); closeSheet(s); }
@@ -3363,7 +3357,7 @@ const hashCode = () => { const m = /^#masa-([a-z0-9]{4,8})$/i.exec(location.hash
 function clearHash() { try { history.replaceState(history.state, '', /^\/m\//.test(location.pathname) ? '/' : location.pathname); } catch (e) { try { location.hash = ''; } catch (e2) {} } }
 function startViewer(code) {
   code = String(code).toUpperCase();
-  if (game && !game.sample && game.code === code) { role = 'admin'; view = 'game'; clearHash(); closeAll(); render(); return; }
+  if (game && game.code === code) { role = 'admin'; view = 'game'; clearHash(); closeAll(); render(); return; }
   role = 'viewer'; joinCode = code; remote = null; lastTot = null; leftCode = null;
   /* pencereler izleyici moduna geçtikten sonra kapanır: geçmişe gereksiz bir geri adımı eklenmez */
   closeAll();
@@ -3410,7 +3404,7 @@ function leaveViewer() {
   leftCode = joinCode; // geri tuşu kaydı eski #masa- adresine dönünce masaya yeniden bağlanmasın
   role = game ? 'admin' : null; view = 'home'; remote = null; joinCode = null; viewerStatus = 'idle'; lastTot = null;
   clearHash(); closeAll(); render();
-  if (game && !game.sample) joinRoomFor(game.code, true);
+  if (game) joinRoomFor(game.code, true);
 }
 function adopt() {
   if (!remote) return;
@@ -3477,58 +3471,6 @@ function openMyHand() {
     if (k) { const r = kpApply(st, k); if (r === 'go') { send(kpVal(st)); return; } draw(); }
   });
   s.redraw = draw;
-  draw();
-}
-
-/* ---------- Hesap makinesi ---------- */
-function calcEval(ex) {
-  const toks = String(ex).replace(/−/g, '-').match(/\d+(?:\.\d+)?|[+\-×÷]/g);
-  if (!toks) return null;
-  const out = [], ops = [];
-  let i = 0, sign = 1;
-  while (toks[i] === '-' || toks[i] === '+') { if (toks[i] === '-') sign = -sign; i++; }
-  if (i >= toks.length || !/\d/.test(toks[i])) return null;
-  out.push(sign * parseFloat(toks[i++]));
-  while (i < toks.length) {
-    const op = toks[i++]; if (i >= toks.length) break;
-    let sg = 1; while (toks[i] === '-' || toks[i] === '+') { if (toks[i] === '-') sg = -sg; i++; }
-    if (i >= toks.length || !/\d/.test(toks[i])) break;
-    const v = sg * parseFloat(toks[i++]);
-    if (op === '×' || op === '÷') { const a = out.pop(); out.push(op === '×' ? a * v : (v === 0 ? NaN : a / v)); }
-    else { ops.push(op); out.push(v); }
-  }
-  let r = out[0];
-  for (let j = 0; j < ops.length; j++) r = ops[j] === '+' ? r + out[j + 1] : r - out[j + 1];
-  return Number.isFinite(r) ? Math.round(r * 100) / 100 : null;
-}
-function openCalc({start = null, onUse = null} = {}) {
-  const s = openSheet({title: 'Hesap makinesi'});
-  let ex = start ? fmt(start) : '';
-  const OPS = '+−×÷';
-  function draw() {
-    const r = calcEval(ex);
-    s.body.innerHTML = `<div class="calc-d"><div class="ex num">${esc(ex) || '&nbsp;'}</div><div class="re num">${r == null ? '0' : fmt(r)}</div></div>
-      <div class="kp">
-        <button class="fn" data-c="C">C</button><button class="fn" data-c="bs" aria-label="Sil">${ic('back')}</button><button class="fn" data-c="x2">×2</button><button class="op" data-c="÷">÷</button>
-        <button data-c="7">7</button><button data-c="8">8</button><button data-c="9">9</button><button class="op" data-c="×">×</button>
-        <button data-c="4">4</button><button data-c="5">5</button><button data-c="6">6</button><button class="op" data-c="−">−</button>
-        <button data-c="1">1</button><button data-c="2">2</button><button data-c="3">3</button><button class="op" data-c="+">+</button>
-        <button class="w3" data-c="0">0</button><button class="go" data-c="=">=</button>
-      </div>
-      ${onUse ? `<button class="btn pri wide save" data-c="use" ${r == null ? 'disabled' : ''}>Bu sonucu kullan</button>` : ''}`;
-  }
-  s.body.addEventListener('click', e => {
-    const b = e.target.closest('[data-c]'); if (!b || b.disabled) return;
-    const c = b.dataset.c;
-    if (c === 'C') ex = '';
-    else if (c === 'bs') ex = ex.slice(0, -1);
-    else if (c === 'x2') { const r = calcEval(ex); if (r != null) ex = fmt(r * 2); }
-    else if (c === '=') { const r = calcEval(ex); if (r != null) ex = fmt(r); }
-    else if (c === 'use') { const r = calcEval(ex); if (r != null) { closeSheet(s); onUse(Math.round(r)); } return; }
-    else if (OPS.includes(c)) { if (ex && OPS.includes(ex.slice(-1))) ex = ex.slice(0, -1) + c; else if (ex || c === '−') ex += c; }
-    else if (ex.length < 40) ex += c;
-    draw();
-  });
   draw();
 }
 
@@ -4367,7 +4309,7 @@ function openMenu() {
   if (!viewer && game && !isOver(game)) items.splice(items.length - 2, 0, ['deste', 'dag', 'Kim dağıtıyor']);
   if (!viewer && game && canDropExtra(game)) items.splice(items.length - 2, 0, ['minus', 'dropx', 'Uzatma elini kaldır']);
   if (!viewer && game && !isOver(game) && game.done >= 1) items.splice(items.length - 1, 0, ['trophy', 'end', 'Oyunu bitir']);
-  s.body.innerHTML = `<div class="menu">${items.map(([i, a, l]) => `<button class="mi ${a === 'leave' ? 'dg' : ''}" data-a="${a}"><span class="mic" style="--k:${a === 'leave' ? 'var(--red)' : a === 'vals' ? 'var(--gold)' : 'var(--pri)'}">${ic(i)}</span><span class="t">${l}</span>${a === 'dag' ? `<span class="sw ${game.dag ? 'on' : ''}"></span>` : ic('chev')}</button>`).join('')}</div>`;
+  s.body.innerHTML = `<div class="menu">${items.map(([i, a, l]) => `<button class="mi ${a === 'leave' ? 'dg' : ''}" data-a="${a}"><span class="mic" style="--k:${a === 'leave' ? 'var(--red)' : 'var(--pri)'}">${ic(i)}</span><span class="t">${l}</span>${a === 'dag' ? `<span class="sw ${game.dag ? 'on' : ''}"></span>` : ic('chev')}</button>`).join('')}</div>`;
   s.body.addEventListener('click', e => {
     const a = e.target.closest('[data-a]')?.dataset.a; if (!a) return;
     /* aç/kapa: kapanınca yeni oyunlarda da sorulmaz; açılınca bu eli kimin dağıttığı seçilir */
@@ -4379,7 +4321,7 @@ function openMenu() {
       return;
     }
     closeSheet(s);
-    ({home: () => { if (viewer) leaveViewer(); else { view = 'home'; render(); } }, book: () => openBook(), vals: () => openValues(), me: () => openMe(), count: () => openCount({}), edit: () => openRecords(), results: () => openResults(), settings: () => openSettings(), leave: () => leaveViewer(),
+    ({home: () => { if (viewer) leaveViewer(); else { view = 'home'; render(); } }, book: () => openBook(), me: () => openMe(), settings: () => openSettings(), leave: () => leaveViewer(),
       new: () => { setup = freshSetup(); view = 'setup'; render(); }, end: () => endGame(), dropx: () => dropExtra()})[a]();
   });
 }
@@ -4523,7 +4465,7 @@ function showFinal(g, yeni = false) {
       <div class="fin-d"><button class="btn alt" data-w="resim">${ic('share')}Paylaş</button>
         ${ben ? `<button class="btn yen" data-w="${devam ? 'next' : 'again'}">${ic('play')}${devam ? 'Sonraki oyuna geç' : `Aynı oyuncularla yeni ${seri ? 'seri' : 'oyun'}`}</button>
         <div class="iki"><button class="btn" data-w="uzat">${g.ended ? 'Oyuna devam et' : 'Oyunu uzat'}</button>${devam ? '' : '<button class="btn" data-w="new">Oyuncuları değiştir</button>'}</div>` : ''}</div></div>`,
-    yeni, ben && !g.sample ? () => askReview(histId(g)) : null);
+    yeni, ben ? () => askReview(histId(g)) : null);
   el.onclick = e => {
     const b = e.target.closest('[data-w]'), a = b && b.dataset.w; if (!a) return;
     if (a === 'resim') { shareResult(b); return; }
@@ -4574,7 +4516,7 @@ async function initCaps() {
 }
 async function afterCaps() {
   if (role === 'viewer') { watch(); return; }
-  if (game && !game.sample) { if (cap.uid) game.adminId = cap.uid; pushNow(); joinRoomFor(game.code, true); }
+  if (game) { if (cap.uid) game.adminId = cap.uid; pushNow(); joinRoomFor(game.code, true); }
   render(); refreshSheets();
 }
 
@@ -4584,7 +4526,7 @@ let histTab = 'list', histPer = 'all';
 const histId = g => g.code + ':' + (g.created || 0);
 const nkey = n => String(n || '').trim().toLocaleLowerCase('tr');
 function archive(g) {
-  if (!g || g.sample || !g.entries || !g.entries.length) return;
+  if (!g || !g.entries || !g.entries.length) return;
   const h = (LS.get('yb.hist', []) || []).filter(Boolean);
   const rec = clone(g); delete rec.vals; delete rec.adminId;
   const id = histId(g), k = h.findIndex(x => histId(x) === id);
@@ -4593,7 +4535,7 @@ function archive(g) {
   LS.set('yb.hist', h.slice(0, HIST_MAX));
 }
 function archiveSeen(g) {
-  if (!g || g.sample || !g.entries || !g.entries.length) return;
+  if (!g || !g.entries || !g.entries.length) return;
   const h = (LS.get('yb.hist', []) || []).filter(Boolean);
   const rec = clone(g); delete rec.vals; delete rec.adminId; rec.izlendi = true;
   const me = myIdx(); if (me != null) rec.ben = me;
@@ -4604,7 +4546,7 @@ function archiveSeen(g) {
 }
 function histGames() {
   const h = (LS.get('yb.hist', []) || []).filter(Boolean);
-  if (game && !game.sample && game.entries.length) {
+  if (game && game.entries.length) {
     const k = h.findIndex(x => histId(x) === histId(game));
     if (k >= 0) h[k] = clone(game); else h.unshift(clone(game));
   }
@@ -4670,7 +4612,7 @@ function histTop() {
   return head + tabs + per;
 }
 function histCard(g) {
-  const over = isOver(g), cur = game && !game.sample && histId(game) === histId(g), t = totals(g), vis = showTotals(g);
+  const over = isOver(g), cur = game && histId(game) === histId(g), t = totals(g), vis = showTotals(g);
   const order = g.sides.map((x, i) => i).sort((a, b) => vis ? t[a] - t[b] : a - b), w = winners(g);
   const tag = (g.izlendi ? '<span class="htag iz">İzledin</span>' : '') + (over ? (g.ended ? '<span class="htag off">Erken bitti</span>' : '') : cur ? '<span class="htag on">Devam ediyor</span>' : g.izlendi ? '' : '<span class="htag off">Yarım kaldı</span>');
   const line = over ? `${CROWN}<span>${esc(w.idx.map(i => sideName(g, i)).join(' ve '))} ${w.idx.length > 1 ? 'berabere' : winWord(g)}</span>`
@@ -4729,7 +4671,7 @@ function histView() {
     (rec.length ? `<div class="hgrp">Rekorlar</div><div class="hrec">${rec.slice(0, 4).map(([a, n, v, c]) => `<div><small>${a}</small><b>${esc(n)}</b><span style="color:${c}">${v}</span></div>`).join('')}</div>` : '');
 }
 function openHist(id) {
-  if (game && !game.sample && histId(game) === id) { closeAll(); view = 'game'; render(); return; }
+  if (game && histId(game) === id) { closeAll(); view = 'game'; render(); return; }
   const g = (LS.get('yb.hist', []) || []).find(x => x && histId(x) === id); if (!g) return;
   g.vals = clone(prefs.vals);
   const s = openSheet({title: `${histDate(g.created)} · ${g.mode === 'esli' ? 'Eşli' : 'Tekli'}`});
