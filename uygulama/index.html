@@ -523,6 +523,10 @@ textarea.cp{width:100%;height:120px;border-radius:12px;border:1.5px solid var(--
 .fk b{display:block;font:700 11.5px/1.2 Inter,sans-serif;white-space:nowrap}
 .fk i{display:block;font:800 9.5px/1.2 Inter,sans-serif;font-style:normal;letter-spacing:.06em;text-transform:uppercase;color:#ffb4a8}
 /* uzatma satırındaki kaldır düğmesi ve tablonun altındaki düğmeler */
+.yz td.hn span small{font-size:9.5px;font-weight:600;opacity:.75;margin-left:1px}
+.yz td.uz span{display:inline-block;height:auto;min-width:0;padding:5px 3px;white-space:nowrap}
+.yz td.uz.hx span{padding:3px 5px;line-height:1.05;vertical-align:middle;text-align:center}
+.yz td.hn.hx span small{display:block;margin:0}
 .yz td.hn.hx{white-space:nowrap;padding:0}
 .yz td.hn.hx span{min-width:0;padding:0 1px}
 .yz td.hn .dropx{display:inline-grid;place-items:center;width:19px;height:19px;margin-left:2px;border-radius:50%;background:var(--redbg);color:var(--red);font:700 16px/1 Inter,sans-serif;vertical-align:middle}
@@ -2024,14 +2028,19 @@ const isOver = g => !!g.ended || g.done >= totalHands(g);
 const curHand = g => g.ended ? Math.max(1, g.done) : Math.min(g.done + 1, totalHands(g));
 const penHand = g => isOver(g) ? g.done : g.done + 1;
 const totals = g => { const t = g.sides.map(() => 0); for (const e of g.entries) if (t[e.s] != null) t[e.s] += e.v; return t; };
-/* reHide: son elden sonra (uzatmada) isteyerek yeniden gizlenmiş toplamlar; oyun bitince açılır */
-const showTotals = g => isOver(g) || (!g.reHide && (!g.hide || g.done >= g.base));
+/* Gizli toplamlar gerçek son elden bir önceki elden sonra açılır; oyun uzatılırsa açılış da kayar (1.6.0'da uzatılmış oyunda acik yoktur: eski kural).
+   acik: toplamlar açıldıktan sonra uzatıldı, açık kalır. reHide: açıldıktan sonra isteyerek yeniden gizlendi; oyun bitince açılır */
+const acilis = g => g.extra && g.acik == null ? g.base : totalHands(g) - 1;
+const acildi = g => !!g.acik || g.done >= acilis(g);
+const showTotals = g => isOver(g) || (!g.reHide && (!g.hide || acildi(g)));
 const sideColor = (g, i) => g.mode === 'esli' ? TEAM_COLORS[i % 2] : SIDE_COLORS[i % 6];
 const sideName = (g, i) => (g.sides[i] && g.sides[i].n) || (g.mode === 'esli' ? `${i + 1}. takım` : `Oyuncu ${i + 1}`);
 /* "10 + 1" biçimi yalnızca toplamlar gizli başlatılan oyunlarda; açık oyunlarda eller düz sayılır (11, 12...) */
 const plusFmt = g => g.fmt !== 'plain';
-const handLabel = (g, h) => !plusFmt(g) || h <= g.base ? String(h) : h === g.base + 1 ? 'Son' : 'U' + (h - g.base - 1);
-const handTitle = (g, h) => !plusFmt(g) || h <= g.base ? `${h}. el` : h === g.base + 1 ? 'Son el' : `Uzatma ${h - g.base - 1}`;
+/* Uzatma elleri sayıdan devam eder: 12 (U), 13 (U) */
+const uzatmaMi = (g, h) => plusFmt(g) && h > g.base + 1;
+const handLabel = (g, h) => plusFmt(g) && h === g.base + 1 && !g.extra ? 'Son' : uzatmaMi(g, h) ? `${h} (U)` : String(h);
+const handTitle = (g, h) => !plusFmt(g) ? `${h}. el` : h === totalHands(g) ? `Son el${g.extra ? ` (${h})` : ''}` : `${h}. el${uzatmaMi(g, h) ? ' (U)' : ''}`;
 const planText = g => plusFmt(g) ? `${g.base} + 1${g.extra ? ' + ' + g.extra : ''} el` : `${g.base + 1 + (g.extra || 0)} el`;
 const tb = (g, i, cls = '') => `<span class="tb ${cls}" style="--c:${sideColor(g, i)}">${esc(ini(sideName(g, i)))}</span>`;
 const G = () => role === 'viewer' ? (remote && remote.game) : game;
@@ -2249,7 +2258,7 @@ function tilesRow(g) {
     if (!d) return `<span class="fk"><small>${who} ile</small><b>berabere</b></span>`;
     return `<span class="fk ${r === 0 ? 'up' : ''}" title="${r === 0 ? `${who} oyuncusundan ${fmt(d)} puan önde` : `${who} oyuncusundan ${fmt(d)} puan geride`}"><small>${esc(trAbl(sideName(g, nb)))}</small><b>${fmt(d)} ${r === 0 ? 'önde' : 'geride'}</b></span>`;
   };
-  const hid = vis ? '' : `<p class="hnote">${ic('eyeoff')}${g.reHide && g.done >= g.base ? 'Toplamlar uzatma bitince açılacak' : `Toplamlar ${g.base}. elden sonra açılacak`}</p>`;
+  const hid = vis ? '' : `<p class="hnote">${ic('eyeoff')}${g.reHide && acildi(g) ? 'Toplamlar uzatma bitince açılacak' : `Toplamlar ${acilis(g)}. elden sonra açılacak`}</p>`;
   const fkKey = g.code + ':' + (g.created || 0), fkPrev = lastFk && lastFk.key === fkKey ? lastFk.txt : null, fkNow = g.sides.map((x, i) => fk(i));
   lastFk = {key: fkKey, txt: fkNow};
   const fkOut = i => fkPrev && fkNow[i] && fkPrev[i] !== fkNow[i] ? fkNow[i].replace('class="fk', 'class="fk flash') : fkNow[i];
@@ -2362,7 +2371,7 @@ function gameView(g, admin, head) {
     const cls = !over && h === cur ? 'cur' : h > g.done ? 'fut' : '';
     const dx = admin && h === totalHands(g) ? canDropExtra(g) ? `<button class="dropx" data-act="dropx" aria-label="Bu uzatma elini kaldır" title="Uzatma elini kaldır">−</button>`
       : canDropHand(g) ? `<button class="dropx" data-act="droph" aria-label="Bu eli kaldır" title="Bu eli kaldır, el sayısı bir azalsın">−</button>` : '' : '';
-    rows += `<tr class="${cls}"><td class="hn${dx ? ' hx' : ''}"><span>${esc(handLabel(g, h))}</span>${dx}</td>${g.sides.map((s, i) => {
+    rows += `<tr class="${cls}"><td class="hn${uzatmaMi(g, h) ? ' uz' : ''}${dx ? ' hx' : ''}"><span>${handLabel(g, h).replace(' (U)', '<small>(U)</small>')}</span>${dx}</td>${g.sides.map((s, i) => {
       const el = g.entries.filter(e => e.h === h && e.s === i && e.k === 'el');
       const sum = el.reduce((a, e) => a + e.v, 0);
       const main = el.length ? `<b class="${sum < 0 ? 'neg' : ''}">${fmt(sum)}</b>` : '';
@@ -2544,15 +2553,15 @@ function freshSetup() {
 function toggleEye() {
   if (!game) return;
   if (isOver(game)) { toast('Oyun bitti, toplamlar açık'); return; }
-  if (game.done >= game.base) mutate(g => { g.reHide = !g.reHide; }, {undo: false});
+  if (acildi(game)) mutate(g => { g.reHide = !g.reHide; }, {undo: false});
   else mutate(g => { g.hide = !g.hide; }, {undo: false});
   toast(showTotals(game) ? 'Toplamlar açıldı' : 'Toplamlar gizlendi');
 }
-/* Uzatma eli: toplamlar açıksa istenirse yeniden gizlenebilir, kendiliğinden gizlenmez */
+/* Uzatma eli: toplamlar açıldıysa istenirse yeniden gizlenebilir, kendiliğinden gizlenmez; daha açılmadıysa açılış yeni son elden önceye kayar */
 function addExtra() {
   if (!game) return;
-  const add = hide => { mutate(g => { g.extra = (g.extra || 0) + 1; if (g.done >= g.base) g.reHide = !!hide; }); toast(hide ? 'Uzatma eli eklendi, toplamlar gizlendi' : 'Uzatma eli eklendi', undo); };
-  if (!showTotals(game) || game.done < game.base) { add(false); return; }
+  const add = hide => { mutate(g => { const acik = acildi(g); if (showTotals(g) && acik) g.reHide = !!hide; g.acik = acik; g.extra = (g.extra || 0) + 1; }); toast(hide ? 'Uzatma eli eklendi, toplamlar gizlendi' : 'Uzatma eli eklendi', undo); };
+  if (!showTotals(game) || !acildi(game)) { add(false); return; }
   const s = openSheet({title: 'Uzatma eli', center: true});
   s.body.innerHTML = `<p style="margin:4px 0 0">Bir el daha eklenecek. İstersen uzatma bitene kadar toplamları gizleyebilirsin.</p>
     <div class="row2"><button class="btn" data-a="hide">${ic('eyeoff')}Gizle ve ekle</button><button class="btn pri" data-a="add">${ic('plus')}Ekle</button></div>`;
@@ -2592,7 +2601,7 @@ function dropExtra() {
   if (isOver(game)) celebrate(game);
 }
 /* El sayısını azalt: uzatma yokken planlanan son el, uzatma eli gibi kaldırılır (henüz oynanmamışsa).
-   Toplamlar gizliyse açılacakları el de kendiliğinden bir öne gelir (açılış g.base'e bağlı). */
+   Toplamlar gizliyse açılacakları el de kendiliğinden bir öne gelir (açılış el sayısına bağlı). */
 const canDropHand = g => !!g && !g.ended && !(g.extra > 0) && g.base >= 1 && g.done < totalHands(g) && !g.entries.some(e => (e.h || 0) >= totalHands(g));
 async function dropHand() {
   const g = game; if (!canDropHand(g)) { toast('Oynanmış el kaldırılamaz'); return; }
@@ -2771,7 +2780,7 @@ function openEl(side = 0) {
       closeSheet(s);
       mutate(gg => { gg.sides.forEach((x, i) => gg.entries.push({id: uid(), k: 'el', s: i, h, v: vals[i] ?? 0, l: labs[i] || ''})); gg.done = Math.max(gg.done, h); });
       if (isOver(game)) celebrate(game);
-      else if (game.hide && !game.reHide && game.done === game.base) toast('Toplamlar açıldı. Sıra son elde!', undo);
+      else if (game.hide && !game.reHide && !game.acik && game.done === acilis(game)) toast('Toplamlar açıldı. Sıra son elde!', undo);
       else toast(`${handTitle(game, h)} kaydedildi`, undo);
     }
   });
