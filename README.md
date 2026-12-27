@@ -34,9 +34,11 @@
 
 ## Telefon uygulamaları hakkında
 
-- **Android** (`android/`, paket `com.aygunduz.yazboz101`): yazı tanıma Google ML Kit, kamera ekranı `CameraActivity`
+- **Android** (`android/`, paket `com.aygunduz.yazboz101`): kamera ekranı `CameraActivity`
   (hep arka kamera, yalnızca çerçevenin içi okunur). Paket R8 ile küçültülür.
-- **iPhone** (`ios/`): yazı tanıma Apple Vision, kamera ekranı `CameraViewController` (açılamazsa telefonun kamerası).
+- **iPhone** (`ios/`): kamera ekranı `CameraViewController` (açılamazsa telefonun kamerası).
+- Fotoğraftaki taşları iki telefonda da, sitede de `uygulama/index.html` içindeki aynı kod sayar (küçük bir rakam
+  tanıyıcı dahil); internet ve telefonun yazı okuyucusu gerekmez.
 - İkisi de `uygulama/index.html`'i GitHub'da derlenirken içine alır. Bilgisayarda elle derlenecekse önce bu dosya
   `android/app/src/main/assets/` ya da `ios/Yazboz101/Web/` içine kopyalanır.
 - QR bağlantıları (`https://yazboz101.com/m/KOD`) uygulama yüklüyse doğrudan uygulamada açılır

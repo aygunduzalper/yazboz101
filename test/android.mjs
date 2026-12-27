@@ -188,8 +188,7 @@ async function main() {
   asama('2 kapat-aç', { acilisMs: ms, ...d });
   if (!d.devamEt) S.sorunlar.push('Kapatıp açınca ana menüde "Devam et" görünmedi (oyun kaybolmuş olabilir)');
 
-  // 2b) Fotoğrafla sayma: kamera ekranı açılmalı, çekince fotoğraf sayfaya gelmeli. Yazı tanıma modeli emülatöre
-  // inmeyebilir; o zaman "fail" gelir, bu sorun sayılmaz. "no_camera" ya da yanıt gelmemesi sorundur.
+  // 2b) Fotoğrafla sayma: kamera ekranı açılmalı, çekince fotoğraf sayfaya gelmeli.
   if (c) {
     const ev = async x => { try { return (await c.send('Runtime.evaluate', { expression: x, returnByValue: true }, 5000)).result.value; } catch (e) { return null; } };
     await ev("window.__kam='';ybNative.scanDone=j=>{const o=JSON.parse(j);__kam='tamam '+o.w+'x'+o.h};ybNative.scanFail=k=>{__kam=k};YazbozAndroid.scan('camera')");
@@ -203,7 +202,7 @@ async function main() {
     shot('h-kamera-sonrasi');
     asama('2b kamera', { odak, sonuc: son || 'yanıt yok' });
     if (!/CameraActivity/.test(odak)) S.sorunlar.push('Kamera ekranı açılmadı');
-    else if (!son || son === 'no_camera') S.sorunlar.push('Kamera ekranında fotoğraf çekilemedi');
+    else if (!/^tamam/.test(son || '')) S.sorunlar.push('Kamera ekranında fotoğraf çekilemedi');
     c.close();
   }
 

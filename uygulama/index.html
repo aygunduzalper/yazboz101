@@ -3486,13 +3486,11 @@ async function photoCanvas(file, max = 1600) {
   c.getContext('2d').drawImage(src, 0, 0, c.width, c.height);
   return c;
 }
-const hasNativeOCR = () => !!(window.YazbozAndroid && typeof window.YazbozAndroid.scan === 'function') || !!(window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers.yazboz);
-let nativePending = null, ocrPending = null;
+const telefonda = () => !!(window.YazbozAndroid && typeof window.YazbozAndroid.scan === 'function') || !!(window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers.yazboz);
+let nativePending = null;
 window.ybNative = {
   scanDone(j) { const p = nativePending; nativePending = null; if (!p) return; try { p.res(typeof j === 'string' ? JSON.parse(j) : j); } catch (e) { p.rej({code: 'parse'}); } },
   scanFail(code) { const p = nativePending; nativePending = null; if (p) p.rej({code: code || 'fail'}); },
-  ocrDone(j) { const p = ocrPending; ocrPending = null; if (!p) return; try { p.res(typeof j === 'string' ? JSON.parse(j) : j); } catch (e) { p.rej({code: 'parse'}); } },
-  ocrFail(code) { const p = ocrPending; ocrPending = null; if (p) p.rej({code: code || 'fail'}); },
   deepLink(u) { handleDeepLink(u); },
   theme(t) { window.ybTheme(t); }
 };
@@ -3507,116 +3505,85 @@ function nativeScan(source) {
   });
 }
 
-/* Hazırlanmış (siyah-beyaz) bir görüntüyü telefonun metin tanımasına okut */
-function nativeOCR(dataURL) {
-  return new Promise((res, rej) => {
-    if (ocrPending) ocrPending.rej({code: 'cancelled'});
-    ocrPending = {res, rej};
-    const t = setTimeout(() => { if (ocrPending && ocrPending.res === res) { ocrPending = null; rej({code: 'timeout'}); } }, 20000);
-    const wrap = f => v => { clearTimeout(t); f(v); };
-    ocrPending = {res: wrap(res), rej: wrap(rej)};
-    try {
-      if (window.YazbozAndroid && typeof window.YazbozAndroid.ocr === 'function') window.YazbozAndroid.ocr(dataURL);
-      else if (window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers.yazboz) window.webkit.messageHandlers.yazboz.postMessage({cmd: 'ocr', img: dataURL});
-      else throw 0;
-    } catch (e) { ocrPending = null; clearTimeout(t); rej({code: 'fail'}); }
-  });
+/* ---- Istakadaki taşları bul ----
+   1. Işık: taşın o ışıktaki rengi fotoğraftan bulunur ve beyaza çevrilir (sarı, loş, renkli ışık; her renk örtü).
+   2. Taş yüzü açık ve renksizdir; içinde kalan koyu ya da renkli lekeler rakam adayıdır.
+   3. Rakam tanıyıcı her lekenin hangi rakam olduğunu, ya da rakam olmadığını söyler.
+   4. En büyük rakamlı sıra ıstakanın bir katı, ona paralel ve yakın ikinci sıra öbür katıdır. */
+const TARA = 1000;   // arama bu boyda yapılır; rakamlar küçük çıkarsa asıl boyda yinelenir
+const LIN = new Float32Array(256); for (let i = 0; i < 256; i++) { const x = i / 255; LIN[i] = x <= .04045 ? x / 12.92 : Math.pow((x + .055) / 1.055, 2.4); }
+const SRGB = new Uint8Array(4097); for (let i = 0; i <= 4096; i++) { const x = i / 4096; SRGB[i] = Math.round(255 * (x <= .0031308 ? x * 12.92 : 1.055 * Math.pow(x, 1 / 2.4) - .055)); }
+const pixels = c => c.getContext('2d', {willReadFrequently: true}).getImageData(0, 0, c.width, c.height);
+function scaled(c, max) {
+  const k = Math.min(1, max / Math.max(c.width, c.height)); if (k === 1) return c;
+  const o = document.createElement('canvas'); o.width = Math.round(c.width * k); o.height = Math.round(c.height * k);
+  const x = o.getContext('2d', {willReadFrequently: true}); x.imageSmoothingQuality = 'high'; x.drawImage(c, 0, 0, o.width, o.height); return o;
 }
-/* ---- Tarayıcıda metin tanıma (Tesseract, ilk kullanımda indirilir) ---- */
-let tessP = null, tessW = null, tessProg = null;
-function loadTess() {
-  if (window.Tesseract) return Promise.resolve(window.Tesseract);
-  if (!tessP) tessP = new Promise((res, rej) => {
-    const sc = document.createElement('script');
-    sc.src = 'https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js';
-    sc.onload = () => window.Tesseract ? res(window.Tesseract) : rej({code: 'load'});
-    sc.onerror = () => { tessP = null; rej({code: 'load'}); };
-    document.head.append(sc);
-  });
-  return tessP;
-}
-async function tessWorker() {
-  const T = await loadTess();
-  if (!tessW) {
-    try { tessW = await T.createWorker('eng', 1, {logger: m => { if (tessProg) tessProg(m); }}); }
-    catch (e) { tessW = null; throw {code: 'load'}; }
+/* Fotoğraftaki parlak yerlerin en yaygın renk tonları: biri taşın rengidir (öbürleri örtü, ıstaka, duvar…) */
+function whites(im) {
+  const d = im.data, n = d.length / 4, hv = new Uint32Array(256);
+  for (let j = 0; j < d.length; j += 4) hv[Math.max(d[j], d[j + 1], d[j + 2])]++;
+  let a = 0, p = 255; for (let v = 255; v >= 0; v--) { a += hv[v]; if (a >= n * .02) { p = v; break; } }
+  const S = 12, NX = 64, NY = 80, H = new Float32Array(NX * NY), R = new Float32Array(NX * NY), G = new Float32Array(NX * NY), B = new Float32Array(NX * NY);
+  for (let j = 0; j < d.length; j += 4) {
+    if (Math.max(d[j], d[j + 1], d[j + 2]) < p * .5) continue;
+    const r = LIN[d[j]] + .002, g = LIN[d[j + 1]] + .002, b = LIN[d[j + 2]] + .002, x = Math.round((Math.log(r / g) + 2.2) * S), y = Math.round((Math.log(g / b) + 2.4) * S);
+    if (x < 0 || y < 0 || x >= NX || y >= NY) continue;
+    const k = y * NX + x; H[k]++; R[k] += r; G[k] += g; B[k] += b;
   }
-  await tessW.setParameters({tessedit_char_whitelist: '0123456789', tessedit_pageseg_mode: '11'});
-  return tessW;
-}
-/* Tesseract çıktısı → karakter kutuları (yoksa kelimeleri harflere böl) */
-function tessChars(data) {
-  if (Array.isArray(data.symbols) && data.symbols.length) return data.symbols.map(c => ({t: c.text, x: c.bbox.x0, y: c.bbox.y0, w: c.bbox.x1 - c.bbox.x0, h: c.bbox.y1 - c.bbox.y0, c: (c.confidence || 0) / 100}));
   const out = [];
-  for (const w of data.words || []) { const t = String(w.text || ''), n = t.length || 1, cw = (w.bbox.x1 - w.bbox.x0) / n;
-    for (let i = 0; i < t.length; i++) out.push({t: t[i], x: w.bbox.x0 + i * cw, y: w.bbox.y0, w: cw, h: w.bbox.y1 - w.bbox.y0, c: (w.confidence || 0) / 100}); }
-  return out;
+  for (let y = 1; y < NY - 1; y++) for (let x = 1; x < NX - 1; x++) {
+    const k = y * NX + x; if (!H[k]) continue; let s = 0, r = 0, g = 0, b = 0, top = true;
+    for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) { const q = k + dy * NX + dx; s += H[q]; r += R[q]; g += G[q]; b += B[q]; if (H[q] > H[k] || (H[q] === H[k] && q < k)) top = false; }
+    if (top && s > n * .004) out.push({s, r: r / s, g: g / s, b: b / s});
+  }
+  return out.sort((u, v) => v.s - u.s).slice(0, 6);
 }
-async function webWords(canvas) {
-  const {data} = await (await tessWorker()).recognize(canvas);
-  return (data.words || []).map(w => ({t: w.text, x: w.bbox.x0, y: w.bbox.y0, w: w.bbox.x1 - w.bbox.x0, h: w.bbox.y1 - w.bbox.y0, c: (w.confidence || 0) / 100}));
-}
-const ocrEngine = () => hasNativeOCR() ? 'native' : 'web';
-
-/* ---- Istakadaki taşları bul: önce sayılar ----
-   Taş yüzü açık renkli ve az doygundur. Yüzlerin içinde kalan koyu/renkli lekeler (rakamlar, noktalar) "mürekkep"tir.
-   Rakam boyundaki mürekkep lekeleri yan yana gruplanınca her grup bir taşın sayısıdır; taş kenarları görünmese,
-   taşlar bitişik olsa ya da ıstaka açık renkli olsa da sayılar bulunur. Fotoğraf eğikse önce düzeltilir.
-   En kalabalık ve en büyük rakamlı sıra ıstakanın bir katı, ona paralel ve yakın ikinci sıra öbür katıdır. */
-function inkMap(cv) {
-  const W = cv.width, H = cv.height, N = W * H, d = cv.getContext('2d').getImageData(0, 0, W, H).data;
+/* Seçilen tonu beyaza çevirip mürekkep haritasını çıkar: face taş yüzü, ink yüzün içindeki lekeler, bg geri kalan */
+function inkMap(im, w) {
+  const W = im.width, H = im.height, N = W * H, s = im.data, T = .82, TAS = SRGB[Math.round(T * 4096)];
+  const tab = k => { const t = new Uint8Array(256); for (let i = 0; i < 256; i++) t[i] = SRGB[Math.min(4096, Math.round(LIN[i] * k * 4096))]; return t; }, tr = tab(T / w.r), tg = tab(T / w.g), tb = tab(T / w.b);
   const V = new Uint8Array(N), Sat = new Uint8Array(N), hist = new Uint32Array(256);
   for (let i = 0, j = 0; i < N; i++, j += 4) {
-    const r = d[j], g = d[j + 1], b = d[j + 2], mx = r > g ? (r > b ? r : b) : (g > b ? g : b), mn = r < g ? (r < b ? r : b) : (g < b ? g : b);
-    V[i] = mx; Sat[i] = mx ? ((mx - mn) * 255 / mx) | 0 : 0;
-    if (Sat[i] < 80) hist[mx]++;
+    const r = tr[s[j]], g = tg[s[j + 1]], b = tb[s[j + 2]], mx = r > g ? (r > b ? r : b) : (g > b ? g : b), mn = r < g ? (r < b ? r : b) : (g < b ? g : b);
+    V[i] = mx; Sat[i] = mx ? ((mx - mn) * 255 / mx) | 0 : 0; if (Sat[i] < 80) hist[mx]++;
   }
   let tot = 0; for (let v = 0; v < 256; v++) tot += hist[v];
   let acc = 0, p97 = 255; for (let v = 0; v < 256; v++) { acc += hist[v]; if (acc >= tot * .97) { p97 = v; break; } }
-  /* Yerel ışık düzeyi: fotoğrafı bloklara böl, her blokta az doygun (taş yüzü gibi) en parlak tonları bul.
-     Gölgede kalan taşlar kendi çevrelerine göre "açık" sayılır; tek bir eşik bütün fotoğrafa yetmiyordu. */
-  const B = Math.max(16, Math.round(Math.max(W, H) / 36)), bw = Math.ceil(W / B), bh = Math.ceil(H / B);
-  const bh32 = new Uint32Array(bw * bh * 32), ba32 = new Uint32Array(bw * bh * 32), bn = new Uint32Array(bw * bh), ba = new Uint32Array(bw * bh);
-  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { const i = y * W + x, k = ((y / B) | 0) * bw + ((x / B) | 0); ba32[k * 32 + ((V[i] * (255 - Sat[i]) / 255) >> 3)]++; ba[k]++; if (Sat[i] < 80) { bh32[k * 32 + (V[i] >> 3)]++; bn[k]++; } }
-  let lw = new Float32Array(bw * bh).fill(-1);
-  for (let k = 0; k < bw * bh; k++) {
+  /* Yerel ışık düzeyi: gölgede kalan taş kendi çevresine göre "açık" sayılır */
+  const B = Math.max(16, Math.round(Math.max(W, H) / 36)), bw = Math.ceil(W / B), bh = Math.ceil(H / B), nb = bw * bh;
+  const bh32 = new Uint32Array(nb * 32), ba32 = new Uint32Array(nb * 32), bn = new Uint32Array(nb), ba = new Uint32Array(nb);
+  for (let y = 0, i = 0; y < H; y++) { const r0 = ((y / B) | 0) * bw; for (let x = 0; x < W; x++, i++) { const k = r0 + ((x / B) | 0); ba32[k * 32 + ((V[i] * (255 - Sat[i]) / 255) >> 3)]++; ba[k]++; if (Sat[i] < 80) { bh32[k * 32 + (V[i] >> 3)]++; bn[k]++; } } }
+  let lw = new Float32Array(nb).fill(-1);
+  for (let k = 0; k < nb; k++) {
     if (bn[k] < B * B * .04) continue;
-    let acc2 = 0, wt = -1, dk = 0; for (let v = 31; v >= 0; v--) { acc2 += bh32[k * 32 + v]; if (acc2 >= bn[k] * .05) { wt = v * 8 + 4; break; } }
-    acc2 = 0; for (let v = 0; v < 32; v++) { acc2 += ba32[k * 32 + v]; if (acc2 >= ba[k] * .25) { dk = v * 8 + 4; break; } }
-    /* yalnızca içinde açık bir yüzle koyu ya da renkli bir şeyin (rakam, ıstaka, masa) yan yana durduğu bloklar ışık düzeyini verir;
-       düz masa ya da taşın düz yüzü komşularından alır */
-    if (wt - dk >= Math.max(28, wt * .3)) lw[k] = wt;
+    let a = 0, wt = -1, dk = 0; for (let v = 31; v >= 0; v--) { a += bh32[k * 32 + v]; if (a >= bn[k] * .05) { wt = v * 8 + 4; break; } }
+    a = 0; for (let v = 0; v < 32; v++) { a += ba32[k * 32 + v]; if (a >= ba[k] * .25) { dk = v * 8 + 4; break; } }
+    if (wt - dk >= Math.max(28, wt * .3)) lw[k] = wt;   // yalnızca açık yüzle koyu bir şeyin yan yana durduğu bloklar düzeyi verir
   }
   for (let it = 0; it < 6; it++) { const nx = lw.slice(); let miss = 0;
     for (let by = 0; by < bh; by++) for (let bx = 0; bx < bw; bx++) { const k = by * bw + bx; if (lw[k] >= 0) continue; let m2 = -1;
       for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) { const yy = by + dy, xx = bx + dx; if (yy >= 0 && yy < bh && xx >= 0 && xx < bw && lw[yy * bw + xx] > m2) m2 = lw[yy * bw + xx]; }
       if (m2 >= 0) nx[k] = m2; else miss++; }
     lw = nx; if (!miss) break; }
-  for (let k = 0; k < bw * bh; k++) if (lw[k] < 0) lw[k] = p97;
-  const floor = Math.max(45, p97 * .3), tvG = Math.max(90, p97 * .62);
-  const face = new Uint8Array(N);
-  for (let y = 0; y < H; y++) {
+  for (let k = 0; k < nb; k++) if (lw[k] < 0) lw[k] = p97;
+  const floor = Math.max(45, p97 * .3, TAS * .5), tvG = Math.max(90, p97 * .62), face = new Uint8Array(N), bg = new Uint8Array(N), q = new Int32Array(N);
+  for (let y = 0, i = 0; y < H; y++) {
     const fy = Math.min(bh - 1, Math.max(0, (y - B / 2) / B)), y0 = fy | 0, y1 = Math.min(bh - 1, y0 + 1);
-    for (let x = 0; x < W; x++) {
-      const fx = Math.min(bw - 1, Math.max(0, (x - B / 2) / B)), x0 = fx | 0, x1 = Math.min(bw - 1, x0 + 1), tx = fx - x0;
-      /* gölgenin kenarında aydınlık bloğun eşiği gölgedeki taşı karartmasın: çevredeki dört bloğun en düşüğü */
-      const l = Math.min(lw[y0 * bw + x0], lw[y0 * bw + x1], lw[y1 * bw + x0], lw[y1 * bw + x1]);
-      /* iyi ışıkta eski (bütün fotoğraf için tek) eşik; yalnızca belirgin karanlık bölgelerde yerel eşik */
-      const i = y * W + x, tv = l * .62 < tvG * .85 ? Math.max(floor, l * .62) : tvG;
-      face[i] = V[i] >= tv && Sat[i] < 95 ? 1 : 0;
+    for (let x = 0; x < W; x++, i++) {
+      const x0 = Math.min(bw - 1, Math.max(0, (x - B / 2) / B)) | 0, x1 = Math.min(bw - 1, x0 + 1), l = Math.min(lw[y0 * bw + x0], lw[y0 * bw + x1], lw[y1 * bw + x0], lw[y1 * bw + x1]);
+      face[i] = V[i] >= (l * .62 < tvG * .85 ? Math.max(floor, l * .62) : tvG) && Sat[i] < 95 ? 1 : 0;
     }
   }
-  const bg = new Uint8Array(N), q = new Int32Array(N); let qh = 0, qt = 0;
-  const push = i => { if (!face[i] && !bg[i]) { bg[i] = 1; q[qt++] = i; } };
+  let qh = 0, qt = 0; const push = i => { if (!face[i] && !bg[i]) { bg[i] = 1; q[qt++] = i; } };
   for (let x = 0; x < W; x++) { push(x); push((H - 1) * W + x); }
   for (let y = 0; y < H; y++) { push(y * W); push(y * W + W - 1); }
   while (qh < qt) { const i = q[qh++], x = i % W; if (x > 0) push(i - 1); if (x < W - 1) push(i + 1); if (i >= W) push(i - W); if (i < N - W) push(i + W); }
-  const ink = new Uint8Array(N);
-  for (let i = 0; i < N; i++) ink[i] = !face[i] && !bg[i] ? 1 : 0;
-  return {W, H, face, bg, ink, q, d};
+  const ink = new Uint8Array(N); for (let i = 0; i < N; i++) ink[i] = !face[i] && !bg[i] ? 1 : 0;
+  return {W, H, face, bg, ink, q, d: s, tr, tg, tb};
 }
 function inkComps(m) {
-  const {W, H, ink, q} = m, N = W * H, lab = new Int32Array(N), comps = [];
+  const {W, H, ink, q} = m, N = W * H, lab = m.lab = new Int32Array(N), comps = [];
   for (let s = 0; s < N; s++) {
     if (!ink[s] || lab[s]) continue;
     const id = comps.length + 1; let x0 = W, y0 = H, x1 = -1, y1 = -1, n = 0, qh = 0, qt = 0;
@@ -3624,471 +3591,347 @@ function inkComps(m) {
     while (qh < qt) {
       const i = q[qh++], x = i % W, y = (i / W) | 0; n++;
       if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y;
-      for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) {
-        if (!dx && !dy) continue; const xx = x + dx, yy = y + dy; if (xx < 0 || yy < 0 || xx >= W || yy >= H) continue;
-        const k = yy * W + xx; if (ink[k] && !lab[k]) { lab[k] = id; q[qt++] = k; }
-      }
+      for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) { const xx = x + dx, yy = y + dy; if (xx < 0 || yy < 0 || xx >= W || yy >= H) continue; const k = yy * W + xx; if (ink[k] && !lab[k]) { lab[k] = id; q[qt++] = k; } }
     }
     comps.push({id, x: x0, y: y0, w: x1 - x0 + 1, h: y1 - y0 + 1, n});
   }
-  m.lab = lab; return comps;
+  return comps;
 }
-/* Rakam adayları: taşın altındaki yuvarlak nokta (dolu, en-boy ≈ 1) rakam sayılmaz */
-function digitCands(m) {
-  const comps = inkComps(m), H = m.H;
-  const cand = comps.filter(c => { const ar = c.h / c.w, fill = c.n / (c.w * c.h);
-    return c.h >= 8 && c.h < H * .3 && c.n >= 12 && ar >= .85 && ar <= 9 && c.w >= 3 && fill >= .1 && fill <= .97 && !(ar < 1.25 && fill > .7); });
-  return {comps, cand};
+/* ---- Rakam tanıyıcı: 290 yazı tipi ve gerçek taş rakamlarıyla eğitilmiş küçük ağ. Çıktı 0-9; 10 = rakam değil ---- */
+const GW = 12, GH = 18, GK = 80;
+const AG_OLCEK = [0.013953, 0.0068969, 0.0142545, 0.0036276], AG_VERI = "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";
+let AG = null;
+function agAc() {
+  const b = atob(AG_VERI), a = new Int8Array(b.length); for (let i = 0; i < a.length; i++) a[i] = b.charCodeAt(i);
+  let p = 0; const al = (n, s) => { const f = new Float32Array(n); for (let i = 0; i < n; i++) f[i] = a[p++] * s; return f; }, gi = GW * GH + 4;
+  AG = [al(gi * GK, AG_OLCEK[0]), al(GK, AG_OLCEK[1]), al(GK * 11, AG_OLCEK[2]), al(11, AG_OLCEK[3])];
 }
-/* Rakam boylarının kümeleri (büyükten küçüğe). Istaka objektife en yakın taşlardır: rakamları en büyük olan küme.
-   Masadaki açılmış perler daha uzakta, sayıca çok ama rakamları küçük; eskiden en kalabalık küme seçildiği için onlar sayılıyordu. */
-function heightModes(cand) {
-  const sc = cand.map(c => ({h: c.h, k: cand.filter(o => o.h >= c.h * .82 && o.h <= c.h * 1.22).length})).sort((a, b) => b.k - a.k || b.h - a.h);
-  const modes = [];
-  for (const x of sc) if (x.k >= 2 && !modes.some(m => x.h / m.h < 1.3 && m.h / x.h < 1.3)) modes.push(x);
-  return modes.sort((a, b) => b.h - a.h);
-}
-function numberGroups(m, dc, Dh) {
-  const {comps} = dc, cand = dc.cand.slice();
-  if (!cand.length || !Dh) return {Dh: 0, groups: []};
-  /* birbirine değen iki rakam (ör. 13) tek leke çıkar: geniş lekeyi en ince sütunundan ikiye böl */
-  const {W, lab} = m;
-  /* rakam adayı sayılan ama tek rakam için fazla geniş (en ≥ boyun %90'ı) lekeler de: "12" gibi bitişik iki rakam olabilir */
-  for (const c of comps) {
-    const wide = cand.includes(c);
-    if (c.h < Dh * .62 || c.h > Dh * 1.45 || c.w < c.h * (wide ? .9 : 1.05) || c.w > c.h * 2.6) continue;
-    let bx = -1, bv = Infinity;
-    for (let x = Math.round(c.x + c.w * (wide ? .25 : .3)); x <= c.x + c.w * (wide ? .6 : .7); x++) { let k = 0; for (let y = c.y; y < c.y + c.h; y++) if (lab[y * W + x] === c.id) k++; if (k < bv) { bv = k; bx = x; } }
-    if (bx < 0 || bv > c.h * (wide ? .22 : .35)) continue;
-    /* sol parça "1" gibi ince ve uzun olmalı (taşlarda iki rakamlı sayılar 10-13) */
-    if (wide && (bx - c.x) > c.h * .62) continue;
-    if (wide) cand.splice(cand.indexOf(c), 1);
-    cand.push({id: c.id, x: c.x, y: c.y, w: bx - c.x, h: c.h, n: c.n / 2, split: true}, {id: c.id, x: bx + 1, y: c.y, w: c.x + c.w - bx - 1, h: c.h, n: c.n / 2, split: true});
+function oku(m, c) {
+  if (c.p) return c.p; if (!AG) agAc();
+  const {W, lab} = m, h = Float32Array.from(AG[1]), o = Float32Array.from(AG[3]), ids = c.ids;
+  const ekle = (i, v) => { for (let k = 0, j = i * GK; k < GK; k++) h[k] += v * AG[0][j + k]; };
+  for (let j = 0; j < GH; j++) for (let i = 0; i < GW; i++) {
+    let n = 0; for (let v = 0; v < 3; v++) for (let u = 0; u < 3; u++) {
+      const px = c.x + Math.min(c.w - 1, Math.floor((i + (u + .5) / 3) * c.w / GW)), py = c.y + Math.min(c.h - 1, Math.floor((j + (v + .5) / 3) * c.h / GH)), l = lab[py * W + px];
+      if (ids ? ids.has(l) : l === c.id) n++; }
+    if (n) ekle(j * GW + i, n / 9);
   }
-  /* gölgede rakam alttaki kalp/nokta çukuruna değip tek uzun leke olabilir: rakamın altındaki en ince satırdan kes, üst parça rakamdır */
+  const ar = Math.min(2, Math.max(-1, Math.log(c.h / c.w) / 1.2)); for (let i = 0; i < 4; i++) ekle(GW * GH + i, ar);
+  for (let k = 0; k < GK; k++) if (h[k] > 0) for (let d = 0; d < 11; d++) o[d] += h[k] * AG[2][k * 11 + d];
+  const mx = Math.max(...o); let t = 0; for (let d = 0; d < 11; d++) t += o[d] = Math.exp(o[d] - mx); for (let d = 0; d < 11; d++) o[d] /= t;
+  return c.p = o;
+}
+const enIyi = (p, a, b) => { let k = a; for (let d = a; d <= b; d++) if (p[d] > p[k]) k = d; return k; };
+/* Grubun sayısı (n) ve güveni (p): tek rakam 1-9, iki rakam 10-13 */
+function say(m, g) {
+  const cs = g.comps.sort((a, b) => a.x - b.x);
+  if (cs.length === 2) {
+    const a = oku(m, cs[0]), b = oku(m, cs[1]), k = enIyi(b, 0, 3), p = Math.min(a[1], b[k]);
+    if (p >= .4) { g.n = 10 + k; g.p = p; return g; }
+    /* yanındaki çizgi ya da leke rakam değilse at, tek rakamla devam et */
+    const t = [0, 1].map(i => { const q = oku(m, cs[i]), d = enIyi(q, 1, 9); return {i, p: q[d]}; }).sort((u, v) => v.p - u.p)[0];
+    if (t.p >= .6 && oku(m, cs[1 - t.i])[10] > .4) { const c = cs[t.i]; Object.assign(g, {comps: [c], x: c.x, y: c.y, w: c.w, h: c.h, cx: c.x + c.w / 2, cy: c.y + c.h / 2}); }
+    else { g.n = 10 + k; g.p = p; return g; }
+  }
+  const q = oku(m, g.comps[0]); g.n = enIyi(q, 1, 9); g.p = q[g.n]; return g;
+}
+/* Sayının çevresi taş yüzü mü (0-1): duvarda, elbisede, örtüde rakama benzeyen lekeleri eler */
+function cevre(m, g, Dh) {
+  const {W, H, face} = m, e = Dh * .17, x0 = g.x - e, y0 = g.y - e, w = g.w + 2 * e, h = g.h + 2 * e; let n = 0, k = 0;
+  const bak = (x, y) => { x = Math.round(x); y = Math.round(y); n++; if (x >= 0 && y >= 0 && x < W && y < H && face[y * W + x]) k++; };
+  for (let i = 0; i <= 14; i++) { const t = i / 14; bak(x0 + w * t, y0); bak(x0 + w * t, y0 + h); bak(x0, y0 + h * t); bak(x0 + w, y0 + h * t); }
+  return k / n;
+}
+/* Rakam boyundaki lekeleri yan yana gruplayıp sayı yap */
+function numberGroups(m, comps, cand0, Dh) {
+  const {W, lab} = m, cand = cand0.slice(), tek = c => { const q = oku(m, c); return q[enIyi(q, 0, 9)]; };
+  /* birbirine değen iki rakam tek leke çıkar: tek başına rakama benzemiyorsa en ince sütunundan ikiye böl */
+  for (const c of comps) {
+    const wide = cand0.includes(c);
+    if (c.h < Dh * .62 || c.h > Dh * 1.45 || c.w < c.h * (wide ? .8 : 1.05) || c.w > c.h * 2.6 || (wide && tek(c) > .8)) continue;
+    let en = null;
+    for (let x = Math.round(c.x + c.w * .18); x <= c.x + c.w * .7; x++) { let k = 0; for (let y = c.y; y < c.y + c.h; y++) if (lab[y * W + x] === c.id) k++; if (!en || k < en.k) en = {k, x}; }
+    if (!en || en.k > c.h * .35) continue;
+    const kes = (x, w) => { let y0 = Infinity, y1 = -1, x0 = Infinity, x1 = -1, n = 0; for (let y = c.y; y < c.y + c.h; y++) for (let i = x; i < x + w; i++) if (lab[y * W + i] === c.id) { n++; if (y < y0) y0 = y; if (y > y1) y1 = y; if (i < x0) x0 = i; if (i > x1) x1 = i; } return {id: c.id, x: x0, y: y0, w: x1 - x0 + 1, h: y1 - y0 + 1, n}; };
+    const a = kes(c.x, en.x - c.x), b = kes(en.x + 1, c.x + c.w - en.x - 1);
+    if (a.w < 2 || b.w < 2 || a.n < 8 || b.n < 8 || !(oku(m, a)[1] > .3 && enIyi(oku(m, b), 0, 10) <= 3)) continue;
+    if (wide) cand.splice(cand.indexOf(c), 1);
+    cand.push(a, b);
+  }
+  /* rakam alttaki kalbe değiyorsa en ince satırdan kes */
   for (const c of comps) {
     if (c.h < Dh * 1.3 || c.h > Dh * 2.8 || c.w < Dh * .25 || c.w > Dh * 1.4 || c.n < 30) continue;
     const rowN = y => { let k = 0; for (let x = c.x; x < c.x + c.w; x++) if (lab[y * W + x] === c.id) k++; return k; };
-    let by = -1, bv = Infinity;
-    for (let y = Math.round(c.y + Dh * .7); y <= Math.min(c.y + c.h - 2, c.y + Dh * 1.3); y++) { const k = rowN(y); if (k < bv) { bv = k; by = y; } }
+    let by = -1, bv = Infinity; for (let y = Math.round(c.y + Dh * .7); y <= Math.min(c.y + c.h - 2, c.y + Dh * 1.3); y++) { const k = rowN(y); if (k < bv) { bv = k; by = y; } }
     if (by < 0 || bv > Math.max(2, c.w * .22)) continue;
-    let x0 = Infinity, x1 = -1, n = 0;
-    for (let y = c.y; y < by; y++) for (let x = c.x; x < c.x + c.w; x++) if (lab[y * W + x] === c.id) { n++; if (x < x0) x0 = x; if (x > x1) x1 = x; }
-    const t = {id: c.id, x: x0, y: c.y, w: x1 - x0 + 1, h: by - c.y, n, split: true}, ar = t.h / t.w;
-    if (x1 >= 0 && ar >= .85 && ar <= 9 && t.w >= 3) { const ix = cand.indexOf(c); if (ix >= 0) cand.splice(ix, 1); cand.push(t); }
+    let x0 = Infinity, x1 = -1, n = 0; for (let y = c.y; y < by; y++) for (let x = c.x; x < c.x + c.w; x++) if (lab[y * W + x] === c.id) { n++; if (x < x0) x0 = x; if (x > x1) x1 = x; }
+    const t = {id: c.id, x: x0, y: c.y, w: x1 - x0 + 1, h: by - c.y, n};
+    if (x1 >= 0 && t.w >= 3 && tek(t) > .5) { const ix = cand.indexOf(c); if (ix >= 0) cand.splice(ix, 1); cand.push(t); }
   }
-  const dig = cand.filter(c => c.h >= Dh * .7 && c.h <= Dh * 1.45).sort((a, b) => a.x - b.x);
-  /* rakamları sayılara grupla */
-  const used = new Set(), groups = [];
+  const dig = cand.filter(c => c.h >= Dh * .7 && c.h <= Dh * 1.45).sort((a, b) => a.x - b.x), used = new Set(), groups = [];
   for (const c of dig) {
     if (used.has(c)) continue; used.add(c);
     const g = {comps: [c], x: c.x, y: c.y, w: c.w, h: c.h};
+    /* yanındaki ikinci rakam: 10-13'ün solu 1'dir */
     for (const o of dig) {
-      if (used.has(o) || g.comps.length >= 2) continue;
+      if (used.has(o)) continue;
       const gap = o.x - (g.x + g.w), ov = Math.min(g.y + g.h, o.y + o.h) - Math.max(g.y, o.y);
-      if (gap > -Math.max(2, Dh * .25) && gap < Dh * .42 && ov > Math.min(g.h, o.h) * .55 && Math.abs(o.h - g.h) < Dh * .35) {
+      if (gap > -Math.max(2, Dh * .25) && gap < Dh * .45 && ov > Math.min(g.h, o.h) * .55 && Math.abs(o.h - g.h) < Dh * .35) {
         used.add(o); g.comps.push(o); const X1 = Math.max(g.x + g.w, o.x + o.w), Y1 = Math.max(g.y + g.h, o.y + o.h);
-        g.x = Math.min(g.x, o.x); g.y = Math.min(g.y, o.y); g.w = X1 - g.x; g.h = Y1 - g.y;
+        g.x = Math.min(g.x, o.x); g.y = Math.min(g.y, o.y); g.w = X1 - g.x; g.h = Y1 - g.y; break;
       }
     }
-    g.cx = g.x + g.w / 2; g.cy = g.y + g.h / 2; groups.push(g);
+    g.cx = g.x + g.w / 2; g.cy = g.y + g.h / 2; say(m, g); if (g.p >= .45 && (g.w < Dh * .1 || cevre(m, g, Dh) < .55)) g.p = 0; groups.push(g);
   }
-  return {Dh, groups};
+  return groups;
 }
-/* Bir tuvalde ıstakayı bul: rakam boyu kümelerini büyükten küçüğe dene; en az iki taşlık bir sıra veren ilk küme ıstakadır */
-function findRack(m) {
-  const dc = digitCands(m), modes = heightModes(dc.cand);
-  let first = null;
-  for (let i = 0; i < modes.length; i++) {
-    const md = modes[i];
-    /* biraz küçük ama çok daha kalabalık bir küme varsa bu küme aynı ıstakanın iri yazılmış birkaç rakamıdır: onu kullan */
-    if (modes.slice(i + 1).some(o => o.h >= md.h / 1.5 && o.k > md.k * 2)) continue;
-    const r = numberGroups(m, dc, md.h); pickRack(r.groups, r.Dh, m);
-    if (!first && r.groups.some(g => g.on)) first = r;
-    if ((r.groups.rowN || 0) >= 2) return r;
-  }
-  return first || {Dh: 0, groups: []};
+/* Sıraların eğimi (radyan): komşu sayılar arasındaki doğrultuların ortancası */
+function rackAngle(gs, Dh) {
+  const a = [];
+  for (const g of gs) { let nb = null, nd = Infinity;
+    for (const o of gs) { if (o === g || o.cx <= g.cx) continue; const dx = o.cx - g.cx, dy = o.cy - g.cy, dd = Math.hypot(dx, dy); if (dd < Dh * 16 && Math.abs(dy) < dx * .6 && Math.abs(o.h / g.h - 1) < .45 && dd < nd) { nd = dd; nb = o; } }
+    if (nb && nd > Dh * 1.2) a.push(Math.atan2(nb.cy - g.cy, nb.cx - g.cx)); }
+  return a.length ? a.sort((u, v) => u - v)[a.length >> 1] : 0;
 }
-/* Istakanın eğimi: komşu sayılar arasındaki doğrultuların ortancası */
-function rackAngle(groups, Dh) {
-  const angs = [];
-  for (const g of groups) {
-    let nb = null, nd = Infinity;
-    for (const o of groups) { if (o === g || o.cx <= g.cx) continue; const dx = o.cx - g.cx, dy = o.cy - g.cy, dd = Math.hypot(dx, dy);
-      if (dd < Dh * 16 && Math.abs(dy) < dx * .6 && Math.abs(o.h / g.h - 1) < .3 && dd < nd) { nd = dd; nb = o; } }
-    if (nb && nd > Dh * 1.2) angs.push(Math.atan2(nb.cy - g.cy, nb.cx - g.cx));
-  }
-  /* ıstakada birbirinden uzak duran az sayıda taş da eğimi verir */
-  if (!angs.length) return 0;
-  angs.sort((a, b) => a - b); return angs[angs.length >> 1] * 180 / Math.PI;
-}
-function rotateCanvas(c, deg) {
-  const a = deg * Math.PI / 180, cs = Math.abs(Math.cos(a)), sn = Math.abs(Math.sin(a));
-  const W = Math.round(c.width * cs + c.height * sn), H = Math.round(c.width * sn + c.height * cs);
-  const o = document.createElement('canvas'); o.width = W; o.height = H;
-  const x = o.getContext('2d'); x.fillStyle = '#000'; x.fillRect(0, 0, W, H);
-  x.translate(W / 2, H / 2); x.rotate(a); x.drawImage(c, -c.width / 2, -c.height / 2);
-  const ca = Math.cos(a), sa = Math.sin(a);
-  o.map = (px, py) => { const dx = px - c.width / 2, dy = py - c.height / 2; return [dx * ca - dy * sa + W / 2, dx * sa + dy * ca + H / 2]; };
-  return o;
-}
-/* Taşın altındaki renk: rakamdan aşağı, taşın açık yüzü bitene kadar inilir; hemen altındaki zemin örneklenir.
-   Istakadaki taşların altında ıstakanın rafı, masada yatan (atılmış, açılmış) taşların altında masa vardır. */
+/* Taşın hemen altındaki renk: ıstakadaki taşın altında tahta, masadakinin altında örtü vardır */
 function underColor(m, g, Dh) {
-  if (!m || !m.d) return null;
-  const {W, H, face, ink, bg, d} = m, out = [];
+  const {W, H, bg, d} = m, out = [];
   for (let k = -2; k <= 2; k++) {
     const x = Math.round(g.cx + k * Dh * .18); if (x < 0 || x >= W) continue;
     let y = Math.round(g.y + g.h), lim = Math.min(H - 1, Math.round(g.y + g.h + Dh * 3.2)), run = 0;
-    while (y < lim) { const i = y * W + x; if (bg[i]) { if (++run >= 3) break; } else run = 0; y++; }
+    while (y < lim) { if (bg[y * W + x]) { if (++run >= 3) break; } else run = 0; y++; }
     if (y >= lim) continue;
     for (let yy = y; yy < Math.min(H, y + Math.round(Dh * .6)); yy++) { const i = yy * W + x; if (bg[i]) out.push([d[i * 4], d[i * 4 + 1], d[i * 4 + 2]]); }
   }
   if (out.length < 6) return null;
-  const med = c => out.map(p => p[c]).sort((a, b) => a - b)[out.length >> 1];
-  return [med(0), med(1), med(2)];
+  return [0, 1, 2].map(c => out.map(p => p[c]).sort((a, b) => a - b)[out.length >> 1]);
 }
-const colorDist = (a, b) => { const sa = a[0] + a[1] + a[2] + 1, sb = b[0] + b[1] + b[2] + 1;
-  /* renk tonu farkı ağır, parlaklık farkı (gölge) hafif sayılır */
-  const ch = Math.hypot(a[0] / sa - b[0] / sb, a[1] / sa - b[1] / sb) * 3 * 255, lum = Math.abs(sa - sb) / 3;
-  return ch + lum * .35; };
-/* Sıralar → ıstaka katları.
-   Istaka objektife en yakın taş dizisidir: rakamları en büyük olan sıra (A). Öbür kat (B) ona yakın boyda, üstünde ya da altında.
-   Masadaki perler daha uzak (küçük), atılan taşlar ıstakanın yanında masada durur: altlarındaki renk ıstakanınkinden farklıdır. */
-function pickRack(groups, Dh, m) {
-  if (!groups.length) return;
+const colorDist = (a, b) => { const sa = a[0] + a[1] + a[2] + 1, sb = b[0] + b[1] + b[2] + 1; return Math.hypot(a[0] / sa - b[0] / sb, a[1] / sa - b[1] / sb) * 765 + Math.abs(sa - sb) / 3 * .35; };
+/* Sayılardan ıstakanın katlarını seç */
+function pickRack(m, all, Dh) {
+  const gs = all.filter(g => g.p >= .45); if (!gs.length) return null;
+  const a = rackAngle(gs, Dh), ca = Math.cos(a), sa = Math.sin(a), top = l => l.reduce((s, x) => s + x, 0);
+  /* eğik sayının kutusu dik halinden uzundur (iki rakamlıda daha da): gerçek boyu H */
+  for (const g of all) { g.u = g.cx * ca + g.cy * sa; g.v = g.cy * ca - g.cx * sa; g.H = Math.max(g.h * .6, (g.h * ca - g.w * Math.abs(sa)) / (ca * ca - sa * sa)); }
   const rows = [];
-  for (const g of groups.slice().sort((a, b) => a.cy - b.cy)) {
-    let r = rows.find(r => Math.abs(g.cy - r.cy) < Dh * .7 && g.h / r.h > .78 && g.h / r.h < 1.28);
-    if (r) { r.g.push(g); r.cy = r.g.reduce((s, x) => s + x.cy, 0) / r.g.length; r.h = r.g.reduce((s, x) => s + x.h, 0) / r.g.length; } else rows.push({g: [g], cy: g.cy, h: g.h});
+  for (const g of gs.slice().sort((p, q) => p.v - q.v)) {
+    const r = rows.find(r => Math.abs(g.v - r.v) < Dh * .7 && g.H / r.h > .76 && g.H / r.h < 1.32);
+    if (r) { r.g.push(g); r.v = top(r.g.map(x => x.v)) / r.g.length; r.h = top(r.g.map(x => x.H)) / r.g.length; } else rows.push({g: [g], v: g.v, h: g.H});
   }
   const runs = [];
-  for (const r of rows) {
-    const xs = r.g.slice().sort((a, b) => a.cx - b.cx); let cur = [xs[0]];
-    for (let i = 1; i < xs.length; i++) { if (xs[i].x - (xs[i - 1].x + xs[i - 1].w) > Dh * 16) { runs.push(cur); cur = []; } cur.push(xs[i]); }
-    runs.push(cur);
-  }
-  const info = runs.map(g => { const hs = g.map(x => x.h).sort((a, b) => a - b), h = hs[hs.length >> 1];
-    return {g, h, cy: g.reduce((s, x) => s + x.cy, 0) / g.length, x0: Math.min(...g.map(x => x.x)), x1: Math.max(...g.map(x => x.x + x.w)),
-      score: h * h * h * (g.length > 1 ? Math.sqrt(g.length) : .6)}; })
-    .sort((a, b) => b.score - a.score);
-  const A = info[0], on = new Set(A.g);
-  let B = null;
+  for (const r of rows) { let cur = []; for (const g of r.g.sort((p, q) => p.u - q.u)) { if (cur.length && g.u - cur[cur.length - 1].u > Dh * 16) { runs.push(cur); cur = []; } cur.push(g); } runs.push(cur); }
+  const info = runs.map(g => { const h = g.map(x => x.H).sort((p, q) => p - q)[g.length >> 1], P = top(g.map(x => x.p));
+    return {g, h, v: top(g.map(x => x.v)) / g.length, x0: g[0].u - g[0].w / 2, x1: g[g.length - 1].u + g[g.length - 1].w / 2, s: h * h * h * (g.length > 1 ? Math.sqrt(P) : .6 * P) * P / g.length}; }).sort((p, q) => q.s - p.s);
+  const A = info[0], on = new Set(A.g); let B = null;
   for (const r of info.slice(1)) {
-    const ra = r.h / A.h, dy = Math.abs(r.cy - A.cy);
-    if (ra < .75 || ra > 1.33 || dy < A.h * 1.4 || dy > A.h * 7.5) continue;
-    if (r.x1 < A.x0 - A.h * 16 || r.x0 > A.x1 + A.h * 16) continue;
-    if (r.g.length < 2 && A.g.length > 3) continue;
-    if (!B || r.score > B.score) B = r;
+    const ra = r.h / A.h, dy = Math.abs(r.v - A.v); r.t = r.s * (dy > A.h * 4.5 ? .4 : 1);
+    if (ra < .75 || ra > 1.33 || dy < A.h * 1.4 || dy > A.h * 5.2 || r.x1 < A.x0 - A.h * 16 || r.x0 > A.x1 + A.h * 16 || (r.g.length < 2 && A.g.length > 3)) continue;
+    if (!B || r.t > B.t) B = r;
   }
   if (B) B.g.forEach(x => on.add(x));
-  for (const r of info) if (r !== A && r !== B) for (const K of [A, B]) if (K && Math.abs(r.cy - K.cy) < K.h * .7 && r.h / K.h > .8 && r.h / K.h < 1.25 && r.x0 - K.x1 < K.h * 16 && K.x0 - r.x1 < K.h * 16) r.g.forEach(x => on.add(x));
-  /* altındaki renge göre ayıkla: çoğunluğun (ıstaka rafı) renginden belirgin farklı olanlar masada yatıyordur */
-  /* rakama hiç benzemeyen lekeler (ıstaka gölgesi, taş kenarı) taş sayılmaz */
-  if (m && m.lab) for (const g of groups) if (on.has(g)) {
-    if (g.dg == null) g.dg = Math.max(...g.comps.map(c => (classifyComp(m, c) || {sc: 0}).sc));
-    /* ince yazılmış 11, 12…: soldaki ince dik çizgi şablonlarla zor eşleşir, iki parçalı böyle sayılar rakam sayılır */
-    if (g.comps.length === 2 && g.comps[0].h / g.comps[0].w >= 2.5) g.dg = Math.max(g.dg, .6);
-    if (g.dg < .3) on.delete(g);
-  }
-  const sel = groups.filter(g => on.has(g));
-  if (m && sel.length >= 3) {
-    sel.forEach(g => { g.uc = underColor(m, g, Dh); });
-    const known = sel.filter(g => g.uc);
+  for (const r of info) if (r !== A && r !== B) for (const K of [A, B]) if (K && Math.abs(r.v - K.v) < K.h * .7 && r.h / K.h > .8 && r.h / K.h < 1.25 && r.x0 - K.x1 < K.h * 16 && K.x0 - r.x1 < K.h * 16) r.g.forEach(x => on.add(x));
+  /* altındaki renk çoğunluktan belirgin farklıysa ve sıradan ayrı duruyorsa masada yatıyordur */
+  const sel = gs.filter(g => on.has(g));
+  if (sel.length >= 3) {
+    sel.forEach(g => { g.uc = underColor(m, g, Dh); }); const known = sel.filter(g => g.uc);
     if (known.length >= 3) {
-      const ref = [0, 1, 2].map(c => known.map(g => g.uc[c]).sort((a, b) => a - b)[known.length >> 1]);
-      const ds = known.map(g => colorDist(g.uc, ref)), mad = ds.slice().sort((a, b) => a - b)[ds.length >> 1];
-      const T = Math.max(38, mad * 3);
-      /* masada yatan taş ıstakanın yanında durur: iki yanında da ıstaka taşı olan bir taş çıkarılmaz */
-      const between = g => sel.some(o => o !== g && o.cx < g.cx && Math.abs(o.cy - g.cy) < Dh * .8) && sel.some(o => o !== g && o.cx > g.cx && Math.abs(o.cy - g.cy) < Dh * .8);
-      /* ...ve ıstakanın ucuyla arasında boşluk vardır: komşu ıstaka taşına bitişik duran taş çıkarılmaz */
-      const apart = g => !sel.some(o => o !== g && Math.abs(o.cy - g.cy) < Dh * .8 && Math.abs(o.cx - g.cx) < Dh * 3.5);
-      known.forEach((g, i) => { if (ds[i] > T && known.length - 1 >= 2 && !between(g) && apart(g)) on.delete(g); });
+      const ref = [0, 1, 2].map(c => known.map(g => g.uc[c]).sort((p, q) => p - q)[known.length >> 1]), ds = known.map(g => colorDist(g.uc, ref)), T = Math.max(38, ds.slice().sort((p, q) => p - q)[ds.length >> 1] * 3), yan = (o, g) => o !== g && Math.abs(o.v - g.v) < Dh * .8;
+      known.forEach((g, i) => { if (ds[i] > T && !(sel.some(o => yan(o, g) && o.u < g.u) && sel.some(o => yan(o, g) && o.u > g.u)) && !sel.some(o => yan(o, g) && Math.abs(o.u - g.u) < Dh * 3.5)) on.delete(g); });
     }
   }
-  groups.rowN = sel.length >= 2 ? Math.max(A.g.length, B ? 2 : 1, on.size >= 2 ? 2 : 1) : 1;
-  groups.forEach(g => { g.on = on.has(g); });
+  const R = gs.filter(g => on.has(g)); R.forEach(g => { g.on = true; });
+  return {Dh, a, groups: all, rack: R, q: top(R.map(g => g.p >= .5 ? g.p : -.3)), iyi: R.filter(g => g.p >= .6).length};
 }
-/* Sayıları siyah-beyaz tek sayfaya diz: her grubun yalnızca kendi rakam lekeleri, aynı boyda, aralarında geniş boşluk */
-function groupSheet(m, gs) {
-  const {W, lab} = m, DH = 46, GAP = 50, PER = 8;
-  const sc = gs.map(g => DH / g.h), cw = gs.map((g, i) => Math.max(4, Math.round(g.w * sc[i])));
-  const colW = Math.max(...cw, 20) + GAP, rowsN = Math.max(1, Math.ceil(gs.length / PER));
-  const SW = GAP + Math.min(PER, Math.max(1, gs.length)) * colW, SH = GAP + rowsN * (DH + GAP);
-  const cv = document.createElement('canvas'); cv.width = SW; cv.height = SH;
-  const cx = cv.getContext('2d'), out = cx.createImageData(SW, SH), o = out.data; o.fill(255);
-  const slots = gs.map((g, i) => {
-    const ox = GAP + (i % PER) * colW, oy = GAP + Math.floor(i / PER) * (DH + GAP), s = sc[i];
-    const own = (sx, sy) => g.comps.some(c => lab[sy * W + sx] === c.id && sx >= c.x && sx < c.x + c.w);
-    for (let y = 0; y < DH; y++) for (let x = 0; x < cw[i]; x++) {
-      const sx = Math.min(W - 1, g.x + Math.floor(x / s)), sy = g.y + Math.floor(y / s);
-      if (own(sx, sy)) { const j = ((oy + y) * SW + ox + x) * 4; o[j] = o[j + 1] = o[j + 2] = 0; }
-    }
-    return {x: ox - GAP / 2, y: oy - GAP / 2, w: colW, h: DH + GAP, one: g.comps.length === 1 && cw[i] / DH < .5, nc: g.comps.length};
-  });
-  cx.putImageData(out, 0, 0);
-  return {canvas: cv, slots};
-}
-/* ---- Rakam şablonları: okuyucu bir taşı okuyamazsa rakamın şekli birkaç yazı tipindeki 0-9 ile karşılaştırılır ---- */
-const TW = 20, TH = 28;
-let DIGIT_T = null;
-function digitTemplates() {
-  if (DIGIT_T) return DIGIT_T;
-  DIGIT_T = [];
-  const fonts = ['bold 80px sans-serif', 'bold 80px serif', '900 80px Inter, sans-serif', '600 80px Outfit, sans-serif', 'bold 80px Arial, sans-serif', 'bold 80px "Times New Roman", serif', 'bold 80px monospace'];
-  const c = document.createElement('canvas'); c.width = 120; c.height = 120; const x = c.getContext('2d', {willReadFrequently: true});
-  for (const f of fonts) for (const sx of [1, .72]) for (let dgt = 0; dgt <= 9; dgt++) {
-    x.setTransform(1, 0, 0, 1, 0, 0); x.fillStyle = '#fff'; x.fillRect(0, 0, 120, 120);
-    x.setTransform(sx, 0, 0, 1, 60 * (1 - sx), 0); x.fillStyle = '#000'; x.font = f; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(String(dgt), 60, 62);
-    const d = x.getImageData(0, 0, 120, 120).data; let x0 = 120, y0 = 120, x1 = -1, y1 = -1;
-    for (let y = 0; y < 120; y++) for (let xx = 0; xx < 120; xx++) if (d[(y * 120 + xx) * 4] < 128) { if (xx < x0) x0 = xx; if (xx > x1) x1 = xx; if (y < y0) y0 = y; if (y > y1) y1 = y; }
-    if (x1 < 0) continue;
-    const g = new Uint8Array(TW * TH), w = x1 - x0 + 1, h = y1 - y0 + 1;
-    for (let j = 0; j < TH; j++) for (let i = 0; i < TW; i++) { const px = x0 + Math.floor((i + .5) * w / TW), py = y0 + Math.floor((j + .5) * h / TH); g[j * TW + i] = d[(py * 120 + px) * 4] < 128 ? 1 : 0; }
-    DIGIT_T.push({d: dgt, g, ar: h / w});
+/* Bir tonla dene: rakam boyu kümelerini büyükten küçüğe gez; ıstaka objektife en yakın, rakamları en büyük taşlardır */
+function findRack(m, boy) {
+  const H = m.H, comps = inkComps(m), cand = comps.filter(c => { const ar = c.h / c.w, fill = c.n / (c.w * c.h); return c.h >= 8 && c.h < H * .3 && c.n >= 12 && ar >= .85 && ar <= 9 && c.w >= 3 && fill >= .1 && fill <= .97 && !(ar < 1.25 && fill > .7) && oku(m, c)[10] < .8; });
+  const sc = cand.map(c => ({h: c.h, k: cand.filter(o => o.h >= c.h * .82 && o.h <= c.h * 1.22).length})).sort((a, b) => b.k - a.k || b.h - a.h), modes = [];
+  for (const x of sc) if (!modes.some(o => x.h / o.h < 1.3 && o.h / x.h < 1.3)) modes.push(x);
+  modes.sort((a, b) => b.h - a.h); let en = null;
+  for (const o of modes) {
+    if (boy && (o.h < boy * .7 || o.h > boy * 1.4)) continue;
+    /* biraz küçük ama çok daha kalabalık bir küme varsa bu küme aynı ıstakanın iri birkaç rakamıdır */
+    if (modes.some(x => x.h < o.h && x.h >= o.h / 1.5 && x.k > o.k * 2)) continue;
+    const r = pickRack(m, numberGroups(m, comps, cand, o.h), o.h); if (!r || !r.iyi) continue;
+    /* boyu yarıya inen sıra ancak sekiz katı taş varsa öne geçer: masadaki açılmış taşlar sayılmasın */
+    const h = r.rack.map(g => g.H).sort((a, b) => a - b)[r.rack.length >> 1]; r.s = Math.max(.01, r.q) * h * h * h * (r.iyi >= 2 && r.iyi >= r.rack.length * .6 ? 1 : .3); r.m = m; r.comps = comps; r.Dh = h; if (!en || r.s > en.s) en = r;
   }
-  return DIGIT_T;
+  return en;
 }
-function compGrid(m, c) {
-  const g = new Uint8Array(TW * TH), {W, lab} = m;
-  for (let j = 0; j < TH; j++) for (let i = 0; i < TW; i++) { const px = c.x + Math.floor((i + .5) * c.w / TW), py = c.y + Math.floor((j + .5) * c.h / TH); g[j * TW + i] = lab[py * W + px] === c.id ? 1 : 0; }
-  return g;
-}
-function classifyComp(m, c, allowed) {
-  const g = compGrid(m, c), ar = c.h / c.w; let best = null;
-  for (const t of digitTemplates()) {
-    if (allowed && !allowed.includes(t.d)) continue;
-    let inter = 0, uni = 0; for (let k = 0; k < g.length; k++) { inter += g[k] & t.g[k]; uni += g[k] | t.g[k]; }
-    const sc = (uni ? inter / uni : 0) - .25 * Math.abs(Math.log(ar / t.ar));
-    if (!best || sc > best.sc) best = {d: t.d, sc};
-  }
-  return best;
-}
-/* Okuyucunun sonucunu taş kurallarıyla düzelt: iki rakamlı sayılar yalnızca 10-13 olabilir */
-function fixByShape(m, rack) {
-  for (const g of rack) {
-    const cs = g.comps.slice().sort((a, b) => a.x - b.x);
-    if (cs.length === 2) {
-      if (g.n != null && g.n >= 10) continue;
-      /* iki parçalı ama ilki 1'e benzemiyorsa sayı değil (ör. sahte okeyin deseni) */
-      const one = cs[0].h / cs[0].w >= 2 || (classifyComp(m, cs[0], [1]) || {sc: 0}).sc > .45;
-      if (!one) { g.n = null; g.emin = false; continue; }
-      const r = classifyComp(m, cs[1], [0, 1, 2, 3]);
-      if (r) { g.n = 10 + r.d; g.emin = false; }
-    } else if (cs.length === 1) {
-      const best = classifyComp(m, cs[0], [1, 2, 3, 4, 5, 6, 7, 8, 9]), ar = cs[0].h / cs[0].w;
-      if (g.n == null) { if (best && best.sc > .55) { g.n = best.d; g.emin = false; } continue; }
-      const own = classifyComp(m, cs[0], [g.n]);
-      /* rakama hiç benzemeyen, enine yayvan şekil: büyük olasılıkla sahte okeyin deseni */
-      if (own && own.sc < .45 && ar < 1.12) { g.n = null; g.emin = false; continue; }
-      if (best && own && best.d !== g.n && best.sc - own.sc > .2) { g.n = best.d; g.emin = false; }
-      else if (best && own && best.d !== g.n && best.sc - own.sc > .1) g.emin = false;
-    }
-  }
+function rotateCanvas(c, a) {
+  const ca = Math.cos(a), sa = Math.sin(a), W = Math.round(c.width * Math.abs(ca) + c.height * Math.abs(sa)), H = Math.round(c.width * Math.abs(sa) + c.height * Math.abs(ca)), o = document.createElement('canvas'); o.width = W; o.height = H;
+  const x = o.getContext('2d', {willReadFrequently: true}); x.fillStyle = '#000'; x.fillRect(0, 0, W, H); x.translate(W / 2, H / 2); x.rotate(a); x.drawImage(c, -c.width / 2, -c.height / 2);
+  o.map = (px, py) => { const dx = px - c.width / 2, dy = py - c.height / 2; return [dx * ca - dy * sa + W / 2, dx * sa + dy * ca + H / 2]; };
+  return o;
 }
 /* Taşın kendisi için görsel kutu (sayının çevresi) */
 const tileBox = (g, Dh) => { const w = Math.max(g.w * 1.45, Dh * 1.5), h = Dh * 2.3; return {x: g.cx - w / 2, y: g.y - Dh * .35, w, h}; };
-/* Ortak tarama: fotoğraf → (düzeltilmiş tuval, sayı grupları, ıstaka) */
+/* Yakından bak: bir taşın rakam bölgesini kendi içinde, birkaç eşikle yeniden ayırıp oku (parlama, dökülmüş boya, silik rakam).
+   (X, Y) rakamın ortası. Yazı hangi renkte olursa olsun kırmızı, yeşil, mavinin en düşüğü taş yüzünden koyudur. */
+function yakin(m, X, Y, Dh) {
+  const {W, H, d, tr, tg, tb} = m, x0 = Math.max(0, Math.round(X - Dh * .98)), x1 = Math.min(W, Math.round(X + Dh * .98)), y0 = Math.max(0, Math.round(Y - Dh * .72)), y1 = Math.min(H, Math.round(Y + Dh * .72)), w = x1 - x0, h = y1 - y0;
+  if (w < 12 || h < 12) return null;
+  const a = new Float32Array(w * h), F = new Float32Array(w * h), B = 4, z = [];
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const j = ((y + y0) * W + x + x0) * 4; a[y * w + x] = Math.min(tr[d[j]], tg[d[j + 1]], tb[d[j + 2]]); }
+  /* taş yüzünün yerel parlaklığı: 4x4 bölgede en açık tonlar, aralarında yumuşak geçiş */
+  for (let v = 0; v < B; v++) for (let u = 0; u < B; u++) { const l = []; for (let y = Math.floor(v * h / B); y < Math.floor((v + 1) * h / B); y++) for (let x = Math.floor(u * w / B); x < Math.floor((u + 1) * w / B); x += 1) l.push(a[y * w + x]); l.sort((p, q) => p - q); z.push(l[Math.floor(l.length * .82)]); }
+  const zs = z.slice().sort((p, q) => p - q), alt = zs[B * B >> 1] * .72; for (let i = 0; i < z.length; i++) z[i] = Math.max(z[i], alt);
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const fx = Math.min(B - 1, Math.max(0, x / w * B - .5)), fy = Math.min(B - 1, Math.max(0, y / h * B - .5)), i = Math.min(B - 2, fx | 0), j = Math.min(B - 2, fy | 0), tx = fx - i, ty = fy - j;
+    F[y * w + x] = a[y * w + x] / Math.max(20, (z[j * B + i] * (1 - tx) + z[j * B + i + 1] * tx) * (1 - ty) + (z[(j + 1) * B + i] * (1 - tx) + z[(j + 1) * B + i + 1] * tx) * ty); }
+  const oy = {}; let top = 0;
+  for (const e of [.55, .64, .72, .8, .87, .92]) {
+    let en = null, cift = null;
+    const ink = new Uint8Array(w * h); let q = 0; for (let i = 0; i < ink.length; i++) if (F[i] < e) { ink[i] = 1; q++; } if (q < Dh * Dh * .06 || q > w * h * .5) continue;
+    const mm = {W: w, H: h, ink, q: new Int32Array(w * h)}, cs = inkComps(mm).filter(c => c.n >= Math.max(5, Dh * Dh * .004) && c.h >= Dh * .12 && c.h < Dh * 1.3 && c.x > 0 && c.x + c.w < w && Math.abs(c.y + c.h / 2 - (Y - y0)) < Dh * .52 && Math.abs(c.x + c.w / 2 - (X - x0)) < Dh * .85);
+    if (!cs.length) continue;
+    /* parçaları yatay boşluklarından en çok iki rakama topla */
+    cs.sort((p, r) => p.x - r.x); const kume = [];
+    for (const c of cs) { const k = kume[kume.length - 1]; if (k && c.x < k.x + k.w + Dh * .03) { const r = Math.max(k.x + k.w, c.x + c.w), t = Math.max(k.y + k.h, c.y + c.h); k.y = Math.min(k.y, c.y); k.w = r - k.x; k.h = t - k.y; k.ids.add(c.id); } else kume.push({x: c.x, y: c.y, w: c.w, h: c.h, ids: new Set([c.id])}); }
+    const K = kume.filter(k => k.h >= Dh * .7 && k.h <= Dh * 1.3), ekle = g => { say(mm, g); const iki = g.comps.length === 2, o = iki ? cift : en; if (iki && g.comps[0].w < Dh * .13) return; if (!o || g.p > o.p) { const y = {n: g.n, p: g.p, iki, x: x0 + Math.min(...g.comps.map(c => c.x)), y: y0 + Math.min(...g.comps.map(c => c.y)), r: x0 + Math.max(...g.comps.map(c => c.x + c.w)), b: y0 + Math.max(...g.comps.map(c => c.y + c.h))}; if (iki) cift = y; else en = y; } };
+    for (let i = 0; i < K.length; i++) {
+      if (i + 1 < K.length && K[i + 1].x - K[i].x - K[i].w < Dh * .48) ekle({comps: [K[i], K[i + 1]]});
+      if (K.length === 1 && K[i].w > K[i].h * .8) { /* değen iki rakam */
+        const c = K[i]; let b = null; for (let x = Math.round(c.x + c.w * .18); x < c.x + c.w * .7; x++) { let k = 0; for (let y = c.y; y < c.y + c.h; y++) if (c.ids.has(mm.lab[y * w + x])) k++; if (!b || k < b.k) b = {k, x}; }
+        if (b && b.k < c.h * .35 && b.x - c.x > 2) ekle({comps: [{x: c.x, y: c.y, w: b.x - c.x, h: c.h, ids: c.ids}, {x: b.x + 1, y: c.y, w: c.x + c.w - b.x - 1, h: c.h, ids: c.ids}]});
+      }
+      ekle({comps: [K[i]]});
+    }
+    /* 12'nin 2'si tek başına da "2" okunur: iki rakam birden okunabildiyse o geçerlidir */
+    const y = cift && (!en || cift.p >= .7) ? cift : en; if (!y || y.p < .4) continue;
+    const o = oy[y.n] || (oy[y.n] = {s: 0, y}); o.s += y.p; top += y.p; if (y.p > o.y.p) o.y = y;
+  }
+  const k = Object.values(oy).sort((a, b) => b.s - a.s)[0]; if (!k) return null; const c = Object.values(oy).filter(o => o.y.iki).sort((a, b) => b.s - a.s)[0]; return Object.assign(k.y, {pay: k.s / top, s: k.s, oy, cift: c && c.y});
+}
+/* (X, Y) ortalı taş yerinden örnekler: [kırmızı, yeşil, mavi, mürekkep mi, kalp bölgesi mi] */
+function tasOrnek(m, X, Y, Dh, P) {
+  const {W, H, ink, d, tr, tg, tb} = m, o = [];
+  for (let v = -.6; v <= 1.75; v += .07) for (let u = -.36; u <= .36; u += .06) { const x = Math.round(X + u * P), y = Math.round(Y + v * Dh); if (x < 0 || y < 0 || x >= W || y >= H) { o.push(null); continue; } const i = y * W + x; o.push([tr[d[i * 4]], tg[d[i * 4 + 1]], tb[d[i * 4 + 2]], ink[i], Math.abs(u) < .26 && (v > .75 ? 2 : Math.abs(v) < .5 ? 1 : 0)]); }
+  return o;
+}
+const isikli = p => p[0] + p[1] + p[2];
+/* Taş yüzünün rengi: örneklerin açık yarısının ortancası */
+function tasRengi(o) { const l = o.filter(Boolean).sort((a, b) => isikli(b) - isikli(a)), k = l.slice(0, Math.max(1, l.length >> 1)); return [0, 1, 2].map(c => k.map(p => p[c]).sort((a, b) => a - b)[k.length >> 1]); }
+/* Yandaki taşın renginde bir taş yüzü mü, üstünde leke var mı */
+function tasMi(o, ref) {
+  const s = isikli(ref) + 1; let yuz = 0, golge = 0, leke = [0, 0, 0], n = [1, 1, 1];
+  for (const p of o) { if (!p) continue; const t = isikli(p) + 1, ayni = Math.abs(p[0] / t - ref[0] / s) + Math.abs(p[1] / t - ref[1] / s) + Math.abs(p[2] / t - ref[2] / s) < .06 && t / s < 1.35 ? t / s : 0; if (ayni > .74) yuz++; if (ayni > .3) golge++; n[p[4]]++; if (ayni < .74) leke[p[4]]++; }
+  return {yuz: yuz / o.length, golge: golge / o.length, yazi: leke[1] / n[1], kalp: leke[2] / n[2]};
+}
+/* Taşın ortası: sayının altındaki kalp ya da nokta (yoksa null) */
+function kalpU(r, g) {
+  const {Dh, a} = r, ca = Math.cos(a), sa = Math.sin(a); let en = null;
+  for (const c of r.comps) { if (c.h < Dh * .22 || c.h > Dh || c.w < Dh * .18 || c.w > Dh || c.n < Dh * Dh * .04) continue;
+    const x = c.x + c.w / 2, y = c.y + c.h / 2, u = x * ca + y * sa, v = y * ca - x * sa - g.v; if (v < Dh * .9 || v > Dh * 2.1 || Math.abs(u - g.u) > Dh * .8) continue; if (!en || c.n > en.n) en = {n: c.n, u}; }
+  return en && en.u;
+}
+/* Sıraları tamamla: aradaki çizgileri at, şüpheli taşa yakından bak, sırada boş görünen taş yerlerini doldur */
+function tamamla(r) {
+  const {m, Dh, a} = r, ca = Math.cos(a), sa = Math.sin(a), xy = (u, v) => [u * ca - v * sa, u * sa + v * ca], sira = [];
+  for (const g of r.rack) { const s = sira.find(s => Math.abs(s.v - g.v) < Dh * .75); if (s) { s.g.push(g); s.v = s.g.reduce((t, x) => t + x.v, 0) / s.g.length; } else sira.push({v: g.v, g: [g]}); }
+  const ara = []; for (const s of sira) { s.g.sort((p, q) => p.u - q.u); for (let i = 1; i < s.g.length; i++) { const e = (s.g[i].u - s.g[i - 1].u) / Dh; if (e > 1.15 && e < 2.6) ara.push(e); } }
+  ara.sort((p, q) => p - q); const dar = ara.filter(e => e < ara[0] * 1.35), P = (dar.length ? dar[dar.length >> 1] : 1.78) * Dh, bak = (g, u, v) => { const [X, Y] = xy(u, v); return yakin(m, X, Y, Dh); };
+  const koy = (g, y) => { Object.assign(g, {n: y.n, p: y.p, x: y.x, y: y.y, w: y.r - y.x, h: y.b - y.y, cx: (y.x + y.r) / 2, cy: (y.y + y.b) / 2}); g.u = g.cx * ca + g.cy * sa; g.v = g.cy * ca - g.cx * sa; };
+  /* üstünde durduğu yer taş renginde değilse (örtü, tahta, gölge) sayı değildir */
+  const renk = o => { const t = isikli(o) + 1; return o.map(x => x / t); }, ref = [0, 1, 2].map(c => r.rack.filter(g => g.p >= .8).map(g => g.rk || (g.rk = tasRengi(tasOrnek(m, g.cx, g.cy, Dh, P)))).map(o => o[c]).sort((p, q) => p - q)), R = ref[0].length ? ref.map(l => l[l.length >> 1]) : null;
+  if (R) for (const s of sira) s.g = s.g.filter(g => { const o = g.rk || tasRengi(tasOrnek(m, g.cx, g.cy, Dh, P)), a = renk(o), b = renk(R); return Math.abs(a[0] - b[0]) + Math.abs(a[1] - b[1]) + Math.abs(a[2] - b[2]) < .11 && isikli(o) > isikli(R) * .3; });
+  /* bu takımın taşlarında sayının altında kalp ya da nokta var mı */
+  const imli = r.rack.filter(g => kalpU(r, g) != null).length > r.rack.length * .6;
+  for (const s of sira) {
+    if (!s.g.length) continue;
+    /* taş eninden belirgin yakın iki sayı olamaz: altında kalbi olmayan, ince ya da şüpheli olan atılır (çatlak, taş kenarı) */
+    const deger = g => { const k = kalpU(r, g); return g.p + (k != null && Math.abs(g.u - k) < Dh * .35 ? .6 : 0) - (g.n === 1 && g.w < Dh * .2 ? .5 : 0); };
+    for (let i = 1; i < s.g.length; i++) if (s.g[i].u - s.g[i - 1].u < P * .7) { s.g.splice(deger(s.g[i - 1]) < deger(s.g[i]) ? i - 1 : i, 1); i--; }
+    /* her taşa ikinci kez, yakından bak; iki okuma ayrılırsa ağır basan yazılır ama taş "emin değilim" diye işaretlenir */
+    for (const g of s.g) {
+      const y = bak(g, g.u, g.v); g.emin = g.p >= .9;
+      if (y && y.n === g.n) { g.p = Math.max(g.p, y.p); g.emin = g.p >= .9 && y.pay > .6; }
+      else if (y) { const b = y.oy[g.n], agir = y.s > (b ? b.s : 0) + g.p * 1.5 || g.p < .6; if (agir) koy(g, y); g.emin = agir ? g.p >= .97 && y.pay > .85 : g.p >= .9 && y.s < 1.2; }
+      if (g.n <= 3) { const z = bak(g, g.u + (g.n === 1 ? .4 : -.3) * Dh, g.v); if (z && z.iki && z.p >= .7 && z.x < g.cx && z.r > g.cx) { koy(g, z); g.emin = z.p >= .9 && z.pay > .6; } }
+    }
+    /* tek rakam taşta ortada, kalbin üstünde durur; belirgin yana kaçıksa 10-13'ün bir parçasıdır */
+    const kay = s.g.map(g => { const k = kalpU(r, g); return k == null ? null : (g.u - k) / Dh; }), orta = kay.filter((o, i) => o != null && s.g[i].n > 3).sort((p, q) => p - q), egri = orta.length > 2 ? orta[orta.length >> 1] : 0;
+    s.g.forEach((g, i) => { if (kay[i] == null || g.n > 9) return; const o = kay[i] - egri; if (g.n === 1 ? o > -.14 && o < .34 : Math.abs(o) < (g.n === 7 ? .33 : .29)) return;
+      const y = bak(g, g.u - kay[i] * Dh, g.v), z = y && y.cift; if (z && z.p >= .35) { koy(g, z); g.emin = z.p >= .9 && (y.oy[z.n].s > 1.6); return; }
+      g.emin = false; const q = g.comps.length ? oku(m, g.comps[0]) : null; if (o > 0) { if (g.n <= 3) g.n += 10; else if (q && q[0] > .2) g.n = 10; } else if (g.n === 1) { g.n = null; g.p = 0; } });
+    const yer = (u, v, e, uc) => { const [X, Y] = xy(u, v), t = tasMi(tasOrnek(m, X, Y, Dh, P), tasRengi(tasOrnek(m, e.cx, e.cy, Dh, P))); if (t.golge < .45 || (imli && (t.kalp < .06 || (uc && kalpU(r, {u, v}) == null)))) return null;
+      const g = {comps: [], h: Dh, w: Dh * .6, x: X - Dh * .3, y: Y - Dh / 2, cx: X, cy: Y, u, v, n: null, p: 0, on: true}, y = yakin(m, X, Y, Dh);
+      if (y && y.p >= .6 && Math.abs((y.b + y.y) / 2 - Y) < Dh * .35 && (t.yuz >= .5 || (y.p >= .9 && y.pay > .6))) { koy(g, y); g.emin = y.p >= .95 && y.pay > .7; return g; }
+      g.emin = false; return t.yuz >= .5 && t.kalp < .8 && t.yazi < .8 && (imli || t.yazi > .12) ? g : null; };
+    const top = [];
+    for (let i = 0; i < s.g.length; i++) { top.push(s.g[i]); const o = s.g[i + 1]; if (!o) break; const k = Math.round((o.u - s.g[i].u) / P); for (let j = 1; j < k && k < 9; j++) { const g = yer(s.g[i].u + (o.u - s.g[i].u) * j / k, s.g[i].v + (o.v - s.g[i].v) * j / k, s.g[i]); if (g) top.push(g); } }
+    for (const yon of [-1, 1]) for (let j = 0; j < 4; j++) { const e = yon < 0 ? top[0] : top[top.length - 1], g = yer(e.u + yon * P, e.v, e, true); if (!g) break; if (yon < 0) top.unshift(g); else top.push(g); }
+    s.g = top;
+  }
+  r.P = P; r.rack = sira.flatMap(s => s.g); return r;
+}
+/* Bulunan taşların yüzünden ışığın rengini ölç (asıl piksellerden, doğrusal) */
+function tasTonu(r) {
+  const {W, H, d} = r.m, Dh = r.Dh, top = [];
+  for (const g of r.rack) { if (g.p < .7) continue; const l = [];
+    for (let v = -.65; v <= 1.5; v += .09) for (let u = -.62; u <= .62; u += .09) { const x = Math.round(g.cx + u * Dh), y = Math.round(g.cy + v * Dh); if (x < 0 || y < 0 || x >= W || y >= H) continue; const i = (y * W + x) * 4; l.push([LIN[d[i]] + .002, LIN[d[i + 1]] + .002, LIN[d[i + 2]] + .002]); }
+    l.sort((a, b) => isikli(b) - isikli(a)); const k = l.slice(l.length * .08 | 0, l.length * .5 | 0); if (k.length > 8) top.push([0, 1, 2].map(c => k.map(p => p[c]).sort((a, b) => a - b)[k.length >> 1])); }
+  if (!top.length) return null; const o = [0, 1, 2].map(c => top.map(p => p[c]).sort((a, b) => a - b)[top.length >> 1]); return {r: o[0], g: o[1], b: o[2]};
+}
+/* Fotoğraf → {cv: gösterilecek (düzeltilmiş) resim, groups, rack, Dh, olcek, w: taşın bu ışıktaki rengi} */
 function scanPrep(c) {
-  let cv = c, m = inkMap(cv), r = findRack(m);
-  if (r.groups.length >= 3) {
-    const a = rackAngle(r.groups, r.Dh);
-    if (Math.abs(a) > 2.5 && Math.abs(a) < 40) {
-      const rc = rotateCanvas(c, -a), m2 = inkMap(rc), r2 = findRack(m2);
-      /* düzeltilmiş hali daha yakındaki (büyük rakamlı) taşları ya da ıstakada daha çok sayı bulursa onu kullan */
-      const n1 = r.groups.filter(g => g.on).length, n2 = r2.groups.filter(g => g.on).length;
-      /* eğik rakamın kutusu dik halinden uzundur: boyları karşılaştırırken bunu düzelt */
-      const rad = Math.abs(a) * Math.PI / 180, ratio = r2.Dh / (r.Dh / (Math.cos(rad) + .6 * Math.sin(rad)));
-      if (ratio > 1.25 ? n2 >= 1 : ratio < .8 ? false : n2 >= n1) { cv = rc; m = m2; r = r2; }
-    }
+  let k = scaled(c, TARA), im = pixels(k), best = null;
+  const dene = (im, w, boy) => { const r = w && findRack(inkMap(im, w), boy); if (r) r.w = w; return r; };
+  /* taş bulunduysa rengi taşların kendisinden ölçüp yeniden bak */
+  const netle = (r, im) => { for (let i = 0; i < 2; i++) { const w = tasTonu(r); if (!w || Math.abs(Math.log(w.r * r.w.g / w.g / r.w.r)) + Math.abs(Math.log(w.b * r.w.g / w.g / r.w.b)) + Math.abs(Math.log(w.g / r.w.g)) * .5 < .12) break; const t = dene(im, w); if (!t || t.q < r.q * .8) break; r = t; } return r; };
+  for (const w of whites(im)) {
+    let r = dene(im, w); if (!r) continue; if (r.iyi >= 2) r = netle(r, im);
+    if (!best || r.q > best.q) best = r; if (best.iyi >= 3 && best.q > best.rack.length * .85) break;
   }
-  return {cv, m, Dh: r.Dh, groups: r.groups};
+  if (!best) return {cv: k, groups: [], rack: [], Dh: 0, olcek: k.width / c.width};
+  const yinele = (cv, min, kat) => { const im = pixels(cv), r = dene(im, best.w, best.Dh * kat); if (r && r.q >= best.q * min) { best = r; k = cv; } };
+  if (best.Dh < 26 && c.width > k.width * 1.15) yinele(c, .95, c.width / k.width);
+  const olcek = k.width / c.width;
+  if (Math.abs(best.a) > .09 && Math.abs(best.a) < .7) yinele(rotateCanvas(k, -best.a), .9, 1);
+  return Object.assign(tamamla(best), {cv: k, olcek});
 }
-
-/* ---- Istaka algılama (2. yol: yalnızca yazı kutularından) ----
-   Metin tanımanın bulduğu sayı kutularından ıstakadaki taşları seçer:
-   1-13 arası sayılar → aynı boydaki rakamlar satırlara ayrılır → en çok ve en büyük taşı olan satır ıstakanın bir katıdır;
-   hemen altında ya da üstünde, aynı boyda ve yatayda örtüşen ikinci satır ıstakanın öbür katıdır.
-   Masadaki uzak (küçük), yan yatmış ya da başka hizadaki taşlar dışarıda kalır. */
-const OCR_FIX = {O: '0', o: '0', Q: '0', D: '0', I: '1', l: '1', '|': '1', '!': '1', i: '1', L: '1', Z: '2', z: '2', S: '5', s: '5', B: '8', b: '6', G: '6', g: '9', q: '9', A: '4', T: '7'};
-function splitNums(d, k) {
-  if (!d || d.length > 10) return null;
-  const memo = new Map();
-  const rec = i => {
-    if (i === d.length) return [[]];
-    if (memo.has(i)) return memo.get(i);
-    const out = [];
-    if (d[i] !== '0') for (const r of rec(i + 1)) out.push([d[i], ...r]);
-    if (d[i] === '1' && i + 1 < d.length && '0123'.includes(d[i + 1])) for (const r of rec(i + 2)) out.push([d.slice(i, i + 2), ...r]);
-    memo.set(i, out); return out;
-  };
-  const all = rec(0);
-  if (!all.length) return null;
-  all.sort((a, b) => Math.abs(a.length - k) - Math.abs(b.length - k) || a.length - b.length);
-  return {parts: all[0], sure: all.length === 1 || Math.abs(all[1].length - k) > Math.abs(all[0].length - k)};
-}
-function detectRack(tokens, W, H) {
-  const items = [];
-  for (const tk of tokens || []) {
-    const raw = String(tk.t || '').trim();
-    if (!raw || !(tk.w > 0) || !(tk.h > 0)) continue;
-    let fixed = false;
-    const d = raw.split('').map(ch => { if (/\d/.test(ch)) return ch; if (OCR_FIX[ch]) { fixed = true; return OCR_FIX[ch]; } return ''; }).join('');
-    if (!d || d.length > 10 || d.replace(/\d/g, '').length) continue;
-    const pitch = 1.5 * tk.h;
-    const k = Math.max(1, Math.round((tk.w - 0.6 * tk.h) / pitch) + 1);
-    const sp = splitNums(d, Math.min(k, d.length));
-    if (!sp) continue;
-    const L = sp.parts.join('').length;
-    let ox = tk.x;
-    for (const p of sp.parts) {
-      const w = tk.w * p.length / L;
-      items.push({n: +p, x: ox, y: tk.y, w, h: tk.h, cx: ox + w / 2, cy: tk.y + tk.h / 2,
-        emin: sp.sure && !fixed && (tk.c == null || tk.c >= .55) && sp.parts.length <= Math.max(1, k)});
-      ox += w;
-    }
-  }
-  if (!items.length) return [];
-  /* satırlar */
-  const byY = items.slice().sort((a, b) => a.cy - b.cy), rows = [];
-  for (const it of byY) {
-    let best = null, bd = Infinity;
-    for (const r of rows) {
-      const dy = Math.abs(it.cy - r.cy), ratio = it.h / r.h;
-      if (dy < .55 * Math.max(r.h, it.h) && ratio < 1.6 && ratio > 1 / 1.6 && dy < bd) { best = r; bd = dy; }
-    }
-    if (best) { best.items.push(it); best.cy = best.items.reduce((a, x) => a + x.cy, 0) / best.items.length; best.h = best.items.map(x => x.h).sort((a, b) => a - b)[best.items.length >> 1]; }
-    else rows.push({items: [it], cy: it.cy, h: it.h});
-  }
-  /* satırları büyük boşluklardan böl */
-  const runs = [];
-  for (const r of rows) {
-    const xs = r.items.slice().sort((a, b) => a.x - b.x);
-    let cur = [xs[0]];
-    for (let i = 1; i < xs.length; i++) {
-      const gap = xs[i].x - (xs[i - 1].x + xs[i - 1].w);
-      if (gap > 7 * r.h) { runs.push(cur); cur = []; }
-      cur.push(xs[i]);
-    }
-    runs.push(cur);
-  }
-  const info = runs.map(rr => { const hs = rr.map(x => x.h).sort((a, b) => a - b), h = hs[hs.length >> 1];
-    return {items: rr, h, cy: rr.reduce((a, x) => a + x.cy, 0) / rr.length, x0: Math.min(...rr.map(x => x.x)), x1: Math.max(...rr.map(x => x.x + x.w)),
-      score: rr.length * h * (rr.length > 1 ? 1 : .6)}; });
-  info.sort((a, b) => b.score - a.score);
-  const A = info[0], pick = new Set(A.items);
-  let B = null;
-  for (const r of info.slice(1)) {
-    const ratio = r.h / A.h, dy = Math.abs(r.cy - A.cy), m = 1.5 * A.h;
-    if (ratio < .72 || ratio > 1.38 || dy < 1.4 * A.h || dy > 4.2 * A.h) continue;
-    if (r.x1 < A.x0 - m || r.x0 > A.x1 + m) continue;
-    if (!B || r.score > B.score) B = r;
-  }
-  if (B) B.items.forEach(x => pick.add(x));
-  /* ıstaka katlarıyla aynı hizada, aynı boyda ama ayrı düşmüş parçalar da ıstakadadır */
-  for (const r of info) if (r !== A && r !== B) for (const K of [A, B]) if (K && Math.abs(r.cy - K.cy) < .55 * K.h && r.h / K.h > .72 && r.h / K.h < 1.38 && (r.x0 - K.x1 < 12 * K.h && K.x0 - r.x1 < 12 * K.h)) r.items.forEach(x => pick.add(x));
-  return items.sort((a, b) => (a.cy - b.cy) || (a.x - b.x)).map(it => ({n: it.n, x: it.x, y: it.y, w: it.w, h: it.h, emin: it.emin, on: pick.has(it)}));
-}
-
-const tileNum = str => /^(1[0-3]|[1-9])$/.test(str) ? +str : null;
-const rowSort = list => list.sort((a, b) => { const h = Math.max(a.h, b.h); return Math.abs((a.y + a.h / 2) - (b.y + b.h / 2)) > h * .5 ? (a.y - b.y) : (a.x - b.x); });
 function dataURLCanvas(src) {
   return new Promise(res => { const im = new Image(); im.onload = () => { const c = document.createElement('canvas'); c.width = im.naturalWidth; c.height = im.naturalHeight; c.getContext('2d').drawImage(im, 0, 0); res(c); }; im.onerror = () => res(null); im.src = src; });
 }
-/* Okunan yazı kutularını sayfadaki taş yuvalarına dağıt */
-function readSlots(rack, slots, toks) {
-  const got = rack.map(() => []);
-  for (const k of toks) {
-    let fixed = false;
-    const d = String(k.t || '').split('').map(ch => /\d/.test(ch) ? ch : OCR_FIX[ch] ? (fixed = true, OCR_FIX[ch]) : '').join('');
-    if (!d) continue;
-    const cy = k.y + k.h / 2, cx = k.x + k.w / 2, x0 = k.x, x1 = k.x + k.w;
-    const hit = slots.map((sl, i) => (cy >= sl.y && cy < sl.y + sl.h && (d.length === 1 ? cx >= sl.x && cx < sl.x + sl.w : Math.min(x1, sl.x + sl.w) - Math.max(x0, sl.x) > 0)) ? i : -1).filter(i => i >= 0);
-    if (!hit.length) continue;
-    if (hit.length === 1) got[hit[0]].push({x: x0, d, c: k.c, fixed});
-    else {
-      /* birleşik okunmuş sayı dizisini yuvalara böl: her yuvanın genişliğinden beklenen rakam sayısına en uygun bölüş */
-      const K = hit.length, Ln = d.length, INF = 1e9, memo = new Map();
-      const best = (j, q) => {
-        if (j === K) return q === Ln ? {c: 0, g: []} : {c: INF};
-        const key = j * 64 + q; if (memo.has(key)) return memo.get(key);
-        let r = {c: INF};
-        for (let L = 0; L <= 3 && q + L <= Ln; L++) {
-          const sub = best(j + 1, q + L); if (sub.c >= INF) continue;
-          const part = d.slice(q, q + L), c = sub.c + Math.abs(L - (slots[hit[j]].nc || 1)) + (L && tileNum(part) == null ? 1.5 : 0) + (L ? 0 : 1);
-          if (c < r.c) r = {c, g: [part, ...sub.g]};
-        }
-        memo.set(key, r); return r;
-      };
-      const r = best(0, 0);
-      if (r.c < INF) r.g.forEach((part, j) => { if (part) got[hit[j]].push({x: x0 + j, d: part, c: k.c, fixed: fixed || r.c > 0}); });
-    }
-  }
-  rack.forEach((t, i) => {
-    const g = got[i].sort((a, b) => a.x - b.x), str = g.map(x => x.d).join(''), sl = slots[i] || {};
-    t.n = tileNum(str); if (t.n == null && !str && sl.one) t.n = 1;
-    t.emin = t.n != null && !!str && g.every(x => !x.fixed && (x.c == null || x.c >= .6));
-  });
-}
-/* sahte okeye benzeyen taş: tek parçalı, enine yayvan ve hiçbir rakama tam benzemeyen desen */
-const sahteLike = g => g.comps.length === 1 && g.comps[0].h / g.comps[0].w < 1.12 && g.dg != null && g.dg < .53;
-const boxesOfGroups = P => rowSort(P.groups.map(g => { const sl = !!g.on && sahteLike(g);
-  return Object.assign(tileBox(g, P.Dh), {n: g.on && g.n != null ? g.n : null, on: !!g.on, sl, emin: g.on ? g.emin !== false && g.n != null && !sl : true}); }));
+const rowSort = list => list.sort((a, b) => { const h = Math.max(a.h, b.h); return Math.abs((a.y + a.h / 2) - (b.y + b.h / 2)) > h * .5 ? (a.y - b.y) : (a.x - b.x); });
 /* Önizlemeyi ıstakaya yakınlaştır: kutular büyük ve okunur olsun */
 function cropView(cv, boxes) {
   const on = boxes.filter(b => b.on);
-  if (!on.length || !cv) return {canvas: cv, boxes};
+  if (!on.length) return {canvas: cv, boxes};
   const th = on.reduce((s, b) => s + b.h, 0) / on.length;
-  let x0 = Math.min(...on.map(b => b.x)) - th * .9, x1 = Math.max(...on.map(b => b.x + b.w)) + th * .9;
-  let y0 = Math.min(...on.map(b => b.y)) - th * .9, y1 = Math.max(...on.map(b => b.y + b.h)) + th * .9;
+  let x0 = Math.min(...on.map(b => b.x)) - th * .9, x1 = Math.max(...on.map(b => b.x + b.w)) + th * .9, y0 = Math.min(...on.map(b => b.y)) - th * .9, y1 = Math.max(...on.map(b => b.y + b.h)) + th * .9;
   x0 = Math.max(0, Math.floor(x0)); y0 = Math.max(0, Math.floor(y0)); x1 = Math.min(cv.width, Math.ceil(x1)); y1 = Math.min(cv.height, Math.ceil(y1));
   if ((x1 - x0) * (y1 - y0) > cv.width * cv.height * .8) return {canvas: cv, boxes};
   const o = document.createElement('canvas'); o.width = x1 - x0; o.height = y1 - y0;
   o.getContext('2d').drawImage(cv, x0, y0, o.width, o.height, 0, 0, o.width, o.height);
-  const bs = boxes.filter(b => b.on || (b.x >= x0 && b.y >= y0 && b.x + b.w <= x1 && b.y + b.h <= y1)).map(b => Object.assign({}, b, {x: b.x - x0, y: b.y - y0}));
-  return {canvas: o, boxes: bs};
+  return {canvas: o, boxes: boxes.filter(b => b.on || (b.x >= x0 && b.y >= y0 && b.x + b.w <= x1 && b.y + b.h <= y1)).map(b => Object.assign({}, b, {x: b.x - x0, y: b.y - y0}))};
 }
-/* Tarayıcı yolu: ıstakadaki sayıları bul, Tesseract'la oku */
-async function scanWeb(c) {
-  const P = scanPrep(c), rack = P.groups.filter(g => g.on);
-  if (rack.length) {
-    const sh = groupSheet(P.m, rack);
-    const {data} = await (await tessWorker()).recognize(sh.canvas);
-    readSlots(rack, sh.slots, tessChars(data));
-    fixByShape(P.m, rack);
-    return cropView(P.cv, boxesOfGroups(P));
-  }
-  return {canvas: c, boxes: detectRack(await webWords(c), c.width, c.height)};
+/* Fotoğraf karanlık ya da bulanık mı: 'karanlik' | 'bulanik' | 'cok bulanik' | '' */
+function fotoSorunu(P) {
+  if (P.w) { if (Math.max(P.w.r, P.w.g, P.w.b) < .12) return 'karanlik'; }
+  else { const d = pixels(scaled(P.cv, 200)).data, v = []; for (let j = 0; j < d.length; j += 4) v.push(Math.max(d[j], d[j + 1], d[j + 2])); v.sort((a, b) => a - b); if (v[Math.floor(v.length * .97)] < 95) return 'karanlik'; }
+  /* bulanıklık: rakamların kenarı kaç pikselde açıktan koyuya geçiyor (rakam boyuna oranı) */
+  if (!P.m || !P.rack.length) return '';
+  const {W, d, tr, tg, tb} = P.m, a = (x, y) => { const j = (y * W + x) * 4; return Math.min(tr[d[j]], tg[d[j + 1]], tb[d[j + 2]]); }, l = [];
+  for (const g of P.rack) { if (g.n == null) continue; let en = 0; const t = [];
+    for (let y = Math.max(0, Math.round(g.y)); y < Math.min(P.m.H, g.y + g.h); y += 2) for (let x = Math.max(1, Math.round(g.x - 3)); x < Math.min(W - 2, g.x + g.w + 3); x++) { const v = a(x, y); t.push(v); en = Math.max(en, Math.abs(a(x + 1, y) - v)); }
+    if (t.length < 20) continue; t.sort((p, q) => p - q); const fark = t[Math.floor(t.length * .95)] - t[Math.floor(t.length * .05)]; if (en) l.push(fark / en / P.Dh); }
+  l.sort((p, q) => p - q); const b = l.length ? l[l.length >> 1] : 0; return b > BULANIK * 2.2 ? 'cok bulanik' : b > BULANIK ? 'bulanik' : '';
 }
-/* Telefon yolu: aynı bulma; sayıları ML Kit / Vision temiz sayfadan okur, olmazsa ham fotoğraftaki yazılar */
-async function scanNative(res) {
-  const c = res.img ? await dataURLCanvas(res.img) : null;
-  if (c && c.width) {
-    const P = scanPrep(c), rack = P.groups.filter(g => g.on);
-    if (rack.length) {
-      try { const sh = groupSheet(P.m, rack); const r = await nativeOCR(sh.canvas.toDataURL('image/png')); readSlots(rack, sh.slots, r.items || []); } catch (e) {}
-      const sx = c.width / (res.w || c.width), sy = c.height / (res.h || c.height), map = P.cv.map || ((x, y) => [x, y]);
-      const pts = (res.items || []).map(k => ({k, p: map((k.x + k.w / 2) * sx, (k.y + k.h / 2) * sy)}));
-      for (const g of rack) {
-        const b = tileBox(g, P.Dh);
-        const own = pts.filter(o => o.p[0] >= b.x && o.p[0] <= b.x + b.w && o.p[1] >= b.y && o.p[1] <= b.y + b.h).sort((u, v) => u.p[0] - v.p[0]);
-        const n = tileNum(own.map(o => String(o.k.t || '').replace(/\D/g, '')).join(''));
-        if (n == null) continue;
-        /* sayfadan okunamadıysa fotoğraftaki okuma; ikisi farklıysa taş sarı çerçeveyle gösterilir */
-        if (g.n == null) { g.n = n; g.emin = false; } else if (n !== g.n) g.emin = false;
-      }
-      fixByShape(P.m, rack);
-      return cropView(P.cv, boxesOfGroups(P));
-    }
-  }
-  return {canvas: null, boxes: detectRack(res.items || [], res.w, res.h)};
+const BULANIK = .07;
+/* Fotoğraftaki ıstakayı say: {canvas, boxes: [{x, y, w, h, n, on, emin, sl}], sorun} */
+function sayFoto(c) {
+  const P = scanPrep(c), sorun = fotoSorunu(P);
+  /* çoğu okunamıyorsa bu bir ıstaka değildir ya da fotoğraf sayılamayacak kadar kötüdür: uydurma sayı yazma */
+  if (P.rack.length > 3 && P.rack.filter(g => g.emin).length < P.rack.length * .4) { P.rack = []; P.groups = []; }
+  const on = new Set(P.rack);
+  const boxes = rowSort([...P.rack, ...P.groups.filter(g => !on.has(g) && g.p >= .6)].map(g => Object.assign(tileBox(g, P.Dh), on.has(g) ? {n: g.n, on: true, emin: g.emin !== false && g.n != null, sl: !g.emin} : {n: g.n, on: false, emin: true})));
+  return Object.assign(cropView(P.cv, boxes), {sorun});
 }
 
 let okeyMemo = null; // aynı elde okey sayısı herkes için aynı: bir kez sorulur
 const handKey = () => { const g = G(); return g ? g.code + ':' + curHand(g) : '-'; };
 function openCount({onUse = null} = {}) {
   const viewer = role === 'viewer';
-  const eng = ocrEngine();
   const st = {shot: null, boxes: [], man: [], vS: 0, okV: 0, ask: null, askK: 0, sel: null, mult: 1, busy: false, prog: '', msg: '', err: false, last: null, ctl: null};
   const s = openSheet({title: 'Fotoğrafla say', onClose: () => { if (st.ctl) st.ctl.abort(); nativePending = null; }});
   const memo = () => okeyMemo && okeyMemo.key === handKey() ? okeyMemo.v : 0;
@@ -4103,13 +3946,16 @@ function openCount({onUse = null} = {}) {
   const setOkey = v => { st.okV = v; okeyMemo = {key: handKey(), v}; st.ask = null; };
   function summary() {
     const T = tiles(), un = unknown(), us = T.filter(t => t.emin === false).length;
-    if (!st.boxes.some(b => b.on) && !st.man.length) { st.msg = 'Istakada taş bulunamadı. Istakayı yakından, yatay ve net çekip tekrar dene.'; st.err = true; return; }
-    st.msg = `${T.length} taş sayıldı.` + (un ? ` ${un} taş okunamadı: kutusuna dokunup sayısını seç.` : '') + (us ? ` Sarı çerçeveli ${us} taştan emin değilim, bir bak.` : '');
-    st.err = false;
+    const kotu = st.sorun === 'karanlik' ? 'Fotoğraf karanlık kalmış. Işığı aç, tekrar çek.' : st.sorun ? 'Fotoğraf bulanık çıkmış. Telefonu sabit tut, tekrar çek.' : '';
+    if (!st.boxes.some(b => b.on) && !st.man.length) { st.msg = kotu || 'Istakada taş bulunamadı. Istakayı yakından, yatay ve net çekip tekrar dene.'; st.err = true; return; }
+    /* karanlık ya da bulanık fotoğrafta şüpheli taş varsa (çok bulanıksa her zaman: taş kaçmış olabilir) yeniden çekmeyi öner */
+    const cok = kotu && (st.sorun === 'cok bulanik' || st.boxes.some(b => b.on && !b.sahte && (b.n == null || b.emin === false)));
+    st.msg = `${T.length} taş sayıldı.` + (un ? ` ${un} taş okunamadı: kutusuna dokunup sayısını seç.` : '') + (us ? ` Sarı çerçeveli ${us} taştan emin değilim, bir bak.` : '') + (cok ? ' ' + kotu : '');
+    st.err = !!cok;
   }
   function draw() {
     const me = viewer ? myIdx() : null, g = G(), T = tiles();
-    const k = eng === 'native' ? 'n' : 'w';
+    const k = telefonda() ? 'n' : 'w';
     const photoBtns = `<div class="row2" style="margin-top:0"><button class="btn pri" data-a="${k}cam" ${st.busy ? 'disabled' : ''}>${ic('camera')}Fotoğraf çek</button><button class="btn" data-a="${k}gal" ${st.busy ? 'disabled' : ''}>${ic('copy')}Galeriden</button></div>`;
     const tip = !st.shot && !T.length && !st.busy ? `<p class="fine" style="margin:8px 0 0">Istakayı yatay ve yakından çek, iki katı da kadraja girsin. Uygulama ıstakayı bulur ve yalnızca üstündeki taşları sayar.</p>` : '';
     const lab = b => b.sahte ? 'okey' : b.n != null ? b.n : '?';
@@ -4137,30 +3983,23 @@ function openCount({onUse = null} = {}) {
       ${onUse ? `<button class="btn pri wide save" data-a="use">Bu sayıyı kullan · <span class="num">${sum()}</span></button>`
         : viewer ? (roomRef && g ? `<button class="btn pri wide save" data-a="send">${me != null ? `${esc(sideName(g, me))} olarak yazbozcuya gönder` : 'Yazbozcuya gönder'}</button>` : `<p class="fine">Sonucu yazbozcuya söyleyebilirsin.</p>`) : ''}`;
   }
-  function resetScan() { Object.assign(st, {shot: null, boxes: [], man: [], vS: 0, okV: 0, ask: null, askK: 0, sel: null, last: null, msg: '', err: false}); }
-  function done(boxes, shot) { st.boxes = boxes; st.shot = shot; summary(); if (st.boxes.some(b => b.on)) st.ask = 'n'; }
-  const failMsg = e => e && e.code === 'load' ? 'Fotoğraf okuyucu indirilemedi. İnternet bağlantını kontrol et ya da taşlara dokunarak say.'
-    : e && e.code === 'no_permission' ? 'Kamera izni kapalı. Telefonun ayarlarından Yazboz 101’e kamera izni verebilir, galeriden seçebilir ya da taşlara dokunarak sayabilirsin.'
+  function resetScan() { Object.assign(st, {shot: null, boxes: [], man: [], vS: 0, okV: 0, ask: null, askK: 0, sel: null, last: null, msg: '', err: false, sorun: ''}); }
+  function done(o) { st.boxes = o.boxes; st.sorun = o.sorun; st.shot = {img: o.canvas.toDataURL('image/jpeg', .85), w: o.canvas.width, h: o.canvas.height}; summary(); if (st.boxes.some(b => b.on)) st.ask = 'n'; }
+  const failMsg = e => e && e.code === 'no_permission' ? 'Kamera izni kapalı. Telefonun ayarlarından Yazboz 101’e kamera izni verebilir, galeriden seçebilir ya da taşlara dokunarak sayabilirsin.'
     : e && e.code === 'no_camera' ? 'Kamera açılamadı. Galeriden seçmeyi dene.' : 'Fotoğraf okunamadı. Tekrar dene ya da taşlara dokunarak say.';
+  const nefes = () => new Promise(r => setTimeout(r, 30)); // "sayılıyor" yazısı ekrana gelsin
   async function runNative(source) {
-    resetScan(); st.busy = true; st.prog = 'Taşlar okunuyor…'; draw();
-    try { const r = await nativeScan(source); st.prog = 'Istaka aranıyor…'; const o = await scanNative(r);
-      done(o.boxes, o.canvas ? {img: o.canvas.toDataURL('image/jpeg', .8), w: o.canvas.width, h: o.canvas.height} : {img: r.img, w: r.w, h: r.h}); }
+    resetScan(); st.busy = true; st.prog = 'Taşlar sayılıyor…'; draw();
+    try { const r = await nativeScan(source), c = await dataURLCanvas(r.img); if (!c) throw 0; done(sayFoto(c)); }
     catch (e) { st.err = !(e && e.code === 'cancelled'); st.msg = st.err ? failMsg(e) : ''; }
     st.busy = false; draw();
   }
   async function runWeb(file) {
-    resetScan(); st.busy = true; st.prog = tessW ? 'Taşlar okunuyor…' : 'Fotoğraf okuyucu hazırlanıyor. İlk seferde birkaç MB indirilir…'; draw();
-    tessProg = m => { if (!st.busy || !m) return; const p = Math.round((m.progress || 0) * 100);
-      const t = /recogniz/.test(m.status || '') ? `Taşlar okunuyor… %${p}` : /load|init/.test(m.status || '') ? `Fotoğraf okuyucu hazırlanıyor… %${p}` : st.prog;
-      if (t !== st.prog) { st.prog = t; const sp = s.body.querySelector('.msg span'); if (sp) sp.textContent = t; } };
+    resetScan(); st.busy = true; st.prog = 'Taşlar sayılıyor…'; draw();
     let stop = false; st.ctl = {abort: () => { stop = true; }};
-    try {
-      const c = await photoCanvas(file, 1600);
-      const o = await scanWeb(c);
-      if (!stop) done(o.boxes, {img: o.canvas.toDataURL('image/jpeg', .8), w: o.canvas.width, h: o.canvas.height});
-    } catch (e) { if (!stop) { st.err = true; st.msg = failMsg(e); } }
-    tessProg = null; st.busy = false; st.ctl = null; draw();
+    try { const c = await photoCanvas(file, 1600); await nefes(); const o = sayFoto(c); if (!stop) done(o); }
+    catch (e) { if (!stop) { st.err = true; st.msg = failMsg(e); } }
+    st.busy = false; st.ctl = null; draw();
   }
   function pickFile(capture, run) {
     const inp = $('#photo');
@@ -4200,7 +4039,7 @@ function openCount({onUse = null} = {}) {
     else if (a === 'okey') setOkey(+b.dataset.n);
     else if (a === 'nosahte') { st.boxes.forEach(x => { if (x.sahte) { x.sahte = false; } }); st.vS = 0; st.ask = null; summary(); }
     else if (a === 'chgokey') { st.ask = 'v'; st.askK = sahteN(); }
-    else if (a === 'stop') { if (st.ctl) st.ctl.abort(); if (eng === 'web') { st.busy = false; st.ctl = null; } else { if (nativePending) nativePending.rej({code: 'cancelled'}); nativePending = null; } }
+    else if (a === 'stop') { if (st.ctl) st.ctl.abort(); if (!telefonda()) { st.busy = false; st.ctl = null; } else { if (nativePending) nativePending.rej({code: 'cancelled'}); nativePending = null; } }
     else if (a === 'wcam' || a === 'wgal') { pickFile(a === 'wcam', runWeb); return; }
     else if (a === 'ncam' || a === 'ngal') { runNative(a === 'ncam' ? 'camera' : 'gallery'); return; }
     else if (a === 'use') { if (st.ask === 'v' && sahteN()) { toast('Önce okeyin kaç olduğunu seç'); return; } closeSheet(s); onUse(sum()); return; }

@@ -1,13 +1,11 @@
 import UIKit
 import WebKit
-import Vision
 import PhotosUI
 import AVFoundation
 import StoreKit
 
 /// WKWebView'i açar ve sayfaya "yazboz" adıyla şu yetenekleri verir:
-///   {cmd: 'scan', source: 'camera'|'gallery'} → fotoğraf alır (CameraViewController ya da galeri), Apple Vision ile yazıları okur, ybNative.scanDone({w,h,img,items})
-///   {cmd: 'ocr', img: dataURL}                → sayfanın hazırladığı siyah-beyaz taş sayfasını okur, ybNative.ocrDone({items})
+///   {cmd: 'scan', source: 'camera'|'gallery'} → fotoğraf alır (CameraViewController ya da galeri), ybNative.scanDone({w,h,img}); taşları sayfa sayar
 /// Gece modu adres satırıyla (#t=dark) ve değişince ybNative.theme() ile, derin bağlantılar (&yz=) ve ybNative.deepLink() ile iletilir.
 final class WebViewController: UIViewController, WKScriptMessageHandler, WKNavigationDelegate,
                                PHPickerViewControllerDelegate, UIImagePickerControllerDelegate, UINavigationControllerDelegate {
@@ -113,7 +111,6 @@ final class WebViewController: UIViewController, WKScriptMessageHandler, WKNavig
         if cmd == "shot", let n = b["name"] as? String { testShot(n); return }
         #endif
         if cmd == "scan" { scan(source: b["source"] as? String ?? "gallery") }
-        else if cmd == "ocr", let s = b["img"] as? String { ocr(dataURL: s) }
         else if cmd == "awake" { UIApplication.shared.isIdleTimerDisabled = b["on"] as? Bool ?? false }
         else if cmd == "share", let s = b["img"] as? String { share(dataURL: s) }
         else if cmd == "review", let sc = view.window?.windowScene {
@@ -202,19 +199,8 @@ final class WebViewController: UIViewController, WKScriptMessageHandler, WKNavig
     private func process(_ img: UIImage) {
         DispatchQueue.global(qos: .userInitiated).async {
             guard let cg = self.upright(img, maxSide: 1600) else { self.run("ybNative.scanFail('fail')"); return }
-            self.recognize(cg) { items in
-                let jpeg = UIImage(cgImage: cg).jpegData(compressionQuality: 0.8)?.base64EncodedString() ?? ""
-                self.send("scanDone", ["w": cg.width, "h": cg.height, "img": "data:image/jpeg;base64," + jpeg, "items": items], fail: "ybNative.scanFail('fail')")
-            }
-        }
-    }
-
-    private func ocr(dataURL: String) {
-        DispatchQueue.global(qos: .userInitiated).async {
-            guard let comma = dataURL.firstIndex(of: ","),
-                  let d = Data(base64Encoded: String(dataURL[dataURL.index(after: comma)...])),
-                  let ui = UIImage(data: d), let cg = ui.cgImage else { self.run("ybNative.ocrFail('fail')"); return }
-            self.recognize(cg) { items in self.send("ocrDone", ["items": items], fail: "ybNative.ocrFail('fail')") }
+            let jpeg = UIImage(cgImage: cg).jpegData(compressionQuality: 0.8)?.base64EncodedString() ?? ""
+            self.send("scanDone", ["w": cg.width, "h": cg.height, "img": "data:image/jpeg;base64," + jpeg], fail: "ybNative.scanFail('fail')")
         }
     }
 
@@ -226,31 +212,6 @@ final class WebViewController: UIViewController, WKScriptMessageHandler, WKNavig
         f.scale = 1
         f.opaque = true
         return UIGraphicsImageRenderer(size: size, format: f).image { _ in img.draw(in: CGRect(origin: .zero, size: size)) }.cgImage
-    }
-
-    /// Apple Vision ile metin tanıma; her sözcük için piksel kutusu (sol üst köşe başlangıçlı)
-    private func recognize(_ cg: CGImage, done: @escaping ([[String: Any]]) -> Void) {
-        let W = CGFloat(cg.width), H = CGFloat(cg.height)
-        let req = VNRecognizeTextRequest { r, _ in
-            var items: [[String: Any]] = []
-            for obs in (r.results as? [VNRecognizedTextObservation]) ?? [] {
-                guard let c = obs.topCandidates(1).first else { continue }
-                let s = c.string
-                var from = s.startIndex
-                for part in s.split(separator: " ") {
-                    guard let rg = s.range(of: String(part), range: from..<s.endIndex) else { continue }
-                    from = rg.upperBound
-                    guard let bb = try? c.boundingBox(for: rg)?.boundingBox else { continue }
-                    items.append(["t": String(part), "x": bb.minX * W, "y": (1 - bb.maxY) * H, "w": bb.width * W, "h": bb.height * H])
-                }
-            }
-            done(items)
-        }
-        req.recognitionLevel = .accurate
-        req.usesLanguageCorrection = false
-        // Varsayılan en küçük yazı boyu görüntü boyunun 1/32'si; uzaktan çekilmiş ıstakadaki rakamlar bundan küçük kalabiliyor
-        req.minimumTextHeight = 0.01
-        do { try VNImageRequestHandler(cgImage: cg, options: [:]).perform([req]) } catch { done([]) }
     }
 }
 

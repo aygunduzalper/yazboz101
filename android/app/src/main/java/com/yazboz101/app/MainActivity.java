@@ -15,7 +15,6 @@ import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
 import android.graphics.Insets;
 import android.graphics.Matrix;
-import android.graphics.Rect;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
@@ -46,13 +45,7 @@ import androidx.exifinterface.media.ExifInterface;
 
 import com.google.android.play.core.review.ReviewManager;
 import com.google.android.play.core.review.ReviewManagerFactory;
-import com.google.mlkit.vision.common.InputImage;
-import com.google.mlkit.vision.text.Text;
-import com.google.mlkit.vision.text.TextRecognition;
-import com.google.mlkit.vision.text.TextRecognizer;
-import com.google.mlkit.vision.text.latin.TextRecognizerOptions;
 
-import org.json.JSONArray;
 import org.json.JSONObject;
 
 import java.io.ByteArrayOutputStream;
@@ -63,8 +56,7 @@ import java.io.InputStream;
 /**
  * Yazboz 101 telefon kabuğu: uygulamanın kendisi assets/index.html'dedir (sitedekiyle aynı dosya).
  * Bu sınıf yalnızca WebView'i açar ve sayfaya "YazbozAndroid" adıyla şu yetenekleri verir:
- *   scan('camera'|'gallery')  → fotoğraf alır (CameraActivity ya da galeri), ML Kit ile yazıları okur, ybNative.scanDone({w,h,img,items}) çağırır
- *   ocr(dataURL)              → sayfanın hazırladığı siyah-beyaz taş sayfasını okur, ybNative.ocrDone({items}) çağırır
+ *   scan('camera'|'gallery')  → fotoğraf alır (CameraActivity ya da galeri), ybNative.scanDone({w,h,img}) çağırır; taşları sayfa sayar
  *   bars('light'|'dark')      → uygulamanın teması değişince durum/gezinme çubuğu renklerini ona uydurur
  * Gece modu adres satırıyla (#t=dark) ve değişince ybNative.theme() ile, derin bağlantılar (&yz=) ve ybNative.deepLink() ile iletilir.
  *
@@ -79,7 +71,6 @@ public class MainActivity extends Activity {
     private WebView web;
     private FrameLayout root;
     private View topBar;
-    private TextRecognizer recognizer;
     private String barTheme;
     private Object backCb;      // API 33+: OnBackInvokedCallback (eski telefonlarda sınıf yüklenmesin diye Object)
     private boolean backOn;
@@ -92,7 +83,6 @@ public class MainActivity extends Activity {
     protected void onCreate(Bundle state) {
         super.onCreate(state);
         requestWindowFeature(Window.FEATURE_NO_TITLE);
-        recognizer = TextRecognition.getClient(TextRecognizerOptions.DEFAULT_OPTIONS);
 
         // Sadece test (debug) sürümünde: otomatik testler sayfanın içine bakabilsin. Play'deki sürümü etkilemez.
         if ((getApplicationInfo().flags & android.content.pm.ApplicationInfo.FLAG_DEBUGGABLE) != 0) WebView.setWebContentsDebuggingEnabled(true);
@@ -304,7 +294,6 @@ public class MainActivity extends Activity {
     /** Sayfanın kullanabildiği telefon yetenekleri */
     private class Bridge {
         @JavascriptInterface public void scan(String source) { runOnUiThread(() -> startScan(source)); }
-        @JavascriptInterface public void ocr(String dataUrl) { new Thread(() -> ocrImage(dataUrl)).start(); }
         @JavascriptInterface public void bars(String theme) { runOnUiThread(() -> applyBars("dark".equals(theme) ? "dark" : "light")); }
         @JavascriptInterface public String version() {
             try { return getPackageManager().getPackageInfo(getPackageName(), 0).versionName; } catch (Exception e) { return ""; }
@@ -399,58 +388,18 @@ public class MainActivity extends Activity {
         new Thread(() -> readPhoto(u)).start();
     }
 
-    /** Fotoğrafı yönünü düzelterek en çok 1600 piksele indirir, yazıları okur, görüntüyle birlikte sayfaya yollar */
+    /** Fotoğrafı yönünü düzelterek en çok 1600 piksele indirip sayfaya yollar */
     private void readPhoto(Uri u) {
         try {
             final Bitmap bm = load(u, 1600);
             //noinspection ResultOfMethodCallIgnored
             if ("file".equals(u.getScheme())) CameraActivity.photo(this).delete(); // fotoğraf telefonda da saklanmaz
-            recognizer.process(InputImage.fromBitmap(bm, 0))
-                    .addOnSuccessListener(t -> {
-                        try {
-                            JSONObject o = items(t);
-                            o.put("w", bm.getWidth());
-                            o.put("h", bm.getHeight());
-                            o.put("img", "data:image/jpeg;base64," + jpeg(bm));
-                            js("ybNative.scanDone(" + JSONObject.quote(o.toString()) + ")");
-                        } catch (Exception e) { scanFail("fail"); }
-                    })
-                    .addOnFailureListener(e -> scanFail("fail"));
+            JSONObject o = new JSONObject();
+            o.put("w", bm.getWidth());
+            o.put("h", bm.getHeight());
+            o.put("img", "data:image/jpeg;base64," + jpeg(bm));
+            js("ybNative.scanDone(" + JSONObject.quote(o.toString()) + ")");
         } catch (Exception e) { scanFail("fail"); }
-    }
-
-    private void ocrImage(String dataUrl) {
-        try {
-            byte[] b = Base64.decode(dataUrl.substring(dataUrl.indexOf(',') + 1), Base64.DEFAULT);
-            Bitmap bm = BitmapFactory.decodeByteArray(b, 0, b.length);
-            if (bm == null) throw new Exception("decode");
-            recognizer.process(InputImage.fromBitmap(bm, 0))
-                    .addOnSuccessListener(t -> {
-                        try { js("ybNative.ocrDone(" + JSONObject.quote(items(t).toString()) + ")"); }
-                        catch (Exception e) { js("ybNative.ocrFail('fail')"); }
-                    })
-                    .addOnFailureListener(e -> js("ybNative.ocrFail('fail')"));
-        } catch (Exception e) { js("ybNative.ocrFail('fail')"); }
-    }
-
-    private static JSONObject items(Text t) throws Exception {
-        JSONArray a = new JSONArray();
-        for (Text.TextBlock bl : t.getTextBlocks())
-            for (Text.Line ln : bl.getLines())
-                for (Text.Element el : ln.getElements()) {
-                    Rect r = el.getBoundingBox();
-                    if (r == null) continue;
-                    JSONObject o = new JSONObject();
-                    o.put("t", el.getText());
-                    o.put("x", r.left);
-                    o.put("y", r.top);
-                    o.put("w", r.width());
-                    o.put("h", r.height());
-                    a.put(o);
-                }
-        JSONObject o = new JSONObject();
-        o.put("items", a);
-        return o;
     }
 
     private Bitmap load(Uri u, int max) throws Exception {
@@ -489,7 +438,6 @@ public class MainActivity extends Activity {
 
     @Override
     protected void onDestroy() {
-        if (recognizer != null) recognizer.close();
         if (web != null) { web.destroy(); web = null; }
         super.onDestroy();
     }
