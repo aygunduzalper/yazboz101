@@ -299,25 +299,26 @@
     });
 
     // Fotoğrafla say: sarı ışıkta çekilmiş gibi çizilen bir ıstaka uygulamanın koduyla sayılır (gerçek fotoğraf
-    // depoya konmaz). Sayının doğruluğu ve o cihazda kaç milisaniye sürdüğü yazılır.
+    // depoya konmaz). 0 = sahte okey (iç içe daireler). Sayının doğruluğu ve o cihazda kaç milisaniye sürdüğü yazılır.
     await run('fotoğrafla say', async () => {
-      const kat = [[7, 5, 12, 3, 10], [8, 1, 13]], c = document.createElement('canvas'); c.width = 1200; c.height = 1600;
+      const kat = [[7, 5, 12, 3, 10], [8, 1, 13, 0]], c = document.createElement('canvas'); c.width = 1200; c.height = 1600;
       const x = c.getContext('2d'), tw = 150, th = 210; x.fillStyle = '#2c2a26'; x.fillRect(0, 0, 1200, 1600);
       x.save(); x.translate(600, 800); x.rotate(-0.04); x.translate(-600, -800);
       x.fillStyle = '#9a5f22'; x.fillRect(60, 520, 1080, 560); x.fillStyle = '#5d3510'; x.fillRect(60, 770, 1080, 8);
       kat.forEach((k, j) => k.forEach((n, i) => {
         const X = 150 + j * 120 + i * tw, Y = 545 + j * 245; x.fillStyle = '#6d5a34'; x.fillRect(X, Y, tw, th); x.fillStyle = '#e3cd92'; x.fillRect(X + 2, Y + 2, tw - 4, th - 4);
-        x.fillStyle = ['#1c1712', '#8e1f16', '#1d3d63', '#a8650c'][(i + j) % 4]; x.textAlign = 'center'; x.textBaseline = 'alphabetic'; x.font = 'bold 112px Arial, Roboto, sans-serif'; x.fillText(String(n), X + tw / 2, Y + 112);
+        x.fillStyle = ['#1c1712', '#8e1f16', '#1d3d63', '#a8650c'][(i + j) % 4]; x.textAlign = 'center'; x.textBaseline = 'alphabetic'; x.font = 'bold 112px Arial, Roboto, sans-serif'; if (n) x.fillText(String(n), X + tw / 2, Y + 112);
+        else for (const [r, k] of [[46, 11], [22, 7], [3, 6]]) { x.strokeStyle = '#1d3d63'; x.lineWidth = k; x.beginPath(); x.arc(X + tw / 2, Y + 70, r, 0, 7); x.stroke(); }
         x.beginPath(); x.arc(X + tw / 2, Y + 158, 18, 0, 7); x.fill();
       }));
       x.restore();
       const t = performance.now(), o = window.sayFoto(c), ms = Math.round(performance.now() - t), on = o.boxes.filter(b => b.on);
       const t2 = performance.now(); window.sayFoto(c); // ikinci sayım: kod ısındıktan sonra
-      R.bilgi.sayim = { ms, ikinciMs: Math.round(performance.now() - t2), okunan: on.map(b => b.n + (b.emin ? '' : '?')).join(' ') };
+      R.bilgi.sayim = { ms, ikinciMs: Math.round(performance.now() - t2), okunan: on.map(b => (b.sahte ? 'okey' : b.n) + (b.emin ? '' : '?')).join(' ') };
       const d = document.createElement('div'); d.style.cssText = 'position:fixed;inset:0;z-index:99;background:#123;display:flex;align-items:center';
-      d.innerHTML = `<div style="position:relative;width:100%"><img style="width:100%;display:block" src="${o.canvas.toDataURL('image/jpeg', .85)}">${on.map(b => `<b style="position:absolute;left:${b.x / o.canvas.width * 100}%;top:${b.y / o.canvas.height * 100}%;width:${b.w / o.canvas.width * 100}%;height:${b.h / o.canvas.height * 100}%;outline:2px solid #3e8;color:#fff;font-size:15px">${b.n}</b>`).join('')}</div>`;
+      d.innerHTML = `<div style="position:relative;width:100%"><img style="width:100%;display:block" src="${o.canvas.toDataURL('image/jpeg', .85)}">${on.map(b => `<b style="position:absolute;left:${b.x / o.canvas.width * 100}%;top:${b.y / o.canvas.height * 100}%;width:${b.w / o.canvas.width * 100}%;height:${b.h / o.canvas.height * 100}%;outline:2px solid #3e8;color:#fff;font-size:15px">${b.sahte ? 'okey' : b.n}</b>`).join('')}</div>`;
       document.body.append(d); await sleep(300); await shot('22-fotografla-say'); d.remove();
-      if (R.bilgi.sayim.okunan !== '7 5 12 3 10 8 1 13') throw new Error('taşlar yanlış sayıldı: ' + R.bilgi.sayim.okunan);
+      if (R.bilgi.sayim.okunan !== '7 5 12 3 10 8 1 13 okey') throw new Error('taşlar yanlış sayıldı: ' + R.bilgi.sayim.okunan);
     });
 
     // En son, telefonun kendi pencereleri (uygulamanın üstünde açılır, ekran görüntüsünde görünür):

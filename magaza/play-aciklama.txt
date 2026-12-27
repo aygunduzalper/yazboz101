@@ -2,6 +2,8 @@ Yazboz 101 ile 101 Okey'de kâğıt kalemle skor tutmaya son. Tekli ya da eşli 
 
 FOTOĞRAFLA ISTAKA SAYMA
 • Istakanın fotoğrafını çek, elinde kalan okey taşlarını uygulama saysın ve toplasın.
+• Sarı ya da loş ışıkta da okur, internet gerekmez.
+• Sahte okeyi tanır, okeyin kaç olduğunu seçmen yeter.
 • Yanlış okunan taşı tek dokunuşla düzelt.
 • Fotoğraf telefonunda işlenir, hiçbir yere gönderilmez.
 

@@ -1,6 +1,5 @@
-• Oyun bitince sıralama, ceza kralı ve Paylaş düğmesi tek ekranda.
-• 2 galibiyetli seri bitince bütün oyunların özeti çıkar.
-• Bu elin cezaları ayrı görünür. Eşlide ceza yine takıma yazılır.
-• Yer değiştiren olursa oyun sürerken düzelt: ⋯ › Ayarlar › Oturma düzeni.
-• Oyunun kaçta başladığı sol üstte, seri skoru iki takımın ortasında.
-• Uzun skorlar taşa sığıyor, küçük telefonlarda yazılar kesilmiyor.
+• Fotoğrafla sayma baştan yazıldı: sarı ve loş ışıkta da okur, internet istemez.
+• Sahte okeyi kendisi tanır, yalnızca okeyin kaç olduğunu sorar. Sahte okey yoksa hiçbir şey sormadan toplamı gösterir.
+• Fotoğraf karanlık ya da bulanıksa söyler.
+• Uzatma elleri 12 (U), 13 (U) diye saymaya devam eder.
+• Toplamlar gizliyken oyunu uzatırsan skor erken açılmaz, gerçek son eli bekler.

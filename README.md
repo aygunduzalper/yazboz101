@@ -11,7 +11,7 @@
 | `yenilikler.txt` | Mağazadaki "Yenilikler" metni (en fazla 500 karakter). |
 | `magaza/` | Mağaza açıklamaları, görselleri ve tanıtım videosu. Değişen varsa **Yayınla** iki mağazaya da gönderir. |
 | `site/` | yazboz101.com'un geri kalanı: destek, gizlilik sayfaları, simgeler, `surum.json`. |
-| `android/`, `ios/` | Telefon uygulamalarının kabukları (kamera, yazı tanıma, paylaşma, puan penceresi). |
+| `android/`, `ios/` | Telefon uygulamalarının kabukları (kamera, paylaşma, puan penceresi). |
 | `test/` | Otomatik deneme (Android emülatörü ve iPhone simülatörü). |
 
 ## Yeni güncelleme nasıl çıkar

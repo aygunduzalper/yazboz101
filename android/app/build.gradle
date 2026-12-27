@@ -5,7 +5,7 @@ plugins {
 // İmza anahtarı: bilgisayarda imza/yazboz101.p12 dosyasından; GitHub'da gizli değişkenlerden (YAZBOZ_KEYSTORE…) gelir.
 // Bu dosyayı ve şifreyi kimseyle paylaşma, herkese açık bir depoya koyma. Kaybolursa güncelleme yüklenemez.
 def ksFile = System.getenv('YAZBOZ_KEYSTORE') ?: rootProject.file('imza/yazboz101.p12').path
-def ksPass = System.getenv('YAZBOZ_KEYSTORE_PASSWORD') ?: 'yazboz101'
+def ksPass = System.getenv('YAZBOZ_KEYSTORE_PASSWORD') ?: ''
 
 android {
     namespace 'com.yazboz101.app'
