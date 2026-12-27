@@ -3531,15 +3531,15 @@ function scaled(c, max) {
 }
 /* Fotoğraftaki parlak yerlerin en yaygın renk tonları: biri taşın rengidir (öbürleri örtü, ıstaka, duvar…) */
 function whites(im) {
-  const d = im.data, n = d.length / 4, hv = new Uint32Array(256);
-  for (let j = 0; j < d.length; j += 4) hv[Math.max(d[j], d[j + 1], d[j + 2])]++;
+  const d = im.data, n = d.length / 8, hv = new Uint32Array(256), LG = LIN.map(x => Math.log(x + .002));
+  for (let j = 0; j < d.length; j += 8) hv[Math.max(d[j], d[j + 1], d[j + 2])]++;
   let a = 0, p = 255; for (let v = 255; v >= 0; v--) { a += hv[v]; if (a >= n * .02) { p = v; break; } }
   const S = 12, NX = 64, NY = 80, H = new Float32Array(NX * NY), R = new Float32Array(NX * NY), G = new Float32Array(NX * NY), B = new Float32Array(NX * NY);
-  for (let j = 0; j < d.length; j += 4) {
-    if (Math.max(d[j], d[j + 1], d[j + 2]) < p * .5) continue;
-    const r = LIN[d[j]] + .002, g = LIN[d[j + 1]] + .002, b = LIN[d[j + 2]] + .002, x = Math.round((Math.log(r / g) + 2.2) * S), y = Math.round((Math.log(g / b) + 2.4) * S);
+  for (let j = 0; j < d.length; j += 8) {
+    const r = d[j], g = d[j + 1], b = d[j + 2]; if (Math.max(r, g, b) < p * .5) continue;
+    const x = Math.round((LG[r] - LG[g] + 2.2) * S), y = Math.round((LG[g] - LG[b] + 2.4) * S);
     if (x < 0 || y < 0 || x >= NX || y >= NY) continue;
-    const k = y * NX + x; H[k]++; R[k] += r; G[k] += g; B[k] += b;
+    const k = y * NX + x; H[k]++; R[k] += LIN[r] + .002; G[k] += LIN[g] + .002; B[k] += LIN[b] + .002;
   }
   const out = [];
   for (let y = 1; y < NY - 1; y++) for (let x = 1; x < NX - 1; x++) {
@@ -3553,17 +3553,15 @@ function whites(im) {
 function inkMap(im, w) {
   const W = im.width, H = im.height, N = W * H, s = im.data, T = .82, TAS = SRGB[Math.round(T * 4096)];
   const tab = k => { const t = new Uint8Array(256); for (let i = 0; i < 256; i++) t[i] = SRGB[Math.min(4096, Math.round(LIN[i] * k * 4096))]; return t; }, tr = tab(T / w.r), tg = tab(T / w.g), tb = tab(T / w.b);
-  const V = new Uint8Array(N), Sat = new Uint8Array(N), hist = new Uint32Array(256);
-  for (let i = 0, j = 0; i < N; i++, j += 4) {
-    const r = tr[s[j]], g = tg[s[j + 1]], b = tb[s[j + 2]], mx = r > g ? (r > b ? r : b) : (g > b ? g : b), mn = r < g ? (r < b ? r : b) : (g < b ? g : b);
-    V[i] = mx; Sat[i] = mx ? ((mx - mn) * 255 / mx) | 0 : 0; if (Sat[i] < 80) hist[mx]++;
+  /* Yerel ışık düzeyi B boyundaki bloklarda ölçülür: gölgede kalan taş kendi çevresine göre "açık" sayılır */
+  const B = Math.max(16, Math.round(Math.max(W, H) / 36)), bw = Math.ceil(W / B), bh = Math.ceil(H / B), nb = bw * bh;
+  const V = new Uint8Array(N), Sat = new Uint8Array(N), hist = new Uint32Array(256), bh32 = new Uint32Array(nb * 32), ba32 = new Uint32Array(nb * 32), bn = new Uint32Array(nb), ba = new Uint32Array(nb);
+  for (let y = 0, i = 0, j = 0; y < H; y++) for (let bx = 0, k = ((y / B) | 0) * bw; bx < bw; bx++, k++) for (const son = i - i % W + Math.min(W, (bx + 1) * B); i < son; i++, j += 4) {
+    const r = tr[s[j]], g = tg[s[j + 1]], b = tb[s[j + 2]], mx = r > g ? (r > b ? r : b) : (g > b ? g : b), mn = r < g ? (r < b ? r : b) : (g < b ? g : b), sat = mx ? ((mx - mn) * 255 / mx) | 0 : 0;
+    V[i] = mx; Sat[i] = sat; ba[k]++; ba32[k * 32 + (mn >> 3)]++; if (sat < 80) { hist[mx]++; bh32[k * 32 + (mx >> 3)]++; bn[k]++; }
   }
   let tot = 0; for (let v = 0; v < 256; v++) tot += hist[v];
   let acc = 0, p97 = 255; for (let v = 0; v < 256; v++) { acc += hist[v]; if (acc >= tot * .97) { p97 = v; break; } }
-  /* Yerel ışık düzeyi: gölgede kalan taş kendi çevresine göre "açık" sayılır */
-  const B = Math.max(16, Math.round(Math.max(W, H) / 36)), bw = Math.ceil(W / B), bh = Math.ceil(H / B), nb = bw * bh;
-  const bh32 = new Uint32Array(nb * 32), ba32 = new Uint32Array(nb * 32), bn = new Uint32Array(nb), ba = new Uint32Array(nb);
-  for (let y = 0, i = 0; y < H; y++) { const r0 = ((y / B) | 0) * bw; for (let x = 0; x < W; x++, i++) { const k = r0 + ((x / B) | 0); ba32[k * 32 + ((V[i] * (255 - Sat[i]) / 255) >> 3)]++; ba[k]++; if (Sat[i] < 80) { bh32[k * 32 + (V[i] >> 3)]++; bn[k]++; } } }
   let lw = new Float32Array(nb).fill(-1);
   for (let k = 0; k < nb; k++) {
     if (bn[k] < B * B * .04) continue;
@@ -3579,16 +3577,23 @@ function inkMap(im, w) {
   for (let k = 0; k < nb; k++) if (lw[k] < 0) lw[k] = p97;
   const floor = Math.max(45, p97 * .3, TAS * .5), tvG = Math.max(90, p97 * .62), face = new Uint8Array(N), bg = new Uint8Array(N), q = new Int32Array(N);
   for (let y = 0, i = 0; y < H; y++) {
-    const fy = Math.min(bh - 1, Math.max(0, (y - B / 2) / B)), y0 = fy | 0, y1 = Math.min(bh - 1, y0 + 1);
-    for (let x = 0; x < W; x++, i++) {
-      const x0 = Math.min(bw - 1, Math.max(0, (x - B / 2) / B)) | 0, x1 = Math.min(bw - 1, x0 + 1), l = Math.min(lw[y0 * bw + x0], lw[y0 * bw + x1], lw[y1 * bw + x0], lw[y1 * bw + x1]);
-      face[i] = V[i] >= (l * .62 < tvG * .85 ? Math.max(floor, l * .62) : tvG) && Sat[i] < 95 ? 1 : 0;
+    const y0 = Math.min(bh - 1, Math.max(0, (y - B / 2) / B)) | 0, y1 = Math.min(bh - 1, y0 + 1);
+    for (let x0 = 0, x = 0; x < W; x0++) {
+      const x1 = Math.min(bw - 1, x0 + 1), l = Math.min(lw[y0 * bw + x0], lw[y0 * bw + x1], lw[y1 * bw + x0], lw[y1 * bw + x1]), esik = l * .62 < tvG * .85 ? Math.max(floor, l * .62) : tvG;
+      for (const son = x0 === bw - 1 ? W : Math.min(W, Math.ceil((x0 + 1) * B + B / 2)); x < son; x++, i++) if (V[i] >= esik && Sat[i] < 95) face[i] = 1;
     }
   }
-  let qh = 0, qt = 0; const push = i => { if (!face[i] && !bg[i]) { bg[i] = 1; q[qt++] = i; } };
-  for (let x = 0; x < W; x++) { push(x); push((H - 1) * W + x); }
-  for (let y = 0; y < H; y++) { push(y * W); push(y * W + W - 1); }
-  while (qh < qt) { const i = q[qh++], x = i % W; if (x > 0) push(i - 1); if (x < W - 1) push(i + 1); if (i >= W) push(i - W); if (i < N - W) push(i + W); }
+  /* kenardan başlayıp yüz olmayan her yere yayıl. Kenarın hepsi baştan kuyrukta olduğu için satır sonundan taşmak zararsızdır */
+  let qh = 0, qt = 0; const kenar = i => { if (!face[i] && !bg[i]) { bg[i] = 1; q[qt++] = i; } };
+  for (let x = 0; x < W; x++) { kenar(x); kenar((H - 1) * W + x); }
+  for (let y = 0; y < H; y++) { kenar(y * W); kenar(y * W + W - 1); }
+  while (qh < qt) {
+    const i = q[qh++]; let k = i - W;
+    if (k >= 0 && !face[k] && !bg[k]) { bg[k] = 1; q[qt++] = k; }
+    k = i + W; if (k < N && !face[k] && !bg[k]) { bg[k] = 1; q[qt++] = k; }
+    k = i - 1; if (k >= 0 && !face[k] && !bg[k]) { bg[k] = 1; q[qt++] = k; }
+    k = i + 1; if (k < N && !face[k] && !bg[k]) { bg[k] = 1; q[qt++] = k; }
+  }
   const ink = new Uint8Array(N); for (let i = 0; i < N; i++) ink[i] = !face[i] && !bg[i] ? 1 : 0;
   return {W, H, face, bg, ink, q, d: s, tr, tg, tb};
 }
@@ -3601,7 +3606,8 @@ function inkComps(m) {
     while (qh < qt) {
       const i = q[qh++], x = i % W, y = (i / W) | 0; n++;
       if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y;
-      for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) { const xx = x + dx, yy = y + dy; if (xx < 0 || yy < 0 || xx >= W || yy >= H) continue; const k = yy * W + xx; if (ink[k] && !lab[k]) { lab[k] = id; q[qt++] = k; } }
+      const sol = x > 0 ? -1 : 0, sag = x < W - 1 ? 1 : 0;
+      for (let k = y > 0 ? i - W : i, son = y < H - 1 ? i + W : i; k <= son; k += W) for (let o = k + sol; o <= k + sag; o++) if (ink[o] && !lab[o]) { lab[o] = id; q[qt++] = o; }
     }
     comps.push({id, x: x0, y: y0, w: x1 - x0 + 1, h: y1 - y0 + 1, n});
   }
@@ -3789,10 +3795,10 @@ const tileBox = (g, Dh) => { const w = Math.max(g.w * 1.45, Dh * 1.5), h = Dh * 
 function yakin(m, X, Y, Dh) {
   const {W, H, d, tr, tg, tb} = m, x0 = Math.max(0, Math.round(X - Dh * .98)), x1 = Math.min(W, Math.round(X + Dh * .98)), y0 = Math.max(0, Math.round(Y - Dh * .72)), y1 = Math.min(H, Math.round(Y + Dh * .72)), w = x1 - x0, h = y1 - y0;
   if (w < 12 || h < 12) return null;
-  const a = new Float32Array(w * h), F = new Float32Array(w * h), B = 4, z = [];
+  const a = new Uint8Array(w * h), F = new Float32Array(w * h), B = 4, z = [];
   for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const j = ((y + y0) * W + x + x0) * 4; a[y * w + x] = Math.min(tr[d[j]], tg[d[j + 1]], tb[d[j + 2]]); }
   /* taş yüzünün yerel parlaklığı: 4x4 bölgede en açık tonlar, aralarında yumuşak geçiş */
-  for (let v = 0; v < B; v++) for (let u = 0; u < B; u++) { const l = []; for (let y = Math.floor(v * h / B); y < Math.floor((v + 1) * h / B); y++) for (let x = Math.floor(u * w / B); x < Math.floor((u + 1) * w / B); x += 1) l.push(a[y * w + x]); l.sort((p, q) => p - q); z.push(l[Math.floor(l.length * .82)]); }
+  for (let v = 0; v < B; v++) for (let u = 0; u < B; u++) { const l = new Uint16Array(256); let n = 0, t = 0; for (let y = Math.floor(v * h / B); y < Math.floor((v + 1) * h / B); y++) for (let x = Math.floor(u * w / B); x < Math.floor((u + 1) * w / B); x++) { l[a[y * w + x]]++; n++; } n = Math.floor(n * .82); while (t < 255 && (n -= l[t]) >= 0) t++; z.push(t); }
   const zs = z.slice().sort((p, q) => p - q), alt = zs[B * B >> 1] * .72; for (let i = 0; i < z.length; i++) z[i] = Math.max(z[i], alt);
   for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const fx = Math.min(B - 1, Math.max(0, x / w * B - .5)), fy = Math.min(B - 1, Math.max(0, y / h * B - .5)), i = Math.min(B - 2, fx | 0), j = Math.min(B - 2, fy | 0), tx = fx - i, ty = fy - j;
     F[y * w + x] = a[y * w + x] / Math.max(20, (z[j * B + i] * (1 - tx) + z[j * B + i + 1] * tx) * (1 - ty) + (z[(j + 1) * B + i] * (1 - tx) + z[(j + 1) * B + i + 1] * tx) * ty); }
@@ -3948,6 +3954,15 @@ function sayFoto(c) {
   return Object.assign(cropView(P.cv, boxes), {sorun});
 }
 
+/* İlk sayım beklemesin: pencere açılınca küçük, çizilmiş bir ıstaka bir kez sayılır, tarayıcı kodu önceden hızlandırır */
+let isindi = false;
+function isit() {
+  if (isindi) return; isindi = true;
+  const c = document.createElement('canvas'), x = c.getContext('2d', {willReadFrequently: true}); c.width = 640; c.height = 420; x.fillStyle = '#5a3a1c'; x.fillRect(0, 0, 640, 420);
+  x.textAlign = 'center'; x.font = 'bold 48px sans-serif';
+  [7, 12, 3, 5, 10, 8, 4, 9].forEach((n, i) => { const X = 130 + i % 4 * 66, Y = 60 + (i >> 2) * 130; x.fillStyle = '#efe3c4'; x.fillRect(X, Y, 62, 92); x.fillStyle = '#1d2f63'; x.fillText(n, X + 31, Y + 50); x.fillRect(X + 24, Y + 66, 14, 12); });
+  try { sayFoto(c); } catch (e) {}
+}
 let okeyMemo = null; // aynı elde okey sayısı herkes için aynı: bir kez sorulur
 const handKey = () => { const g = G(); return g ? g.code + ':' + curHand(g) : '-'; };
 function openCount({onUse = null} = {}) {
@@ -4059,7 +4074,7 @@ function openCount({onUse = null} = {}) {
     draw();
   });
   s.redraw = draw;
-  draw();
+  draw(); setTimeout(isit, 700);
 }
 
 /* ---------- Kural kitapçığı ---------- */

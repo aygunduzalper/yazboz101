@@ -19,6 +19,7 @@
 1. Claude değişiklikleri yapar, `surum.txt` ve `yenilikler.txt`'yi günceller ve GitHub'a gönderir.
    **Uygulama denemesi** kendiliğinden çalışır (sonuçlar `test-sonuclari` dalında).
 2. Sen: **Actions › Yayınla › Run workflow** › `hepsi` › **Run workflow** (telefondan da olur).
+   - Denemenin bitmesini beklemen gerekmez: Yayınla önce denemenin geçmesini bekler, hata varsa hiçbir şey göndermez.
    - Android paketi Google Play'e yüklenir ve incelemeye gönderilir.
    - iPhone paketi App Store Connect'e yüklenir; sürüm açılır, Yenilikler yazılır, incelemeye gönderilir
      ve onaylanınca kendiliğinden yayına girer. (Apple paketi işlerken bekler; bu iş 30-60 dk sürebilir.)

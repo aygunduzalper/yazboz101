@@ -3,6 +3,7 @@
 #   Android : derler, Google Play'e yükler ve incelemeye gönderir
 #   iPhone  : derler, App Store Connect'e yükler, sürümü açar, Yenilikler'i yazar ve incelemeye gönderir
 #   Site    : yazboz101.com'u günceller (uygulama/index.html + site/ klasörü)
+# Önce "Uygulama denemesi"nin geçmesini kendisi bekler: denenmemiş ya da hata veren sürüm yayınlanmaz.
 # "İncelemeye gönder" kutusu boş bırakılırsa paketler yalnızca yüklenir (Play'de taslak, Apple'da TestFlight).
 # Gerekli gizli değişkenler ve bir kerelik kurulum: KURULUM.md
 name: Yayınla
@@ -30,8 +31,45 @@ env:
   PAKET: com.aygunduz.yazboz101
 
 jobs:
+  # Son denemenin bitmesini bekler. İki Android ve iPhone geçtiyse devam eder, gerçek hata varsa durur.
+  # GitHub boş Mac bulamadığı için iptal olan iPhone denemesini yeniden başlatır.
+  deneme:
+    name: Denemenin geçmesini bekle
+    if: inputs.ne != 'sadece site'
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    permissions:
+      contents: read
+      actions: write
+    steps:
+      - name: Bekle
+        env:
+          GH_TOKEN: ${{ github.token }}
+          R: repos/${{ github.repository }}
+        run: |
+          fark=0
+          while true; do
+            read -r id sira durum sonuc sha < <(gh api "$R/actions/workflows/test.yml/runs?branch=main&per_page=1" \
+              --jq '.workflow_runs[0] | "\(.id) \(.run_attempt) \(.status) \(.conclusion) \(.head_sha)"')
+            degisen=$(gh api "$R/compare/$sha...$GITHUB_SHA" --jq '.files[].filename' | grep -E '^(uygulama/|surum\.txt|android/|ios/|test/)' || true)
+            if [ -n "$degisen" ]; then
+              fark=$((fark + 1))
+              if [ "$fark" -gt 5 ]; then echo "::error::Bu sürüm denenmemiş: $degisen"; exit 1; fi
+              sleep 60; continue
+            fi
+            if [ "$durum" != completed ]; then echo "$(date -u +%H:%M) deneme sürüyor"; sleep 60; continue; fi
+            if [ "$sonuc" = success ]; then echo "Deneme geçti: $id" | tee -a "$GITHUB_STEP_SUMMARY"; exit 0; fi
+            kotu=$(gh api "$R/actions/runs/$id/jobs" --jq '[.jobs[] | select(.conclusion != "success" and .conclusion != "cancelled" and .conclusion != "skipped") | .name] | join(", ")')
+            if [ -n "$kotu" ]; then echo "::error::Deneme hata verdi ($kotu), yayınlanmadı"; exit 1; fi
+            if [ "$sira" -ge 10 ]; then echo "::error::iPhone denemesi $sira kez iptal oldu, yayınlanmadı"; exit 1; fi
+            echo "$(date -u +%H:%M) boş Mac bulunamamış, deneme yeniden başlatılıyor ($sira)"
+            gh api -X POST "$R/actions/runs/$id/rerun-failed-jobs" > /dev/null
+            sleep 120
+          done
+
   android:
     name: Android → Google Play
+    needs: deneme
     if: inputs.ne == 'hepsi' || inputs.ne == 'sadece Android' || inputs.ne == 'Android + iPhone'
     runs-on: ubuntu-latest
     timeout-minutes: 30
@@ -117,6 +155,7 @@ jobs:
 
   iphone:
     name: iPhone → App Store Connect
+    needs: deneme
     if: inputs.ne == 'hepsi' || inputs.ne == 'sadece iPhone' || inputs.ne == 'Android + iPhone'
     runs-on: macos-latest
     timeout-minutes: 100
@@ -191,7 +230,8 @@ jobs:
 
   site:
     name: Site → yazboz101.com
-    if: inputs.ne == 'hepsi' || inputs.ne == 'sadece site'
+    needs: deneme
+    if: ${{ !failure() && !cancelled() && (inputs.ne == 'hepsi' || inputs.ne == 'sadece site') }}
     uses: ./.github/workflows/site.yml
     with:
       yeni_uygulama: true
