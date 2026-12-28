@@ -338,6 +338,9 @@ a.mi{color:inherit;text-decoration:none}
 .puanl{display:flex;align-items:center;justify-content:center;gap:6px;width:max-content;margin:12px auto 0;padding:10px 14px;color:var(--mute);font-size:14.5px;font-weight:500;text-decoration:none}
 .puanl .ic{width:17px;height:17px;color:var(--gold)}.puanl b{color:var(--gold);font-weight:600}
 .mi .sw{margin-right:2px}
+.indir{margin:14px 0 0;padding:14px 16px 16px;border-radius:18px;border:1.5px solid color-mix(in srgb,var(--pri) 45%,transparent)}
+.indir b{display:block;font:700 17px/1.3 Outfit,sans-serif}.indir small{display:block;color:var(--mute);font-size:13.5px;margin-top:2px}
+.indir div{display:flex;gap:9px;margin-top:12px}.indir .btn{flex:1;white-space:nowrap;text-decoration:none;height:46px;padding:0 8px}
 .homefoot{display:flex;justify-content:center;gap:18px;margin:22px 0 4px;font-size:13px}
 .homefoot a{color:var(--mute);text-decoration:none}
 .homefoot a:hover{text-decoration:underline}
@@ -2357,8 +2360,8 @@ function homeView() {
   const updCard = updNew() ? `<section class="updb">${ic('phone')}<div class="ut"><b>Yeni sürüm var · ${esc(upd.son)}</b><small>${esc(upd.not || 'Yenilikler ve düzeltmeler için uygulamayı güncelle.')}</small>${upd.url ? `<a class="btn sm pri" href="${esc(upd.url)}" target="_blank" rel="noopener">Güncelle</a>` : ''}</div><button class="ib" data-act="updskip" aria-label="Kapat">${ic('x')}</button></section>` : '';
   return `<div class="home">${updCard}${resume}
     <button class="btn ${g ? '' : 'pri'} wide big-btn" data-act="newgame" style="margin-bottom:12px">${ic('plus')}Yeni oyun</button>
-    <div class="menu">${!NATIVE || cap.fb ? mi('join', 'qr', 'var(--blue)', 'Masaya katıl') : ''}${mi('hist', 'trophy', 'var(--gold)', 'Oyun geçmişi ve istatistik')}${mi('book', 'odul', 'var(--gold)', 'El ve ceza puanları')}${mi('settings', 'sliders', 'var(--mute)', 'Ayarlar')}${!NATIVE && storeURL() ? mi('getapp', 'phone', 'var(--pri)', 'Uygulamayı indir') : ''}</div>
-    ${NATIVE ? '' : `<p class="homefoot"><a href="${siteLink('/destek')}" target="_blank" rel="noopener">Yardım</a><a href="${siteLink('/gizlilik')}" target="_blank" rel="noopener">Gizlilik</a><a href="${siteLink('/veri-silme')}" target="_blank" rel="noopener">Veri silme</a></p>`}${PUAN_URL ? `<a class="puanl" href="${PUAN_URL}" target="_blank" rel="noopener">${ic('star')}Beğendin mi? <b>Uygulamayı puanla</b></a>` : ''}</div>`;
+    <div class="menu">${!NATIVE || cap.fb ? mi('join', 'qr', 'var(--blue)', 'Masaya katıl') : ''}${mi('hist', 'trophy', 'var(--gold)', 'Oyun geçmişi ve istatistik')}${mi('book', 'odul', 'var(--gold)', 'El ve ceza puanları')}${mi('settings', 'sliders', 'var(--mute)', 'Ayarlar')}</div>
+    ${NATIVE ? '' : `${indirKutu()}<p class="homefoot"><a href="${siteLink('/destek')}" target="_blank" rel="noopener">Yardım</a><a href="${siteLink('/gizlilik')}" target="_blank" rel="noopener">Gizlilik</a><a href="${siteLink('/veri-silme')}" target="_blank" rel="noopener">Veri silme</a></p>`}${PUAN_URL ? `<a class="puanl" href="${PUAN_URL}" target="_blank" rel="noopener">${ic('star')}Beğendin mi? <b>Uygulamayı puanla</b></a>` : ''}</div>`;
 }
 
 /* head: tablo başlığı (isimler). Oyun ekranında 4 kişiye kadar gerek yok, çünkü üstteki taşlar sütunlarla hizalı. */
@@ -2483,7 +2486,6 @@ $('#app').addEventListener('click', e => {
     case 'book': openBook(); break;
     case 'adopt': adopt(); break;
     case 'nobanner': prefs.noAppBanner = true; savePrefs(); renderMain(); break;
-    case 'getapp': { const u = storeURL(); if (u) window.open(u, '_blank', 'noopener'); break; }
     case 'dropx': dropExtra(); break;
     case 'droph': dropHand(); break;
     case 'updskip': if (upd) { prefs.updSkip = upd.son; savePrefs(); } renderMain(); break;
@@ -3283,6 +3285,12 @@ function storeURL() {
   const ua = navigator.userAgent || '', isI = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
   const a = (CFG && CFG.android) || {}, i = (CFG && CFG.ios) || {};
   return isI ? (i.url || '') : /Android/i.test(ua) ? (a.store || '') : '';
+}
+/* Sitenin ana sayfası: telefonda kendi mağazası, bilgisayarda ikisi birden */
+function indirKutu() {
+  const u = storeURL(), a = CFG && CFG.android && CFG.android.store, i = CFG && CFG.ios && CFG.ios.url;
+  const l = u ? [[u, u === i ? "App Store'dan indir" : "Google Play'den indir"]] : [[i, 'App Store'], [a, 'Google Play']].filter(q => q[0]);
+  return l.length ? `<section class="indir"><b>Uygulamayı indir</b><small>Ücretsiz ve reklamsız.</small><div>${l.map(q => `<a class="btn pri" href="${esc(q[0])}" target="_blank" rel="noopener">${ic('phone')}${q[1]}</a>`).join('')}</div></section>` : '';
 }
 function appBanner() {
   if (NATIVE || !cap.fb || prefs.noAppBanner || !joinCode) return '';
