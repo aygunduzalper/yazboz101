@@ -64,10 +64,8 @@ input{font:inherit;color:inherit}
 @keyframes bump{30%{transform:translateY(-6px) scale(1.06)}}
 .note{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--mute);margin:0 0 12px}
 .note .ic{width:18px;height:18px}
-.over{display:flex;align-items:center;gap:10px;background:var(--goldbg);color:var(--ink);border-radius:16px;padding:10px 12px;margin:0 0 12px}
-.over>.ic{color:var(--gold)}
-.over b{flex:1}
-.over .btn{background:var(--bg)}
+.bitti{display:flex;gap:9px;margin:0 0 12px}
+.bitti .btn{padding:0 18px;white-space:nowrap}.bitti .pri,.bitti .btn:only-child{flex:1}
 .tw{border:1px solid var(--line);border-radius:18px;overflow:hidden}
 table.yz{width:100%;border-collapse:collapse;table-layout:fixed}
 .yz th{font-size:13px;font-weight:600;padding:9px 2px 8px;background:var(--s1);border-bottom:1px solid var(--line);border-left:1px solid var(--line)}
@@ -2272,7 +2270,7 @@ function tilesRow(g) {
     const lead = vis && any && t[i] === min;
     const bump = vis && prev && prev[i] !== t[i];
     const rk = g.mode !== 'esli' && vis && any && n > 2 ? `<span class="rkn">${rank[i] + 1 - [...order].slice(0, rank[i]).filter(j => t[j] === t[i]).length}.</span>` : '';
-    return `<div class="ttw"><span class="nm"><span class="t">${esc(sideName(g, i))}</span>${rk}</span><div class="tt ${lead ? 'top1' : ''} ${vis ? '' : 'hid'} ${bump ? 'bump' : ''}" style="--c:${sideColor(g, i)}">${i === dl ? (role === 'admin' ? `<button class="dgb" data-act="dealer" aria-label="Bu eli ${esc(dn || sideName(g, i))} dağıtıyor">${dgBadge}</button>` : dgBadge) : ''}${lead && soloLead ? '<span class="onde">Önde</span>' : ''}<span class="v num ${vis && fmt(t[i]).length > 3 ? 'u' + Math.min(5, fmt(t[i]).length) : ''}">${vis ? fmt(t[i]) : '•••'}</span><span class="dt"></span></div>${fkOut(i)}</div>`;
+    return `<div class="ttw"><span class="nm"><span class="t">${esc(sideName(g, i))}</span>${rk}</span><div class="tt ${lead ? 'top1' : ''} ${vis ? '' : 'hid'} ${bump ? 'bump' : ''}" style="--c:${sideColor(g, i)}">${i === dl ? (role === 'admin' ? `<button class="dgb" data-act="dealer" aria-label="Bu eli ${esc(dn || sideName(g, i))} dağıtıyor">${dgBadge}</button>` : dgBadge) : ''}${lead && soloLead ? `<span class="onde">${isOver(g) ? 'Kazandı' : 'Önde'}</span>` : ''}<span class="v num ${vis && fmt(t[i]).length > 3 ? 'u' + Math.min(5, fmt(t[i]).length) : ''}">${vis ? fmt(t[i]) : '•••'}</span><span class="dt"></span></div>${fkOut(i)}</div>`;
   }).join('')}${seriSkorBtn(g)}</div>${dn ? `<${role === 'admin' ? 'button data-act="dealer"' : 'div'} class="dgn">Bu eli <b>${esc(dn)}</b> dağıtıyor</${role === 'admin' ? 'button' : 'div'}>` : ''}${hid}`;
 }
 /* başlığın altı: kaç el oynanacağı ve oyunun başlama saati (seride her oyunun kendi saati) */
@@ -2366,10 +2364,9 @@ function homeView() {
 
 /* head: tablo başlığı (isimler). Oyun ekranında 4 kişiye kadar gerek yok, çünkü üstteki taşlar sütunlarla hizalı. */
 function gameView(g, admin, head) {
-  const t = totals(g), min = Math.min(...t), n = g.sides.length;
-  let note = '';
-  if (isOver(g)) note = `<div class="over">${ic('trophy')}<b>${esc(sideName(g, t.indexOf(min)))} ${winWord(g)}</b><button class="btn sm" data-act="results">Sonuçlar</button></div>`;
-  const cur = curHand(g), over = isOver(g);
+  const t = totals(g), min = Math.min(...t), n = g.sides.length, cur = curHand(g), over = isOver(g), devam = seriDevam(g);
+  /* biten oyun: sonuç üstteki taşlarda zaten görünüyor; burada yalnız yapılacak iş var */
+  const note = over ? `<div class="bitti"><button class="btn" data-act="sharer">${ic('share')}Paylaş</button>${admin ? `<button class="btn pri" data-act="nextg">${ic('play')}${devam ? 'Sonraki oyun' : g.seri ? 'Yeni seri' : 'Yeni oyun'}</button>` : ''}</div>` : '';
   let rows = '';
   for (let h = 1; h <= totalHands(g); h++) {
     const cls = !over && h === cur ? 'cur' : h > g.done ? 'fut' : '';
@@ -2383,7 +2380,7 @@ function gameView(g, admin, head) {
       return `<td ${admin && (el.length || h <= g.done) ? `data-act="cell" data-h="${h}" data-s="${i}" data-k="el"` : ''}>${main}</td>`;
     }).join('')}</tr>`;
   }
-  if (admin) rows += `<tr class="ext"><td colspan="${n + 1}"><div class="extr">${g.ended ? `<button class="extb" data-act="unend">${ic('play')}Oyuna devam et</button>` : `<button class="extb" data-act="extra">${ic('plus')}${over ? 'Oyunu uzat' : 'Uzatma eli ekle'}</button>`}${!over && g.done >= 1 ? `<button class="extb endb" data-act="endgame">${ic('trophy')}Oyunu bitir</button>` : ''}</div></td></tr>`;
+  if (admin) rows += `<tr class="ext"><td colspan="${n + 1}"><div class="extr">${g.ended ? `<button class="extb" data-act="unend">${ic('play')}Oyuna devam et</button>` : `<button class="extb" data-act="extra">${ic('plus')}${over ? 'Oyunu uzat' : 'Uzatma eli ekle'}</button>`}${!over && g.done >= 1 ? `<button class="extb endb" data-act="endgame">${ic('trophy')}Oyunu bitir</button>` : devam ? `<button class="extb endb" data-act="seribit">${ic('trophy')}Seriyi bitir</button>` : ''}</div></td></tr>`;
   /* Ceza / Rekor: oynanan elde yazılanlar üstte, önceki ellerinkiler altta küçük ve soluk (oyun bitince ayrım kalkar) */
   const pens = g.entries.filter(e => e.k === 'ceza' || e.k === 'odul'), ph = penHand(g), onc = over ? [] : pens.filter(e => (e.h || 0) < ph), bu = pens.filter(e => !onc.includes(e));
   const bd = l => l.map(e => `<span class="bd ${e.k === 'ceza' ? 'c' : 'r'}">${e.k === 'ceza' ? fmtS(e.v) : fmt(-Math.abs(e.v))}</span>`).join('');
@@ -2479,7 +2476,9 @@ $('#app').addEventListener('click', e => {
     case 'dealer': openDealer(); break;
     case 'unend': resumeEnded(); break;
     case 'cell': openRecords({h: b.dataset.h ? +b.dataset.h : null, s: +b.dataset.s, k: b.dataset.k}); break;
-    case 'results': openResults(); break;
+    case 'sharer': shareResult(b); break;
+    case 'nextg': if (seriDevam(game)) nextSeriGame(); else rematch(); break;
+    case 'seribit': endSeri(); break;
     case 'me': openMe(); break;
     case 'myhand': openMyHand(); break;
     case 'count': openCount({}); break;
@@ -2545,9 +2544,9 @@ function rematch() {
     entries: [], done: 0, created: Date.now(), at: Date.now(), vals: clone(prefs.vals), adminId: old.adminId || cap.uid || null, fmt: old.fmt};
   if (old.dag) game.dag = {h: 1, s: dealer(old, old.done + 1)};
   if (old.seri) game.seri = {id: uid(), hedef: old.seri.hedef, no: 1, kaz: [0, 0], base};
-  role = 'admin'; view = 'game'; undoStack = []; lastTot = null; winSeen = null;
+  role = 'admin'; view = 'game'; undoStack = [JSON.stringify(old)]; lastTot = null; winSeen = null; // Geri al: biten oyuna dönülür
   closeAll(); saveGame(); render();
-  toast(`Yeni oyun başladı. ${handTitle(game, 1)}, iyi oyunlar!`);
+  toast('Yeni oyun başladı', undo);
 }
 function freshSetup() {
   const l = prefs.lastSetup || {};
@@ -2573,9 +2572,11 @@ function addExtra() {
 
 
 /* ---------- eşli seri: "kaç galibiyet alan kazanır" ----------
-   g.seri = {id, hedef, no, kaz:[a, b]}; kaz bu oyundan önceki galibiyetler. Sonraki oyun aynı masa koduyla başlar. */
+   g.seri = {id, hedef, no, kaz:[a, b], bitti}; kaz bu oyundan önceki galibiyetler. Sonraki oyun aynı masa koduyla başlar.
+   bitti: hedefe varmadan "Seriyi bitir" denmiş; o an önde olan kazanır, eşitse berabere. */
 function seriSkor(g) { if (!g || !g.seri) return null; const k = [...(g.seri.kaz || [0, 0])]; if (isOver(g)) { const w = winners(g); if (w.idx.length === 1) k[w.idx[0]]++; } return k; }
-const seriBitti = g => { const k = seriSkor(g); return !!k && Math.max(...k) >= g.seri.hedef; };
+const seriBitti = g => { const k = seriSkor(g); return !!k && (!!g.seri.bitti || Math.max(...k) >= g.seri.hedef); };
+const seriKazanan = k => k[0] === k[1] ? -1 : k[0] > k[1] ? 0 : 1; // -1: berabere
 const seriDevam = g => !!(g && g.seri && isOver(g) && !seriBitti(g));
 /* seri skoru: dokununca serinin oyunları (önceki oyunların tabloları) açılır */
 const seriSkorBtn = g => { const k = seriSkor(g); return k ? `<button class="sskor num" data-act="serig" data-id="${esc(g.seri.id)}" aria-label="Seri ${k[0]}–${k[1]}, serinin oyunlarını göster"><small>Seri</small>${k[0]} – ${k[1]}</button>` : ''; };
@@ -2590,9 +2591,19 @@ function nextSeriGame() {
     created: Date.now(), at: Date.now(), vals: clone(old.vals || prefs.vals), adminId: old.adminId || cap.uid || null, fmt: old.fmt,
     seri: {id: old.seri.id, hedef: old.seri.hedef, no: old.seri.no + 1, kaz: k, base: base0}};
   if (old.dag) game.dag = {h: 1, s: dealer(old, old.done + 1)};
-  role = 'admin'; view = 'game'; undoStack = []; lastTot = null; winSeen = null;
+  role = 'admin'; view = 'game'; undoStack = [JSON.stringify(old)]; lastTot = null; winSeen = null;
   closeAll(); saveGame(); render();
-  toast(`${game.seri.no}. oyun başladı · ${sideName(game, 0)} ${k[0]} – ${k[1]} ${sideName(game, 1)}`);
+  toast(`${game.seri.no}. oyun başladı`, undo);
+}
+/* Seriyi hedefe varmadan bitir. Tek oyun oynandıysa seri kalkar, o oyun normal tek oyun olur. */
+async function endSeri() {
+  if (!seriDevam(game)) return;
+  const k = seriSkor(game), w = seriKazanan(k), tek = game.seri.no === 1;
+  const ok = await ask('Seriyi bitir', tek ? 'Başka oyun oynanmayacak. Bu oyun seri değil, tek oyun olarak kaydedilecek.'
+    : w < 0 ? `Seri ${k[0]} – ${k[1]} berabere bitecek.` : `Seri ${k[0]} – ${k[1]} bitecek, kazanan ${sideName(game, w)} olacak.`, 'Seriyi bitir');
+  if (!ok || !seriDevam(game)) return;
+  winSeen = null; mutate(x => { if (tek) delete x.seri; else x.seri.bitti = true; });
+  celebrate(game);
 }
 
 /* Uzatma eli kaldırılabilir: eklenmiş ama henüz oynanmamış (o ele skor ya da ceza yazılmamış) olmalı */
@@ -3027,7 +3038,7 @@ function resultImage(g) {
 /* 2 galibiyetli seri bitince: serinin bütün oyunları tek özet. Bu telefonda kayıtlı olmayan oyun varsa (sonradan
    katılan izleyen) yalnız bilinenler listelenir ve toplam sayılar yazılmaz. */
 function seriOzet(g) {
-  const k = seriSkor(g), wi = k[0] >= g.seri.hedef ? 0 : 1, id = histId(g);
+  const k = seriSkor(g), wi = seriKazanan(k), id = histId(g);
   const gs = [...histGames().filter(q => q.seri && q.seri.id === g.seri.id && histId(q) !== id && isOver(q)), g].sort((a, b) => a.seri.no - b.seri.no);
   const enler = [], fs = gs.map(gameFacts), top = l => l.reduce((a, q) => q.map((v, i) => v + (a[i] || 0)), []);
   const en = (l, b, d, c) => { const m = Math.max(...l); if (m > 0) enler.push({b, d: d(m), ad: l[0] === l[1] ? 'Berabere' : sideName(g, l[0] === m ? 0 : 1), c}); };
@@ -3036,13 +3047,13 @@ function seriOzet(g) {
     en(top(fs.map(f => f.bit)), 'En çok biten', m => `${m} el`, '#1e6b47');
     en([0, 1].map(i => Math.max(0, ...gs.flatMap(q => q.entries.filter(e => e.k === 'el' && e.s === i && e.h <= q.done).map(e => e.v)))), 'En ağır el', m => fmt(m), '#a3322a');
   }
-  return {k, wi, enler, gs: gs.map(q => ({no: q.seri.no, at: q.created, t: totals(q)}))};
+  return {k, wi, baslik: wi < 0 ? 'Seri sonucu' : 'Seriyi kazandı', ad: wi < 0 ? 'Berabere' : sideName(g, wi), enler, gs: gs.map(q => ({no: q.seri.no, at: q.created, t: totals(q)}))};
 }
 function seriImage(g) {
   const o = seriOzet(g), ROW = 96, headH = 600, altH = o.enler.length ? 248 : 26, basH = 74, topH = 92;
   const {c, x, W, M, F, box, tx, tile, kutular, serit} = resimZemin(g, headH, 14 + basH + o.gs.length * ROW + topH + altH, `${g.seri.no} oyun`, 330);
-  tx('Seriyi kazandı', W / 2, 210, F(600, 38), '#f6d27a', 'center');
-  tx(sideName(g, o.wi), W / 2, 300, F(700, 78), '#fbf6ea', 'center', W - 2 * M);
+  tx(o.baslik, W / 2, 210, F(600, 38), '#f6d27a', 'center');
+  tx(o.ad, W / 2, 300, F(700, 78), '#fbf6ea', 'center', W - 2 * M);
   const sw = serit(`${o.k[0]} – ${o.k[1]}`, '', 385);
   tile(W / 2 - sw / 2 - 34 - 116, 362, 116, 0); tile(W / 2 + sw / 2 + 34, 362, 116, 1);
   const X = [M + 420, M + 760]; let y = headH + 30;
@@ -4297,11 +4308,11 @@ function celebrate(g) {
       <b>${esc(w.idx.map(i => sideName(g, i)).join(' ve '))}</b><span class="num">${fmt(w.score)}</span>
       ${w.idx.length === 1 && winMargin(g) > 0 ? `<p class="wfark">${fmt(winMargin(g))} farkla kazandı</p>` : ''}
       <p class="wseri">${g.seri.no}. oyun bitti<br>Seri: ${seriLine(g)}</p>
-      ${ben ? `<button class="btn pri wide" data-w="next">${ic('play')}Sonraki oyuna geç</button><button class="btn ghost wide" data-w="ok" style="margin-top:8px">Sonuçlar</button>` : '<button class="btn pri wide" data-w="kapat">Tamam</button>'}</div>`, true);
+      ${ben ? `<button class="btn pri wide" data-w="next">${ic('play')}Sonraki oyuna geç</button><button class="btn ghost wide" data-w="kapat" style="margin-top:8px">Kapat</button>` : '<button class="btn pri wide" data-w="kapat">Tamam</button>'}</div>`, true);
   el.onclick = e => {
     const a = e.target.closest('[data-w]')?.dataset.w;
     if (!a) { if (!e.target.closest('.wc')) el._close(); return; }
-    el._close(); if (a === 'next') nextSeriGame(); else if (a === 'ok') openResults();
+    el._close(); if (a === 'next') nextSeriGame();
   };
 }
 /* tam ekran ya da kutu: içi yazılır, istenirse konfeti atılır */
@@ -4321,7 +4332,7 @@ function showFinal(g, yeni = false) {
   let ust, kagit;
   if (seri) {
     const o = seriOzet(g);
-    ust = `<div class="fin-o seri"><p>Seriyi kazandı</p>${adi(sideName(g, o.wi))}<div class="fin-t">${tb(g, 0)}<span class="fin-s num">${o.k[0]} – ${o.k[1]}</span>${tb(g, 1)}</div></div>`;
+    ust = `<div class="fin-o seri"><p>${o.baslik}</p>${adi(o.ad)}<div class="fin-t">${tb(g, 0)}<span class="fin-s num">${o.k[0]} – ${o.k[1]}</span>${tb(g, 1)}</div></div>`;
     kagit = `<div class="fin-g bas"><span></span><span></span>${[0, 1].map(i => `<span>${esc(sideName(g, i))}</span>`).join('')}</div>${o.gs.map(q => `<div class="fin-g num"><i>${q.no}</i><small>${saat(q.at)}</small>${[0, 1].map(i => `<span class="${q.t[i] <= q.t[1 - i] ? 'en' : ''}">${fmt(q.t[i])}</span>`).join('')}</div>`).join('')}
       <div class="fin-g top num"><small>Kazandığı</small>${[0, 1].map(i => `<span class="${i === o.wi ? 'en' : ''}">${o.k[i]}</span>`).join('')}</div>${enler(o.enler)}`;
   } else {
@@ -4496,10 +4507,10 @@ function histCard(g) {
 function seriCard(gs) {
   gs = [...gs].sort((a, b) => a.seri.no - b.seri.no);
   const last = gs[gs.length - 1], k = seriSkor(last), done = seriBitti(last), cur = gs.some(x => game && histId(x) === histId(game) && !isOver(x));
-  const wi = done ? (k[0] >= last.seri.hedef ? 0 : 1) : null;
+  const wi = seriKazanan(k);
   const tags = (last.izlendi ? '<span class="htag iz">İzledin</span>' : '') + (done ? '' : cur ? '<span class="htag on">Devam ediyor</span>' : '<span class="htag off">Yarım kaldı</span>');
   return `<button class="hcard" data-act="hseri" data-id="${esc(last.seri.id)}"><span class="hd"><span>${histDate(gs[0].created)} · Eşli seri · ${gs.length} oyun</span><span class="tags">${tags}</span></span>
-    <span class="hw">${done ? `${CROWN}<span>${esc(sideName(last, wi))} seriyi kazandı</span>` : `<small>${last.seri.hedef} galibiyet alan kazanır</small>`}</span>
+    <span class="hw">${done ? wi < 0 ? '<span>Seri berabere bitti</span>' : `${CROWN}<span>${esc(sideName(last, wi))} seriyi kazandı</span>` : `<small>${last.seri.hedef} galibiyet alan kazanır</small>`}</span>
     <span class="hs">${last.sides.map((x, i) => `<span><i style="color:${sideColor(last, i) === '#1b1d21' ? 'var(--ink)' : sideColor(last, i)}">${esc(sideName(last, i))}</i><b>${k[i]}</b></span>`).join('')}</span></button>`;
 }
 function openSeri(id) {

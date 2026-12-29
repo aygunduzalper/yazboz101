@@ -202,14 +202,13 @@
       if (document.querySelectorAll('#win .fin-r').length !== 4) throw new Error('sıralamada dört oyuncu yok');
       await tap('#win [data-w=kapat]');
       await sleep(400);
-      await shot('15-sonuclar');
-      await tap('.over [data-act=results]');
-      await sleep(300);
+      await shot('15-biten-oyun');
+      if (!vis($('.bitti [data-act=nextg]'))) throw new Error('biten oyunda "Yeni oyun" düğmesi yok');
     });
 
     let resim = null;
     await run('sonuç resmi', async () => {
-      if (!vis($('#win [data-w=resim]'))) throw new Error('Paylaş düğmesi yok');
+      if (!vis($('.bitti [data-act=sharer]'))) throw new Error('Paylaş düğmesi yok');
       resim = await window.ybSonucResmi();
       R.bilgi.sonucResmi = resim ? Math.round(resim.length / 1024) + ' KB' : 'yok';
       if (!resim || resim.length < 40000) throw new Error('resim çizilemedi');
@@ -217,8 +216,12 @@
 
     await run('aynı oyuncularla yeni oyun', async () => {
       const once = window.ybDurum().kod;
-      await tap('#win [data-w=again]');
-      await waitFor(() => $('.yz .addc') || $('[data-act=el]'), 4000, 'yeni oyun tablosu');
+      await tap('.bitti [data-act=nextg]');
+      await waitFor(() => $('.yz .addc'), 4000, 'yeni oyun tablosu');
+      await tap('#toast button'); // Geri al: biten oyuna dönülür
+      await waitFor(() => $('.bitti') && !$('.yz .addc'), 3000, 'geri alınca biten oyun');
+      await tap('.bitti [data-act=nextg]');
+      await waitFor(() => $('.yz .addc'), 4000, 'yeniden yeni oyun tablosu');
       const d = window.ybDurum();
       if (d.kod !== once || d.gorunum !== 'game') throw new Error('masa kodu değişti ya da oyun açılmadı');
       if (dagitan() !== 3) throw new Error('yeni oyunda dağıtma sırası kaldığı yerden sürmedi');
@@ -251,7 +254,10 @@
       await waitFor(() => vis($('#win .wc')), 4000, 'ara oyun kutusu');
       await sleep(600);
       await shot('20-seri-ara');
-      await tap('#win [data-w=next]');
+      await tap('#win [data-w=kapat]');
+      await tap('.extr [data-act=seribit]');
+      await tap(S + '[data-a=no]');
+      await tap('.bitti [data-act=nextg]');
       await waitFor(() => vis($('.sskor')) && /1 – 0/.test($('.sskor').textContent), 4000, 'seri skoru 1 – 0');
       await el(); await el();
       await waitFor(() => vis($('#win .fin-o.seri')) && /2 – 0/.test($('#win .fin-s').textContent), 4000, 'seri özeti 2 – 0');
