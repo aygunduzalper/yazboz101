@@ -195,6 +195,13 @@
       if (dagitan() !== 3) throw new Error('devam edince dağıtan değişti');
     });
 
+    await run('kayıtlar', async () => {
+      await tap('#top [data-act=edit]');
+      await waitFor(() => $(S + '.rec'), 3000, 'kayıt listesi');
+      closeAll();
+      await sleep(200);
+    });
+
     await run('oyunu erken bitir', async () => {
       await bitir();
       await sleep(900);
@@ -318,9 +325,10 @@
         x.beginPath(); x.arc(X + tw / 2, Y + 158, 18, 0, 7); x.fill();
       }));
       x.restore();
+      const t0 = performance.now(); window.isit(); const isitma = Math.round(performance.now() - t0); // uygulama da sayma penceresi açılınca bunu yapar
       const t = performance.now(), o = window.sayFoto(c), ms = Math.round(performance.now() - t), on = o.boxes.filter(b => b.on);
       const t2 = performance.now(); window.sayFoto(c); // ikinci sayım: kod ısındıktan sonra
-      R.bilgi.sayim = { ms, ikinciMs: Math.round(performance.now() - t2), okunan: on.map(b => (b.sahte ? 'okey' : b.n) + (b.emin ? '' : '?')).join(' ') };
+      R.bilgi.sayim = { isitma, ms, ikinciMs: Math.round(performance.now() - t2), okunan: on.map(b => (b.sahte ? 'okey' : b.n) + (b.emin ? '' : '?')).join(' ') };
       const d = document.createElement('div'); d.style.cssText = 'position:fixed;inset:0;z-index:99;background:#123;display:flex;align-items:center';
       d.innerHTML = `<div style="position:relative;width:100%"><img style="width:100%;display:block" src="${o.canvas.toDataURL('image/jpeg', .85)}">${on.map(b => `<b style="position:absolute;left:${b.x / o.canvas.width * 100}%;top:${b.y / o.canvas.height * 100}%;width:${b.w / o.canvas.width * 100}%;height:${b.h / o.canvas.height * 100}%;outline:2px solid #3e8;color:#fff;font-size:15px">${b.sahte ? 'okey' : b.n}</b>`).join('')}</div>`;
       document.body.append(d); await sleep(300); await shot('22-fotografla-say'); d.remove();

@@ -5,7 +5,7 @@ import AVFoundation
 import StoreKit
 
 /// WKWebView'i açar ve sayfaya "yazboz" adıyla şu yetenekleri verir:
-///   {cmd: 'scan', source: 'camera'|'gallery'} → fotoğraf alır (CameraViewController ya da galeri), ybNative.scanDone({w,h,img}); taşları sayfa sayar
+///   {cmd: 'scan', source: 'camera'|'gallery'} → fotoğraf alır (CameraViewController ya da galeri), ybNative.scanDone(resim); taşları sayfa sayar
 /// Gece modu adres satırıyla (#t=dark) ve değişince ybNative.theme() ile, derin bağlantılar (&yz=) ve ybNative.deepLink() ile iletilir.
 final class WebViewController: UIViewController, WKScriptMessageHandler, WKNavigationDelegate,
                                PHPickerViewControllerDelegate, UIImagePickerControllerDelegate, UINavigationControllerDelegate {
@@ -78,11 +78,6 @@ final class WebViewController: UIViewController, WKScriptMessageHandler, WKNavig
     private func jsString(_ s: String) -> String {
         guard let d = try? JSONSerialization.data(withJSONObject: [s]), let a = String(data: d, encoding: .utf8) else { return "\"\"" }
         return String(a.dropFirst().dropLast())
-    }
-
-    private func send(_ fn: String, _ o: [String: Any], fail: String) {
-        guard let d = try? JSONSerialization.data(withJSONObject: o), let s = String(data: d, encoding: .utf8) else { run(fail); return }
-        run("ybNative.\(fn)(" + jsString(s) + ")")
     }
 
     func webView(_ w: WKWebView, didFinish navigation: WKNavigation!) {
@@ -198,20 +193,19 @@ final class WebViewController: UIViewController, WKScriptMessageHandler, WKNavig
 
     private func process(_ img: UIImage) {
         DispatchQueue.global(qos: .userInitiated).async {
-            guard let cg = self.upright(img, maxSide: 1600) else { self.run("ybNative.scanFail('fail')"); return }
-            let jpeg = UIImage(cgImage: cg).jpegData(compressionQuality: 0.8)?.base64EncodedString() ?? ""
-            self.send("scanDone", ["w": cg.width, "h": cg.height, "img": "data:image/jpeg;base64," + jpeg], fail: "ybNative.scanFail('fail')")
+            guard let jpeg = self.upright(img, maxSide: 1600).jpegData(compressionQuality: 0.85) else { self.run("ybNative.scanFail('fail')"); return }
+            self.run("ybNative.scanDone('data:image/jpeg;base64," + jpeg.base64EncodedString() + "')")
         }
     }
 
     /// Fotoğrafı dik çevirip en uzun kenarı en çok maxSide piksel olacak şekilde küçültür
-    private func upright(_ img: UIImage, maxSide: CGFloat) -> CGImage? {
+    private func upright(_ img: UIImage, maxSide: CGFloat) -> UIImage {
         let s = min(1, maxSide / max(img.size.width, img.size.height))
         let size = CGSize(width: (img.size.width * s).rounded(), height: (img.size.height * s).rounded())
         let f = UIGraphicsImageRendererFormat()
         f.scale = 1
         f.opaque = true
-        return UIGraphicsImageRenderer(size: size, format: f).image { _ in img.draw(in: CGRect(origin: .zero, size: size)) }.cgImage
+        return UIGraphicsImageRenderer(size: size, format: f).image { _ in img.draw(in: CGRect(origin: .zero, size: size)) }
     }
 }
 

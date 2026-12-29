@@ -185,7 +185,7 @@ public class CameraActivity extends ComponentActivity {
         m.postScale(s, s);
         m.postRotate(rot);
         bm = Bitmap.createBitmap(bm, 0, 0, bm.getWidth(), bm.getHeight(), m, true);
-        try (FileOutputStream f = new FileOutputStream(photo(this))) { bm.compress(Bitmap.CompressFormat.JPEG, 92, f); }
+        try (FileOutputStream f = new FileOutputStream(photo(this))) { bm.compress(Bitmap.CompressFormat.JPEG, 85, f); }
     }
 
     /** Ekranda görünen (dik) alanın oransal parçasını, kameranın verdiği döndürülmemiş görüntüdeki piksel alanına çevirir */

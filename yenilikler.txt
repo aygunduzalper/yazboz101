@@ -1,5 +1,5 @@
-• Fotoğrafla sayma baştan yazıldı: sarı ve loş ışıkta da okur, internet istemez.
-• Sahte okeyi kendisi tanır, yalnızca okeyin kaç olduğunu sorar. Sahte okey yoksa hiçbir şey sormadan toplamı gösterir.
-• Fotoğraf karanlık ya da bulanıksa söyler.
-• Uzatma elleri 12 (U), 13 (U) diye saymaya devam eder.
-• Toplamlar gizliyken oyunu uzatırsan skor erken açılmaz, gerçek son eli bekler.
+• Fotoğrafla sayma daha hızlı.
+• Oyun bitince Paylaş ve Sonraki oyun düğmeleri tablonun hemen üstünde: sıradaki oyuna tek dokunuşla geç.
+• Yanlışlıkla yeni oyuna geçtiysen Geri al ile biten oyuna dön.
+• Seriyi bitir: planladığınız bütün oyunları oynamayacaksanız seriyi istediğiniz an kapatın.
+• Küçük düzeltmeler.

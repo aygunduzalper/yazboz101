@@ -25,7 +25,7 @@ input{font:inherit;color:inherit}
 #app{height:100%;max-width:620px;margin:0 auto;display:flex;flex-direction:column;background:var(--bg)}
 @media(min-width:660px){#app{border-left:1px solid var(--line);border-right:1px solid var(--line)}}
 #top{flex:none}
-.band{position:relative;z-index:2;color:#fff;border-radius:0 0 24px 24px;padding:calc(8px + env(safe-area-inset-top,0px)) 8px 14px;background:repeating-linear-gradient(135deg,rgba(255,255,255,.028) 0 2px,transparent 2px 7px),radial-gradient(140% 120% at 50% -20%,var(--felt1),var(--felt2));box-shadow:0 8px 22px rgba(6,40,28,.16)}
+.band{position:relative;z-index:2;color:#fff;padding:calc(8px + env(safe-area-inset-top,0px)) 8px 14px}
 .hr{display:flex;align-items:center;gap:2px;min-height:48px}
 .hl{flex:1;min-width:0;padding:0 6px}
 .t1{font:600 24px/1.1 Outfit,Inter,sans-serif;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -38,27 +38,22 @@ input{font:inherit;color:inherit}
 .band .ib:hover:not(:disabled){background:rgba(255,255,255,.12)}
 .brand{font:700 26px/1 Outfit,sans-serif;letter-spacing:-.02em;display:flex;align-items:center;gap:9px;padding-left:6px}
 #main{flex:1;overflow-y:auto;overflow-x:hidden;padding:16px max(16px,env(safe-area-inset-right,0px)) 22px max(16px,env(safe-area-inset-left,0px))}
-#bar{flex:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line);background:var(--bg)}
+#bar{flex:none;display:grid;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom,0px))}
 #bar.v{grid-template-columns:1fr 1fr 1.45fr 1fr}
 #bar:empty{display:none}
-.bb{position:relative;height:58px;border-radius:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:13px;font-weight:600;background:var(--s1);white-space:nowrap}
+.bb{position:relative;height:58px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:13px;font-weight:600;white-space:nowrap}
 .bb .ic{width:21px;height:21px}
-.bb.pri{background:var(--pri);color:#fff;box-shadow:0 6px 16px color-mix(in srgb,var(--pri) 32%,transparent)}
-.bb.c{background:var(--redbg);color:var(--red)}
-.bb.o{background:var(--goldbg);color:var(--gold)}
 .bb .cnt{position:absolute;top:6px;right:calc(50% - 24px);min-width:18px;height:18px;border-radius:9px;background:var(--pri);color:#fff;font-size:12px;line-height:18px;padding:0 5px}
-.bb:active{transform:scale(.97)}
 .tb{flex:none;display:inline-grid;place-items:center;width:22px;height:28px;border-radius:5px;background:var(--tile);color:var(--c);font:700 15px/1 Outfit,sans-serif;box-shadow:inset 0 -2px 0 var(--tileEdge),0 0 0 1px var(--tileEdge)}
 .tb.lg{width:34px;height:44px;font-size:22px;border-radius:7px}
-.trow{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:10px;padding:14px 8px 2px}
+.trow{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr))}
 .trow[data-n="5"],.trow[data-n="6"]{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:16px}
-.tt{position:relative;background:var(--tile);color:var(--c);border-radius:12px;padding:8px 6px 9px;text-align:center;box-shadow:inset 0 -4px 0 var(--tileEdge),0 8px 18px rgba(0,0,0,.24)}
+.tt{position:relative;background:var(--tile);color:var(--c);text-align:center}
 .tt .nm{display:block;font:600 13px/1.25 Inter,sans-serif;color:#5d5546;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .tt .v{display:block;letter-spacing:-.02em;white-space:nowrap}
 .trow{--v:clamp(21px,6.4vw,30px)}.trow[data-n="2"]{--v:clamp(34px,10vw,50px)}
-.tt .dt{display:block;width:7px;height:7px;border-radius:50%;background:var(--c);margin:4px auto 2px}
+.tt .dt{display:block;width:7px;height:7px;border-radius:50%;background:var(--c)}
 .tt.hid .v{opacity:.32;letter-spacing:.1em}
-.tt.top1{box-shadow:inset 0 -4px 0 var(--tileEdge),0 0 0 3px #f2c14e,0 8px 22px rgba(0,0,0,.3)}
 .crown{position:absolute;top:-15px;left:50%;transform:translateX(-50%);width:26px;height:20px;color:#f2c14e;filter:drop-shadow(0 2px 2px rgba(0,0,0,.25))}
 .tt.bump{animation:bump .55s ease-out}
 @keyframes bump{30%{transform:translateY(-6px) scale(1.06)}}
@@ -66,28 +61,26 @@ input{font:inherit;color:inherit}
 .note .ic{width:18px;height:18px}
 .bitti{display:flex;gap:9px;margin:0 0 12px}
 .bitti .btn{padding:0 18px;white-space:nowrap}.bitti .pri,.bitti .btn:only-child{flex:1}
-.tw{border:1px solid var(--line);border-radius:18px;overflow:hidden}
 table.yz{width:100%;border-collapse:collapse;table-layout:fixed}
-.yz th{font-size:13px;font-weight:600;padding:9px 2px 8px;background:var(--s1);border-bottom:1px solid var(--line);border-left:1px solid var(--line)}
+.yz th{font-size:13px;font-weight:600;padding:9px 2px 8px}
 .yz th>span{display:flex;flex-direction:column;align-items:center;gap:4px}
 .yz th .nm{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:block}
-.yz th.hn,.yz td.hn{width:46px;border-left:0}
-.yz td{text-align:center;padding:9px 2px;border-bottom:1px solid var(--line);border-left:1px solid var(--line);vertical-align:middle;height:48px}
+.yz th.hn,.yz td.hn{width:46px}
+.yz td{text-align:center;padding:9px 2px;vertical-align:middle;height:48px}
 .yz td.hn{font-size:13px;font-weight:600;color:var(--mute)}
 .yz td.hn span{display:inline-grid;place-items:center;min-width:28px;height:28px;padding:0 4px;border-radius:14px}
 .yz tr.cur td{background:var(--cur)}
 .yz tr.cur td.hn span{background:var(--pri);color:#fff}
 .yz tr.fut td{opacity:.5}
-.yz td b{display:block;font:600 17px/1.25 Outfit,sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap}
+.yz td b{display:block;font-variant-numeric:tabular-nums;white-space:nowrap}
 .yz td[data-act]{cursor:pointer}
-.yz tr.ext td{padding:8px;height:auto;background:var(--bg)}
+.yz tr.ext td{padding:8px;height:auto}
 .extb{width:100%;height:42px;border:1.5px dashed var(--line);border-radius:12px;color:var(--mute);font-weight:600;font-size:14px;display:flex;align-items:center;justify-content:center;gap:6px}
 .extb .ic{width:18px;height:18px}
 .extb:hover{border-color:var(--pri);color:var(--pri)}
-.yz tr.sum td{background:var(--s1);vertical-align:top;height:44px;padding:7px 2px}
+.yz tr.sum td{vertical-align:top;height:44px;padding:7px 2px}
 .yz tr.sum td.hn{vertical-align:middle;font-size:13px}
 .yz tr.cz td.hn{color:var(--red)}
-.yz tr.first-sum td{border-top:2px solid var(--line)}
 /* + hücreleri: o anki elin boş hücresi ve ceza/rekor satırı. Sütun oyuncunun adının altında, "kime" sorulmaz. */
 .yz td.addc{padding:4px 2px}
 .yz td .plus,.yz td .addp{display:grid;place-items:center;margin:0 auto;border-radius:50%;font:500 24px/1 Outfit,Inter,sans-serif;color:var(--green);border:1.5px dashed color-mix(in srgb,var(--green) 60%,transparent);background:color-mix(in srgb,var(--green) 8%,transparent)}
@@ -102,7 +95,7 @@ table.yz{width:100%;border-collapse:collapse;table-layout:fixed}
 .yz tr.onc .pw{gap:3px;padding:0;opacity:.6}
 .qrb{position:relative}
 .qrb .cnt{position:absolute;top:4px;right:1px;min-width:17px;height:17px;border-radius:9px;background:var(--gold,#f2b62c);color:#1b1b1a;font-size:11px;font-weight:700;line-height:17px;padding:0 4px}
-.bd{display:inline-block;font:600 13px/1 Outfit,Inter,sans-serif;padding:4px 5px;border-radius:6px;margin:2px 1px;white-space:nowrap}
+.bd{display:inline-block;border-radius:6px;margin:2px 1px;white-space:nowrap}
 .bd.c{color:var(--red);background:var(--redbg)}
 .bd.o{color:var(--gold);background:var(--goldbg)}
 .neg{color:var(--green)}
@@ -181,7 +174,7 @@ table.yz{width:100%;border-collapse:collapse;table-layout:fixed}
 @keyframes sp{to{transform:rotate(360deg)}}
 #sheetRoot .ov{position:fixed;inset:0;background:var(--scrim);display:flex;align-items:flex-end;justify-content:center;z-index:30}
 #sheetRoot .ov[hidden]{display:none}
-.sh{width:100%;max-width:620px;max-height:94%;background:var(--bg);color:var(--ink);border-radius:22px 22px 0 0;display:flex;flex-direction:column;box-shadow:0 -10px 34px rgba(0,0,0,.2);animation:up .2s ease-out}
+.sh{width:100%;max-width:620px;max-height:94%;background:var(--bg);color:var(--ink);border-radius:22px 22px 0 0;display:flex;flex-direction:column;box-shadow:0 -10px 34px rgba(0,0,0,.2)}
 .ov.center{align-items:center;padding:16px}
 .ov.center .sh{border-radius:20px;max-width:420px}
 .sh-h{display:flex;align-items:center;gap:6px;padding:14px 10px 4px 18px;flex:none}
@@ -224,7 +217,6 @@ table.yz{width:100%;border-collapse:collapse;table-layout:fixed}
 .kp button:active{transform:scale(.97);background:var(--s2)}
 .kp .fn{font:600 17px/1 Inter,sans-serif;color:var(--mute)}
 .kp .go{background:var(--pri);color:#fff;font:600 17px/1 Inter,sans-serif}
-.kp .op{color:var(--pri)}
 .kp .w2{grid-column:span 2}
 .kp .op{font:600 26px/1 Inter,sans-serif;color:var(--pri)}
 .kpx{font:600 .5em/1 Outfit,sans-serif;color:var(--mute);margin-right:4px;vertical-align:middle}
@@ -280,7 +272,7 @@ table.yz{width:100%;border-collapse:collapse;table-layout:fixed}
 .tl.unsure{outline:2px dashed var(--blue);outline-offset:1px}
 .tl.sahte{box-shadow:inset 0 -3px 0 var(--tileEdge),0 0 0 2px var(--gold)}
 .shot{position:relative;margin:12px auto 0;border-radius:12px;overflow:hidden;background:#000}
-.shot img{position:absolute;inset:0;width:100%;height:100%;display:block}
+.shot canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .bx{position:absolute;border:2px dashed rgba(255,255,255,.75);border-radius:5px;background:rgba(0,0,0,.18);margin:-3px;padding:3px;box-sizing:content-box}
 .bx i{position:absolute;left:-2px;top:-17px;font:700 11px/1 Outfit,sans-serif;font-style:normal;background:rgba(40,40,40,.85);color:#fff;border-radius:4px;padding:2px 4px;display:none}
 .bx.on{border:2.5px solid #3ddc84;background:rgba(61,220,132,.16)}
@@ -450,15 +442,15 @@ textarea.cp{width:100%;height:120px;border-radius:12px;border:1.5px solid var(--
 .trow{gap:10px;padding:12px 6px 2px}
 .ttw{display:flex;flex-direction:column;align-items:center;gap:12px;min-width:0}
 .ttw>.fk{margin-top:0}
-.ttw>.nm{display:block;max-width:100%;font:600 14px/1.2 Outfit,Inter,sans-serif;color:#f3e9cf;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ttw>.nm{font:600 14px/1.2 Outfit,Inter,sans-serif;color:#f3e9cf;white-space:nowrap;text-overflow:ellipsis}
 .tt{width:100%;max-width:86px;border-radius:9px;padding:13px 4px 10px;box-shadow:0 6px 0 var(--tileEdge),0 9px 12px rgba(0,0,0,.38)}
 /* uzun toplamlar (1056, −1111) taşa sığsın diye küçülür, taşın boyu değişmez */
 .tt .v{margin-top:0;font:700 var(--v) Outfit,sans-serif;line-height:calc(var(--v)*1.05)}
 .trow[data-n="2"] .v.u4{font-size:calc(var(--v)*.8)}.trow[data-n="2"] .v.u5{font-size:calc(var(--v)*.66)}.trow:not([data-n="2"]) .v.u5{font-size:calc(var(--v)*.84)}
 .tt .dt{margin:6px auto 0}
 .tt.top1{box-shadow:0 6px 0 var(--tileEdge),0 0 0 3px #f2c14e,0 9px 14px rgba(0,0,0,.4)}
-.ttw>.nm .crown{position:static;transform:none;display:inline-block;width:18px;height:14px;vertical-align:-1px;margin-right:4px}
-.fk{margin-top:5px;font:700 11px/1 Inter,sans-serif;color:#f3e9cf;background:rgba(0,0,0,.28);padding:4px 7px;border-radius:20px;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.ttw>.nm .crown{display:inline-block;width:18px;height:14px;vertical-align:-1px;margin-right:4px}
+.fk{margin-top:5px;font:700 11px/1 Inter,sans-serif;color:#f3e9cf;background:rgba(0,0,0,.28);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .fk.up{color:#bff0cf}
 .tw{border:0;border-radius:0;overflow:visible}
 .yz th{background:transparent;border-left:1px solid var(--rule);border-bottom:1px solid var(--rule);font:600 14px/1.2 Outfit,Inter,sans-serif;color:var(--mute)}
@@ -468,7 +460,7 @@ textarea.cp{width:100%;height:120px;border-radius:12px;border:1.5px solid var(--
 .yz tr.sum td,.yz tr.ext td{background:transparent}
 .yz tr.first-sum td{border-top:3px solid var(--ruleStrong)}
 .bd{font:700 17px/1 Kalam,"Segoe Print","Comic Sans MS",cursive;padding:4px 5px 2px}
-#bar{border-top:0;grid-template-columns:1fr 1.4fr 1fr 1fr;background:repeating-linear-gradient(90deg,rgba(0,0,0,.07) 0 3px,transparent 3px 13px),var(--bar);box-shadow:inset 0 4px 0 rgba(255,255,255,.08)}
+#bar{border-top:0;background:repeating-linear-gradient(90deg,rgba(0,0,0,.07) 0 3px,transparent 3px 13px),var(--bar);box-shadow:inset 0 4px 0 rgba(255,255,255,.08)}
 .bb{border-radius:9px;background:var(--tile);color:#2a241b;box-shadow:0 4px 0 var(--tileEdge)}
 .bb.c{background:var(--tile);color:#a3322a}
 .bb.o{background:var(--tile);color:#8a5a00}
@@ -701,7 +693,6 @@ module.exports = {
 	Q : 3,
 	H : 2
 };
-
 
 };
 M["QRMaskPattern"]=function(module,exports){
@@ -2341,9 +2332,9 @@ function renderMain() {
   if (role === 'viewer') {
     const g = G();
     m.innerHTML = g && viewerStatus === 'ok' ? appBanner() + adoptBanner() + gameView(g, false) : appBanner() + viewerState();
-    return;
+    isitPlanla(); return;
   }
-  if (view === 'game' && game) { m.innerHTML = gameView(game, true); return; }
+  if (view === 'game' && game) { m.innerHTML = gameView(game, true); isitPlanla(); return; }
   if (view === 'setup') { m.innerHTML = setupView(); return; }
   if (view === 'hist') { m.innerHTML = histView(); return; }
   m.innerHTML = homeView();
@@ -2364,7 +2355,7 @@ function homeView() {
 
 /* head: tablo başlığı (isimler). Oyun ekranında 4 kişiye kadar gerek yok, çünkü üstteki taşlar sütunlarla hizalı. */
 function gameView(g, admin, head) {
-  const t = totals(g), min = Math.min(...t), n = g.sides.length, cur = curHand(g), over = isOver(g), devam = seriDevam(g);
+  const n = g.sides.length, cur = curHand(g), over = isOver(g), devam = seriDevam(g);
   /* biten oyun: sonuç üstteki taşlarda zaten görünüyor; burada yalnız yapılacak iş var */
   const note = over ? `<div class="bitti"><button class="btn" data-act="sharer">${ic('share')}Paylaş</button>${admin ? `<button class="btn pri" data-act="nextg">${ic('play')}${devam ? 'Sonraki oyun' : g.seri ? 'Yeni seri' : 'Yeni oyun'}</button>` : ''}</div>` : '';
   let rows = '';
@@ -2479,7 +2470,6 @@ $('#app').addEventListener('click', e => {
     case 'sharer': shareResult(b); break;
     case 'nextg': if (seriDevam(game)) nextSeriGame(); else rematch(); break;
     case 'seribit': endSeri(); break;
-    case 'me': openMe(); break;
     case 'myhand': openMyHand(); break;
     case 'count': openCount({}); break;
     case 'book': openBook(); break;
@@ -2569,7 +2559,6 @@ function addExtra() {
     <div class="row2"><button class="btn" data-a="hide">${ic('eyeoff')}Gizle ve ekle</button><button class="btn pri" data-a="add">${ic('plus')}Ekle</button></div>`;
   s.body.addEventListener('click', e => { const a = e.target.closest('[data-a]')?.dataset.a; if (a === 'add' || a === 'hide') { closeSheet(s); add(a === 'hide'); } });
 }
-
 
 /* ---------- eşli seri: "kaç galibiyet alan kazanır" ----------
    g.seri = {id, hedef, no, kaz:[a, b], bitti}; kaz bu oyundan önceki galibiyetler. Sonraki oyun aynı masa koduyla başlar.
@@ -2879,7 +2868,7 @@ function openRecords(filter = null) {
     const hs = [...new Set(es.map(e => e.h))].sort((a, b) => b - a);
     const f = st.filter;
     s.title(!f ? 'Düzelt' : f.k === 'el' ? `${handTitle(g, f.h)} · ${sideName(g, f.s)}` : `${sideName(g, f.s)} · ${f.k === 'ceza' ? 'cezalar' : 'rekorlar'}`);
-    s.body.innerHTML = (hs.length ? hs.map(h => `<div class="rgh">${esc(handTitle(g, h))}</div><div class="recs">${es.filter(e => e.h === h).map(e => `<button class="rec" data-a="open" data-id="${e.id}">${tb(g, e.s)}<span class="rn">${esc(sideName(g, e.s))}<small>${kindLabel(e.k)}${e.l && e.l !== kindLabel(e.k) ? ' · ' + esc(e.l) : ''}${e.p != null && mates(g, e.s) ? ' · ' + esc(mates(g, e.s)[e.p]) : ''}</small></span><span class="rv num ${e.k === 'ceza' ? 'c' : e.k === 'odul' ? 'o' : e.v < 0 ? 'g' : ''}">${e.k === 'el' ? fmt(e.v) : fmtS(e.v)}</span>${ic('chev')}</button>`).join('')}</div>`).join('')
+    s.body.innerHTML = (hs.length ? hs.map(h => `<div class="rgh">${esc(handTitle(g, h))}</div><div class="recs">${es.filter(e => e.h === h).map(e => `<button class="rec" data-a="open" data-id="${e.id}">${tb(g, e.s)}<span class="rn">${esc(sideName(g, e.s))}<small>${kindLabel(e.k)}${e.l && e.l !== kindLabel(e.k) ? ' · ' + esc(e.l) : ''}</small></span><span class="rv num ${e.k === 'ceza' ? 'c' : e.k === 'odul' ? 'o' : e.v < 0 ? 'g' : ''}">${e.k === 'el' ? fmt(e.v) : fmtS(e.v)}</span>${ic('chev')}</button>`).join('')}</div>`).join('')
       : `<p class="empty">${f ? 'Burada kayıt yok.' : 'Henüz kayıt yok. El, ceza ve rekorlar burada listelenir.'}</p>`)
       + (f ? `<div class="row2"><button class="btn ghost" data-a="allrec" style="grid-column:span 2">Tüm kayıtlar</button></div>` : '');
   }
@@ -3133,7 +3122,6 @@ function openShare() {
   draw();
 }
 
-
 /* ---------- Kendi sunucumuz: Firebase Realtime Database (site ve telefon uygulaması) ----------
    SDK yüklemeden REST ile çalışır: yazma PUT, canlı izleme EventSource (Server-Sent Events), giriş anonim.
    Ayarlar config.js'ten gelir; telefon uygulaması gerekirse siteden indirir (Ayarlar > Canlı paylaşım). */
@@ -3257,7 +3245,7 @@ function fbRoom(F) {
       onPeers(cb, end) {
         let last = null;
         const emit = () => { const now = Date.now();
-          cb({peers: Object.entries(last || {}).filter(([u, v]) => v && now - (v.t || 0) < 75000).map(([u, v]) => ({id: u, isMe: u === F.uid(), kind: v.role === 'a' ? 'owner' : 'viewer', presence: v}))}); };
+          cb({peers: Object.entries(last || {}).filter(([, v]) => v && now - (v.t || 0) < 75000).map(([u, v]) => ({id: u, isMe: u === F.uid(), kind: v.role === 'a' ? 'owner' : 'viewer', presence: v}))}); };
         unsub = F.stream(pth, v => { last = v; emit(); }, () => { if (end) end(); });
         tick = setInterval(emit, 20000);
       },
@@ -3512,13 +3500,13 @@ async function photoCanvas(file, max = 1600) {
   }
   const W = src.width || src.naturalWidth, H = src.height || src.naturalHeight, sc = Math.min(1, max / Math.max(W, H));
   const c = document.createElement('canvas'); c.width = Math.round(W * sc); c.height = Math.round(H * sc);
-  c.getContext('2d').drawImage(src, 0, 0, c.width, c.height);
+  c.getContext('2d', {willReadFrequently: true}).drawImage(src, 0, 0, c.width, c.height);
   return c;
 }
 const telefonda = () => !!(window.YazbozAndroid && typeof window.YazbozAndroid.scan === 'function') || !!(window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers.yazboz);
 let nativePending = null;
 window.ybNative = {
-  scanDone(j) { const p = nativePending; nativePending = null; if (!p) return; try { p.res(typeof j === 'string' ? JSON.parse(j) : j); } catch (e) { p.rej({code: 'parse'}); } },
+  scanDone(img) { const p = nativePending; nativePending = null; if (p) p.res(img); },
   scanFail(code) { const p = nativePending; nativePending = null; if (p) p.rej({code: code || 'fail'}); },
   deepLink(u) { handleDeepLink(u); },
   theme(t) { window.ybTheme(t); }
@@ -3548,16 +3536,22 @@ function scaled(c, max) {
   const o = document.createElement('canvas'); o.width = Math.round(c.width * k); o.height = Math.round(c.height * k);
   const x = o.getContext('2d', {willReadFrequently: true}); x.imageSmoothingQuality = 'high'; x.drawImage(c, 0, 0, o.width, o.height); return o;
 }
-/* Fotoğraftaki parlak yerlerin en yaygın renk tonları: biri taşın rengidir (öbürleri örtü, ıstaka, duvar…) */
+/* Fotoğraftaki parlak yerlerin en yaygın renk tonları: biri taşın rengidir (öbürleri örtü, ıstaka, duvar…).
+   TX, TY: iki rengin oranının hangi dilime düştüğü, önceden hesaplı (255: ölçü dışı) */
+let TX = null, TY = null;
 function whites(im) {
-  const d = im.data, n = d.length / 8, hv = new Uint32Array(256), LG = LIN.map(x => Math.log(x + .002));
-  for (let j = 0; j < d.length; j += 8) hv[Math.max(d[j], d[j + 1], d[j + 2])]++;
+  const S = 12, NX = 64, NY = 80;
+  if (!TX) {
+    const LG = LIN.map(x => Math.log(x + .002)), tab = (ek, son) => { const t = new Uint8Array(65536); for (let a = 0, i = 0; a < 256; a++) for (let b = 0; b < 256; b++, i++) { const v = Math.round((LG[a] - LG[b] + ek) * S); t[i] = v < 0 || v >= son ? 255 : v; } return t; };
+    TX = tab(2.2, NX); TY = tab(2.4, NY);
+  }
+  const d = new Uint32Array(im.data.buffer), n = d.length / 2, hv = new Uint32Array(256);
+  for (let j = 0; j < d.length; j += 2) { const q = d[j], r = q & 255, g = q >> 8 & 255, b = q >> 16 & 255; hv[r > g ? (r > b ? r : b) : (g > b ? g : b)]++; }
   let a = 0, p = 255; for (let v = 255; v >= 0; v--) { a += hv[v]; if (a >= n * .02) { p = v; break; } }
-  const S = 12, NX = 64, NY = 80, H = new Float32Array(NX * NY), R = new Float32Array(NX * NY), G = new Float32Array(NX * NY), B = new Float32Array(NX * NY);
-  for (let j = 0; j < d.length; j += 8) {
-    const r = d[j], g = d[j + 1], b = d[j + 2]; if (Math.max(r, g, b) < p * .5) continue;
-    const x = Math.round((LG[r] - LG[g] + 2.2) * S), y = Math.round((LG[g] - LG[b] + 2.4) * S);
-    if (x < 0 || y < 0 || x >= NX || y >= NY) continue;
+  const H = new Float32Array(NX * NY), R = new Float32Array(NX * NY), G = new Float32Array(NX * NY), B = new Float32Array(NX * NY), alt = p * .5;
+  for (let j = 0; j < d.length; j += 2) {
+    const q = d[j], r = q & 255, g = q >> 8 & 255, b = q >> 16 & 255; if (r < alt && g < alt && b < alt) continue;
+    const x = TX[r << 8 | g], y = TY[g << 8 | b]; if (x === 255 || y === 255) continue;
     const k = y * NX + x; H[k]++; R[k] += LIN[r] + .002; G[k] += LIN[g] + .002; B[k] += LIN[b] + .002;
   }
   const out = [];
@@ -3568,16 +3562,51 @@ function whites(im) {
   }
   return out.sort((u, v) => v.s - u.s).slice(0, 6);
 }
-/* Seçilen tonu beyaza çevirip mürekkep haritasını çıkar: face taş yüzü, ink yüzün içindeki lekeler, bg geri kalan */
+/* Her aramada yeniden kullanılan çalışma alanı: V parlaklık, YUZ taş yüzü, BAS/SON yatay şeritlerin başı ve sonu, ATA ve NO hangi lekeden oldukları */
+let V = null, YUZ, BAS, SON, ATA, NO, SATIR;
+function alan(W, H) {
+  const N = W * H; if (V && V.length >= N && SATIR.length > H) return;
+  const S = (N + H >> 1) + 2; // bir satırda en çok yarısı kadar şerit olur
+  V = new Uint8Array(N); YUZ = new Uint8Array(N); BAS = new Int32Array(S); SON = new Int32Array(S); ATA = new Int32Array(S); NO = new Int32Array(S); SATIR = new Int32Array(H + 2);
+}
+const alanBirak = () => { V = YUZ = BAS = SON = ATA = NO = SATIR = null; }; // sayma penceresi kapanınca
+const kok = i => { while (ATA[i] !== i) i = ATA[i] = ATA[ATA[i]]; return i; };
+const bagla = (a, b) => { a = kok(a); b = kok(b); if (a < b) ATA[b] = a; else if (b < a) ATA[a] = b; };
+/* BAS/SON'daki şeritleri (1'den başlar; y satırınınkiler SATIR[y]…SATIR[y + 1]) çaprazlar da komşu sayılarak lekelere topla.
+   Atası 0 olan şerit zemindir, atlanır. lab: her noktanın leke numarası (0: leke değil) */
+function lekeler(W, H, lab) {
+  const comps = [];
+  for (let i = 1, n = SATIR[H]; i < n; i++) ATA[i] = kok(i) ? i : 0;
+  for (let y = 1; y < H; y++) {
+    let u = SATIR[y - 1]; const son = SATIR[y];
+    for (let i = son, n = SATIR[y + 1]; i < n; i++) {
+      if (!ATA[i]) continue; const a = BAS[i] - W, b = SON[i] - W;
+      while (u < son && SON[u] < a) u++;
+      for (let k = u; k < son && BAS[k] <= b; k++) if (ATA[k]) bagla(i, k);
+    }
+  }
+  for (let y = 0; y < H; y++) for (let i = SATIR[y], n = SATIR[y + 1]; i < n; i++) {
+    if (!ATA[i]) continue; const k = kok(i), x0 = BAS[i] - y * W, x1 = SON[i] - y * W - 1; let c;
+    if (k === i) { c = {id: comps.length + 1, x: x0, y, w: x1, h: y, n: 0}; comps.push(c); NO[i] = c.id; } else { c = comps[NO[k] - 1]; if (x0 < c.x) c.x = x0; if (x1 > c.w) c.w = x1; c.h = y; }
+    c.n += x1 - x0 + 1; for (let q = BAS[i], s = SON[i]; q < s; q++) lab[q] = c.id;
+  }
+  for (const c of comps) { c.w += 1 - c.x; c.h += 1 - c.y; }
+  return comps;
+}
+/* Seçilen tonu beyaza çevirip lekeleri çıkar: YUZ taş yüzü, lab yüzün içindeki lekeler (rakam adayları), ikisi de değilse zemin */
 function inkMap(im, w) {
-  const W = im.width, H = im.height, N = W * H, s = im.data, T = .82, TAS = SRGB[Math.round(T * 4096)];
+  const W = im.width, H = im.height, N = W * H, s = im.data, s4 = new Uint32Array(s.buffer), T = .82, TAS = SRGB[Math.round(T * 4096)]; alan(W, H); const Y = V, F = YUZ;
   const tab = k => { const t = new Uint8Array(256); for (let i = 0; i < 256; i++) t[i] = SRGB[Math.min(4096, Math.round(LIN[i] * k * 4096))]; return t; }, tr = tab(T / w.r), tg = tab(T / w.g), tb = tab(T / w.b);
   /* Yerel ışık düzeyi B boyundaki bloklarda ölçülür: gölgede kalan taş kendi çevresine göre "açık" sayılır */
   const B = Math.max(16, Math.round(Math.max(W, H) / 36)), bw = Math.ceil(W / B), bh = Math.ceil(H / B), nb = bw * bh;
-  const V = new Uint8Array(N), Sat = new Uint8Array(N), hist = new Uint32Array(256), bh32 = new Uint32Array(nb * 32), ba32 = new Uint32Array(nb * 32), bn = new Uint32Array(nb), ba = new Uint32Array(nb);
-  for (let y = 0, i = 0, j = 0; y < H; y++) for (let bx = 0, k = ((y / B) | 0) * bw; bx < bw; bx++, k++) for (const son = i - i % W + Math.min(W, (bx + 1) * B); i < son; i++, j += 4) {
-    const r = tr[s[j]], g = tg[s[j + 1]], b = tb[s[j + 2]], mx = r > g ? (r > b ? r : b) : (g > b ? g : b), mn = r < g ? (r < b ? r : b) : (g < b ? g : b), sat = mx ? ((mx - mn) * 255 / mx) | 0 : 0;
-    V[i] = mx; Sat[i] = sat; ba[k]++; ba32[k * 32 + (mn >> 3)]++; if (sat < 80) { hist[mx]++; bh32[k * 32 + (mx >> 3)]++; bn[k]++; }
+  const hist = new Uint32Array(256), bh32 = new Uint32Array(nb * 32), ba32 = new Uint32Array(nb * 32), bn = new Uint32Array(nb), ba = new Uint32Array(nb);
+  for (let y = 0, i = 0; y < H; y++) for (let bx = 0, k = ((y / B) | 0) * bw; bx < bw; bx++, k++) {
+    const son = y * W + Math.min(W, (bx + 1) * B), K = k * 32; ba[k] += son - i; let acik = 0;
+    for (; i < son; i++) {
+      const q = s4[i], r = tr[q & 255], g = tg[q >> 8 & 255], b = tb[q >> 16 & 255], mx = Math.max(r, g, b), mn = Math.min(r, g, b), f = (mx - mn) * 255;
+      Y[i] = f < 95 * mx ? mx : 0; ba32[K + (mn >> 3)]++; if (f < 80 * mx || !mx) { hist[mx]++; bh32[K + (mx >> 3)]++; acik++; } // renkli nokta taş yüzü olamaz: V 0
+    }
+    bn[k] += acik;
   }
   let tot = 0; for (let v = 0; v < 256; v++) tot += hist[v];
   let acc = 0, p97 = 255; for (let v = 0; v < 256; v++) { acc += hist[v]; if (acc >= tot * .97) { p97 = v; break; } }
@@ -3594,43 +3623,24 @@ function inkMap(im, w) {
       if (m2 >= 0) nx[k] = m2; else miss++; }
     lw = nx; if (!miss) break; }
   for (let k = 0; k < nb; k++) if (lw[k] < 0) lw[k] = p97;
-  const floor = Math.max(45, p97 * .3, TAS * .5), tvG = Math.max(90, p97 * .62), face = new Uint8Array(N), bg = new Uint8Array(N), q = new Int32Array(N);
+  const floor = Math.max(45, p97 * .3, TAS * .5), tvG = Math.max(90, p97 * .62), lab = new Int32Array(N); let ns = 1; BAS[0] = SON[0] = -1; ATA[0] = 0;
   for (let y = 0, i = 0; y < H; y++) {
-    const y0 = Math.min(bh - 1, Math.max(0, (y - B / 2) / B)) | 0, y1 = Math.min(bh - 1, y0 + 1);
-    for (let x0 = 0, x = 0; x < W; x0++) {
+    const y0 = Math.min(bh - 1, Math.max(0, (y - B / 2) / B)) | 0, y1 = Math.min(bh - 1, y0 + 1), kenar = y === 0 || y === H - 1, bas = i, bit = i + W; let ic = false; SATIR[y] = ns;
+    for (let x0 = 0; i < bit; x0++) {
       const x1 = Math.min(bw - 1, x0 + 1), l = Math.min(lw[y0 * bw + x0], lw[y0 * bw + x1], lw[y1 * bw + x0], lw[y1 * bw + x1]), esik = l * .62 < tvG * .85 ? Math.max(floor, l * .62) : tvG;
-      for (const son = x0 === bw - 1 ? W : Math.min(W, Math.ceil((x0 + 1) * B + B / 2)); x < son; x++, i++) if (V[i] >= esik && Sat[i] < 95) face[i] = 1;
+      /* yüz olmayan noktalar yatay şeritlere toplanır */
+      for (const son = x0 === bw - 1 ? bit : Math.min(bit, bas + Math.ceil((x0 + 1) * B + B / 2)); i < son; i++) if (Y[i] >= esik) { F[i] = 1; if (ic) { SON[ns++] = i; ic = false; } } else { F[i] = 0; if (!ic) { BAS[ns] = i; ic = true; } }
+    }
+    if (ic) SON[ns++] = i;
+    /* fotoğrafın kenarına ulaşan her şey zemindir (atası 0) */
+    for (let k = SATIR[y], u = y ? SATIR[y - 1] : k; k < ns; k++) {
+      ATA[k] = kenar || BAS[k] === bas || SON[k] === bit ? 0 : k; if (!y) continue; const a = BAS[k] - W, b = SON[k] - W;
+      while (u < SATIR[y] && SON[u] <= a) u++;
+      for (let q = u; q < SATIR[y] && BAS[q] < b; q++) bagla(k, q);
     }
   }
-  /* kenardan başlayıp yüz olmayan her yere yayıl. Kenarın hepsi baştan kuyrukta olduğu için satır sonundan taşmak zararsızdır */
-  let qh = 0, qt = 0; const kenar = i => { if (!face[i] && !bg[i]) { bg[i] = 1; q[qt++] = i; } };
-  for (let x = 0; x < W; x++) { kenar(x); kenar((H - 1) * W + x); }
-  for (let y = 0; y < H; y++) { kenar(y * W); kenar(y * W + W - 1); }
-  while (qh < qt) {
-    const i = q[qh++]; let k = i - W;
-    if (k >= 0 && !face[k] && !bg[k]) { bg[k] = 1; q[qt++] = k; }
-    k = i + W; if (k < N && !face[k] && !bg[k]) { bg[k] = 1; q[qt++] = k; }
-    k = i - 1; if (k >= 0 && !face[k] && !bg[k]) { bg[k] = 1; q[qt++] = k; }
-    k = i + 1; if (k < N && !face[k] && !bg[k]) { bg[k] = 1; q[qt++] = k; }
-  }
-  const ink = new Uint8Array(N); for (let i = 0; i < N; i++) ink[i] = !face[i] && !bg[i] ? 1 : 0;
-  return {W, H, face, bg, ink, q, d: s, tr, tg, tb};
-}
-function inkComps(m) {
-  const {W, H, ink, q} = m, N = W * H, lab = m.lab = new Int32Array(N), comps = [];
-  for (let s = 0; s < N; s++) {
-    if (!ink[s] || lab[s]) continue;
-    const id = comps.length + 1; let x0 = W, y0 = H, x1 = -1, y1 = -1, n = 0, qh = 0, qt = 0;
-    q[qt++] = s; lab[s] = id;
-    while (qh < qt) {
-      const i = q[qh++], x = i % W, y = (i / W) | 0; n++;
-      if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y;
-      const sol = x > 0 ? -1 : 0, sag = x < W - 1 ? 1 : 0;
-      for (let k = y > 0 ? i - W : i, son = y < H - 1 ? i + W : i; k <= son; k += W) for (let o = k + sol; o <= k + sag; o++) if (ink[o] && !lab[o]) { lab[o] = id; q[qt++] = o; }
-    }
-    comps.push({id, x: x0, y: y0, w: x1 - x0 + 1, h: y1 - y0 + 1, n});
-  }
-  return comps;
+  SATIR[H] = ns;
+  return {W, H, lab, comps: lekeler(W, H, lab), d: s, tr, tg, tb};
 }
 /* ---- Rakam tanıyıcı: 290 yazı tipi ve gerçek taş rakamlarıyla eğitilmiş küçük ağ.
    Çıktı 0-9 rakam, 10 rakam değil, 11 sahte okeyin deseni (iç içe daireler, sarmal, yıldız, yonca…) ---- */
@@ -3642,18 +3652,20 @@ function agAc() {
   let p = 0; const al = (n, s) => { const f = new Float32Array(n); for (let i = 0; i < n; i++) f[i] = a[p++] * s; return f; }, gi = GW * GH + 4;
   AG = [al(gi * GK, AG_OLCEK[0]), al(GK, AG_OLCEK[1]), al(GK * SN, AG_OLCEK[2]), al(SN, AG_OLCEK[3])];
 }
+const PX = new Int32Array(GW * 3), GR = new Uint8Array(GW), GIZ = new Float32Array(GK);
 function oku(m, c) {
   if (c.p) return c.p; if (!AG) agAc();
-  const {W, lab} = m, h = Float32Array.from(AG[1]), o = Float32Array.from(AG[3]), ids = c.ids;
-  const ekle = (i, v) => { for (let k = 0, j = i * GK; k < GK; k++) h[k] += v * AG[0][j + k]; };
-  for (let j = 0; j < GH; j++) for (let i = 0; i < GW; i++) {
-    let n = 0; for (let v = 0; v < 3; v++) for (let u = 0; u < 3; u++) {
-      const px = c.x + Math.min(c.w - 1, Math.floor((i + (u + .5) / 3) * c.w / GW)), py = c.y + Math.min(c.h - 1, Math.floor((j + (v + .5) / 3) * c.h / GH)), l = lab[py * W + px];
-      if (ids ? ids.has(l) : l === c.id) n++; }
-    if (n) ekle(j * GW + i, n / 9);
+  const {W, lab} = m, [A0, A1, A2, A3] = AG, h = GIZ, o = Float32Array.from(A3), ids = c.ids, id = c.id; h.set(A1);
+  for (let i = 0; i < GW; i++) for (let u = 0; u < 3; u++) PX[i * 3 + u] = c.x + Math.min(c.w - 1, Math.floor((i + (u + .5) / 3) * c.w / GW));
+  for (let j = 0; j < GH; j++) {
+    GR.fill(0);
+    for (let v = 0; v < 3; v++) { const r = (c.y + Math.min(c.h - 1, Math.floor((j + (v + .5) / 3) * c.h / GH))) * W;
+      if (ids) { for (let i = 0; i < GW * 3; i++) if (ids.has(lab[r + PX[i]])) GR[(i / 3) | 0]++; }
+      else for (let i = 0, q = 0; i < GW; i++, q += 3) GR[i] += (lab[r + PX[q]] === id ? 1 : 0) + (lab[r + PX[q + 1]] === id ? 1 : 0) + (lab[r + PX[q + 2]] === id ? 1 : 0); }
+    for (let i = 0; i < GW; i++) if (GR[i]) { const n = GR[i] / 9; for (let k = 0, q = (j * GW + i) * GK; k < GK; k++, q++) h[k] += n * A0[q]; }
   }
-  const ar = Math.min(2, Math.max(-1, Math.log(c.h / c.w) / 1.2)); for (let i = 0; i < 4; i++) ekle(GW * GH + i, ar);
-  for (let k = 0; k < GK; k++) if (h[k] > 0) for (let d = 0; d < SN; d++) o[d] += h[k] * AG[2][k * SN + d];
+  const ar = Math.min(2, Math.max(-1, Math.log(c.h / c.w) / 1.2)); for (let i = 0; i < 4; i++) for (let k = 0, q = (GW * GH + i) * GK; k < GK; k++, q++) h[k] += ar * A0[q];
+  for (let k = 0; k < GK; k++) if (h[k] > 0) for (let d = 0; d < SN; d++) o[d] += h[k] * A2[k * SN + d];
   const mx = Math.max(...o); let t = 0; for (let d = 0; d < SN; d++) t += o[d] = Math.exp(o[d] - mx); for (let d = 0; d < SN; d++) o[d] /= t;
   return c.p = o;
 }
@@ -3674,8 +3686,8 @@ function say(m, g) {
 }
 /* Sayının çevresi taş yüzü mü (0-1): duvarda, elbisede, örtüde rakama benzeyen lekeleri eler */
 function cevre(m, g, Dh) {
-  const {W, H, face} = m, e = Dh * .17, x0 = g.x - e, y0 = g.y - e, w = g.w + 2 * e, h = g.h + 2 * e; let n = 0, k = 0;
-  const bak = (x, y) => { x = Math.round(x); y = Math.round(y); n++; if (x >= 0 && y >= 0 && x < W && y < H && face[y * W + x]) k++; };
+  const {W, H} = m, e = Dh * .17, x0 = g.x - e, y0 = g.y - e, w = g.w + 2 * e, h = g.h + 2 * e; let n = 0, k = 0;
+  const bak = (x, y) => { x = Math.round(x); y = Math.round(y); n++; if (x >= 0 && y >= 0 && x < W && y < H && YUZ[y * W + x]) k++; };
   for (let i = 0; i <= 14; i++) { const t = i / 14; bak(x0 + w * t, y0); bak(x0 + w * t, y0 + h); bak(x0, y0 + h * t); bak(x0 + w, y0 + h * t); }
   return k / n;
 }
@@ -3732,13 +3744,13 @@ function rackAngle(gs, Dh) {
 }
 /* Taşın hemen altındaki renk: ıstakadaki taşın altında tahta, masadakinin altında örtü vardır */
 function underColor(m, g, Dh) {
-  const {W, H, bg, d} = m, out = [];
+  const {W, H, lab, d} = m, out = [], zemin = i => !YUZ[i] && !lab[i];
   for (let k = -2; k <= 2; k++) {
     const x = Math.round(g.cx + k * Dh * .18); if (x < 0 || x >= W) continue;
     let y = Math.round(g.y + g.h), lim = Math.min(H - 1, Math.round(g.y + g.h + Dh * 3.2)), run = 0;
-    while (y < lim) { if (bg[y * W + x]) { if (++run >= 3) break; } else run = 0; y++; }
+    while (y < lim) { if (zemin(y * W + x)) { if (++run >= 3) break; } else run = 0; y++; }
     if (y >= lim) continue;
-    for (let yy = y; yy < Math.min(H, y + Math.round(Dh * .6)); yy++) { const i = yy * W + x; if (bg[i]) out.push([d[i * 4], d[i * 4 + 1], d[i * 4 + 2]]); }
+    for (let yy = y; yy < Math.min(H, y + Math.round(Dh * .6)); yy++) { const i = yy * W + x; if (zemin(i)) out.push([d[i * 4], d[i * 4 + 1], d[i * 4 + 2]]); }
   }
   if (out.length < 6) return null;
   return [0, 1, 2].map(c => out.map(p => p[c]).sort((a, b) => a - b)[out.length >> 1]);
@@ -3784,7 +3796,7 @@ function pickRack(m, comps, all, Dh) {
 }
 /* Bir tonla dene: rakam boyu kümelerini büyükten küçüğe gez; ıstaka objektife en yakın, rakamları en büyük taşlardır */
 function findRack(m, boy) {
-  const H = m.H, comps = inkComps(m), icli = comps.filter(c => c.n >= 12 && c.h >= 8 && c.w >= 6 && c.h / c.w < 1.6 && c.h < H * .3);
+  const {H, comps} = m, icli = comps.filter(c => c.n >= 12 && c.h >= 8 && c.w >= 6 && c.h / c.w < 1.6 && c.h < H * .3);
   /* sahte okeyin deseni iç içe parçalardan oluşur: en dıştaki, içindekilerle birlikte okunur */
   for (const c of icli) { const ic = comps.filter(o => o !== c && o.x >= c.x && o.y >= c.y && o.x + o.w <= c.x + c.w && o.y + o.h <= c.y + c.h); if (ic.length) c.ids = new Set([c.id, ...ic.map(o => o.id)]); }
   const cand = comps.filter(c => { const ar = c.h / c.w, fill = c.n / (c.w * c.h); return c.h >= 8 && c.h < H * .3 && c.n >= 12 && ar >= .85 && ar <= 9 && c.w >= 3 && fill >= .1 && fill <= .97 && !(ar < 1.25 && fill > .7) && oku(m, c)[10] < .8; });
@@ -3814,18 +3826,20 @@ const tileBox = (g, Dh) => { const w = Math.max(g.w * 1.45, Dh * 1.5), h = Dh * 
 function yakin(m, X, Y, Dh) {
   const {W, H, d, tr, tg, tb} = m, x0 = Math.max(0, Math.round(X - Dh * .98)), x1 = Math.min(W, Math.round(X + Dh * .98)), y0 = Math.max(0, Math.round(Y - Dh * .72)), y1 = Math.min(H, Math.round(Y + Dh * .72)), w = x1 - x0, h = y1 - y0;
   if (w < 12 || h < 12) return null;
-  const a = new Uint8Array(w * h), F = new Float32Array(w * h), B = 4, z = [];
+  const a = new Uint8Array(w * h), F = new Float32Array(w * h), l = new Uint16Array(256), B = 4, z = [];
   for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const j = ((y + y0) * W + x + x0) * 4; a[y * w + x] = Math.min(tr[d[j]], tg[d[j + 1]], tb[d[j + 2]]); }
   /* taş yüzünün yerel parlaklığı: 4x4 bölgede en açık tonlar, aralarında yumuşak geçiş */
-  for (let v = 0; v < B; v++) for (let u = 0; u < B; u++) { const l = new Uint16Array(256); let n = 0, t = 0; for (let y = Math.floor(v * h / B); y < Math.floor((v + 1) * h / B); y++) for (let x = Math.floor(u * w / B); x < Math.floor((u + 1) * w / B); x++) { l[a[y * w + x]]++; n++; } n = Math.floor(n * .82); while (t < 255 && (n -= l[t]) >= 0) t++; z.push(t); }
+  for (let v = 0; v < B; v++) for (let u = 0; u < B; u++) { l.fill(0); let n = 0, t = 0; for (let y = Math.floor(v * h / B); y < Math.floor((v + 1) * h / B); y++) for (let x = Math.floor(u * w / B); x < Math.floor((u + 1) * w / B); x++) { l[a[y * w + x]]++; n++; } n = Math.floor(n * .82); while (t < 255 && (n -= l[t]) >= 0) t++; z.push(t); }
   const zs = z.slice().sort((p, q) => p - q), alt = zs[B * B >> 1] * .72; for (let i = 0; i < z.length; i++) z[i] = Math.max(z[i], alt);
-  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const fx = Math.min(B - 1, Math.max(0, x / w * B - .5)), fy = Math.min(B - 1, Math.max(0, y / h * B - .5)), i = Math.min(B - 2, fx | 0), j = Math.min(B - 2, fy | 0), tx = fx - i, ty = fy - j;
-    F[y * w + x] = a[y * w + x] / Math.max(20, (z[j * B + i] * (1 - tx) + z[j * B + i + 1] * tx) * (1 - ty) + (z[(j + 1) * B + i] * (1 - tx) + z[(j + 1) * B + i + 1] * tx) * ty); }
-  const oy = {}; let top = 0;
+  const TXS = new Float64Array(w), IS = new Uint8Array(w); for (let x = 0; x < w; x++) { const fx = Math.min(B - 1, Math.max(0, x / w * B - .5)); IS[x] = Math.min(B - 2, fx | 0); TXS[x] = fx - IS[x]; }
+  for (let y = 0, k = 0; y < h; y++) { const fy = Math.min(B - 1, Math.max(0, y / h * B - .5)), j = Math.min(B - 2, fy | 0), ty = fy - j;
+    for (let x = 0; x < w; x++, k++) { const i = j * B + IS[x], tx = TXS[x]; F[k] = a[k] / Math.max(20, (z[i] * (1 - tx) + z[i + 1] * tx) * (1 - ty) + (z[i + B] * (1 - tx) + z[i + B + 1] * tx) * ty); } }
+  const oy = {}, lab = new Int32Array(w * h); let top = 0; alan(w, h);
   for (const e of [.55, .64, .72, .8, .87, .92]) {
     let en = null, cift = null;
-    const ink = new Uint8Array(w * h); let q = 0; for (let i = 0; i < ink.length; i++) if (F[i] < e) { ink[i] = 1; q++; } if (q < Dh * Dh * .06 || q > w * h * .5) continue;
-    const mm = {W: w, H: h, ink, q: new Int32Array(w * h)}, cs = inkComps(mm).filter(c => c.n >= Math.max(5, Dh * Dh * .004) && c.h >= Dh * .12 && c.h < Dh * 1.3 && c.x > 0 && c.x + c.w < w && Math.abs(c.y + c.h / 2 - (Y - y0)) < Dh * .52 && Math.abs(c.x + c.w / 2 - (X - x0)) < Dh * .85);
+    let q = 0, ns = 1; for (let y = 0, i = 0; y < h; y++) { SATIR[y] = ns; let ic = false; for (const son = i + w; i < son; i++) if (F[i] < e) { q++; if (!ic) { BAS[ns] = i; ic = true; } } else if (ic) { SON[ns++] = i; ic = false; } if (ic) SON[ns++] = i; } SATIR[h] = ns;
+    if (q < Dh * Dh * .06 || q > w * h * .5) continue; for (let i = 0; i < ns; i++) ATA[i] = i;
+    const mm = {W: w, lab: lab.fill(0)}, cs = lekeler(w, h, lab).filter(c => c.n >= Math.max(5, Dh * Dh * .004) && c.h >= Dh * .12 && c.h < Dh * 1.3 && c.x > 0 && c.x + c.w < w && Math.abs(c.y + c.h / 2 - (Y - y0)) < Dh * .52 && Math.abs(c.x + c.w / 2 - (X - x0)) < Dh * .85);
     if (!cs.length) continue;
     /* parçaları yatay boşluklarından en çok iki rakama topla */
     cs.sort((p, r) => p.x - r.x); const kume = [];
@@ -3847,8 +3861,8 @@ function yakin(m, X, Y, Dh) {
 }
 /* (X, Y) ortalı taş yerinden örnekler: [kırmızı, yeşil, mavi, mürekkep mi, kalp bölgesi mi] */
 function tasOrnek(m, X, Y, Dh, P) {
-  const {W, H, ink, d, tr, tg, tb} = m, o = [];
-  for (let v = -.6; v <= 1.75; v += .07) for (let u = -.36; u <= .36; u += .06) { const x = Math.round(X + u * P), y = Math.round(Y + v * Dh); if (x < 0 || y < 0 || x >= W || y >= H) { o.push(null); continue; } const i = y * W + x; o.push([tr[d[i * 4]], tg[d[i * 4 + 1]], tb[d[i * 4 + 2]], ink[i], Math.abs(u) < .26 && (v > .75 ? 2 : Math.abs(v) < .5 ? 1 : 0)]); }
+  const {W, H, lab, d, tr, tg, tb} = m, o = [];
+  for (let v = -.6; v <= 1.75; v += .07) for (let u = -.36; u <= .36; u += .06) { const x = Math.round(X + u * P), y = Math.round(Y + v * Dh); if (x < 0 || y < 0 || x >= W || y >= H) { o.push(null); continue; } const i = y * W + x; o.push([tr[d[i * 4]], tg[d[i * 4 + 1]], tb[d[i * 4 + 2]], lab[i] ? 1 : 0, Math.abs(u) < .26 && (v > .75 ? 2 : Math.abs(v) < .5 ? 1 : 0)]); }
   return o;
 }
 const isikli = p => p[0] + p[1] + p[2];
@@ -3933,7 +3947,7 @@ function scanPrep(c) {
   return Object.assign(tamamla(best), {cv: k, olcek});
 }
 function dataURLCanvas(src) {
-  return new Promise(res => { const im = new Image(); im.onload = () => { const c = document.createElement('canvas'); c.width = im.naturalWidth; c.height = im.naturalHeight; c.getContext('2d').drawImage(im, 0, 0); res(c); }; im.onerror = () => res(null); im.src = src; });
+  return new Promise(res => { const im = new Image(); im.onload = () => { const c = document.createElement('canvas'); c.width = im.naturalWidth; c.height = im.naturalHeight; c.getContext('2d', {willReadFrequently: true}).drawImage(im, 0, 0); res(c); }; im.onerror = () => res(null); im.src = src; });
 }
 const rowSort = list => list.sort((a, b) => { const h = Math.max(a.h, b.h); return Math.abs((a.y + a.h / 2) - (b.y + b.h / 2)) > h * .5 ? (a.y - b.y) : (a.x - b.x); });
 /* Önizlemeyi ıstakaya yakınlaştır: kutular büyük ve okunur olsun */
@@ -3973,8 +3987,11 @@ function sayFoto(c) {
   return Object.assign(cropView(P.cv, boxes), {sorun});
 }
 
-/* İlk sayım beklemesin: pencere açılınca küçük, çizilmiş bir ıstaka bir kez sayılır, tarayıcı kodu önceden hızlandırır */
-let isindi = false;
+/* İlk sayım beklemesin: küçük, çizilmiş bir ıstaka önceden bir kez sayılır, tarayıcı kodu hızlandırır.
+   Daha önce fotoğrafla sayan biri için oyun ekranında, ekrana 2,5 saniye dokunulmayınca; yoksa sayma penceresi açılınca. */
+let isindi = false, isitT = 0;
+function isitPlanla() { clearTimeout(isitT); isitT = !isindi && prefs.foto ? setTimeout(isit, 2500) : 0; }
+document.addEventListener('pointerdown', () => { if (isitT) isitPlanla(); }, true);
 function isit() {
   if (isindi) return; isindi = true;
   const c = document.createElement('canvas'), x = c.getContext('2d', {willReadFrequently: true}); c.width = 640; c.height = 420; x.fillStyle = '#5a3a1c'; x.fillRect(0, 0, 640, 420);
@@ -3987,7 +4004,7 @@ const handKey = () => { const g = G(); return g ? g.code + ':' + curHand(g) : '-
 function openCount({onUse = null} = {}) {
   const viewer = role === 'viewer';
   const st = {shot: null, boxes: [], man: [], okV: 0, ask: false, sel: null, mult: 1, busy: false, prog: '', msg: '', err: false, last: null, ctl: null};
-  const s = openSheet({title: 'Fotoğrafla say', onClose: () => { if (st.ctl) st.ctl.abort(); nativePending = null; }});
+  const s = openSheet({title: 'Fotoğrafla say', onClose: () => { if (st.ctl) st.ctl.abort(); nativePending = null; alanBirak(); }});
   const memo = () => okeyMemo && okeyMemo.key === handKey() ? okeyMemo.v : 0;
   const tiles = () => [
     ...st.boxes.map((b, i) => b.on && (b.sahte || b.n != null) ? (b.sahte ? {n: st.okV, sahte: true, box: i} : {n: b.n, emin: b.emin, box: i}) : null).filter(Boolean),
@@ -4013,7 +4030,7 @@ function openCount({onUse = null} = {}) {
     const photoBtns = `<div class="row2" style="margin-top:0"><button class="btn pri" data-a="${k}cam" ${st.busy ? 'disabled' : ''}>${ic('camera')}Fotoğraf çek</button><button class="btn" data-a="${k}gal" ${st.busy ? 'disabled' : ''}>${ic('copy')}Galeriden</button></div>`;
     const tip = !st.shot && !T.length && !st.busy ? `<p class="fine" style="margin:8px 0 0">Istakayı yatay ve yakından çek, iki katı da kadraja girsin. Uygulama ıstakayı bulur ve yalnızca üstündeki taşları sayar.</p>` : '';
     const lab = b => b.sahte ? 'okey' : b.n != null ? b.n : '?';
-    const shot = st.shot ? `<div class="shot" style="aspect-ratio:${st.shot.w}/${st.shot.h};width:min(100%, calc(42vh * ${(st.shot.w / st.shot.h).toFixed(4)}))"><img src="${st.shot.img}" alt="Istaka fotoğrafı">
+    const shot = st.shot ? `<div class="shot" style="aspect-ratio:${st.shot.w}/${st.shot.h};width:min(100%, calc(42vh * ${(st.shot.w / st.shot.h).toFixed(4)}))">
         ${st.boxes.map((b, i) => `<button class="bx ${b.on ? 'on' : ''} ${b.on && (b.emin === false || (b.n == null && !b.sahte)) ? 'uns' : ''} ${b.sahte ? 'sh' : ''} ${st.sel === i ? 'sel' : ''}" data-a="box" data-i="${i}" style="left:${(b.x / st.shot.w * 100).toFixed(3)}%;top:${(b.y / st.shot.h * 100).toFixed(3)}%;width:${(b.w / st.shot.w * 100).toFixed(3)}%;height:${(b.h / st.shot.h * 100).toFixed(3)}%" aria-label="${lab(b)} ${b.on ? 'sayılıyor' : 'sayılmıyor'}"><i>${lab(b)}</i></button>`).join('')}</div>
       ${st.sel != null && st.boxes[st.sel] ? (() => { const b = st.boxes[st.sel]; return `<div class="okq pk"><b>Bu taş</b><small>Doğru sayıya dokun. Istakada değilse “Sayma”.</small>
         <div class="np">${Array.from({length: 13}, (_, i) => `<button class="${!b.sahte && b.n === i + 1 ? 'on' : ''}" data-a="setn" data-n="${i + 1}">${i + 1}</button>`).join('')}<button data-a="setsahte" class="${b.sahte ? 'on' : ''}" style="font:600 12px Inter,sans-serif">Sahte okey</button></div>
@@ -4034,15 +4051,16 @@ function openCount({onUse = null} = {}) {
       <div class="np">${Array.from({length: 13}, (_, i) => `<button data-a="add" data-n="${i + 1}">${i + 1}</button>`).join('')}<button data-a="clear" style="font:600 14px Inter,sans-serif;color:var(--mute)">Sil</button></div>
       ${onUse ? `<button class="btn pri wide save" data-a="use">Bu sayıyı kullan · <span class="num">${sum()}</span></button>`
         : viewer ? (roomRef && g ? `<button class="btn pri wide save" data-a="send">${me != null ? `${esc(sideName(g, me))} olarak yazbozcuya gönder` : 'Yazbozcuya gönder'}</button>` : `<p class="fine">Sonucu yazbozcuya söyleyebilirsin.</p>`) : ''}`;
+    if (st.shot) s.body.querySelector('.shot').prepend(st.shot.cv);
   }
   function resetScan() { Object.assign(st, {shot: null, boxes: [], man: [], okV: 0, ask: false, sel: null, last: null, msg: '', err: false, sorun: ''}); }
-  function done(o) { st.boxes = o.boxes; st.sorun = o.sorun; st.shot = {img: o.canvas.toDataURL('image/jpeg', .85), w: o.canvas.width, h: o.canvas.height}; needOkey(); summary(); }
+  function done(o) { if (!prefs.foto) { prefs.foto = true; savePrefs(); } st.boxes = o.boxes; st.sorun = o.sorun; st.shot = {cv: o.canvas, w: o.canvas.width, h: o.canvas.height}; o.canvas.setAttribute('role', 'img'); o.canvas.setAttribute('aria-label', 'Istaka fotoğrafı'); needOkey(); summary(); }
   const failMsg = e => e && e.code === 'no_permission' ? 'Kamera izni kapalı. Telefonun ayarlarından Yazboz 101’e kamera izni verebilir, galeriden seçebilir ya da taşlara dokunarak sayabilirsin.'
     : e && e.code === 'no_camera' ? 'Kamera açılamadı. Galeriden seçmeyi dene.' : 'Fotoğraf okunamadı. Tekrar dene ya da taşlara dokunarak say.';
   const nefes = () => new Promise(r => setTimeout(r, 30)); // "sayılıyor" yazısı ekrana gelsin
   async function runNative(source) {
     resetScan(); st.busy = true; st.prog = 'Taşlar sayılıyor…'; draw();
-    try { const r = await nativeScan(source), c = await dataURLCanvas(r.img); if (!c) throw 0; done(sayFoto(c)); }
+    try { const c = await dataURLCanvas(await nativeScan(source)); if (!c) throw 0; done(sayFoto(c)); }
     catch (e) { st.err = !(e && e.code === 'cancelled'); st.msg = st.err ? failMsg(e) : ''; }
     st.busy = false; draw();
   }
@@ -4287,8 +4305,6 @@ function showOnb() {
   draw(); o.hidden = false; navSync();
 }
 
-
-
 /* ---------- Kazanan: konfeti ---------- */
 let winSeen = '';
 function winners(g) { const t = totals(g), m = Math.min(...t); return {idx: t.map((v, i) => v === m ? i : -1).filter(i => i >= 0), score: m}; }
@@ -4384,7 +4400,6 @@ function confetti(cv) {
   raf = requestAnimationFrame(tick);
   return () => { cancelAnimationFrame(raf); removeEventListener('resize', size); };
 }
-
 
 /* ---------- canlı paylaşım ayarları ---------- */
 async function initCaps() {
@@ -4502,7 +4517,7 @@ function histCard(g) {
   const plan = `${g.mode === 'esli' ? 'Eşli' : 'Tekli'} · ${over && !g.ended ? totalHands(g) + ' el' : g.done + '/' + totalHands(g) + ' el'}`;
   return `<button class="hcard" data-act="hopen" data-id="${esc(histId(g))}"><span class="hd"><span>${histDate(g.created)} · ${plan}</span><span class="tags">${tag}</span></span>
     <span class="hw">${line}</span>
-    <span class="hs">${order.map((i, r) => `<span><i style="color:${sideColor(g, i) === '#1b1d21' ? 'var(--ink)' : sideColor(g, i)}">${esc(sideName(g, i))}</i><b>${vis ? fmt(t[i]) : '•••'}</b></span>`).join('')}</span></button>`;
+    <span class="hs">${order.map(i => `<span><i style="color:${sideColor(g, i) === '#1b1d21' ? 'var(--ink)' : sideColor(g, i)}">${esc(sideName(g, i))}</i><b>${vis ? fmt(t[i]) : '•••'}</b></span>`).join('')}</span></button>`;
 }
 function seriCard(gs) {
   gs = [...gs].sort((a, b) => a.seri.no - b.seri.no);

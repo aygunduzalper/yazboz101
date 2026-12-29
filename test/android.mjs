@@ -191,7 +191,7 @@ async function main() {
   // 2b) Fotoğrafla sayma: kamera ekranı açılmalı, çekince fotoğraf sayfaya gelmeli.
   if (c) {
     const ev = async x => { try { return (await c.send('Runtime.evaluate', { expression: x, returnByValue: true }, 5000)).result.value; } catch (e) { return null; } };
-    await ev("window.__kam='';ybNative.scanDone=j=>{const o=JSON.parse(j);__kam='tamam '+o.w+'x'+o.h};ybNative.scanFail=k=>{__kam=k};YazbozAndroid.scan('camera')");
+    await ev("window.__kam='';ybNative.scanDone=j=>{const i=new Image();i.onload=()=>{__kam='tamam '+i.naturalWidth+'x'+i.naturalHeight};i.onerror=()=>{__kam='resim açılmadı'};i.src=j};ybNative.scanFail=k=>{__kam=k};YazbozAndroid.scan('camera')");
     await sleep(8000);
     const odak = (adb('shell', 'dumpsys', 'window').match(/mCurrentFocus=.*/) || [''])[0].trim();
     shot('h-kamera');

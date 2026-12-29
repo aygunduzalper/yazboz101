@@ -49,14 +49,16 @@ import com.google.android.play.core.review.ReviewManagerFactory;
 import org.json.JSONObject;
 
 import java.io.ByteArrayOutputStream;
+import java.io.DataInputStream;
 import java.io.File;
+import java.io.FileInputStream;
 import java.io.FileOutputStream;
 import java.io.InputStream;
 
 /**
  * Yazboz 101 telefon kabuğu: uygulamanın kendisi assets/index.html'dedir (sitedekiyle aynı dosya).
  * Bu sınıf yalnızca WebView'i açar ve sayfaya "YazbozAndroid" adıyla şu yetenekleri verir:
- *   scan('camera'|'gallery')  → fotoğraf alır (CameraActivity ya da galeri), ybNative.scanDone({w,h,img}) çağırır; taşları sayfa sayar
+ *   scan('camera'|'gallery')  → fotoğraf alır (CameraActivity ya da galeri), ybNative.scanDone(resim) çağırır; taşları sayfa sayar
  *   bars('light'|'dark')      → uygulamanın teması değişince durum/gezinme çubuğu renklerini ona uydurur
  * Gece modu adres satırıyla (#t=dark) ve değişince ybNative.theme() ile, derin bağlantılar (&yz=) ve ybNative.deepLink() ile iletilir.
  *
@@ -380,26 +382,30 @@ public class MainActivity extends Activity {
         if (req == REQ_CAMERA) {
             if (res == CameraActivity.GALERI) { openGallery(); return; }
             if (res == CameraActivity.HATA) { scanFail("no_camera"); return; }
-            u = Uri.fromFile(CameraActivity.photo(this));
+            u = null;
         } else if (req == REQ_GALLERY) u = data != null ? data.getData() : null;
         else return;
         if (res != RESULT_OK) { scanFail("cancelled"); return; }
-        if (u == null) { scanFail("fail"); return; }
-        new Thread(() -> readPhoto(u)).start();
+        if (u == null && req != REQ_CAMERA) { scanFail("fail"); return; }
+        new Thread(() -> readPhoto(u, req == REQ_CAMERA)).start();
     }
 
-    /** Fotoğrafı yönünü düzelterek en çok 1600 piksele indirip sayfaya yollar */
-    private void readPhoto(Uri u) {
+    /** Fotoğrafı sayfaya yollar. Kameradan gelen zaten dik ve küçültülmüştür, olduğu gibi gider. */
+    private void readPhoto(Uri u, boolean kamera) {
         try {
-            final Bitmap bm = load(u, 1600);
-            //noinspection ResultOfMethodCallIgnored
-            if ("file".equals(u.getScheme())) CameraActivity.photo(this).delete(); // fotoğraf telefonda da saklanmaz
-            JSONObject o = new JSONObject();
-            o.put("w", bm.getWidth());
-            o.put("h", bm.getHeight());
-            o.put("img", "data:image/jpeg;base64," + jpeg(bm));
-            js("ybNative.scanDone(" + JSONObject.quote(o.toString()) + ")");
-        } catch (Exception e) { scanFail("fail"); }
+            byte[] jpg = kamera ? cameraPhoto() : jpeg(load(u, 1600));
+            js("ybNative.scanDone('data:image/jpeg;base64," + Base64.encodeToString(jpg, Base64.NO_WRAP) + "')");
+        } catch (Exception | OutOfMemoryError e) { scanFail("fail"); }
+    }
+
+    /** Kamera ekranının bıraktığı fotoğraf; okununca silinir, telefonda saklanmaz */
+    private byte[] cameraPhoto() throws Exception {
+        File f = CameraActivity.photo(this);
+        byte[] b = new byte[(int) f.length()];
+        try (DataInputStream in = new DataInputStream(new FileInputStream(f))) { in.readFully(b); }
+        //noinspection ResultOfMethodCallIgnored
+        f.delete();
+        return b;
     }
 
     private Bitmap load(Uri u, int max) throws Exception {
@@ -430,10 +436,10 @@ public class MainActivity extends Activity {
         return bm;
     }
 
-    private static String jpeg(Bitmap bm) {
+    private static byte[] jpeg(Bitmap bm) {
         ByteArrayOutputStream b = new ByteArrayOutputStream();
-        bm.compress(Bitmap.CompressFormat.JPEG, 80, b);
-        return Base64.encodeToString(b.toByteArray(), Base64.NO_WRAP);
+        bm.compress(Bitmap.CompressFormat.JPEG, 85, b);
+        return b.toByteArray();
     }
 
     @Override
