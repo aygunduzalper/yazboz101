@@ -1,0 +1,599 @@
+12-29 11:46:26.619 W/PeoplePU( 6299): 	at android.content.pm.IPackageManager$Stub.onTransact(IPackageManager.java:2953)
+12-29 11:46:26.619 W/PeoplePU( 6299): 	at com.android.server.pm.PackageManagerService$IPackageManagerImpl.onTransact(PackageManagerService.java:5980)
+12-29 11:46:26.619 W/PeoplePU( 6299): 
+12-29 11:46:26.622 W/Bugle   ( 3325): TextClassifierLibManagerImpl: Reclaiming memory at level: 40
+12-29 11:46:26.625 W/PeoplePU( 6299): getComponentEnabledSetting failed.
+12-29 11:46:26.625 W/PeoplePU( 6299): java.lang.IllegalArgumentException: Unknown component: ComponentInfo{com.google.android.syncadapters.contacts/com.google.android.syncadapters.contacts.ContactsSyncAdapterService}
+12-29 11:46:26.625 W/PeoplePU( 6299): 	at android.os.Parcel.createExceptionOrNull(Parcel.java:3015)
+12-29 11:46:26.625 W/PeoplePU( 6299): 	at android.os.Parcel.createException(Parcel.java:2995)
+12-29 11:46:26.625 W/PeoplePU( 6299): 	at android.os.Parcel.readException(Parcel.java:2978)
+12-29 11:46:26.625 W/PeoplePU( 6299): 	at android.os.Parcel.readException(Parcel.java:2920)
+12-29 11:46:26.625 W/PeoplePU( 6299): 	at android.content.pm.IPackageManager$Stub$Proxy.getComponentEnabledSetting(IPackageManager.java:5916)
+12-29 11:46:26.625 W/PeoplePU( 6299): 	at android.app.ApplicationPackageManager.getComponentEnabledSetting(ApplicationPackageManager.java:3068)
+12-29 11:46:26.625 W/PeoplePU( 6299): 	at bvox.b(:com.google.android.gms@231818047@23.18.18 (190800-535401451):1)
+12-29 11:46:26.625 W/PeoplePU( 6299): 	at bvgq.a(:com.google.android.gms@231818047@23.18.18 (190800-535401451):29)
+12-29 11:46:26.625 W/PeoplePU( 6299): 	at com.google.android.gms.people.service.SettingsChangedBroadcastIntentOperation.onHandleIntent(:com.google.android.gms@231818047@23.18.18 (190800-535401451):11)
+12-29 11:46:26.625 W/PeoplePU( 6299): 	at com.google.android.chimera.IntentOperation.onHandleIntent(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+12-29 11:46:26.625 W/PeoplePU( 6299): 	at zhv.onHandleIntent(:com.google.android.gms@231818047@23.18.18 (190800-535401451):4)
+12-29 11:46:26.625 W/PeoplePU( 6299): 	at hjm.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):3)
+12-29 11:46:26.625 W/PeoplePU( 6299): 	at hjl.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):11)
+12-29 11:46:26.625 W/PeoplePU( 6299): 	at dfhf.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+12-29 11:46:26.625 W/PeoplePU( 6299): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1137)
+12-29 11:46:26.625 W/PeoplePU( 6299): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:637)
+12-29 11:46:26.625 W/PeoplePU( 6299): 	at java.lang.Thread.run(Thread.java:1012)
+12-29 11:46:26.626 W/PeoplePU( 6299): getComponentEnabledSetting failed.
+12-29 11:46:26.626 W/PeoplePU( 6299): java.lang.IllegalArgumentException: Unknown component: ComponentInfo{com.google.android.syncadapters.contacts/com.google.android.syncadapters.contacts.ProxyGalProvider}
+12-29 11:46:26.626 W/PeoplePU( 6299): 	at android.os.Parcel.createExceptionOrNull(Parcel.java:3015)
+12-29 11:46:26.626 W/PeoplePU( 6299): 	at android.os.Parcel.createException(Parcel.java:2995)
+12-29 11:46:26.626 W/PeoplePU( 6299): 	at android.os.Parcel.readException(Parcel.java:2978)
+12-29 11:46:26.626 W/PeoplePU( 6299): 	at android.os.Parcel.readException(Parcel.java:2920)
+12-29 11:46:26.626 W/PeoplePU( 6299): 	at android.content.pm.IPackageManager$Stub$Proxy.getComponentEnabledSetting(IPackageManager.java:5916)
+12-29 11:46:26.626 W/PeoplePU( 6299): 	at android.app.ApplicationPackageManager.getComponentEnabledSetting(ApplicationPackageManager.java:3068)
+12-29 11:46:26.626 W/PeoplePU( 6299): 	at bvox.b(:com.google.android.gms@231818047@23.18.18 (190800-535401451):1)
+12-29 11:46:26.626 W/PeoplePU( 6299): 	at buru.a(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+12-29 11:46:26.626 W/PeoplePU( 6299): 	at com.google.android.gms.people.service.SettingsChangedBroadcastIntentOperation.onHandleIntent(:com.google.android.gms@231818047@23.18.18 (190800-535401451):14)
+12-29 11:46:26.626 W/PeoplePU( 6299): 	at com.google.android.chimera.IntentOperation.onHandleIntent(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+12-29 11:46:26.626 W/PeoplePU( 6299): 	at zhv.onHandleIntent(:com.google.android.gms@231818047@23.18.18 (190800-535401451):4)
+12-29 11:46:26.626 W/PeoplePU( 6299): 	at hjm.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):3)
+12-29 11:46:26.626 W/PeoplePU( 6299): 	at hjl.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):11)
+12-29 11:46:26.626 W/PeoplePU( 6299): 	at dfhf.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+12-29 11:46:26.626 W/PeoplePU( 6299): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1137)
+12-29 11:46:26.626 W/PeoplePU( 6299): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:637)
+12-29 11:46:26.626 W/PeoplePU( 6299): 	at java.lang.Thread.run(Thread.java:1012)
+12-29 11:46:26.627 W/Bugle   ( 3325): TextClassifierLibManagerImpl: Reclaiming memory at level: 40
+12-29 11:46:26.630 W/Bugle   ( 3325): TextClassifierLibManagerImpl: Reclaiming memory at level: 40
+12-29 11:46:26.637 W/Bugle   ( 3325): TextClassifierLibManagerImpl: Reclaiming memory at level: 40
+12-29 11:46:26.646 W/Bugle   ( 3325): TextClassifierLibManagerImpl: Reclaiming memory at level: 40
+12-29 11:46:26.648 E/Pay     ( 6299): [SeTosMigration] payCapabilities gating flag: enabled [CONTEXT service_id=198 ]
+12-29 11:46:26.648 E/Pay     ( 6299): [SeTosMigration] payCapabilities RoW use_wallet: true, use_wallet_jp: false [CONTEXT service_id=198 ]
+12-29 11:46:26.652 W/Bugle   ( 3325): TextClassifierLibManagerImpl: Reclaiming memory at level: 40
+12-29 11:46:26.659 W/Bugle   ( 3325): TextClassifierLibManagerImpl: Reclaiming memory at level: 40
+12-29 11:46:26.665 W/Bugle   ( 3325): TextClassifierLibManagerImpl: Reclaiming memory at level: 40
+12-29 11:46:26.668 W/PhenotypeConfigurationU( 6228): Update for unknown DeviceConfig package com.google.android.gms.icing [CONTEXT service_id=204 ]
+12-29 11:46:26.668 W/PhenotypeConfigurationU( 6228): bwix: No package exists for config package: com.google.android.gms.icing
+12-29 11:46:26.668 W/PhenotypeConfigurationU( 6228): 	at com.google.android.gms.platformconfigurator.PhenotypeConfigurationUpdateListener.b(:com.google.android.gms@231818047@23.18.18 (190800-535401451):6)
+12-29 11:46:26.668 W/PhenotypeConfigurationU( 6228): 	at com.google.android.gms.platformconfigurator.PhenotypeConfigurationUpdateListener.a(:com.google.android.gms@231818047@23.18.18 (190800-535401451):4)
+12-29 11:46:26.668 W/PhenotypeConfigurationU( 6228): 	at com.google.android.gms.platformconfigurator.PhenotypeConfigurationUpdateListener.onHandleIntent(:com.google.android.gms@231818047@23.18.18 (190800-535401451):21)
+12-29 11:46:26.668 W/PhenotypeConfigurationU( 6228): 	at com.google.android.chimera.IntentOperation.onHandleIntent(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+12-29 11:46:26.668 W/PhenotypeConfigurationU( 6228): 	at zhv.onHandleIntent(:com.google.android.gms@231818047@23.18.18 (190800-535401451):4)
+12-29 11:46:26.668 W/PhenotypeConfigurationU( 6228): 	at hjm.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):3)
+12-29 11:46:26.668 W/PhenotypeConfigurationU( 6228): 	at hjl.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):11)
+12-29 11:46:26.668 W/PhenotypeConfigurationU( 6228): 	at dfhf.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+12-29 11:46:26.668 W/PhenotypeConfigurationU( 6228): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1137)
+12-29 11:46:26.668 W/PhenotypeConfigurationU( 6228): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:637)
+12-29 11:46:26.668 W/PhenotypeConfigurationU( 6228): 	at java.lang.Thread.run(Thread.java:1012)
+12-29 11:46:26.672 W/Bugle   ( 3325): TextClassifierLibManagerImpl: Reclaiming memory at level: 40
+12-29 11:46:26.676 W/PhenotypeConfigurationU( 6228): Update for unknown DeviceConfig package com.google.android.gms.playlog.uploader [CONTEXT service_id=204 ]
+12-29 11:46:26.676 W/PhenotypeConfigurationU( 6228): bwix: No package exists for config package: com.google.android.gms.playlog.uploader
+12-29 11:46:26.676 W/PhenotypeConfigurationU( 6228): 	at com.google.android.gms.platformconfigurator.PhenotypeConfigurationUpdateListener.b(:com.google.android.gms@231818047@23.18.18 (190800-535401451):6)
+12-29 11:46:26.676 W/PhenotypeConfigurationU( 6228): 	at com.google.android.gms.platformconfigurator.PhenotypeConfigurationUpdateListener.a(:com.google.android.gms@231818047@23.18.18 (190800-535401451):4)
+12-29 11:46:26.676 W/PhenotypeConfigurationU( 6228): 	at com.google.android.gms.platformconfigurator.PhenotypeConfigurationUpdateListener.onHandleIntent(:com.google.android.gms@231818047@23.18.18 (190800-535401451):21)
+12-29 11:46:26.676 W/PhenotypeConfigurationU( 6228): 	at com.google.android.chimera.IntentOperation.onHandleIntent(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+12-29 11:46:26.676 W/PhenotypeConfigurationU( 6228): 	at zhv.onHandleIntent(:com.google.android.gms@231818047@23.18.18 (190800-535401451):4)
+12-29 11:46:26.676 W/PhenotypeConfigurationU( 6228): 	at hjm.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):3)
+12-29 11:46:26.676 W/PhenotypeConfigurationU( 6228): 	at hjl.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):11)
+12-29 11:46:26.676 W/PhenotypeConfigurationU( 6228): 	at dfhf.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+12-29 11:46:26.676 W/PhenotypeConfigurationU( 6228): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1137)
+12-29 11:46:26.676 W/PhenotypeConfigurationU( 6228): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:637)
+12-29 11:46:26.676 W/PhenotypeConfigurationU( 6228): 	at java.lang.Thread.run(Thread.java:1012)
+12-29 11:46:26.683 W/Bugle   ( 3325): TextClassifierLibManagerImpl: Reclaiming memory at level: 40
+12-29 11:46:26.710 W/Bugle   ( 3325): TextClassifierLibManagerImpl: Reclaiming memory at level: 40
+12-29 11:46:26.723 W/ModuleInitIntentOp( 6299): Dropping unexpected action com.google.android.gms.phenotype.COMMITTED
+12-29 11:46:26.723 W/ModuleInitIntentOp( 6299): Dropping unexpected action com.google.android.gms.phenotype.COMMITTED
+12-29 11:46:26.723 W/ModuleInitIntentOp( 6299): Dropping unexpected action com.google.android.gms.phenotype.COMMITTED
+12-29 11:46:26.724 W/ModuleInitIntentOp( 6299): Dropping unexpected action com.google.android.gms.phenotype.COMMITTED
+12-29 11:46:26.734 W/Bugle   ( 3325): TextClassifierLibManagerImpl: Reclaiming memory at level: 40
+12-29 11:46:26.736 W/Bugle   ( 3325): TextClassifierLibManagerImpl: Reclaiming memory at level: 40
+12-29 11:46:26.744 W/ModuleInitIntentOp( 6299): Dropping unexpected action com.google.android.gms.phenotype.COMMITTED
+12-29 11:46:26.744 W/ModuleInitIntentOp( 6299): Dropping unexpected action com.google.android.gms.phenotype.COMMITTED
+12-29 11:46:26.744 W/ModuleInitIntentOp( 6299): Dropping unexpected action com.google.android.gms.phenotype.COMMITTED
+12-29 11:46:26.746 W/ModuleInitIntentOp( 6299): Dropping unexpected action com.google.android.gms.phenotype.COMMITTED
+12-29 11:46:26.749 W/ModuleInitIntentOp( 6299): Dropping unexpected action com.google.android.gms.phenotype.COMMITTED
+12-29 11:46:26.750 W/ModuleInitIntentOp( 6299): Dropping unexpected action com.google.android.gms.phenotype.COMMITTED
+12-29 11:46:26.750 W/ModuleInitIntentOp( 6299): Dropping unexpected action com.google.android.gms.phenotype.COMMITTED
+12-29 11:46:26.751 W/ModuleInitIntentOp( 6299): Dropping unexpected action com.google.android.gms.phenotype.COMMITTED
+12-29 11:46:26.753 W/ModuleInitIntentOp( 6299): Dropping unexpected action com.google.android.gms.phenotype.COMMITTED
+12-29 11:46:26.754 W/ModuleInitIntentOp( 6299): Dropping unexpected action com.google.android.gms.phenotype.COMMITTED
+12-29 11:46:26.754 W/ModuleInitIntentOp( 6299): Dropping unexpected action com.google.android.gms.phenotype.COMMITTED
+12-29 11:46:26.756 W/ModuleInitIntentOp( 6299): Dropping unexpected action com.google.android.gms.phenotype.COMMITTED
+12-29 11:46:26.758 W/ModuleInitIntentOp( 6299): Dropping unexpected action com.google.android.gms.phenotype.COMMITTED
+12-29 11:46:26.759 W/ModuleInitIntentOp( 6299): Dropping unexpected action com.google.android.gms.phenotype.COMMITTED
+12-29 11:46:26.760 W/ModuleInitIntentOp( 6299): Dropping unexpected action com.google.android.gms.phenotype.COMMITTED
+12-29 11:46:26.761 W/ModuleInitIntentOp( 6299): Dropping unexpected action com.google.android.gms.phenotype.COMMITTED
+12-29 11:46:26.764 W/Role    ( 4928): Default holder doesn't have required signing certificate: com.google.android.apps.work.clouddpc:23962F4B43B9857638EA66F4D419518EAE282491ACDA4B94707BD59003C45E58
+12-29 11:46:26.766 W/Bugle   ( 3325): TextClassifierLibManagerImpl: Reclaiming memory at level: 40
+12-29 11:46:26.768 W/PhenotypeConfigurationU( 6228): Update for unknown DeviceConfig package com.google.android.gms.smartdevice [CONTEXT service_id=204 ]
+12-29 11:46:26.768 W/PhenotypeConfigurationU( 6228): bwix: No package exists for config package: com.google.android.gms.smartdevice
+12-29 11:46:26.768 W/PhenotypeConfigurationU( 6228): 	at com.google.android.gms.platformconfigurator.PhenotypeConfigurationUpdateListener.b(:com.google.android.gms@231818047@23.18.18 (190800-535401451):6)
+12-29 11:46:26.768 W/PhenotypeConfigurationU( 6228): 	at com.google.android.gms.platformconfigurator.PhenotypeConfigurationUpdateListener.a(:com.google.android.gms@231818047@23.18.18 (190800-535401451):4)
+12-29 11:46:26.768 W/PhenotypeConfigurationU( 6228): 	at com.google.android.gms.platformconfigurator.PhenotypeConfigurationUpdateListener.onHandleIntent(:com.google.android.gms@231818047@23.18.18 (190800-535401451):21)
+12-29 11:46:26.768 W/PhenotypeConfigurationU( 6228): 	at com.google.android.chimera.IntentOperation.onHandleIntent(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+12-29 11:46:26.768 W/PhenotypeConfigurationU( 6228): 	at zhv.onHandleIntent(:com.google.android.gms@231818047@23.18.18 (190800-535401451):4)
+12-29 11:46:26.768 W/PhenotypeConfigurationU( 6228): 	at hjm.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):3)
+12-29 11:46:26.768 W/PhenotypeConfigurationU( 6228): 	at hjl.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):11)
+12-29 11:46:26.768 W/PhenotypeConfigurationU( 6228): 	at dfhf.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+12-29 11:46:26.768 W/PhenotypeConfigurationU( 6228): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1137)
+12-29 11:46:26.768 W/PhenotypeConfigurationU( 6228): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:637)
+12-29 11:46:26.768 W/PhenotypeConfigurationU( 6228): 	at java.lang.Thread.run(Thread.java:1012)
+12-29 11:46:26.770 W/Bugle   ( 3325): TextClassifierLibManagerImpl: Reclaiming memory at level: 40
+12-29 11:46:26.772 W/Bugle   ( 3325): TextClassifierLibManagerImpl: Reclaiming memory at level: 40
+12-29 11:46:26.779 W/ChimeraUtils( 6228): Module com.google.android.gms.nearby_en missing resource null(0)
+12-29 11:46:26.779 W/ChimeraUtils( 6228): Module com.google.android.gms.nearby_en missing resource null(0)
+12-29 11:46:26.784 W/Bugle   ( 3325): TextClassifierLibManagerImpl: Reclaiming memory at level: 40
+12-29 11:46:26.789 W/Bugle   ( 3325): TextClassifierLibManagerImpl: Reclaiming memory at level: 40
+12-29 11:46:26.797 W/Bugle   ( 3325): TextClassifierLibManagerImpl: Reclaiming memory at level: 40
+12-29 11:46:26.814 W/Bugle   ( 3325): TextClassifierLibManagerImpl: Reclaiming memory at level: 40
+12-29 11:46:26.816 W/Bugle   ( 3325): TextClassifierLibManagerImpl: Reclaiming memory at level: 40
+12-29 11:46:26.824 W/Bugle   ( 3325): TextClassifierLibManagerImpl: Reclaiming memory at level: 40
+12-29 11:46:26.828 W/Bugle   ( 3325): TextClassifierLibManagerImpl: Reclaiming memory at level: 40
+12-29 11:46:26.832 W/Bugle   ( 3325): TextClassifierLibManagerImpl: Reclaiming memory at level: 40
+12-29 11:46:26.837 W/Bugle   ( 3325): TextClassifierLibManagerImpl: Reclaiming memory at level: 40
+12-29 11:46:26.840 W/Bugle   ( 3325): TextClassifierLibManagerImpl: Reclaiming memory at level: 40
+12-29 11:46:26.842 W/Bugle   ( 3325): TextClassifierLibManagerImpl: Reclaiming memory at level: 40
+12-29 11:46:26.845 W/Bugle   ( 3325): TextClassifierLibManagerImpl: Reclaiming memory at level: 40
+12-29 11:46:26.846 W/Bugle   ( 3325): TextClassifierLibManagerImpl: Reclaiming memory at level: 40
+12-29 11:46:26.850 W/Bugle   ( 3325): TextClassifierLibManagerImpl: Reclaiming memory at level: 40
+12-29 11:46:26.851 W/Bugle   ( 3325): TextClassifierLibManagerImpl: Reclaiming memory at level: 40
+12-29 11:46:26.854 W/Bugle   ( 3325): TextClassifierLibManagerImpl: Reclaiming memory at level: 40
+12-29 11:46:26.857 W/Bugle   ( 3325): TextClassifierLibManagerImpl: Reclaiming memory at level: 40
+12-29 11:46:26.858 W/Bugle   ( 3325): TextClassifierLibManagerImpl: Reclaiming memory at level: 40
+12-29 11:46:26.859 W/Bugle   ( 3325): TextClassifierLibManagerImpl: Reclaiming memory at level: 40
+12-29 11:46:26.863 W/Bugle   ( 3325): TextClassifierLibManagerImpl: Reclaiming memory at level: 40
+12-29 11:46:26.864 W/Bugle   ( 3325): TextClassifierLibManagerImpl: Reclaiming memory at level: 40
+12-29 11:46:26.866 W/Bugle   ( 3325): TextClassifierLibManagerImpl: Reclaiming memory at level: 40
+12-29 11:46:26.868 W/Bugle   ( 3325): TextClassifierLibManagerImpl: Reclaiming memory at level: 40
+12-29 11:46:26.869 W/enyb    ( 6228): [{0}] Failed to resolve name. status={1}
+12-29 11:46:26.871 W/Bugle   ( 3325): TextClassifierLibManagerImpl: Reclaiming memory at level: 40
+12-29 11:46:26.872 W/Bugle   ( 3325): TextClassifierLibManagerImpl: Reclaiming memory at level: 40
+12-29 11:46:26.875 W/Bugle   ( 3325): TextClassifierLibManagerImpl: Reclaiming memory at level: 40
+12-29 11:46:26.877 W/Bugle   ( 3325): TextClassifierLibManagerImpl: Reclaiming memory at level: 40
+12-29 11:46:26.884 W/Bugle   ( 3325): TextClassifierLibManagerImpl: Reclaiming memory at level: 40
+12-29 11:46:26.891 W/Bugle   ( 3325): TextClassifierLibManagerImpl: Reclaiming memory at level: 40
+12-29 11:46:26.893 W/Bugle   ( 3325): TextClassifierLibManagerImpl: Reclaiming memory at level: 40
+12-29 11:46:26.898 W/Bugle   ( 3325): TextClassifierLibManagerImpl: Reclaiming memory at level: 40
+12-29 11:46:26.900 W/Bugle   ( 3325): TextClassifierLibManagerImpl: Reclaiming memory at level: 40
+12-29 11:46:26.903 W/Bugle   ( 3325): TextClassifierLibManagerImpl: Reclaiming memory at level: 40
+12-29 11:46:26.905 W/Bugle   ( 3325): TextClassifierLibManagerImpl: Reclaiming memory at level: 40
+12-29 11:46:26.909 W/Bugle   ( 3325): TextClassifierLibManagerImpl: Reclaiming memory at level: 40
+12-29 11:46:26.916 W/Bugle   ( 3325): TextClassifierLibManagerImpl: Reclaiming memory at level: 40
+12-29 11:46:26.918 W/Bugle   ( 3325): TextClassifierLibManagerImpl: Reclaiming memory at level: 40
+12-29 11:46:26.928 W/Bugle   ( 3325): TextClassifierLibManagerImpl: Reclaiming memory at level: 40
+12-29 11:46:26.930 W/Bugle   ( 3325): TextClassifierLibManagerImpl: Reclaiming memory at level: 40
+12-29 11:46:26.935 W/Bugle   ( 3325): TextClassifierLibManagerImpl: Reclaiming memory at level: 40
+12-29 11:46:26.938 W/Bugle   ( 3325): TextClassifierLibManagerImpl: Reclaiming memory at level: 40
+12-29 11:46:26.964 W/Bugle   ( 3325): TextClassifierLibManagerImpl: Reclaiming memory at level: 40
+12-29 11:46:26.983 W/Bugle   ( 3325): TextClassifierLibManagerImpl: Reclaiming memory at level: 40
+12-29 11:46:26.993 W/Bugle   ( 3325): TextClassifierLibManagerImpl: Reclaiming memory at level: 40
+12-29 11:46:26.996 W/Bugle   ( 3325): TextClassifierLibManagerImpl: Reclaiming memory at level: 40
+12-29 11:46:27.016 W/Bugle   ( 3325): TextClassifierLibManagerImpl: Reclaiming memory at level: 40
+12-29 11:46:27.018 W/Bugle   ( 3325): TextClassifierLibManagerImpl: Reclaiming memory at level: 40
+12-29 11:46:27.022 W/Bugle   ( 3325): TextClassifierLibManagerImpl: Reclaiming memory at level: 40
+12-29 11:46:27.024 W/Bugle   ( 3325): TextClassifierLibManagerImpl: Reclaiming memory at level: 40
+12-29 11:46:27.028 W/Bugle   ( 3325): TextClassifierLibManagerImpl: Reclaiming memory at level: 40
+12-29 11:46:27.031 W/Bugle   ( 3325): TextClassifierLibManagerImpl: Reclaiming memory at level: 40
+12-29 11:46:27.043 W/Bugle   ( 3325): TextClassifierLibManagerImpl: Reclaiming memory at level: 40
+12-29 11:46:27.060 W/Bugle   ( 3325): TextClassifierLibManagerImpl: Reclaiming memory at level: 40
+12-29 11:46:27.063 W/Bugle   ( 3325): TextClassifierLibManagerImpl: Reclaiming memory at level: 40
+12-29 11:46:27.068 W/Bugle   ( 3325): TextClassifierLibManagerImpl: Reclaiming memory at level: 40
+12-29 11:46:27.076 W/Bugle   ( 3325): TextClassifierLibManagerImpl: Reclaiming memory at level: 40
+12-29 11:46:27.107 W/Bugle   ( 3325): TextClassifierLibManagerImpl: Reclaiming memory at level: 40
+12-29 11:46:27.122 W/Bugle   ( 3325): TextClassifierLibManagerImpl: Reclaiming memory at level: 40
+12-29 11:46:27.143 W/Bugle   ( 3325): TextClassifierLibManagerImpl: Reclaiming memory at level: 40
+12-29 11:46:27.151 W/enyb    ( 6299): [{0}] Failed to resolve name. status={1}
+12-29 11:46:27.159 W/Bugle   ( 3325): TextClassifierLibManagerImpl: Reclaiming memory at level: 40
+12-29 11:46:27.167 W/Bugle   ( 3325): TextClassifierLibManagerImpl: Reclaiming memory at level: 40
+12-29 11:46:27.173 W/Bugle   ( 3325): TextClassifierLibManagerImpl: Reclaiming memory at level: 40
+12-29 11:46:27.190 W/Bugle   ( 3325): TextClassifierLibManagerImpl: Reclaiming memory at level: 40
+12-29 11:46:27.194 W/Bugle   ( 3325): TextClassifierLibManagerImpl: Reclaiming memory at level: 40
+12-29 11:46:27.200 W/Bugle   ( 3325): TextClassifierLibManagerImpl: Reclaiming memory at level: 40
+12-29 11:46:27.203 W/Bugle   ( 3325): TextClassifierLibManagerImpl: Reclaiming memory at level: 40
+12-29 11:46:27.207 W/Bugle   ( 3325): TextClassifierLibManagerImpl: Reclaiming memory at level: 40
+12-29 11:46:27.210 W/Bugle   ( 3325): TextClassifierLibManagerImpl: Reclaiming memory at level: 40
+12-29 11:46:27.214 W/Bugle   ( 3325): TextClassifierLibManagerImpl: Reclaiming memory at level: 40
+12-29 11:46:27.218 W/Bugle   ( 3325): TextClassifierLibManagerImpl: Reclaiming memory at level: 40
+12-29 11:46:27.222 W/PhenotypeConfigurationU( 6228): Update for unknown DeviceConfig package com.google.android.gms.icing.mdd#com.google.android.gms [CONTEXT service_id=204 ]
+12-29 11:46:27.222 W/PhenotypeConfigurationU( 6228): bwix: No package exists for config package: com.google.android.gms.icing.mdd#com.google.android.gms
+12-29 11:46:27.222 W/PhenotypeConfigurationU( 6228): 	at com.google.android.gms.platformconfigurator.PhenotypeConfigurationUpdateListener.b(:com.google.android.gms@231818047@23.18.18 (190800-535401451):6)
+12-29 11:46:27.222 W/PhenotypeConfigurationU( 6228): 	at com.google.android.gms.platformconfigurator.PhenotypeConfigurationUpdateListener.a(:com.google.android.gms@231818047@23.18.18 (190800-535401451):4)
+12-29 11:46:27.222 W/PhenotypeConfigurationU( 6228): 	at com.google.android.gms.platformconfigurator.PhenotypeConfigurationUpdateListener.onHandleIntent(:com.google.android.gms@231818047@23.18.18 (190800-535401451):21)
+12-29 11:46:27.222 W/PhenotypeConfigurationU( 6228): 	at com.google.android.chimera.IntentOperation.onHandleIntent(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+12-29 11:46:27.222 W/PhenotypeConfigurationU( 6228): 	at zhv.onHandleIntent(:com.google.android.gms@231818047@23.18.18 (190800-535401451):4)
+12-29 11:46:27.222 W/PhenotypeConfigurationU( 6228): 	at hjm.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):3)
+12-29 11:46:27.222 W/PhenotypeConfigurationU( 6228): 	at hjl.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):11)
+12-29 11:46:27.222 W/PhenotypeConfigurationU( 6228): 	at dfhf.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+12-29 11:46:27.222 W/PhenotypeConfigurationU( 6228): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1137)
+12-29 11:46:27.222 W/PhenotypeConfigurationU( 6228): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:637)
+12-29 11:46:27.222 W/PhenotypeConfigurationU( 6228): 	at java.lang.Thread.run(Thread.java:1012)
+12-29 11:46:27.224 W/Bugle   ( 3325): TextClassifierLibManagerImpl: Reclaiming memory at level: 40
+12-29 11:46:27.234 W/Bugle   ( 3325): TextClassifierLibManagerImpl: Reclaiming memory at level: 40
+12-29 11:46:27.238 W/Bugle   ( 3325): TextClassifierLibManagerImpl: Reclaiming memory at level: 40
+12-29 11:46:27.242 W/Bugle   ( 3325): TextClassifierLibManagerImpl: Reclaiming memory at level: 40
+12-29 11:46:27.244 W/Bugle   ( 3325): TextClassifierLibManagerImpl: Reclaiming memory at level: 40
+12-29 11:46:27.249 W/Bugle   ( 3325): TextClassifierLibManagerImpl: Reclaiming memory at level: 40
+12-29 11:46:27.254 W/Bugle   ( 3325): TextClassifierLibManagerImpl: Reclaiming memory at level: 40
+12-29 11:46:27.260 W/Bugle   ( 3325): TextClassifierLibManagerImpl: Reclaiming memory at level: 40
+12-29 11:46:27.263 W/JavaBinder(  477): BinderProxy is being destroyed but the application did not call unlinkToDeath to unlink all of its death recipients beforehand.  Releasing leaked death recipient: com.android.server.input.InputManagerService$$ExternalSyntheticLambda7
+12-29 11:46:27.275 W/Bugle   ( 3325): TextClassifierLibManagerImpl: Reclaiming memory at level: 40
+12-29 11:46:27.278 W/JavaBinder(  477): BinderProxy is being destroyed but the application did not call unlinkToDeath to unlink all of its death recipients beforehand.  Releasing leaked death recipient: com.android.server.wm.ActivityRecord$$ExternalSyntheticLambda0
+12-29 11:46:27.279 W/JavaBinder(  477): BinderProxy is being destroyed but the application did not call unlinkToDeath to unlink all of its death recipients beforehand.  Releasing leaked death recipient: com.android.server.wm.ActivityRecord$$ExternalSyntheticLambda0
+12-29 11:46:27.282 W/PhenotypeConfigurationU( 6228): Update for unknown DeviceConfig package com.google.android.gms.phenotype [CONTEXT service_id=204 ]
+12-29 11:46:27.282 W/PhenotypeConfigurationU( 6228): bwix: No package exists for config package: com.google.android.gms.phenotype
+12-29 11:46:27.282 W/PhenotypeConfigurationU( 6228): 	at com.google.android.gms.platformconfigurator.PhenotypeConfigurationUpdateListener.b(:com.google.android.gms@231818047@23.18.18 (190800-535401451):6)
+12-29 11:46:27.282 W/PhenotypeConfigurationU( 6228): 	at com.google.android.gms.platformconfigurator.PhenotypeConfigurationUpdateListener.a(:com.google.android.gms@231818047@23.18.18 (190800-535401451):4)
+12-29 11:46:27.282 W/PhenotypeConfigurationU( 6228): 	at com.google.android.gms.platformconfigurator.PhenotypeConfigurationUpdateListener.onHandleIntent(:com.google.android.gms@231818047@23.18.18 (190800-535401451):21)
+12-29 11:46:27.282 W/PhenotypeConfigurationU( 6228): 	at com.google.android.chimera.IntentOperation.onHandleIntent(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+12-29 11:46:27.282 W/PhenotypeConfigurationU( 6228): 	at zhv.onHandleIntent(:com.google.android.gms@231818047@23.18.18 (190800-535401451):4)
+12-29 11:46:27.282 W/PhenotypeConfigurationU( 6228): 	at hjm.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):3)
+12-29 11:46:27.282 W/PhenotypeConfigurationU( 6228): 	at hjl.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):11)
+12-29 11:46:27.282 W/PhenotypeConfigurationU( 6228): 	at dfhf.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+12-29 11:46:27.282 W/PhenotypeConfigurationU( 6228): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1137)
+12-29 11:46:27.282 W/PhenotypeConfigurationU( 6228): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:637)
+12-29 11:46:27.282 W/PhenotypeConfigurationU( 6228): 	at java.lang.Thread.run(Thread.java:1012)
+12-29 11:46:27.283 W/JavaBinder(  477): BinderProxy is being destroyed but the application did not call unlinkToDeath to unlink all of its death recipients beforehand.  Releasing leaked death recipient: com.android.server.input.InputManagerService$$ExternalSyntheticLambda7
+12-29 11:46:27.290 W/JavaBinder(  477): BinderProxy is being destroyed but the application did not call unlinkToDeath to unlink all of its death recipients beforehand.  Releasing leaked death recipient: com.android.server.wm.ActivityRecord$$ExternalSyntheticLambda0
+12-29 11:46:27.290 W/JavaBinder(  477): BinderProxy is being destroyed but the application did not call unlinkToDeath to unlink all of its death recipients beforehand.  Releasing leaked death recipient: com.android.server.wm.ActivityRecord$$ExternalSyntheticLambda0
+12-29 11:46:27.293 W/Bugle   ( 3325): TextClassifierLibManagerImpl: Reclaiming memory at level: 40
+12-29 11:46:27.303 W/Bugle   ( 3325): TextClassifierLibManagerImpl: Reclaiming memory at level: 40
+12-29 11:46:27.306 W/Bugle   ( 3325): TextClassifierLibManagerImpl: Reclaiming memory at level: 40
+12-29 11:46:27.317 W/Bugle   ( 3325): TextClassifierLibManagerImpl: Reclaiming memory at level: 40
+12-29 11:46:27.325 W/Bugle   ( 3325): TextClassifierLibManagerImpl: Reclaiming memory at level: 40
+12-29 11:46:27.364 W/Bugle   ( 3325): TextClassifierLibManagerImpl: Reclaiming memory at level: 40
+12-29 11:46:27.373 W/Bugle   ( 3325): TextClassifierLibManagerImpl: Reclaiming memory at level: 40
+12-29 11:46:27.383 W/Bugle   ( 3325): TextClassifierLibManagerImpl: Reclaiming memory at level: 40
+12-29 11:46:27.391 W/Bugle   ( 3325): TextClassifierLibManagerImpl: Reclaiming memory at level: 40
+12-29 11:46:27.392 W/ctxmgr  ( 6228): [PendingIntentCompat] Timed out delivering to pendingIntent=PendingIntent{fcb7854: android.os.BinderProxy@aaf0abc}, package=com.google.android.settings.intelligence, permission=null [CONTEXT service_id=47 ]
+12-29 11:46:27.394 W/PhenotypeConfigurationU( 6228): Update for unknown DeviceConfig package com.google.android.westworld [CONTEXT service_id=204 ]
+12-29 11:46:27.394 W/PhenotypeConfigurationU( 6228): bwix: No package exists for config package: com.google.android.westworld
+12-29 11:46:27.394 W/PhenotypeConfigurationU( 6228): 	at com.google.android.gms.platformconfigurator.PhenotypeConfigurationUpdateListener.b(:com.google.android.gms@231818047@23.18.18 (190800-535401451):6)
+12-29 11:46:27.394 W/PhenotypeConfigurationU( 6228): 	at com.google.android.gms.platformconfigurator.PhenotypeConfigurationUpdateListener.a(:com.google.android.gms@231818047@23.18.18 (190800-535401451):4)
+12-29 11:46:27.394 W/PhenotypeConfigurationU( 6228): 	at com.google.android.gms.platformconfigurator.PhenotypeConfigurationUpdateListener.onHandleIntent(:com.google.android.gms@231818047@23.18.18 (190800-535401451):21)
+12-29 11:46:27.394 W/PhenotypeConfigurationU( 6228): 	at com.google.android.chimera.IntentOperation.onHandleIntent(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+12-29 11:46:27.394 W/PhenotypeConfigurationU( 6228): 	at zhv.onHandleIntent(:com.google.android.gms@231818047@23.18.18 (190800-535401451):4)
+12-29 11:46:27.394 W/PhenotypeConfigurationU( 6228): 	at hjm.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):3)
+12-29 11:46:27.394 W/PhenotypeConfigurationU( 6228): 	at hjl.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):11)
+12-29 11:46:27.394 W/PhenotypeConfigurationU( 6228): 	at dfhf.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+12-29 11:46:27.394 W/PhenotypeConfigurationU( 6228): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1137)
+12-29 11:46:27.394 W/PhenotypeConfigurationU( 6228): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:637)
+12-29 11:46:27.394 W/PhenotypeConfigurationU( 6228): 	at java.lang.Thread.run(Thread.java:1012)
+12-29 11:46:27.411 E/AppOps  (  477): Bad call made by uid 10119. Package "com.google.android.gms" does not belong to uid 10119.
+12-29 11:46:27.413 E/AppOps  (  477): Bad call made by uid 10119. Package "com.google.android.gms" does not belong to uid 10119.
+12-29 11:46:27.414 E/AppOps  (  477): Bad call made by uid 10119. Package "com.google.android.gms" does not belong to uid 10119.
+12-29 11:46:27.418 W/Bugle   ( 3325): TextClassifierLibManagerImpl: Reclaiming memory at level: 40
+12-29 11:46:27.420 W/AssistantConfig( 7269): appIntegrationDataInBase64 is null
+12-29 11:46:27.433 W/Bugle   ( 3325): TextClassifierLibManagerImpl: Reclaiming memory at level: 40
+12-29 11:46:27.439 W/ctxmgr  ( 6228): [WorkManager] Long workInfo: pkg=com.google.android.gms, lbl=DispatcherDeliver, start=2026-12-29 11:46:22.325+0000, stop=2026-12-29 11:46:27.426+0000, durtn=5101ms [CONTEXT service_id=47 ]
+12-29 11:46:27.443 W/Bugle   ( 3325): TextClassifierLibManagerImpl: Reclaiming memory at level: 40
+12-29 11:46:27.445 E/AssistantConnector( 7269): Couldn't read whether gRPC is supported from public value
+12-29 11:46:27.445 E/AssistantConnector( 7269): java.lang.IllegalStateException: Failed to query AGSA value. This is most likely caused by a Google signature check failure. Please make sure both of the AGSA app and the client app are either release or dev builds.
+12-29 11:46:27.445 E/AssistantConnector( 7269): 	at bhtw.call(PG:17)
+12-29 11:46:27.445 E/AssistantConnector( 7269): 	at byyi.call(PG:3)
+12-29 11:46:27.445 E/AssistantConnector( 7269): 	at ceby.a(PG:1)
+12-29 11:46:27.445 E/AssistantConnector( 7269): 	at ceav.run(PG:4)
+12-29 11:46:27.445 E/AssistantConnector( 7269): 	at cebz.run(PG:1)
+12-29 11:46:27.445 E/AssistantConnector( 7269): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1137)
+12-29 11:46:27.445 E/AssistantConnector( 7269): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:637)
+12-29 11:46:27.445 E/AssistantConnector( 7269): 	at java.lang.Thread.run(Thread.java:1012)
+12-29 11:46:27.446 W/ctxmgr  ( 6228): [NetworkStateProducer] No state change for network connection context [CONTEXT service_id=47 ]
+12-29 11:46:27.449 W/Bugle   ( 3325): TextClassifierLibManagerImpl: Reclaiming memory at level: 40
+12-29 11:46:27.480 W/Bugle   ( 3325): TextClassifierLibManagerImpl: Reclaiming memory at level: 40
+12-29 11:46:27.488 W/PhenotypeConfigurationU( 6228): Update for unknown DeviceConfig package com.google.android.gms.platformconfigurator [CONTEXT service_id=204 ]
+12-29 11:46:27.488 W/PhenotypeConfigurationU( 6228): bwix: No package exists for config package: com.google.android.gms.platformconfigurator
+12-29 11:46:27.488 W/PhenotypeConfigurationU( 6228): 	at com.google.android.gms.platformconfigurator.PhenotypeConfigurationUpdateListener.b(:com.google.android.gms@231818047@23.18.18 (190800-535401451):6)
+12-29 11:46:27.488 W/PhenotypeConfigurationU( 6228): 	at com.google.android.gms.platformconfigurator.PhenotypeConfigurationUpdateListener.a(:com.google.android.gms@231818047@23.18.18 (190800-535401451):4)
+12-29 11:46:27.488 W/PhenotypeConfigurationU( 6228): 	at com.google.android.gms.platformconfigurator.PhenotypeConfigurationUpdateListener.onHandleIntent(:com.google.android.gms@231818047@23.18.18 (190800-535401451):21)
+12-29 11:46:27.488 W/PhenotypeConfigurationU( 6228): 	at com.google.android.chimera.IntentOperation.onHandleIntent(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+12-29 11:46:27.488 W/PhenotypeConfigurationU( 6228): 	at zhv.onHandleIntent(:com.google.android.gms@231818047@23.18.18 (190800-535401451):4)
+12-29 11:46:27.488 W/PhenotypeConfigurationU( 6228): 	at hjm.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):3)
+12-29 11:46:27.488 W/PhenotypeConfigurationU( 6228): 	at hjl.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):11)
+12-29 11:46:27.488 W/PhenotypeConfigurationU( 6228): 	at dfhf.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+12-29 11:46:27.488 W/PhenotypeConfigurationU( 6228): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1137)
+12-29 11:46:27.488 W/PhenotypeConfigurationU( 6228): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:637)
+12-29 11:46:27.488 W/PhenotypeConfigurationU( 6228): 	at java.lang.Thread.run(Thread.java:1012)
+12-29 11:46:27.498 W/Bugle   ( 3325): TextClassifierLibManagerImpl: Reclaiming memory at level: 40
+12-29 11:46:27.504 W/Bugle   ( 3325): TextClassifierLibManagerImpl: Reclaiming memory at level: 40
+12-29 11:46:27.510 W/Bugle   ( 3325): TextClassifierLibManagerImpl: Reclaiming memory at level: 40
+12-29 11:46:27.521 W/PhenotypeConfigurationU( 6228): Update for unknown DeviceConfig package com.google.android.gms.backup [CONTEXT service_id=204 ]
+12-29 11:46:27.521 W/PhenotypeConfigurationU( 6228): bwix: No package exists for config package: com.google.android.gms.backup
+12-29 11:46:27.521 W/PhenotypeConfigurationU( 6228): 	at com.google.android.gms.platformconfigurator.PhenotypeConfigurationUpdateListener.b(:com.google.android.gms@231818047@23.18.18 (190800-535401451):6)
+12-29 11:46:27.521 W/PhenotypeConfigurationU( 6228): 	at com.google.android.gms.platformconfigurator.PhenotypeConfigurationUpdateListener.a(:com.google.android.gms@231818047@23.18.18 (190800-535401451):4)
+12-29 11:46:27.521 W/PhenotypeConfigurationU( 6228): 	at com.google.android.gms.platformconfigurator.PhenotypeConfigurationUpdateListener.onHandleIntent(:com.google.android.gms@231818047@23.18.18 (190800-535401451):21)
+12-29 11:46:27.521 W/PhenotypeConfigurationU( 6228): 	at com.google.android.chimera.IntentOperation.onHandleIntent(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+12-29 11:46:27.521 W/PhenotypeConfigurationU( 6228): 	at zhv.onHandleIntent(:com.google.android.gms@231818047@23.18.18 (190800-535401451):4)
+12-29 11:46:27.521 W/PhenotypeConfigurationU( 6228): 	at hjm.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):3)
+12-29 11:46:27.521 W/PhenotypeConfigurationU( 6228): 	at hjl.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):11)
+12-29 11:46:27.521 W/PhenotypeConfigurationU( 6228): 	at dfhf.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+12-29 11:46:27.521 W/PhenotypeConfigurationU( 6228): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1137)
+12-29 11:46:27.521 W/PhenotypeConfigurationU( 6228): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:637)
+12-29 11:46:27.521 W/PhenotypeConfigurationU( 6228): 	at java.lang.Thread.run(Thread.java:1012)
+12-29 11:46:27.524 W/Bugle   ( 3325): TextClassifierLibManagerImpl: Reclaiming memory at level: 40
+12-29 11:46:27.528 W/Bugle   ( 3325): TextClassifierLibManagerImpl: Reclaiming memory at level: 40
+12-29 11:46:27.534 W/Bugle   ( 3325): TextClassifierLibManagerImpl: Reclaiming memory at level: 40
+12-29 11:46:27.540 W/PhenotypeConfigurationU( 6228): Update for unknown DeviceConfig package com.google.android.libraries.consentverifier#com.google.android.gms [CONTEXT service_id=204 ]
+12-29 11:46:27.540 W/PhenotypeConfigurationU( 6228): bwix: No package exists for config package: com.google.android.libraries.consentverifier#com.google.android.gms
+12-29 11:46:27.540 W/PhenotypeConfigurationU( 6228): 	at com.google.android.gms.platformconfigurator.PhenotypeConfigurationUpdateListener.b(:com.google.android.gms@231818047@23.18.18 (190800-535401451):6)
+12-29 11:46:27.540 W/PhenotypeConfigurationU( 6228): 	at com.google.android.gms.platformconfigurator.PhenotypeConfigurationUpdateListener.a(:com.google.android.gms@231818047@23.18.18 (190800-535401451):4)
+12-29 11:46:27.540 W/PhenotypeConfigurationU( 6228): 	at com.google.android.gms.platformconfigurator.PhenotypeConfigurationUpdateListener.onHandleIntent(:com.google.android.gms@231818047@23.18.18 (190800-535401451):21)
+12-29 11:46:27.540 W/PhenotypeConfigurationU( 6228): 	at com.google.android.chimera.IntentOperation.onHandleIntent(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+12-29 11:46:27.540 W/PhenotypeConfigurationU( 6228): 	at zhv.onHandleIntent(:com.google.android.gms@231818047@23.18.18 (190800-535401451):4)
+12-29 11:46:27.540 W/PhenotypeConfigurationU( 6228): 	at hjm.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):3)
+12-29 11:46:27.540 W/PhenotypeConfigurationU( 6228): 	at hjl.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):11)
+12-29 11:46:27.540 W/PhenotypeConfigurationU( 6228): 	at dfhf.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+12-29 11:46:27.540 W/PhenotypeConfigurationU( 6228): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1137)
+12-29 11:46:27.540 W/PhenotypeConfigurationU( 6228): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:637)
+12-29 11:46:27.540 W/PhenotypeConfigurationU( 6228): 	at java.lang.Thread.run(Thread.java:1012)
+12-29 11:46:27.542 W/Bugle   ( 3325): TextClassifierLibManagerImpl: Reclaiming memory at level: 40
+12-29 11:46:27.542 W/ProcessState( 7761): Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-29 11:46:27.552 W/PhenotypeConfigurationU( 6228): Update for unknown DeviceConfig package com.google.android.gms.auth_account [CONTEXT service_id=204 ]
+12-29 11:46:27.552 W/PhenotypeConfigurationU( 6228): bwix: No package exists for config package: com.google.android.gms.auth_account
+12-29 11:46:27.552 W/PhenotypeConfigurationU( 6228): 	at com.google.android.gms.platformconfigurator.PhenotypeConfigurationUpdateListener.b(:com.google.android.gms@231818047@23.18.18 (190800-535401451):6)
+12-29 11:46:27.552 W/PhenotypeConfigurationU( 6228): 	at com.google.android.gms.platformconfigurator.PhenotypeConfigurationUpdateListener.a(:com.google.android.gms@231818047@23.18.18 (190800-535401451):4)
+12-29 11:46:27.552 W/PhenotypeConfigurationU( 6228): 	at com.google.android.gms.platformconfigurator.PhenotypeConfigurationUpdateListener.onHandleIntent(:com.google.android.gms@231818047@23.18.18 (190800-535401451):21)
+12-29 11:46:27.552 W/PhenotypeConfigurationU( 6228): 	at com.google.android.chimera.IntentOperation.onHandleIntent(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+12-29 11:46:27.552 W/PhenotypeConfigurationU( 6228): 	at zhv.onHandleIntent(:com.google.android.gms@231818047@23.18.18 (190800-535401451):4)
+12-29 11:46:27.552 W/PhenotypeConfigurationU( 6228): 	at hjm.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):3)
+12-29 11:46:27.552 W/PhenotypeConfigurationU( 6228): 	at hjl.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):11)
+12-29 11:46:27.552 W/PhenotypeConfigurationU( 6228): 	at dfhf.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+12-29 11:46:27.552 W/PhenotypeConfigurationU( 6228): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1137)
+12-29 11:46:27.552 W/PhenotypeConfigurationU( 6228): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:637)
+12-29 11:46:27.552 W/PhenotypeConfigurationU( 6228): 	at java.lang.Thread.run(Thread.java:1012)
+12-29 11:46:27.558 W/Bugle   ( 3325): TextClassifierLibManagerImpl: Reclaiming memory at level: 40
+12-29 11:46:27.564 W/Bugle   ( 3325): TextClassifierLibManagerImpl: Reclaiming memory at level: 40
+12-29 11:46:27.574 W/Bugle   ( 3325): TextClassifierLibManagerImpl: Reclaiming memory at level: 40
+12-29 11:46:27.590 W/Bugle   ( 3325): TextClassifierLibManagerImpl: Reclaiming memory at level: 40
+12-29 11:46:27.601 W/Bugle   ( 3325): TextClassifierLibManagerImpl: Reclaiming memory at level: 40
+12-29 11:46:27.626 W/Bugle   ( 3325): TextClassifierLibManagerImpl: Reclaiming memory at level: 40
+12-29 11:46:27.643 W/Bugle   ( 3325): TextClassifierLibManagerImpl: Reclaiming memory at level: 40
+12-29 11:46:27.667 W/Bugle   ( 3325): TextClassifierLibManagerImpl: Reclaiming memory at level: 40
+12-29 11:46:27.685 W/Bugle   ( 3325): TextClassifierLibManagerImpl: Reclaiming memory at level: 40
+12-29 11:46:27.687 W/Bugle   ( 3325): TextClassifierLibManagerImpl: Reclaiming memory at level: 40
+12-29 11:46:27.688 E/NanoAppLogging( 6228): Failed to begin contexthub communication
+12-29 11:46:27.690 W/PhenotypeConfigurationU( 6228): Update for unknown DeviceConfig package com.google.android.location [CONTEXT service_id=204 ]
+12-29 11:46:27.690 W/PhenotypeConfigurationU( 6228): bwix: No package exists for config package: com.google.android.location
+12-29 11:46:27.690 W/PhenotypeConfigurationU( 6228): 	at com.google.android.gms.platformconfigurator.PhenotypeConfigurationUpdateListener.b(:com.google.android.gms@231818047@23.18.18 (190800-535401451):6)
+12-29 11:46:27.690 W/PhenotypeConfigurationU( 6228): 	at com.google.android.gms.platformconfigurator.PhenotypeConfigurationUpdateListener.a(:com.google.android.gms@231818047@23.18.18 (190800-535401451):4)
+12-29 11:46:27.690 W/PhenotypeConfigurationU( 6228): 	at com.google.android.gms.platformconfigurator.PhenotypeConfigurationUpdateListener.onHandleIntent(:com.google.android.gms@231818047@23.18.18 (190800-535401451):21)
+12-29 11:46:27.690 W/PhenotypeConfigurationU( 6228): 	at com.google.android.chimera.IntentOperation.onHandleIntent(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+12-29 11:46:27.690 W/PhenotypeConfigurationU( 6228): 	at zhv.onHandleIntent(:com.google.android.gms@231818047@23.18.18 (190800-535401451):4)
+12-29 11:46:27.690 W/PhenotypeConfigurationU( 6228): 	at hjm.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):3)
+12-29 11:46:27.690 W/PhenotypeConfigurationU( 6228): 	at hjl.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):11)
+12-29 11:46:27.690 W/PhenotypeConfigurationU( 6228): 	at dfhf.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+12-29 11:46:27.690 W/PhenotypeConfigurationU( 6228): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1137)
+12-29 11:46:27.690 W/PhenotypeConfigurationU( 6228): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:637)
+12-29 11:46:27.690 W/PhenotypeConfigurationU( 6228): 	at java.lang.Thread.run(Thread.java:1012)
+12-29 11:46:27.714 W/Bugle   ( 3325): TextClassifierLibManagerImpl: Reclaiming memory at level: 40
+12-29 11:46:27.742 W/Bugle   ( 3325): TextClassifierLibManagerImpl: Reclaiming memory at level: 40
+12-29 11:46:27.756 W/Bugle   ( 3325): TextClassifierLibManagerImpl: Reclaiming memory at level: 40
+12-29 11:46:27.766 W/Bugle   ( 3325): TextClassifierLibManagerImpl: Reclaiming memory at level: 40
+12-29 11:46:27.778 W/Bugle   ( 3325): TextClassifierLibManagerImpl: Reclaiming memory at level: 40
+12-29 11:46:27.783 W/PhenotypeConfigurationU( 6228): Update for unknown DeviceConfig package com.google.android.gms.nearby [CONTEXT service_id=204 ]
+12-29 11:46:27.783 W/PhenotypeConfigurationU( 6228): bwix: No package exists for config package: com.google.android.gms.nearby
+12-29 11:46:27.783 W/PhenotypeConfigurationU( 6228): 	at com.google.android.gms.platformconfigurator.PhenotypeConfigurationUpdateListener.b(:com.google.android.gms@231818047@23.18.18 (190800-535401451):6)
+12-29 11:46:27.783 W/PhenotypeConfigurationU( 6228): 	at com.google.android.gms.platformconfigurator.PhenotypeConfigurationUpdateListener.a(:com.google.android.gms@231818047@23.18.18 (190800-535401451):4)
+12-29 11:46:27.783 W/PhenotypeConfigurationU( 6228): 	at com.google.android.gms.platformconfigurator.PhenotypeConfigurationUpdateListener.onHandleIntent(:com.google.android.gms@231818047@23.18.18 (190800-535401451):21)
+12-29 11:46:27.783 W/PhenotypeConfigurationU( 6228): 	at com.google.android.chimera.IntentOperation.onHandleIntent(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+12-29 11:46:27.783 W/PhenotypeConfigurationU( 6228): 	at zhv.onHandleIntent(:com.google.android.gms@231818047@23.18.18 (190800-535401451):4)
+12-29 11:46:27.783 W/PhenotypeConfigurationU( 6228): 	at hjm.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):3)
+12-29 11:46:27.783 W/PhenotypeConfigurationU( 6228): 	at hjl.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):11)
+12-29 11:46:27.783 W/PhenotypeConfigurationU( 6228): 	at dfhf.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+12-29 11:46:27.783 W/PhenotypeConfigurationU( 6228): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1137)
+12-29 11:46:27.783 W/PhenotypeConfigurationU( 6228): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:637)
+12-29 11:46:27.783 W/PhenotypeConfigurationU( 6228): 	at java.lang.Thread.run(Thread.java:1012)
+12-29 11:46:27.792 W/PhenotypeConfigurationU( 6228): Update for unknown DeviceConfig package com.google.android.gms.icing.mdd [CONTEXT service_id=204 ]
+12-29 11:46:27.792 W/PhenotypeConfigurationU( 6228): bwix: No package exists for config package: com.google.android.gms.icing.mdd
+12-29 11:46:27.792 W/PhenotypeConfigurationU( 6228): 	at com.google.android.gms.platformconfigurator.PhenotypeConfigurationUpdateListener.b(:com.google.android.gms@231818047@23.18.18 (190800-535401451):6)
+12-29 11:46:27.792 W/PhenotypeConfigurationU( 6228): 	at com.google.android.gms.platformconfigurator.PhenotypeConfigurationUpdateListener.a(:com.google.android.gms@231818047@23.18.18 (190800-535401451):4)
+12-29 11:46:27.792 W/PhenotypeConfigurationU( 6228): 	at com.google.android.gms.platformconfigurator.PhenotypeConfigurationUpdateListener.onHandleIntent(:com.google.android.gms@231818047@23.18.18 (190800-535401451):21)
+12-29 11:46:27.792 W/PhenotypeConfigurationU( 6228): 	at com.google.android.chimera.IntentOperation.onHandleIntent(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+12-29 11:46:27.792 W/PhenotypeConfigurationU( 6228): 	at zhv.onHandleIntent(:com.google.android.gms@231818047@23.18.18 (190800-535401451):4)
+12-29 11:46:27.792 W/PhenotypeConfigurationU( 6228): 	at hjm.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):3)
+12-29 11:46:27.792 W/PhenotypeConfigurationU( 6228): 	at hjl.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):11)
+12-29 11:46:27.792 W/PhenotypeConfigurationU( 6228): 	at dfhf.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+12-29 11:46:27.792 W/PhenotypeConfigurationU( 6228): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1137)
+12-29 11:46:27.792 W/PhenotypeConfigurationU( 6228): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:637)
+12-29 11:46:27.792 W/PhenotypeConfigurationU( 6228): 	at java.lang.Thread.run(Thread.java:1012)
+12-29 11:46:27.804 W/Bugle   ( 3325): TextClassifierLibManagerImpl: Reclaiming memory at level: 40
+12-29 11:46:27.813 W/Bugle   ( 3325): TextClassifierLibManagerImpl: Reclaiming memory at level: 40
+12-29 11:46:27.818 W/Bugle   ( 3325): TextClassifierLibManagerImpl: Reclaiming memory at level: 40
+12-29 11:46:27.823 W/Bugle   ( 3325): TextClassifierLibManagerImpl: Reclaiming memory at level: 40
+12-29 11:46:27.827 W/Bugle   ( 3325): TextClassifierLibManagerImpl: Reclaiming memory at level: 40
+12-29 11:46:27.835 W/Bugle   ( 3325): TextClassifierLibManagerImpl: Reclaiming memory at level: 40
+12-29 11:46:27.846 W/Bugle   ( 3325): TextClassifierLibManagerImpl: Reclaiming memory at level: 40
+12-29 11:46:27.850 W/Bugle   ( 3325): TextClassifierLibManagerImpl: Reclaiming memory at level: 40
+12-29 11:46:27.855 W/PhenotypeConfigurationU( 6228): Update for unknown DeviceConfig package com.google.android.gms.pay [CONTEXT service_id=204 ]
+12-29 11:46:27.855 W/PhenotypeConfigurationU( 6228): bwix: No package exists for config package: com.google.android.gms.pay
+12-29 11:46:27.855 W/PhenotypeConfigurationU( 6228): 	at com.google.android.gms.platformconfigurator.PhenotypeConfigurationUpdateListener.b(:com.google.android.gms@231818047@23.18.18 (190800-535401451):6)
+12-29 11:46:27.855 W/PhenotypeConfigurationU( 6228): 	at com.google.android.gms.platformconfigurator.PhenotypeConfigurationUpdateListener.a(:com.google.android.gms@231818047@23.18.18 (190800-535401451):4)
+12-29 11:46:27.855 W/PhenotypeConfigurationU( 6228): 	at com.google.android.gms.platformconfigurator.PhenotypeConfigurationUpdateListener.onHandleIntent(:com.google.android.gms@231818047@23.18.18 (190800-535401451):21)
+12-29 11:46:27.855 W/PhenotypeConfigurationU( 6228): 	at com.google.android.chimera.IntentOperation.onHandleIntent(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+12-29 11:46:27.855 W/PhenotypeConfigurationU( 6228): 	at zhv.onHandleIntent(:com.google.android.gms@231818047@23.18.18 (190800-535401451):4)
+12-29 11:46:27.855 W/PhenotypeConfigurationU( 6228): 	at hjm.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):3)
+12-29 11:46:27.855 W/PhenotypeConfigurationU( 6228): 	at hjl.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):11)
+12-29 11:46:27.855 W/PhenotypeConfigurationU( 6228): 	at dfhf.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+12-29 11:46:27.855 W/PhenotypeConfigurationU( 6228): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1137)
+12-29 11:46:27.855 W/PhenotypeConfigurationU( 6228): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:637)
+12-29 11:46:27.855 W/PhenotypeConfigurationU( 6228): 	at java.lang.Thread.run(Thread.java:1012)
+12-29 11:46:27.861 W/Bugle   ( 3325): TextClassifierLibManagerImpl: Reclaiming memory at level: 40
+12-29 11:46:27.869 W/Bugle   ( 3325): TextClassifierLibManagerImpl: Reclaiming memory at level: 40
+12-29 11:46:27.874 W/Bugle   ( 3325): TextClassifierLibManagerImpl: Reclaiming memory at level: 40
+12-29 11:46:27.880 W/Bugle   ( 3325): TextClassifierLibManagerImpl: Reclaiming memory at level: 40
+12-29 11:46:27.885 W/Bugle   ( 3325): TextClassifierLibManagerImpl: Reclaiming memory at level: 40
+12-29 11:46:27.891 W/Bugle   ( 3325): TextClassifierLibManagerImpl: Reclaiming memory at level: 40
+12-29 11:46:27.898 W/Bugle   ( 3325): TextClassifierLibManagerImpl: Reclaiming memory at level: 40
+12-29 11:46:27.901 W/Bugle   ( 3325): TextClassifierLibManagerImpl: Reclaiming memory at level: 40
+12-29 11:46:27.906 W/Bugle   ( 3325): TextClassifierLibManagerImpl: Reclaiming memory at level: 40
+12-29 11:46:27.910 W/PhenotypeConfigurationU( 6228): Update for unknown DeviceConfig package com.google.android.gms.thunderbird [CONTEXT service_id=204 ]
+12-29 11:46:27.910 W/PhenotypeConfigurationU( 6228): bwix: No package exists for config package: com.google.android.gms.thunderbird
+12-29 11:46:27.910 W/PhenotypeConfigurationU( 6228): 	at com.google.android.gms.platformconfigurator.PhenotypeConfigurationUpdateListener.b(:com.google.android.gms@231818047@23.18.18 (190800-535401451):6)
+12-29 11:46:27.910 W/PhenotypeConfigurationU( 6228): 	at com.google.android.gms.platformconfigurator.PhenotypeConfigurationUpdateListener.a(:com.google.android.gms@231818047@23.18.18 (190800-535401451):4)
+12-29 11:46:27.910 W/PhenotypeConfigurationU( 6228): 	at com.google.android.gms.platformconfigurator.PhenotypeConfigurationUpdateListener.onHandleIntent(:com.google.android.gms@231818047@23.18.18 (190800-535401451):21)
+12-29 11:46:27.910 W/PhenotypeConfigurationU( 6228): 	at com.google.android.chimera.IntentOperation.onHandleIntent(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+12-29 11:46:27.910 W/PhenotypeConfigurationU( 6228): 	at zhv.onHandleIntent(:com.google.android.gms@231818047@23.18.18 (190800-535401451):4)
+12-29 11:46:27.910 W/PhenotypeConfigurationU( 6228): 	at hjm.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):3)
+12-29 11:46:27.910 W/PhenotypeConfigurationU( 6228): 	at hjl.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):11)
+12-29 11:46:27.910 W/PhenotypeConfigurationU( 6228): 	at dfhf.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+12-29 11:46:27.910 W/PhenotypeConfigurationU( 6228): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1137)
+12-29 11:46:27.910 W/PhenotypeConfigurationU( 6228): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:637)
+12-29 11:46:27.910 W/PhenotypeConfigurationU( 6228): 	at java.lang.Thread.run(Thread.java:1012)
+12-29 11:46:27.918 W/Bugle   ( 3325): TextClassifierLibManagerImpl: Reclaiming memory at level: 40
+12-29 11:46:27.924 W/Bugle   ( 3325): TextClassifierLibManagerImpl: Reclaiming memory at level: 40
+12-29 11:46:27.931 W/Bugle   ( 3325): TextClassifierLibManagerImpl: Reclaiming memory at level: 40
+12-29 11:46:27.938 W/Bugle   ( 3325): TextClassifierLibManagerImpl: Reclaiming memory at level: 40
+12-29 11:46:27.942 W/Bugle   ( 3325): TextClassifierLibManagerImpl: Reclaiming memory at level: 40
+12-29 11:46:27.949 W/Bugle   ( 3325): TextClassifierLibManagerImpl: Reclaiming memory at level: 40
+12-29 11:46:27.953 W/Bugle   ( 3325): TextClassifierLibManagerImpl: Reclaiming memory at level: 40
+12-29 11:46:27.957 W/Bugle   ( 3325): TextClassifierLibManagerImpl: Reclaiming memory at level: 40
+12-29 11:46:27.964 W/PhenotypeConfigurationU( 6228): Update for unknown DeviceConfig package com.google.android.metrics [CONTEXT service_id=204 ]
+12-29 11:46:27.964 W/PhenotypeConfigurationU( 6228): bwix: No package exists for config package: com.google.android.metrics
+12-29 11:46:27.964 W/PhenotypeConfigurationU( 6228): 	at com.google.android.gms.platformconfigurator.PhenotypeConfigurationUpdateListener.b(:com.google.android.gms@231818047@23.18.18 (190800-535401451):6)
+12-29 11:46:27.964 W/PhenotypeConfigurationU( 6228): 	at com.google.android.gms.platformconfigurator.PhenotypeConfigurationUpdateListener.a(:com.google.android.gms@231818047@23.18.18 (190800-535401451):4)
+12-29 11:46:27.964 W/PhenotypeConfigurationU( 6228): 	at com.google.android.gms.platformconfigurator.PhenotypeConfigurationUpdateListener.onHandleIntent(:com.google.android.gms@231818047@23.18.18 (190800-535401451):21)
+12-29 11:46:27.964 W/PhenotypeConfigurationU( 6228): 	at com.google.android.chimera.IntentOperation.onHandleIntent(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+12-29 11:46:27.964 W/PhenotypeConfigurationU( 6228): 	at zhv.onHandleIntent(:com.google.android.gms@231818047@23.18.18 (190800-535401451):4)
+12-29 11:46:27.964 W/PhenotypeConfigurationU( 6228): 	at hjm.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):3)
+12-29 11:46:27.964 W/PhenotypeConfigurationU( 6228): 	at hjl.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):11)
+12-29 11:46:27.964 W/PhenotypeConfigurationU( 6228): 	at dfhf.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+12-29 11:46:27.964 W/PhenotypeConfigurationU( 6228): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1137)
+12-29 11:46:27.964 W/PhenotypeConfigurationU( 6228): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:637)
+12-29 11:46:27.964 W/PhenotypeConfigurationU( 6228): 	at java.lang.Thread.run(Thread.java:1012)
+12-29 11:46:27.992 W/PhenotypeConfigurationU( 6228): Update for unknown DeviceConfig package com.google.android.gms.clearcut.public [CONTEXT service_id=204 ]
+12-29 11:46:27.992 W/PhenotypeConfigurationU( 6228): bwix: No package exists for config package: com.google.android.gms.clearcut.public
+12-29 11:46:27.992 W/PhenotypeConfigurationU( 6228): 	at com.google.android.gms.platformconfigurator.PhenotypeConfigurationUpdateListener.b(:com.google.android.gms@231818047@23.18.18 (190800-535401451):6)
+12-29 11:46:27.992 W/PhenotypeConfigurationU( 6228): 	at com.google.android.gms.platformconfigurator.PhenotypeConfigurationUpdateListener.a(:com.google.android.gms@231818047@23.18.18 (190800-535401451):4)
+12-29 11:46:27.992 W/PhenotypeConfigurationU( 6228): 	at com.google.android.gms.platformconfigurator.PhenotypeConfigurationUpdateListener.onHandleIntent(:com.google.android.gms@231818047@23.18.18 (190800-535401451):21)
+12-29 11:46:27.992 W/PhenotypeConfigurationU( 6228): 	at com.google.android.chimera.IntentOperation.onHandleIntent(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+12-29 11:46:27.992 W/PhenotypeConfigurationU( 6228): 	at zhv.onHandleIntent(:com.google.android.gms@231818047@23.18.18 (190800-535401451):4)
+12-29 11:46:27.992 W/PhenotypeConfigurationU( 6228): 	at hjm.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):3)
+12-29 11:46:27.992 W/PhenotypeConfigurationU( 6228): 	at hjl.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):11)
+12-29 11:46:27.992 W/PhenotypeConfigurationU( 6228): 	at dfhf.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+12-29 11:46:27.992 W/PhenotypeConfigurationU( 6228): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1137)
+12-29 11:46:27.992 W/PhenotypeConfigurationU( 6228): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:637)
+12-29 11:46:27.992 W/PhenotypeConfigurationU( 6228): 	at java.lang.Thread.run(Thread.java:1012)
+12-29 11:46:28.025 W/ModuleInitIntentOp( 6299): Dropping unexpected action com.google.android.gms.phenotype.COMMITTED
+12-29 11:46:28.026 W/ModuleInitIntentOp( 6299): Dropping unexpected action com.google.android.gms.phenotype.COMMITTED
+12-29 11:46:28.031 W/Bugle   ( 3325): TextClassifierLibManagerImpl: Reclaiming memory at level: 40
+12-29 11:46:28.044 W/PhenotypeConfigurationU( 6228): Update for unknown DeviceConfig package com.google.android.gms [CONTEXT service_id=204 ]
+12-29 11:46:28.044 W/PhenotypeConfigurationU( 6228): bwix: No package exists for config package: com.google.android.gms
+12-29 11:46:28.044 W/PhenotypeConfigurationU( 6228): 	at com.google.android.gms.platformconfigurator.PhenotypeConfigurationUpdateListener.b(:com.google.android.gms@231818047@23.18.18 (190800-535401451):6)
+12-29 11:46:28.044 W/PhenotypeConfigurationU( 6228): 	at com.google.android.gms.platformconfigurator.PhenotypeConfigurationUpdateListener.a(:com.google.android.gms@231818047@23.18.18 (190800-535401451):4)
+12-29 11:46:28.044 W/PhenotypeConfigurationU( 6228): 	at com.google.android.gms.platformconfigurator.PhenotypeConfigurationUpdateListener.onHandleIntent(:com.google.android.gms@231818047@23.18.18 (190800-535401451):21)
+12-29 11:46:28.044 W/PhenotypeConfigurationU( 6228): 	at com.google.android.chimera.IntentOperation.onHandleIntent(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+12-29 11:46:28.044 W/PhenotypeConfigurationU( 6228): 	at zhv.onHandleIntent(:com.google.android.gms@231818047@23.18.18 (190800-535401451):4)
+12-29 11:46:28.044 W/PhenotypeConfigurationU( 6228): 	at hjm.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):3)
+12-29 11:46:28.044 W/PhenotypeConfigurationU( 6228): 	at hjl.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):11)
+12-29 11:46:28.044 W/PhenotypeConfigurationU( 6228): 	at dfhf.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+12-29 11:46:28.044 W/PhenotypeConfigurationU( 6228): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1137)
+12-29 11:46:28.044 W/PhenotypeConfigurationU( 6228): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:637)
+12-29 11:46:28.044 W/PhenotypeConfigurationU( 6228): 	at java.lang.Thread.run(Thread.java:1012)
+12-29 11:46:28.046 W/ModuleInitIntentOp( 6299): Dropping unexpected action com.google.android.gms.phenotype.COMMITTED
+12-29 11:46:28.050 W/ModuleInitIntentOp( 6299): Dropping unexpected action com.google.android.gms.phenotype.COMMITTED
+12-29 11:46:28.056 W/PhenotypeConfigurationU( 6228): Update for unknown DeviceConfig package com.google.android.gms.dtdi_logging#com.google.android.gms [CONTEXT service_id=204 ]
+12-29 11:46:28.056 W/PhenotypeConfigurationU( 6228): bwix: No package exists for config package: com.google.android.gms.dtdi_logging#com.google.android.gms
+12-29 11:46:28.056 W/PhenotypeConfigurationU( 6228): 	at com.google.android.gms.platformconfigurator.PhenotypeConfigurationUpdateListener.b(:com.google.android.gms@231818047@23.18.18 (190800-535401451):6)
+12-29 11:46:28.056 W/PhenotypeConfigurationU( 6228): 	at com.google.android.gms.platformconfigurator.PhenotypeConfigurationUpdateListener.a(:com.google.android.gms@231818047@23.18.18 (190800-535401451):4)
+12-29 11:46:28.056 W/PhenotypeConfigurationU( 6228): 	at com.google.android.gms.platformconfigurator.PhenotypeConfigurationUpdateListener.onHandleIntent(:com.google.android.gms@231818047@23.18.18 (190800-535401451):21)
+12-29 11:46:28.056 W/PhenotypeConfigurationU( 6228): 	at com.google.android.chimera.IntentOperation.onHandleIntent(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+12-29 11:46:28.056 W/PhenotypeConfigurationU( 6228): 	at zhv.onHandleIntent(:com.google.android.gms@231818047@23.18.18 (190800-535401451):4)
+12-29 11:46:28.056 W/PhenotypeConfigurationU( 6228): 	at hjm.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):3)
+12-29 11:46:28.056 W/PhenotypeConfigurationU( 6228): 	at hjl.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):11)
+12-29 11:46:28.056 W/PhenotypeConfigurationU( 6228): 	at dfhf.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+12-29 11:46:28.056 W/PhenotypeConfigurationU( 6228): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1137)
+12-29 11:46:28.056 W/PhenotypeConfigurationU( 6228): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:637)
+12-29 11:46:28.056 W/PhenotypeConfigurationU( 6228): 	at java.lang.Thread.run(Thread.java:1012)
+12-29 11:46:28.087 W/PhenotypeConfigurationU( 6228): Update for unknown DeviceConfig package com.google.android.gms.chromesync [CONTEXT service_id=204 ]
+12-29 11:46:28.087 W/PhenotypeConfigurationU( 6228): bwix: No package exists for config package: com.google.android.gms.chromesync
+12-29 11:46:28.087 W/PhenotypeConfigurationU( 6228): 	at com.google.android.gms.platformconfigurator.PhenotypeConfigurationUpdateListener.b(:com.google.android.gms@231818047@23.18.18 (190800-535401451):6)
+12-29 11:46:28.087 W/PhenotypeConfigurationU( 6228): 	at com.google.android.gms.platformconfigurator.PhenotypeConfigurationUpdateListener.a(:com.google.android.gms@231818047@23.18.18 (190800-535401451):4)
+12-29 11:46:28.087 W/PhenotypeConfigurationU( 6228): 	at com.google.android.gms.platformconfigurator.PhenotypeConfigurationUpdateListener.onHandleIntent(:com.google.android.gms@231818047@23.18.18 (190800-535401451):21)
+12-29 11:46:28.087 W/PhenotypeConfigurationU( 6228): 	at com.google.android.chimera.IntentOperation.onHandleIntent(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+12-29 11:46:28.087 W/PhenotypeConfigurationU( 6228): 	at zhv.onHandleIntent(:com.google.android.gms@231818047@23.18.18 (190800-535401451):4)
+12-29 11:46:28.087 W/PhenotypeConfigurationU( 6228): 	at hjm.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):3)
+12-29 11:46:28.087 W/PhenotypeConfigurationU( 6228): 	at hjl.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):11)
+12-29 11:46:28.087 W/PhenotypeConfigurationU( 6228): 	at dfhf.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+12-29 11:46:28.087 W/PhenotypeConfigurationU( 6228): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1137)
+12-29 11:46:28.087 W/PhenotypeConfigurationU( 6228): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:637)
+12-29 11:46:28.087 W/PhenotypeConfigurationU( 6228): 	at java.lang.Thread.run(Thread.java:1012)
+12-29 11:46:28.118 W/TimedProcessReaper( 3325): Scheduling killing of process to refresh configuration
+12-29 11:46:28.167 W/PhenotypeConfigurationU( 6228): Update for unknown DeviceConfig package com.google.android.gms.autofill [CONTEXT service_id=204 ]
+12-29 11:46:28.167 W/PhenotypeConfigurationU( 6228): bwix: No package exists for config package: com.google.android.gms.autofill
+12-29 11:46:28.167 W/PhenotypeConfigurationU( 6228): 	at com.google.android.gms.platformconfigurator.PhenotypeConfigurationUpdateListener.b(:com.google.android.gms@231818047@23.18.18 (190800-535401451):6)
+12-29 11:46:28.167 W/PhenotypeConfigurationU( 6228): 	at com.google.android.gms.platformconfigurator.PhenotypeConfigurationUpdateListener.a(:com.google.android.gms@231818047@23.18.18 (190800-535401451):4)
+12-29 11:46:28.167 W/PhenotypeConfigurationU( 6228): 	at com.google.android.gms.platformconfigurator.PhenotypeConfigurationUpdateListener.onHandleIntent(:com.google.android.gms@231818047@23.18.18 (190800-535401451):21)
+12-29 11:46:28.167 W/PhenotypeConfigurationU( 6228): 	at com.google.android.chimera.IntentOperation.onHandleIntent(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+12-29 11:46:28.167 W/PhenotypeConfigurationU( 6228): 	at zhv.onHandleIntent(:com.google.android.gms@231818047@23.18.18 (190800-535401451):4)
+12-29 11:46:28.167 W/PhenotypeConfigurationU( 6228): 	at hjm.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):3)
+12-29 11:46:28.167 W/PhenotypeConfigurationU( 6228): 	at hjl.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):11)
+12-29 11:46:28.167 W/PhenotypeConfigurationU( 6228): 	at dfhf.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+12-29 11:46:28.167 W/PhenotypeConfigurationU( 6228): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1137)
+12-29 11:46:28.167 W/PhenotypeConfigurationU( 6228): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:637)
+12-29 11:46:28.167 W/PhenotypeConfigurationU( 6228): 	at java.lang.Thread.run(Thread.java:1012)
+12-29 11:46:28.171 W/PhenotypeConfigurationU( 6228): Update for unknown DeviceConfig package com.google.android.gms.maps#com.google.android.gms [CONTEXT service_id=204 ]
+12-29 11:46:28.171 W/PhenotypeConfigurationU( 6228): bwix: No package exists for config package: com.google.android.gms.maps#com.google.android.gms
+12-29 11:46:28.171 W/PhenotypeConfigurationU( 6228): 	at com.google.android.gms.platformconfigurator.PhenotypeConfigurationUpdateListener.b(:com.google.android.gms@231818047@23.18.18 (190800-535401451):6)
+12-29 11:46:28.171 W/PhenotypeConfigurationU( 6228): 	at com.google.android.gms.platformconfigurator.PhenotypeConfigurationUpdateListener.a(:com.google.android.gms@231818047@23.18.18 (190800-535401451):4)
+12-29 11:46:28.171 W/PhenotypeConfigurationU( 6228): 	at com.google.android.gms.platformconfigurator.PhenotypeConfigurationUpdateListener.onHandleIntent(:com.google.android.gms@231818047@23.18.18 (190800-535401451):21)
+12-29 11:46:28.171 W/PhenotypeConfigurationU( 6228): 	at com.google.android.chimera.IntentOperation.onHandleIntent(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+12-29 11:46:28.171 W/PhenotypeConfigurationU( 6228): 	at zhv.onHandleIntent(:com.google.android.gms@231818047@23.18.18 (190800-535401451):4)
+12-29 11:46:28.171 W/PhenotypeConfigurationU( 6228): 	at hjm.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):3)
+12-29 11:46:28.171 W/PhenotypeConfigurationU( 6228): 	at hjl.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):11)
+12-29 11:46:28.171 W/PhenotypeConfigurationU( 6228): 	at dfhf.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+12-29 11:46:28.171 W/PhenotypeConfigurationU( 6228): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1137)
+12-29 11:46:28.171 W/PhenotypeConfigurationU( 6228): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:637)
+12-29 11:46:28.171 W/PhenotypeConfigurationU( 6228): 	at java.lang.Thread.run(Thread.java:1012)
+12-29 11:46:28.235 W/ContextImpl(  477): Calling a method in the system process without a qualified user: android.app.ContextImpl.sendBroadcastMultiplePermissions:1272 android.content.Context.sendBroadcastMultiplePermissions:2281 com.android.server.TelephonyRegistry.broadcastDataConnectionStateChanged:3281 com.android.server.TelephonyRegistry.notifyDataConnectionForSubscriber:2036 com.android.internal.telephony.ITelephonyRegistry$Stub.onTransact:571 
+12-29 11:46:28.278 E/Netd    (  287): no such netId 102
+12-29 11:46:28.282 W/ConnectivityService(  477): Exception adding interface: android.os.ServiceSpecificException: Machine is not on the network (code 64)
+12-29 11:46:28.284 E/Netd    (  287): no such netId 102
+12-29 11:46:28.284 E/ConnectivityService(  477): Exception in networkAddRouteParcel for non-gateway: android.os.ServiceSpecificException: Machine is not on the network (code 64)
+12-29 11:46:28.290 E/Netd    (  287): no such netId 102
+12-29 11:46:28.291 E/ConnectivityService(  477): Exception in networkAddRouteParcel for gateway: android.os.ServiceSpecificException: Machine is not on the network (code 64)
+12-29 11:46:28.333 W/ContextImpl(  477): Calling a method in the system process without a qualified user: android.app.ContextImpl.sendBroadcastMultiplePermissions:1272 android.content.Context.sendBroadcastMultiplePermissions:2281 com.android.server.TelephonyRegistry.broadcastDataConnectionStateChanged:3281 com.android.server.TelephonyRegistry.notifyDataConnectionForSubscriber:2036 com.android.internal.telephony.ITelephonyRegistry$Stub.onTransact:571 
+12-29 11:46:28.352 E/WifiVendorHal(  477): lambda$getUsableChannels$24(l.0) failed {.code = ERROR_NOT_SUPPORTED, .description = }
+12-29 11:46:28.378 W/android.hardware.wifi@1.0-service(  343): setScanModeInternal(0) not supported
+12-29 11:46:28.382 E/WifiVendorHal(  477): setScanMode(l.14) failed {.code = ERROR_NOT_SUPPORTED, .description = }
+12-29 11:46:28.413 W/BugleRcsEngine( 3325): [72] bemz.x: Unable to send diagnostic log
+12-29 11:46:28.415 W/BugleAction( 3325): Null config in BugleSharedPrefs
+12-29 11:46:28.415 W/BugleAction( 3325): Failed to get msisdn from Bugle
+12-29 11:46:28.425 W/BugleRcsEngine( 3325): [72] bemz.x: Unable to send diagnostic log
+12-29 11:46:28.445 W/DnsManager(  477): updatePrivateDns(102, PrivateDnsConfig{true:/[]})
+12-29 11:46:28.455 W/resolv  (  287): Validating DnsTlsServer 10.0.2.3 with mark 0xf0066
+12-29 11:46:28.463 W/resolv  (  287): Socket failed to connect: Network is unreachable
+12-29 11:46:28.463 W/resolv  (  287): TCP Handshake failed: 101
+12-29 11:46:28.463 W/resolv  (  287): query failed
+12-29 11:46:28.463 W/resolv  (  287): validateDnsTlsServer returned 0 for 10.0.2.3
+12-29 11:46:28.464 W/resolv  (  287): Validation failed
+12-29 11:46:28.469 E/WifiScanningService(  477): wifi driver loaded received while already loaded
+12-29 11:46:28.475 W/PhenotypeConfigurationU( 6228): Update for unknown DeviceConfig package com.google.android.gms.games [CONTEXT service_id=204 ]
+12-29 11:46:28.475 W/PhenotypeConfigurationU( 6228): bwix: No package exists for config package: com.google.android.gms.games
+12-29 11:46:28.475 W/PhenotypeConfigurationU( 6228): 	at com.google.android.gms.platformconfigurator.PhenotypeConfigurationUpdateListener.b(:com.google.android.gms@231818047@23.18.18 (190800-535401451):6)
+12-29 11:46:28.475 W/PhenotypeConfigurationU( 6228): 	at com.google.android.gms.platformconfigurator.PhenotypeConfigurationUpdateListener.a(:com.google.android.gms@231818047@23.18.18 (190800-535401451):4)
+12-29 11:46:28.475 W/PhenotypeConfigurationU( 6228): 	at com.google.android.gms.platformconfigurator.PhenotypeConfigurationUpdateListener.onHandleIntent(:com.google.android.gms@231818047@23.18.18 (190800-535401451):21)
+12-29 11:46:28.475 W/PhenotypeConfigurationU( 6228): 	at com.google.android.chimera.IntentOperation.onHandleIntent(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+12-29 11:46:28.475 W/PhenotypeConfigurationU( 6228): 	at zhv.onHandleIntent(:com.google.android.gms@231818047@23.18.18 (190800-535401451):4)
+12-29 11:46:28.475 W/PhenotypeConfigurationU( 6228): 	at hjm.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):3)
+12-29 11:46:28.475 W/PhenotypeConfigurationU( 6228): 	at hjl.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):11)
+12-29 11:46:28.475 W/PhenotypeConfigurationU( 6228): 	at dfhf.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+12-29 11:46:28.475 W/PhenotypeConfigurationU( 6228): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1137)
+12-29 11:46:28.475 W/PhenotypeConfigurationU( 6228): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:637)
+12-29 11:46:28.475 W/PhenotypeConfigurationU( 6228): 	at java.lang.Thread.run(Thread.java:1012)
+12-29 11:46:28.475 W/resolv  (  287): Validating DnsTlsServer 10.0.2.3 with mark 0xf0066
+12-29 11:46:28.477 E/WifiVendorHal(  477): setMultiStaUseCase(l.24) failed {.code = ERROR_NOT_SUPPORTED, .description = }
+12-29 11:46:28.480 W/resolv  (  287): SSL_connect ssl error =5, mark 0xf0066: Connection refused
+12-29 11:46:28.480 W/resolv  (  287): TLS Handshake failed
+12-29 11:46:28.480 W/resolv  (  287): query failed
+12-29 11:46:28.480 W/resolv  (  287): validateDnsTlsServer returned 0 for 10.0.2.3
+12-29 11:46:28.480 W/resolv  (  287): Validation failed
+12-29 11:46:28.481 E/WifiVendorHal(  477): setMultiStaPrimaryConnection(l.31) failed {.code = ERROR_NOT_SUPPORTED, .description = }
+12-29 11:46:28.488 E/NetlinkEvent(  287): NetlinkEvent::FindParam(): Parameter 'INTERFACE' not found
+12-29 11:46:28.488 E/NetlinkEvent(  287): NetlinkEvent::FindParam(): Parameter 'STATE' not found
+12-29 11:46:28.488 E/NetlinkEvent(  287): NetlinkEvent::FindParam(): Parameter 'TIME_NS' not found
+12-29 11:46:28.488 E/NetlinkEvent(  287): NetlinkEvent::FindParam(): Parameter 'UID' not found
+12-29 11:46:28.498 W/WifiClientModeImpl(  477): No cached packet filter to apply
+12-29 11:46:28.605 W/BugleRcsEngine( 3325): [198] RcsProfileService.g: Result is null when getting value for id:4
+12-29 11:46:28.605 W/Bugle   ( 3325): SubscriptionMetadataUtils get: invalid subId = -2
+12-29 11:46:28.610 W/Bugle   ( 3325): SubscriptionMetadataUtils get: invalid subId = -2
+12-29 11:46:28.610 W/Bugle   ( 3325): SubscriptionMetadataUtils get: invalid subId = -2
+12-29 11:46:28.613 W/Bugle   ( 3325): SubscriptionMetadataUtils get: invalid subId = -2
+12-29 11:46:28.613 W/Bugle   ( 3325): SubscriptionUtilsAsOfLMR1: getSelfRawNumber: subInfo is null for subscription{id:-1}
+12-29 11:46:28.614 W/BugleAction( 3325): No default number, returning empty msisdn
+12-29 11:46:28.617 W/ContextImpl(  477): Calling a method in the system process without a qualified user: android.app.ContextImpl.sendStickyBroadcast:1586 android.net.connectivity.com.android.server.ConnectivityService.sendStickyBroadcast:105 android.net.connectivity.com.android.server.ConnectivityService.sendGeneralBroadcast:4 android.net.connectivity.com.android.server.ConnectivityService.sendConnectedBroadcast:2 android.net.connectivity.com.android.server.ConnectivityService.sendLegacyNetworkBroadcast:25 
+12-29 11:46:28.649 E/WifiScoringParams(  477): Invalid frequency(-1), using 5G as default rssi array

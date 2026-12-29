@@ -1,0 +1,146 @@
+{
+  "platform": "ios",
+  "cihaz": "iPhone 17 · iOS 26.5",
+  "senaryo": {
+    "platform": "ios",
+    "ok": true,
+    "adimlar": [
+      {
+        "ad": "ilk ekran geldi",
+        "ms": 5
+      },
+      {
+        "ad": "tanıtım",
+        "ms": 3275
+      },
+      {
+        "ad": "ana sayfa",
+        "ms": 3275
+      },
+      {
+        "ad": "eşli kurulum",
+        "ms": 4345
+      },
+      {
+        "ad": "yeni oyun kurulumu",
+        "ms": 4555
+      },
+      {
+        "ad": "dolu masa",
+        "ms": 4557
+      },
+      {
+        "ad": "oyunu başlat",
+        "ms": 5502
+      },
+      {
+        "ad": "1. el girişi",
+        "ms": 9868
+      },
+      {
+        "ad": "2. el girişi",
+        "ms": 13031
+      },
+      {
+        "ad": "3. el girişi",
+        "ms": 16653
+      },
+      {
+        "ad": "dağıtan sırası",
+        "ms": 16740
+      },
+      {
+        "ad": "ceza penceresi",
+        "ms": 19123
+      },
+      {
+        "ad": "paylaş penceresi",
+        "ms": 19750
+      },
+      {
+        "ad": "ayarlar",
+        "ms": 20538
+      },
+      {
+        "ad": "oturma düzeni",
+        "ms": 23673
+      },
+      {
+        "ad": "biten oyuna devam et",
+        "ms": 25111
+      },
+      {
+        "ad": "kayıtlar",
+        "ms": 25531
+      },
+      {
+        "ad": "oyunu erken bitir",
+        "ms": 27891
+      },
+      {
+        "ad": "sonuç resmi",
+        "ms": 28087
+      },
+      {
+        "ad": "aynı oyuncularla yeni oyun",
+        "ms": 29016
+      },
+      {
+        "ad": "eşli seri",
+        "ms": 44365
+      },
+      {
+        "ad": "oyun geçmişi",
+        "ms": 46090
+      },
+      {
+        "ad": "kodla masaya katılma",
+        "ms": 50281
+      },
+      {
+        "ad": "fotoğrafla say",
+        "ms": 51299
+      },
+      {
+        "ad": "telefonun pencereleri",
+        "ms": 54910
+      }
+    ],
+    "hatalar": [],
+    "bilgi": {
+      "tarayici": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148",
+      "ekran": "402x874 @3x",
+      "ilkEkranMs": 565,
+      "canli": {
+        "ayar": true,
+        "sunucu": true,
+        "kimlik": true,
+        "gonderildi": true,
+        "hata": null,
+        "kod": "SK4R",
+        "rol": "admin",
+        "izleyici": "idle",
+        "katilim": null,
+        "gorunum": "game",
+        "ekranAcik": true
+      },
+      "canliPaylasim": "açık",
+      "canliPaylasimMs": 18,
+      "sonucResmi": "1374 KB",
+      "kodlaKatilma": {
+        "rol": "viewer",
+        "katilim": "ZQ9X",
+        "izleyici": "missing"
+      },
+      "sayim": {
+        "isitma": 190,
+        "ms": 254,
+        "ikinciMs": 118,
+        "okunan": "7 5 12 3 10 8 1 13 okey"
+      },
+      "toplamMs": 54910
+    }
+  },
+  "konsol": [],
+  "sorunlar": []
+}
