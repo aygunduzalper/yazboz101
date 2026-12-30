@@ -31,8 +31,6 @@ section{background:var(--card);border-radius:16px;padding:16px;margin-bottom:12p
 dl{margin:0;font-size:15px}
 dl div{display:flex;justify-content:space-between;gap:8px;white-space:nowrap;margin-top:4px}
 dt{color:var(--mute)}dd{margin:0;font-weight:600;font-variant-numeric:tabular-nums}
-.uc{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
-.uc b{display:block;font-size:26px;line-height:1.2}
 .lej{display:flex;gap:16px;font-size:14px;color:var(--mute);margin:6px 0 4px}
 .lej span{display:flex;align-items:center;gap:6px}
 .cz{position:relative}
@@ -136,8 +134,6 @@ function goster(d) {
     <div class="iki">` +
     kart('Android', 'android', ab, A, (ab ? satir('Şu an yüklü', say(A.yuklu)) + satir('Silen (7 gün)', say(A.silen)) : '') + satir('Puan', puan(d.android.puan))) +
     kart('iPhone', 'ios', ib, I, satir('Puan', puan(d.ios.puan, d.ios.oy))) + '</div>' +
-    (d.kisi ? `<section><h2>Oynayanlar</h2><div class="mute">Android, iPhone ve site birlikte</div>
-      <div class="uc"><div><b>${say(d.kisi.bugun)}</b><span class="mute">Bugün</span></div><div><b>${say(d.kisi.yedi)}</b><span class="mute">Son 7 gün</span></div><div><b>${say(d.kisi.toplam)}</b><span class="mute">Toplam cihaz</span></div></div></section>` : '') +
     (ab || ib ? `<section><h2>Günlük indirme</h2><div class="mute">Son 30 gün</div><div id="gr"></div></section>` : '') +
     `<section><h2>Yorumlar</h2>${yorum.length ? yorum.slice(0, 30).map(y => `<div class="yor"><span class="yil" role="img" aria-label="${+y.puan} yıldız">${'★'.repeat(y.puan)}${'☆'.repeat(5 - y.puan)}</span>
       <span class="mute">${y.p === 'ios' ? 'iPhone' : 'Android'} · ${kisaGun(y.tarih)}${y.ad ? ' · ' + esc(y.ad) : ''}</span><p>${y.baslik ? `<b>${esc(y.baslik)}</b> ` : ''}${esc(y.metin)}</p></div>`).join('') : '<div class="mute">Henüz yorum yok.</div>'}</section>`;
