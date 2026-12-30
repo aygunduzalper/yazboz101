@@ -49,7 +49,3 @@
 
 İmza dosyası, şifreler ve API anahtarları bu depoya konmaz; yalnızca
 Settings › Secrets and variables › Actions bölümüne eklenir. Bir kerelik kurulum: [KURULUM.md](KURULUM.md).
-
-## İstatistik sayfası
-
-[yazboz101.com/panel](https://yazboz101.com/panel) indirme sayılarını, puanları ve yorumları gösterir. **İstatistik** işi üç saatte bir mağazalardan okur, şifreleyip `panel` dalına yazar. Gizli değişkenler: `PANEL_SIFRE` (sayfanın şifresi), `PLAY_RAPOR`, `APPLE_SATICI` (açıklamaları `.github/istatistik.py` başında).
