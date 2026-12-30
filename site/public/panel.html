@@ -51,6 +51,8 @@ thead th{color:var(--mute);border-top:0}
 .yor:first-of-type{border-top:0}.yor:last-child{padding-bottom:0}
 .yor p{margin:4px 0 0;overflow-wrap:anywhere}
 .yil{letter-spacing:1px}
+form{display:grid;gap:8px}label{font-weight:600}
+input{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;min-height:44px;padding:0 12px;width:100%}
 .uyari{font-size:14px;color:var(--mute);margin:0 0 12px}
 </style>
 </head>
@@ -70,28 +72,42 @@ const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&': '&am
 const say = n => n == null ? '–' : n.toLocaleString('tr-TR');
 const gunAdi = t => new Date(t + 'T12:00:00').toLocaleDateString('tr-TR', {day: 'numeric', month: 'long'});
 const kisaGun = t => new Date(t + 'T12:00:00').toLocaleDateString('tr-TR', {day: 'numeric', month: 'short'});
-const bayt = s => Uint8Array.from(atob(s.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0));
+const bayt = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
 const kutu = m => { $('#ic').innerHTML = `<section>${m}</section>`; };
 
-// Anahtar linkte # işaretinden sonra durur; sunucuya hiç gitmez.
-function anahtar() {
-  let k = location.hash.slice(1);
-  try { if (k) localStorage.setItem('yb.panel', k); else k = localStorage.getItem('yb.panel') || ''; } catch (e) {}
-  return k;
+// Şifre sunucuya gitmez: ondan türetilen anahtar bu cihazda kalır, sayılar burada açılır.
+const LS = {
+  al() { try { return JSON.parse(localStorage.getItem('yb.panel')); } catch (e) { return null; } },
+  koy(v) { try { v ? localStorage.setItem('yb.panel', JSON.stringify(v)) : localStorage.removeItem('yb.panel'); } catch (e) {} }
+};
+let bellek = LS.al();
+async function anahtar(sifre, tuz) {
+  const h = await crypto.subtle.importKey('raw', new TextEncoder().encode(sifre), 'PBKDF2', false, ['deriveBits']);
+  const b = await crypto.subtle.deriveBits({name: 'PBKDF2', hash: 'SHA-256', salt: bayt(tuz), iterations: 600000}, h, 256);
+  return btoa(String.fromCharCode(...new Uint8Array(b)));
 }
-async function oku() {
-  const k = anahtar();
-  if (!k) return kutu('Bu sayfa şifreli. Sana özel linkle aç.');
+function sor(uyari) {
+  kutu(`<form id="gir"><label for="sf">Şifre</label><input id="sf" type="password" autocomplete="current-password" required><div class="mute" role="status">${uyari || 'Bu cihazda bir kez girmen yeterli.'}</div><button>Aç</button></form>`);
+  $('#gir').addEventListener('submit', e => { e.preventDefault(); const s = $('#sf').value.trim(); if (s) oku(s); });
+}
+async function oku(sifre) {
+  if (!sifre && !bellek) return sor();
   $('#yen').disabled = true;
+  if (sifre) kutu('Açılıyor…');
   try {
     const r = await fetch(KAYNAK + '?t=' + Date.now(), {cache: 'no-store'});
+    if (r.status === 404) return kutu('Sayılar henüz toplanmadı.');
     if (!r.ok) throw new Error('ag');
-    const b = bayt((await r.json()).d);
+    const v = await r.json(), b = bayt(v.d);
+    if (!v.tuz) return kutu('Sayılar henüz toplanmadı.');
     let duz;
     try {
-      const a = await crypto.subtle.importKey('raw', bayt(k), 'AES-GCM', false, ['decrypt']);
+      if (sifre) bellek = {tuz: v.tuz, k: await anahtar(sifre, v.tuz)};
+      if (bellek.tuz !== v.tuz) throw new Error('sifre');
+      const a = await crypto.subtle.importKey('raw', bayt(bellek.k), 'AES-GCM', false, ['decrypt']);
       duz = await crypto.subtle.decrypt({name: 'AES-GCM', iv: b.slice(0, 12)}, a, b.slice(12));
-    } catch (e) { return kutu('Bu link geçerli değil. Sana özel linkle yeniden aç.'); }
+    } catch (e) { bellek = null; LS.koy(null); return sor(sifre ? 'Şifre yanlış, yeniden dene.' : 'Şifre değişmiş, yeniden gir.'); }
+    LS.koy(bellek);
     goster(JSON.parse(await new Response(new Blob([duz]).stream().pipeThrough(new DecompressionStream('gzip'))).text()));
   } catch (e) {
     kutu('Sayılar alınamadı. İnternetini kontrol edip Yenile’ye bas.');
@@ -162,8 +178,7 @@ function grafik(d, A, I) {
   svg.addEventListener('pointermove', goster); svg.addEventListener('pointerdown', goster);
   svg.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') ip.hidden = true; });
 }
-$('#yen').addEventListener('click', oku);
-addEventListener('hashchange', oku);
+$('#yen').addEventListener('click', () => oku());
 oku();
 </script>
 </body>

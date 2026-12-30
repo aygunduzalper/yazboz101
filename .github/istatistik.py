@@ -1,7 +1,10 @@
 # İndirme sayılarını, puanları ve yorumları mağazalardan toplar; yazboz101.com/panel sayfası bunları gösterir.
 # Yalnızca okur, mağazalarda hiçbir şeyi değiştirmez. Uygulamadan ya da kullanıcıdan veri toplamaz.
 # Bu depo herkese açık: sonuç şifrelenip "panel" dalına yazılır, günlüğe (log) hiçbir sayı basılmaz.
-# Şifre anahtarı Google hizmet hesabından türetilir, hiçbir yere yazılmaz; sayfanın linkinde # işaretinden sonra durur.
+# Şifreyi yazboz sahibi belirler; yalnızca GitHub Secrets'ta durur. Gizli değişkenler:
+#   PANEL_SIFRE    sayfayı açan şifre (eklenmemişse hiçbir şey yapılmaz)
+#   PLAY_RAPOR     Play Console > Raporları indir > Cloud Storage URI (yoksa Android indirmeleri "bağlı değil")
+#   APPLE_SATICI   App Store Connect satıcı (vendor) numarası (yoksa iPhone indirmeleri "bağlı değil")
 # Kullanım: python .github/istatistik.py veri.json     (dosya varsa eski günler korunur, üstüne eklenir)
 import base64
 import csv
@@ -10,17 +13,18 @@ import gzip
 import io
 import json
 import os
+import re
 import sys
 import time
 
 import jwt
 import requests
+from cryptography.exceptions import InvalidTag
 from cryptography.hazmat.primitives import hashes
 from cryptography.hazmat.primitives.ciphers.aead import AESGCM
-from cryptography.hazmat.primitives.kdf.hkdf import HKDF
+from cryptography.hazmat.primitives.kdf.pbkdf2 import PBKDF2HMAC
 
 APP, PAKET = '6838446382', 'com.aygunduz.yazboz101'
-AYAR = '.github/istatistik-ayar.txt'   # şifreli: {"kova": Google Play rapor klasörü, "satici": Apple satıcı numarası}
 ILK_AY, ILK_GUN = (2026, 12), dt.date(2026, 12, 15)
 
 
@@ -28,20 +32,24 @@ class Hata(Exception):
     pass
 
 
-def anahtar():
-    gizli = json.loads(os.environ['SA'])['private_key'].encode()
-    return HKDF(hashes.SHA256(), 16, None, b'yazboz101-panel').derive(gizli)
+def anahtar(tuz):
+    return PBKDF2HMAC(hashes.SHA256(), 32, tuz, 600000).derive(os.environ['PANEL_SIFRE'].strip().encode())
 
 
-def coz(metin):
-    b = base64.b64decode(metin)
-    return json.loads(gzip.decompress(AESGCM(anahtar()).decrypt(b[:12], b[12:], None)))
+def oku(dosya):
+    """Önceki kaydı açar: (veri, tuz). Şifre değiştiyse baştan başlanır; sayılar mağazalardan yeniden okunur."""
+    try:
+        k = json.load(open(dosya))
+        tuz, b = base64.b64decode(k['tuz']), base64.b64decode(k['d'])
+        return json.loads(gzip.decompress(AESGCM(anahtar(tuz)).decrypt(b[:12], b[12:], None))), tuz
+    except (FileNotFoundError, KeyError, InvalidTag):
+        return {'android': {'gun': {}}, 'ios': {'gun': {}}, 'yorum': {}}, os.urandom(16)
 
 
-def sifrele(veri):
+def yaz(dosya, veri, tuz):
     n = os.urandom(12)
     ham = gzip.compress(json.dumps(veri, ensure_ascii=False, separators=(',', ':')).encode())
-    return base64.b64encode(n + AESGCM(anahtar()).encrypt(n, ham, None)).decode()
+    json.dump({'tuz': base64.b64encode(tuz).decode(), 'd': base64.b64encode(n + AESGCM(anahtar(tuz)).encrypt(n, ham, None)).decode()}, open(dosya, 'w'))
 
 
 def google(kapsam):
@@ -148,15 +156,14 @@ def apple_puan(d):
 
 
 def main(dosya):
-    d = {'android': {'gun': {}}, 'ios': {'gun': {}}, 'yorum': {}}
-    if os.path.exists(dosya):
-        d = coz(json.load(open(dosya))['d'])               # açılamazsa durur; eski günlerin üstüne boş veri yazılmaz
-    ayar = coz(open(AYAR).read()) if os.path.exists(AYAR) else {}
+    d, tuz = oku(dosya)
+    kova = re.search(r'pubsite_prod\w*', os.environ.get('PLAY_RAPOR', ''))
+    satici = os.environ.get('APPLE_SATICI', '').strip()
     isler = [('App Store puanı', lambda: apple_puan(d)), ('App Store yorumları', lambda: apple_yorumlar(d)), ('Google Play yorumları', lambda: play_yorumlar(d))]
-    if ayar.get('kova'):
-        isler.append(('Google Play indirmeleri', lambda: play_sayilar(d, ayar['kova'])))
-    if ayar.get('satici'):
-        isler.append(('App Store indirmeleri', lambda: apple_sayilar(d, ayar['satici'])))
+    if kova:
+        isler.append(('Google Play indirmeleri', lambda: play_sayilar(d, kova.group(0))))
+    if satici:
+        isler.append(('App Store indirmeleri', lambda: apple_sayilar(d, satici)))
     d['hata'] = []
     for ad, f in isler:
         try:
@@ -166,7 +173,7 @@ def main(dosya):
             d['hata'].append(ad)
             print(f"::warning::{ad} okunamadı ({e if isinstance(e, Hata) else type(e).__name__})")
     d['an'] = dt.datetime.now(dt.timezone.utc).isoformat(timespec='seconds')
-    json.dump({'d': sifrele(d)}, open(dosya, 'w'))
+    yaz(dosya, d, tuz)
 
 
 if __name__ == '__main__':
