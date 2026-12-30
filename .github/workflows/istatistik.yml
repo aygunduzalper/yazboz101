@@ -1,0 +1,52 @@
+# Üç saatte bir indirme sayılarını, puanları ve yorumları mağazalardan okur, şifreleyip "panel" dalına yazar.
+# yazboz101.com/panel bu dosyayı gösterir (ayrıntı: .github/istatistik.py). Elle: Actions > İstatistik > Run workflow.
+name: İstatistik
+
+on:
+  schedule:
+    - cron: '41 */3 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/istatistik.py', '.github/istatistik-ayar.txt', '.github/workflows/istatistik.yml']
+
+concurrency:
+  group: istatistik
+  cancel-in-progress: false
+
+jobs:
+  topla:
+    name: Mağazalardan oku
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Topla ve şifrele
+        env:
+          SA: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_YAZBOZ101_359A3 }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_PRIVATE_KEY: ${{ secrets.ASC_PRIVATE_KEY }}
+        run: |
+          pip install --quiet google-auth requests cryptography pyjwt
+          mkdir -p /tmp/panel
+          if git ls-remote --exit-code --heads origin panel > /dev/null; then
+            git fetch --quiet --depth 1 origin panel
+            git show FETCH_HEAD:veri.json > /tmp/panel/veri.json
+          fi
+          python .github/istatistik.py /tmp/panel/veri.json
+
+      - name: panel dalına yaz (tek kayıt, geçmiş birikmez)
+        run: |
+          cd /tmp/panel
+          git init --quiet -b panel
+          git add veri.json
+          git -c user.name="yazboz-surum" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit --quiet -m "İstatistik (şifreli)"
+          git push --quiet --force "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" panel
